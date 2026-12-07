@@ -1,0 +1,21 @@
+{
+  "env": {
+    "MCP_TIMEOUT": "60000",
+    "MCP_TOOL_TIMEOUT": "1800000"
+  },
+  "permissions": {
+    "allow": [
+      "mcp__servicestudio",
+      "mcp__os-module-navigator__get_service_studio_status",
+      "mcp__os-module-navigator__get_open_modules",
+      "mcp__os-module-navigator__search_modules"
+    ],
+    "ask": [
+      "mcp__servicestudio__omlMerge",
+      "mcp__servicestudio__omlPublish",
+      "mcp__servicestudio__omlReset",
+      "Bash(git push:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": true
+}

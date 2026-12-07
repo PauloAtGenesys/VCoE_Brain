@@ -1,0 +1,16 @@
+# Secrets and personal state: never commit
+config.env
+*.env
+!*.env.example
+.auth/
+.claude/settings.local.json
+# Evidence with real personal / production data
+**/evidence/private/
+# oml working files (pulled .oml modules, maps, backups): never commit
+.oml/
+*.oml
+
+# Runtime
+node_modules/
+.DS_Store
+Thumbs.db

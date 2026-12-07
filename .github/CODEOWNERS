@@ -1,0 +1,9 @@
+# Who must approve changes. Later rules win. Paths with no owner can be merged by their author.
+# To give someone else autonomy over an area, add them to the matching line.
+
+# Governed by default: everything
+*                                                   @PauloAtGenesys
+
+# Free areas: decided by developer + PO + analyst (no owner)
+/projects/
+/adr/

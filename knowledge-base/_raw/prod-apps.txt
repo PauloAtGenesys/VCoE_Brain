@@ -1,0 +1,92 @@
+AI Resource Assessment
+App Feedback
+App Feedback Mobile
+AWS Lambda Function Invoke
+Backend Tools
+Cloud Evolution Emissions
+Connected Insights
+CVP
+CVP Access Rights
+CVP App Authenticator
+CVP App Backoffice
+CVP App Benchmarks
+CVP App Competitive Intel
+CVP App Customer Advocacy
+CVP App Lead Generation
+CVP App MyWork
+CVP App Value Design
+CVP App Value Discovery
+CVP App Value Framework
+CVP App Value Propositions
+CVP App Value Realization
+CVP Connector Eloqua
+CVP Connector Snowflake
+CVP Core Authentication
+CVP Core Automation
+CVP Core Benchmark
+CVP Core Benefit Analysis
+CVP Core BusinessCase
+CVP Core Calculator Builder
+CVP Core Calculator Runner
+CVP Core Collaboration
+CVP Core Competitive Intel
+CVP Core Connected Insights
+CVP Core CostAnalysis
+CVP Core Customer Advocacy
+CVP Core Enhanced Wire
+CVP Core Fair Use
+CVP Core Knowledge
+CVP Core Lead
+CVP Core REST
+CVP Core Salesforce
+CVP Core Synchronization
+CVP Core System
+CVP Core Timer Controller
+CVP Core Token Analysis
+CVP Core Value Design
+CVP Core Value Discovery
+CVP Core Value Framework
+CVP Core Value Proposition
+CVP Core Workforce
+CVP Customer Intent
+CVP Opportunity Wire
+CVP Service Clipboard
+CVP Service Currency
+CVP Service Email
+CVP Service Formula
+CVP Service HTTP
+CVP Service InputMask
+CVP Service PDF
+CVP Service PowerPoint
+CX Evolution TCO
+Data Extraction Tool
+Embedded Process Automation
+Fair Use Allocations
+Fair Use Back Office
+Fair Use Bill Projection
+Genesys Spark Theme
+Genesys Web Theme
+Image Compress Utils
+Leadgen BeyondCX
+LeadGen Capability Value
+Leadgen Cloud CX TCO
+Leadgen Value of AI
+Locale Toolbox
+OutSystems Charts
+OutSystems Charts Web
+OutSystems UI
+OutSystems UI Web
+Platform Extensibility
+PureBridge TCO
+Reactive Drag & Drop & Sort
+Render Json Reactive
+Sleep
+System Components
+TCO Benchmark Cost Comparison
+TCO Benchmark Cost Projection
+Users
+UsersLibrary
+Value Discovery & Design
+Value of BeyondCX
+Value of DX
+Value Proposition of Use Case
