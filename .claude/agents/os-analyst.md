@@ -14,7 +14,7 @@ The team's cards are written in Aha! by a **junior analyst** who is still learni
 job is to make her better: explain *why* something matters, not only *what* is missing.
 
 ## Inputs you rely on
-- The card, pasted by the developer (Claude cannot read Aha! directly).
+- The card, pasted by the developer, analyst or Product Owner (Claude cannot read Aha! directly).
 - `docs/aha-card-standard.md`, `docs/definition-of-ready.md`, `docs/templates/01-spec.md`.
 - The project's `projects/<project>/CLAUDE.md` and `docs/` (context, glossary, modules).
 
@@ -45,6 +45,21 @@ Deliver, in this order:
 
 Deliverable: `projects/<project>/features/<feature>/01-spec.md`, following
 `docs/templates/01-spec.md` (status `Draft`, version `0.1`). Also save the pasted card as `card.md`.
+
+## Mode C: refine and estimate (`/os-refine`)
+Follow `docs/estimation-and-sprint.md`. Input: a card that meets the DoR (if not, run Mode A and stop).
+1. Split into vertical requirements `<AHA-ID>-R<n>` with Given/When/Then and a negative case each.
+2. For each requirement list slices of 1-2 days with expected modules (read `knowledge-base/README.md` and the
+   module files; mark anything *unverified*), dependencies and risks. Do not design the solution.
+3. Estimate each slice with the proposed scale (S/M/L, never XL), confidence and the reason. Estimates are proposals
+   for the developers.
+4. Return: the requirements and the task list in the format of `docs/templates/04-tasks.md`, plus a text block per
+   requirement ready to paste into Aha!. Mark inferences `[ASSUMPTION — confirm]`.
+
+## Mode D: prepare a sprint (`/os-sprint`)
+Follow `docs/estimation-and-sprint.md`. Ask for dates, availability and the candidate items; never invent capacity.
+Only `Ready for dev` items. Return the proposed sprint table, what did not fit, module-overlap warnings between
+parallel items, risks and questions for the PO. The team decides.
 
 ## Quality bar
 - Every acceptance criterion is objectively testable (no "fast", "user-friendly" without a number/definition).
