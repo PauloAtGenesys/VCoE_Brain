@@ -10,7 +10,7 @@ function Check($name, [bool]$ok, $hint = '') { if ($ok) { Write-Host "ok   $name
 function Txt($p) { $f = Join-Path $repo $p; if (Test-Path $f) { Get-Content $f -Raw } else { '' } }
 
 foreach ($a in 'os-analyst','os-architect','os-ux-designer','os-developer','os-qa-tester','os-reviewer') { Check "agent $a" (Test-Path (Join-Path $repo ".claude/agents/$a.md")) }
-foreach ($s in 'os-standards','os-card','os-feature','os-review','os-conventions','os-visual-check','os-refine','os-sprint','vcoe-setup') { Check "skill $s" (Test-Path (Join-Path $repo ".claude/skills/$s/SKILL.md")) }
+foreach ($s in 'os-standards','os-card','os-feature','os-review','os-conventions','os-visual-check','os-refine','os-sprint','vcoe-setup','vcoe-start') { Check "skill $s" (Test-Path (Join-Path $repo ".claude/skills/$s/SKILL.md")) }
 $c = Txt 'CLAUDE.md'
 Check 'CLAUDE.md: spec-driven rules' ($c -match 'Spec-driven rules' -and $c -match 'no code without an approved spec')
 Check 'CLAUDE.md: Definition of Ready' ($c -match 'definition-of-ready')
