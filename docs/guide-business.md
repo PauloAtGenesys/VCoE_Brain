@@ -4,7 +4,7 @@ Written for people who do not write code. You prepare the work; the developers b
 Claude cannot read or write Aha!. You **paste text in** and **paste the result back**.
 
 ## A. Once: install (about 10 minutes)
-1. Install Git and GitHub CLI, then `gh auth login` (it opens the browser). Clone `gh repo clone PauloAtGenesys/VCoE_Brain`. If you have no access, ask Paulo.
+1. Install Git, GitHub CLI and PowerShell 7 (commands in [../setup/README.md](../setup/README.md), step 1), then `gh auth login` (it opens the browser). Clone `gh repo clone PauloAtGenesys/VCoE_Brain`. If you have no access, ask Paulo.
 2. Open Claude Code **in the repository folder** and type `/vcoe-setup business` (or "run VCoE business setup").
 3. Choose the language you want Claude to speak to you. Cards and documents are always written in English.
 4. Claude shows what it will do; say "ok". It installs only what you need and blocks anything that could change OutSystems.

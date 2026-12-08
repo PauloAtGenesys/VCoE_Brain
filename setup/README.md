@@ -5,8 +5,11 @@ the rules (spec-driven, Aha! card standard, English deliverables, oml first, bef
 are loaded because you always start Claude Code in its root. Only your conversation language is personal.
 
 ## 1. Get the repository
-1. Install Git and GitHub CLI (`winget install --id Git.Git -e` and `winget install --id GitHub.cli -e` on Windows;
-   `brew install git gh` on macOS) and run `gh auth login`.
+1. Install Git, GitHub CLI and **PowerShell 7** (the installer and the checks need it), and run `gh auth login`.
+   - Windows: `winget install --id Git.Git -e`, `winget install --id GitHub.cli -e` and `winget install --id Microsoft.PowerShell -e`.
+     Then open a **new** terminal (the one where you type `pwsh`).
+   - macOS: `brew install git gh` and `brew install --cask powershell`.
+   - Claude Code itself must be installed too (https://claude.com/claude-code).
 2. `gh repo clone PauloAtGenesys/VCoE_Brain` (private: if you have no access, ask Paulo).
 
 ## 2. Ask Claude to run it (simplest)
