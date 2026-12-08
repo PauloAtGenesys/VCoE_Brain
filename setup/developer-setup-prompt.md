@@ -1,5 +1,6 @@
 # Developer setup prompt
 
+Normally started with `/vcoe-setup development` (or "run VCoE development setup"); this file is what that command follows.
 For every VCoE member joining the team (and for Paulo on a new machine). First clone the repository (see
 [README.md](README.md), step 1), open a **new** Claude Code session **in the repository folder** and paste everything below the line.
 

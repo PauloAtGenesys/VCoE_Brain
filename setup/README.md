@@ -9,7 +9,17 @@ are loaded because you always start Claude Code in its root. Only your conversat
    `brew install git gh` on macOS) and run `gh auth login`.
 2. `gh repo clone PauloAtGenesys/VCoE_Brain` (private: if you have no access, ask Paulo).
 
-## 2. Run the installer (from the repository root)
+## 2. Ask Claude to run it (simplest)
+Open Claude Code **in the repository folder** and type:
+
+```
+/vcoe-setup development
+```
+
+or just say **"run VCoE development setup"**. Claude asks your language, shows a dry run, and installs after your "ok".
+Setups for the analyst and the product owners come later (`/vcoe-setup analyst`, `/vcoe-setup product-owner`).
+
+## 2b. Or run the installer yourself (from the repository root)
 | System | Dry run (changes nothing) | Install |
 |---|---|---|
 | Windows | `setup\install.cmd -Check` | `setup\install.cmd` |
