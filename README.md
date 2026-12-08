@@ -20,7 +20,7 @@ credentials stay on each machine.
 |---|---|---|
 | `CLAUDE.md` | Team rules for Claude Code | Paulo |
 | `.claude/agents/` | `os-analyst`, `os-architect`, `os-ux-designer`, `os-developer`, `os-qa-tester`, `os-reviewer` | Paulo |
-| `.claude/skills/` | `os-standards` (+ `team-conventions.md`), `os-card`, `os-feature`, `os-review`, `os-conventions`, `os-visual-check`, `vcoe-setup` (`/vcoe-setup development`) | Paulo |
+| `.claude/skills/` | `os-standards` (+ `team-conventions.md`), `os-card`, `os-feature`, `os-review`, `os-conventions`, `os-visual-check`, `os-refine`, `os-sprint`, `vcoe-setup` (`/vcoe-setup development|business`) | Paulo |
 | `setup/` | **Installer** (`install.cmd` / `install.ps1` for Windows, `install.sh` for macOS), oml pin, personal template: start at [setup/README.md](setup/README.md) | Paulo |
 | `.claude/settings.json` | Shared permissions (`oml` commands) | Paulo |
 | `docs/` | Way of working, card standard, DoR, DoD, governance, templates | Paulo |
