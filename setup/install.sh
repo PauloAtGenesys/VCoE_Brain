@@ -2,15 +2,15 @@
 # VCoE team installer (macOS). Run from inside a clone of the team repository (see setup/README.md):
 #   sh setup/install.sh --check            # dry run: shows every step, changes nothing
 #   sh setup/install.sh --language "Portuguese (PT-PT)"
-# Options: --yes, --claude-home <dir>, --oml-dir <dir>, --skip-browser
+# Options: --role development|business (business = analyst and Product Owners: no oml, no Service Studio, no browser tests), --yes, --claude-home <dir>, --oml-dir <dir>, --skip-browser
 # Never prints or reads credentials, never turns on Service Studio's MCP, never publishes.
 set -eu
-CHECK=0; YES=0; LANGUAGE=""; SKIP_BROWSER=0
+CHECK=0; YES=0; LANGUAGE=""; SKIP_BROWSER=0; ROLE=development
 here=$(cd "$(dirname "$0")" && pwd); repo=$(dirname "$here")
 CLAUDE_HOME="${HOME}/.claude"; OML_DIR="${HOME}/tools"
 while [ $# -gt 0 ]; do case "$1" in
   --check) CHECK=1;; --yes) YES=1;; --skip-browser) SKIP_BROWSER=1;;
-  --language) LANGUAGE="$2"; shift;; --claude-home) CLAUDE_HOME="$2"; shift;; --oml-dir) OML_DIR="$2"; shift;;
+  --role) ROLE="$2"; shift;; --language) LANGUAGE="$2"; shift;; --claude-home) CLAUDE_HOME="$2"; shift;; --oml-dir) OML_DIR="$2"; shift;;
   *) echo "unknown option $1" >&2; exit 2;; esac; shift; done
 step() { printf '\n== %s\n' "$1"; }
 info() { printf '   %s\n' "$1"; }
@@ -19,13 +19,15 @@ have() { command -v "$1" >/dev/null 2>&1; }
 ask() { [ "$YES" = 1 ] && return 0; printf '   %s [y/N] ' "$1"; read a; case "$a" in y|Y|s|S|yes|sim) return 0;; *) return 1;; esac; }
 act() { if [ "$CHECK" = 1 ]; then info "would: $1"; else info "$1"; shift; "$@"; fi; }
 
+case "$ROLE" in development|business) ;; *) echo "unknown role $ROLE" >&2; exit 2;; esac
 [ "$(uname -s)" = "Darwin" ] || { echo "This script is for macOS. On Windows run: pwsh setup/install.ps1" >&2; exit 2; }
 [ -f "$repo/CLAUDE.md" ] || { echo "Not inside the team repository clone: $repo" >&2; exit 2; }
 echo "VCoE installer. Repository: $repo. Mode: $([ $CHECK = 1 ] && echo 'CHECK (nothing is changed)' || echo INSTALL)"
 
 step "1. Prerequisites"
 if ! have brew; then todo "install Homebrew (https://brew.sh), then run this installer again"; fi
-for pair in git:git node:node uv:uv gh:gh pwsh:powershell; do
+pairs="git:git gh:gh pwsh:powershell"; [ "$ROLE" = development ] && pairs="$pairs node:node uv:uv"
+for pair in $pairs; do
   cmd=${pair%%:*}; pkg=${pair##*:}
   if have "$cmd"; then info "ok  $cmd"
   elif [ "$CHECK" = 1 ]; then info "missing $cmd; would: brew install $pkg"
@@ -43,7 +45,8 @@ step "3. oml (pinned version)"
 pin=$(sed -n '/^```pin/,/^```$/p' "$repo/setup/oml-setup.md" | grep '=' )
 get() { echo "$pin" | sed -n "s/^$1=//p" | tr -d '\r'; }
 url=$(get url_mac)
-if [ -z "$url" ]; then
+if [ "$ROLE" = business ]; then info "skipped for the business role (no oml, no Service Studio)"
+elif [ -z "$url" ]; then
   info "oml $(get version) has no macOS build (url_mac is empty in setup/oml-setup.md)."
   todo "ask Paulo / the oml maintainer for a macOS build of oml; until then the agents cannot read or change modules on this Mac"
 else
@@ -65,28 +68,31 @@ fi
 info "conversation language: $LANGUAGE (deliverables are always English)"
 personal="$CLAUDE_HOME/CLAUDE.md"
 write_personal() { mkdir -p "$CLAUDE_HOME"
-  sed -e "s|<language>|$LANGUAGE|" -e 's/<short and direct | detailed>/short and direct/' -e 's/<on | off>/on/' -e 's/- <anything else the developer asked for>/- (none yet)/' "$repo/setup/personal-CLAUDE.template.md" > "$personal"; }
+  { cat "$repo/setup/personal-CLAUDE.template.md"; [ "$ROLE" = business ] && cat "$repo/setup/personal-CLAUDE.business-addendum.md"; true; } | sed -e "s|<language>|$LANGUAGE|" -e 's/<short and direct | detailed>/short and direct/' -e 's/<on | off>/on/' -e 's/- <anything else the developer asked for>/- (none yet)/' > "$personal"; }
 if [ -f "$personal" ]; then
   if grep -q 'team repository' "$personal" && grep -q 'English' "$personal"; then info "ok  $personal already states 'team wins' and English deliverables (kept)"
   else act "back up $personal and write the team template" sh -c "cp '$personal' '$personal.bak-\$(date +%Y%m%d-%H%M%S)'"; [ "$CHECK" = 1 ] || write_personal; fi
 else act "write $personal" mkdir -p "$CLAUDE_HOME"; [ "$CHECK" = 1 ] || write_personal; fi
+if [ "$ROLE" = business ] && have pwsh; then if [ "$CHECK" = 1 ]; then pwsh -NoProfile -File "$repo/setup/role-settings.ps1" -Role business -ClaudeHome "$CLAUDE_HOME" -Check; else pwsh -NoProfile -File "$repo/setup/role-settings.ps1" -Role business -ClaudeHome "$CLAUDE_HOME"; fi; fi
 [ -f "$CLAUDE_HOME/coaching-tips.md" ] || act "create coaching-tips.md" sh -c "printf '# Coaching tips given\n' > '$CLAUDE_HOME/coaching-tips.md'"
 envf="$CLAUDE_HOME/tools/browser/config.env"
-[ -f "$envf" ] || act "create $envf with EMPTY values, readable only by you" sh -c "mkdir -p '$(dirname "$envf")' && cp '$repo/tools/browser/config.env.example' '$envf' && chmod 600 '$envf'"
-todo "fill in your own credentials in $envf (never share it; Claude never reads it back)"
+[ "$ROLE" = development ] && [ ! -f "$envf" ] && act "create $envf with EMPTY values, readable only by you" sh -c "mkdir -p '$(dirname "$envf")' && cp '$repo/tools/browser/config.env.example' '$envf' && chmod 600 '$envf'"
+[ "$ROLE" = development ] && todo "fill in your own credentials in $envf (never share it; Claude never reads it back)" || true
 
 step "5. Browser tests (before/after screenshots)"
-if [ "$SKIP_BROWSER" = 1 ]; then info skipped; elif ! have npm; then info "npm missing: install Node first"; else
+if [ "$SKIP_BROWSER" = 1 ] || [ "$ROLE" = business ]; then info skipped; elif ! have npm; then info "npm missing: install Node first"; else
   act "npm install + npx playwright install chromium in tools/browser" sh -c "cd '$repo/tools/browser' && npm install --no-audit --no-fund && npx playwright install chromium"; fi
 
 step "6. Verify"
 ok=1
-if have pwsh; then pwsh -NoProfile -File "$repo/tools/check-setup.ps1" -ClaudeHome "$CLAUDE_HOME" || ok=0
-  if [ "$CHECK" = 0 ] && have oml; then pwsh -NoProfile -File "$repo/tools/check-oml-matrix.ps1" || ok=0; fi
+if have pwsh; then pwsh -NoProfile -File "$repo/tools/check-setup.ps1" -ClaudeHome "$CLAUDE_HOME" -Role "$ROLE" || ok=0
+  if [ "$ROLE" = development ] && [ "$CHECK" = 0 ] && have oml; then pwsh -NoProfile -File "$repo/tools/check-oml-matrix.ps1" || ok=0; fi
 else todo "install pwsh (brew install powershell) to run the checks"; ok=0; fi
 
 step "7. What only you can do"
-todo "in your own terminal: oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com (24 h max), then sign in to Service Studio"
-todo "keep Service Studio's own MCP server (Edit > MCP Server) OFF; it is a last resort, see CLAUDE.md"
+if [ "$ROLE" = development ]; then
+  todo "in your own terminal: oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com (24 h max), then sign in to Service Studio"
+  todo "keep Service Studio's own MCP server (Edit > MCP Server) OFF; it is a last resort, see CLAUDE.md"
+fi
 todo "open Claude Code in $repo (always from there) and ask it to confirm the team rules are loaded"
 [ "$ok" = 1 ] && echo "Setup checks passed." || { echo "Some checks failed: see above."; exit 1; }

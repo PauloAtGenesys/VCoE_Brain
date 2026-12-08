@@ -17,7 +17,7 @@ Claude enforces are in [../CLAUDE.md](../CLAUDE.md); this document explains the 
 
 | Who | Role in the flow |
 |---|---|
-| **Analyst** (human) | Writes the Aha! card after meeting POs and business. Uses the claude.ai *Aha! Card Coach* project (`os-analyst` as coach). |
+| **Analyst** (human) | Writes the Aha! card after meeting POs and business; refines, estimates and prepares sprints with `/os-card`, `/os-refine`, `/os-sprint` in Claude Code (`/vcoe-setup business`). The claude.ai *Aha! Card Coach* project is the older alternative. |
 | **Product Owner** (human) | Answers open questions; approves the spec together with the developer; acts as stakeholder when there is none. |
 | **Developer** (human, any of the 3) | Owns the feature end to end; approves the design; takes architecture decisions; merges and publishes in Dev; deploys (usually Paulo). |
 | **Paulo** (human) | Owner of rules, agents, skills, team conventions and shared docs (approves their pull requests); usually deploys. |

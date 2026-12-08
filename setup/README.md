@@ -13,17 +13,21 @@ are loaded because you always start Claude Code in its root. Only your conversat
 Open Claude Code **in the repository folder** and type:
 
 ```
-/vcoe-setup development
+/vcoe-setup development      (developers)
+/vcoe-setup business         (analyst and Product Owners: the same setup)
 ```
 
-or just say **"run VCoE development setup"**. Claude asks your language, shows a dry run, and installs after your "ok".
-Setups for the analyst and the product owners come later (`/vcoe-setup analyst`, `/vcoe-setup product-owner`).
+or say **"run VCoE development setup"** / **"run VCoE business setup"**. Claude asks your language, shows a dry run, and installs after your "ok".
+The business role installs only Git and GitHub CLI, blocks `oml` and Service Studio, and adds `/os-card`, `/os-refine` and `/os-sprint`
+(see [../docs/estimation-and-sprint.md](../docs/estimation-and-sprint.md)).
 
 ## 2b. Or run the installer yourself (from the repository root)
 | System | Dry run (changes nothing) | Install |
 |---|---|---|
-| Windows | `setup\install.cmd -Check` | `setup\install.cmd` |
-| macOS | `sh setup/install.sh --check` | `sh setup/install.sh` |
+| Windows | `setup\install.cmd -Role <role> -Check` | `setup\install.cmd -Role <role>` |
+| macOS | `sh setup/install.sh --role <role> --check` | `sh setup/install.sh --role <role>` |
+
+`<role>` is `development` (default) or `business`.
 
 Windows needs PowerShell 7; `install.cmd` installs it with winget if missing. Options: Windows `-Language "<language>"`, `-Yes`;
 macOS `--language "<language>"`, `--yes`.
