@@ -8,7 +8,19 @@
 SHA-256 `75418f7bfc742412f01bf38de4525e8d8dc7850a8d83f3e45f8c567ea36d9600`.
 Update the pin only after Paulo reviews the new release (the project releases almost daily).
 
-## Install (each developer, once)
+Machine-readable pin (read by `setup/install.ps1` and `setup/install.sh`; keep it in step with the text above):
+
+```pin
+version=2.6.0
+sha256_win=75418f7bfc742412f01bf38de4525e8d8dc7850a8d83f3e45f8c567ea36d9600
+url_win=https://github.com/Topurrra/oml-cli/releases/download/v2.6.0/oml-2.6.0-win-x64.zip
+url_mac=
+sha256_mac=
+```
+`url_mac` is empty: release 2.6.0 has no macOS build. The macOS installer stops at the oml step and says so. Fill both
+lines only after Paulo reviews a release that has a macOS asset.
+
+## Install (each developer, once; the installer does this for you)
 1. Download the zip from https://github.com/Topurrra/oml-cli/releases/tag/v2.6.0 into an empty folder
    (for example `C:\Users\<you>\tools\oml-2.6.0\download`).
 2. Check the hash: `Get-FileHash oml.zip -Algorithm SHA256` must equal the value above.

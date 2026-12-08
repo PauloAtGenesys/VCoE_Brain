@@ -20,11 +20,11 @@ credentials stay on each machine.
 |---|---|---|
 | `CLAUDE.md` | Team rules for Claude Code | Paulo |
 | `.claude/agents/` | `os-analyst`, `os-architect`, `os-ux-designer`, `os-developer`, `os-qa-tester`, `os-reviewer` | Paulo |
-| `.claude/skills/` | `os-standards` (+ `team-conventions.md`), `os-card`, `os-feature`, `os-review`, `os-conventions`, `os-visual-check` | Paulo |
+| `.claude/skills/` | `os-standards` (+ `team-conventions.md`), `os-card`, `os-feature`, `os-review`, `os-conventions`, `os-visual-check`, `vcoe-setup` (`/vcoe-setup development`) | Paulo |
+| `setup/` | **Installer** (`install.cmd` / `install.ps1` for Windows, `install.sh` for macOS), oml pin, personal template: start at [setup/README.md](setup/README.md) | Paulo |
 | `.claude/settings.json` | Shared permissions (`oml` commands) | Paulo |
 | `docs/` | Way of working, card standard, DoR, DoD, governance, templates | Paulo |
 | `tools/browser/` | Playwright scripts for testing in Dev (credentials are personal, outside the repo) | Paulo |
-| `setup/` | Setup prompt for developers, claude.ai project for the analyst, personal template | Paulo |
 | `projects/` | One folder per Aha! project: context, features, specs, tests, evidence | Developer + PO + analyst |
 | `adr/` | Architecture decisions, reviewed by the team afterwards | Developers |
 

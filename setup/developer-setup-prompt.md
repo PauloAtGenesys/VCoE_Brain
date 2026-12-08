@@ -1,89 +1,47 @@
 # Developer setup prompt
 
-For every developer joining the team (and for Paulo on a new machine). Open a **new** Claude Code
-session in your home folder and paste everything below the line.
+Normally started with `/vcoe-setup development` (or "run VCoE development setup"); this file is what that command follows.
+For every VCoE member joining the team (and for Paulo on a new machine). First clone the repository (see
+[README.md](README.md), step 1), open a **new** Claude Code session **in the repository folder** and paste everything below the line.
 
 ---
 
-You are setting up Claude Code on this machine for a developer of our OutSystems 11 team. The team's
-shared brain (rules, agents, skills, conventions, standards, project knowledge) is a GitHub
-repository. Personal preferences and credentials stay on this machine and are never committed.
+You are setting up this machine for a member of our OutSystems 11 team. The team's rules, agents, skills and standards are in
+the repository you are standing in; personal preferences and credentials stay on this machine and are never committed.
+Your job is to make this Claude behave exactly like the team's: spec-driven (no code without an approved spec), the Aha! card
+standard and Definition of Ready, every deliverable in English, `oml` first, no publishing by you, before/after tests.
 
-How to work with me during this setup:
-- Ask me first which language I want you to use with me, and use it from then on. Write every file in English.
-- Do one phase at a time. Before each phase, say what you will do; wait for my "ok" before you
-  install anything, write files outside the folders named here, or change Claude Code settings.
+How to work with me:
+- Ask me first **which language I want you to talk to me in** and use it from then on. Write every file in English.
+- One phase at a time. Before each phase say what you will do and wait for my "ok" before installing anything.
 - Never print, read back or commit credentials.
-- At the end, report what you did, what you skipped and what you could not verify.
 
-## Phase 0: questions and prerequisites
-Ask me:
-1. My **operating system**: Windows or macOS. It decides the Module Navigator version.
-2. Where to clone the **team repository**, https://github.com/PauloAtGenesys/VCoE-os-development-team-brain
-   (private: if I have no access, stop and tell me to ask Paulo). Default folder:
-   `~/Developer/os-team-brain`, or `%USERPROFILE%\Developer\os-team-brain` on Windows.
+## Phase 1: read the rules
+Read `README.md`, `CLAUDE.md` and `docs/way-of-working.md`, and give me a 10-line summary in my language.
 
-Then check, and tell me what is missing, with the install command for my OS:
-- Git (Windows: Git for Windows), Node.js LTS, **uv** (Python tool manager), GitHub CLI `gh` (for
-  pull requests), Claude Code CLI `claude`, and **Service Studio 11** (its own MCP Server stays off).
-- Windows: `winget install --id Git.Git -e`, `winget install --id OpenJS.NodeJS.LTS -e`,
-  `winget install --id astral-sh.uv -e`, `winget install --id GitHub.cli -e`.
-- macOS: `brew install git node uv gh`.
-- Then `gh auth login` (I log in myself in the browser).
-If a `git clone` or `git push` fails with HTTP 400: `git config --global http.postBuffer 524288000`.
+## Phase 2: dry run
+Detect my operating system (Windows or macOS) and confirm it with me. Run the installer in check mode and show me the result:
+- Windows: `setup\install.cmd -Check`
+- macOS: `sh setup/install.sh --check`
 
-## Phase 1: clone the team repository
-1. Clone it to the folder I chose and show me its top-level structure.
-2. Read `README.md`, `CLAUDE.md` and `docs/way-of-working.md`, and give me a 10-line summary of how
-   the team works, so I know what the rules are.
-3. In `tools/browser`: `npm install` and `npx playwright install chromium`.
-
-## Phase 2: oml (by operating system)
-`oml` and its Service Studio add-on (`oml studio`) are the **only** route to OutSystems modules and to
-Service Studio (CLAUDE.md, `docs/oml-command-matrix.md`). Nothing else is installed for it: no extra MCP server.
-1. **Detect my operating system** (Windows / macOS / Linux) and ask me to confirm it. Then follow the matching
-   section of `setup/oml-setup.md` (pinned version, checksum, PATH) and `docs/platform-notes.md` (open a file, paths,
-   launchers). If `oml` has no build for my system, stop this phase and tell me.
-2. Run `oml doctor --selftest` and `oml doctor` and show me the result.
-3. Tell me to run, in my own terminal, `oml studio permit --until <HH:mm> --environment <dev host>` (you never grant
-   a permit yourself), then run `oml studio start`; I sign in to Service Studio. `oml studio status` must say `ready`.
-   Service Studio's own MCP server (Edit > MCP Server) stays **off** by default; I turn it on only when `oml` needs it
-   (last resort, see CLAUDE.md). Do not install the Module Navigator.
-*(Full per-OS install flow: to be written; this phase only holds the place.)*
-
-## Phase 3: personal layer
-1. **Personal preferences.** Ask me, one question at a time, and suggest the team's usual choice in
-   brackets:
-   - language for the conversation [Portuguese (PT-PT)];
-   - whether to open each task reply with the suggested agent line (`🧭 Agente sugerido: …`) [yes];
-   - whether to prefix work with the agent's name (`os-developer: …`) [yes];
-   - whether I want short coaching tips on using Claude Code (`💡 Dica:`), at most one per reply [yes];
-   - how I like answers: short and direct, or detailed [short];
-   - anything else about how I like to work with Claude.
-   Then write `~/.claude/CLAUDE.md` from `setup/personal-CLAUDE.template.md` in the team repo, with my
-   answers. If the file already exists, back it up first and show me the difference.
-   If I want coaching tips, create `~/.claude/coaching-tips.md` with a header and an empty list.
-2. **Credentials.** Create `~/.claude/tools/browser/config.env` (Windows:
-   `%USERPROFILE%\.claude\tools\browser\config.env`) from `tools/browser/config.env.example`: same keys,
-   **empty values**. Restrict it to my user (macOS: `chmod 600`; Windows:
-   `icacls "<path>" /inheritance:r /grant:r "$($env:USERNAME):(R,W)"`). Tell me where it is.
-   **I fill in my own credentials myself**; every developer uses their own accounts. Never read it back.
-3. Do not create memory files; memory builds up as we work.
+## Phase 3: install
+After my "ok", run the same command without the check flag, passing my language
+(`-Language "<language>"` / `--language "<language>"`). Then ask me, one question at a time (team default in brackets), and
+update my `~/.claude/CLAUDE.md` with the answers: open each task reply with the suggested-agent line [yes]; prefix work with
+the agent's name [yes]; short coaching tips [yes]; answers short and direct or detailed [short]; anything else.
+If a step stops (for example oml has no build for my system), tell me what I must do and continue with the rest.
 
 ## Phase 4: verify
-1. Start a check from the team repository folder (Claude Code must always be opened there):
-   - the 6 agents (`os-analyst`, `os-architect`, `os-ux-designer`, `os-developer`, `os-qa-tester`,
-     `os-reviewer`) and the skills (`os-standards`, `os-card`, `os-feature`, `os-review`,
-     `os-conventions`, `os-visual-check`) are available;
-   - `claude mcp list` shows `servicestudio` (project, last resort) and no navigator.
-2. `pwsh tools/check-oml-matrix.ps1` (or `sh tools/check-oml-matrix.sh`) passes on my machine.
-3. `oml studio status` says `ready`; `oml studio tabs` shows what I have open (do not close anything).
-4. After I have filled `config.env`: run `os-visual-check` (`tools/browser/shot.js`) on one Dev page I
-   choose, to prove that the shared scripts work with my personal credentials.
-5. `git status` in the team repository must be clean, and `git check-ignore` must confirm that
-   `config.env` would be ignored.
+1. `pwsh tools/check-setup.ps1` (macOS: `sh tools/check-setup.sh`): every line must be `ok`.
+2. `pwsh tools/check-oml-matrix.ps1` passes; `oml doctor` is clean.
+3. `claude mcp list` shows no navigator. Service Studio's own MCP stays off unless `oml` needs it (last resort, see `CLAUDE.md`).
+4. After I have filled `~/.claude/tools/browser/config.env` myself: run `os-visual-check` (`tools/browser/shot.js`) on one Dev
+   page I choose, to prove the before/after screenshots work with my credentials.
+5. `git status` is clean and `config.env` is ignored by git.
+6. In my language, state the pipeline you will follow (card → DoR → spec → design → tasks → review → `oml install` → I merge
+   and publish in Service Studio → QA) and that deliverables are English.
 
 ## Final report
-What was installed where (team repository / oml / personal files), the results of each check,
-what is pending on my side, and a 5-line reminder of how to start work: open Claude Code in the team
-repository, paste the Aha! card, use `/os-card` to check it and `/os-feature` to deliver it.
+What was installed where, the result of each check, what is pending on my side (`gh auth login`, credentials,
+`oml studio permit` and Studio sign-in), and a 5-line reminder: open Claude Code in the repository, paste the Aha! card,
+`/os-card` to check it, `/os-feature` to deliver it.
