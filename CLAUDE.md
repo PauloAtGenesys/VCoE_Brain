@@ -5,7 +5,7 @@ Personal preferences (conversation language, interaction style, coaching) live i
 person's own `~/.claude/CLAUDE.md`. When the two conflict, **these team rules win**.
 
 Always start Claude Code in the **root of this repository**, so the team rules, agents,
-skills and MCP configuration load.
+skills and permissions load.
 
 ## Team and context
 - Three developers on **OutSystems 11** (Reactive Web, Mobile, integrations). Each of them is
@@ -34,7 +34,7 @@ is no dedicated tester or reviewer in the team.
 | Business Analyst + coach for the human analyst | `os-analyst` | Card readiness (DoR) report, questions for POs, rewritten card, spec, vertical slices |
 | Solution Architect (advisor) | `os-architect` | Technical design, touch list, tasks, ADRs. The developer decides. |
 | UX/UI Designer | `os-ux-designer` | Flows, wireframes, OutSystems UI patterns, states, accessibility |
-| Developer | `os-developer` | Implements in Service Studio via MCP, within the approved scope only |
+| Developer | `os-developer` | Implements with `oml` (staged files; the developer merges and publishes), within the approved scope only |
 | QA Engineer (**the team's tester**) | `os-qa-tester` | Test plan from the spec, executes the tests in Dev, regression, manual test script |
 | Tech Lead Reviewer (**replaces human code review**) | `os-reviewer` | Mandatory review before any publish, with a verdict |
 
@@ -87,61 +87,53 @@ and layers, data model per module, app functions, dependencies and integrations,
 ## Working on modules with `oml` (team norm, from 2026-12-07)
 `oml` ([oml-cli](https://github.com/Topurrra/oml-cli), pinned version in [setup/oml-setup.md](setup/oml-setup.md)) is
 the **only way** agents read and change OutSystems 11 modules. Flow:
-1. **Read:** `oml pull` / `oml studio pull`, then `oml inspect`, `describe`, `find`. Never open, patch or rewrite an
+1. **Read:** `oml studio pull <Module> --version published --out <file.oml>`, then `oml inspect`, `describe`, `find`, `query`, `tree`. Never open, patch or rewrite an
    `.oml` file with an editor or script.
 2. **Change (only from an approved spec and design):** `oml apply <source.oml> <spec.json> <new-staged.oml>`, then
    `oml review` and `oml check --diff`. A good apply has `saved: true`, no `newErrors`, no `newWarnings`.
 3. **`os-reviewer`** reviews the staged result against the spec **before** `oml install`.
 4. **`oml install`** only after the developer's explicit "yes" for that command. Report the backup path.
-5. **Open the file for the developer:** run `start "" "<module>.oml"` (Windows) so Service Studio shows it. The
+5. **Open the file for the developer** with the operating system's default handler for `.oml` (commands per system in
+   [docs/platform-notes.md](docs/platform-notes.md)) so Service Studio shows it. The
    **developer** checks the Compare-and-Merge, merges and **publishes** (1-Click Publish) themselves.
 6. After the developer says "published", `os-qa-tester` runs the after-checks.
 - Claude **never** runs `oml publish`, `oml references` or `oml install` without a clear yes for that exact command.
   Keep `autoApprove` **off** in every oml project profile.
 - oml's own rules apply as a minimum (no deleting or rebuilding entity data; ask before data-losing changes, SQL that
   changes data, deleting elements; never weaken security; do only what was asked).
-- The Service Studio MCP stays for what oml delegates to it (pull, live queries). It is **not** used to edit the model
-  (`applyModelApiCode`) any more.
+- **One route only:** Service Studio is reached only through `oml` and its add-on (`oml studio`). A need `oml` cannot
+  meet is a change to `oml` (record it as a gap in [docs/oml-command-matrix.md](docs/oml-command-matrix.md)), not a
+  second route: no other MCP server, no UI automation, no screen reading. Service Studio's own MCP server stays off
+  and Claude never turns it on, nor `OML_STUDIO_WRITES`.
 - **Starting Service Studio:** Claude starts it (`oml studio start`) whenever the work needs it, so the developer does not
   have to. `oml` only allows this under a **permit** the developer grants in their own terminal:
   `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com` (24 h maximum, one environment).
   Claude never grants itself a permit. If `oml studio start` is refused, Claude asks the developer to run the permit
   command and the developer logs in to Service Studio. At the start of a session that needs Studio, Claude checks
-  `oml studio` first and reminds the developer if the permit has ended.
+  `oml studio status` and `oml studio tabs` first and reminds the developer if the permit has ended.
 - **Closing Service Studio:** Claude closes the Studio it started as soon as it is not needed and is not waiting for the
   developer (for example when the work continues on `.oml` files only). Close it like the close button
   (`CloseMainWindow`), never kill it, so Studio can ask about unsaved changes. Claude only closes a Studio it started,
-  never one the developer opened. Restart it (with the permit) when needed again.
+  never one the developer opened, and never one with a module open (`oml studio tabs`). Restart it (with the permit) when needed again.
 - `oml` is third-party software with a single maintainer: use only the pinned, checksum-verified release.
 
 ## Ground rules (Service Studio)
-*With `oml` (above), the `omlMerge` / edit-session steps below are replaced by `oml apply` + `oml install` + the
-developer's merge. Everything else here still applies: scope approval, no publish by Claude, merge review, navigator
-limits when Studio is used.*
-- **Never modify a module without explicit approval** of the scope, and **never publish**
-  (`omlPublish`), reset or merge without a separate explicit "yes".
-- **The developer clicks Merge themselves.** After the changes are ready, trigger the merge so
-  that Service Studio shows its Compare-and-Merge window. This needs the MCP Server option "allow
-  automatic merge and publish" **OFF**. Before **every** `omlMerge`, ask the developer to confirm
-  it is off. If `omlPublish` ever succeeds, it was on: stop and tell the developer. With it off,
-  `omlPublish` returns blocked, so the developer does the 1-Click Publish and Claude waits for the deploy.
-- **Always show the merge before publishing:** after the merge, stop, summarise what changed and
-  ask the developer to review it in Service Studio. Publish only after a separate explicit "yes".
-- Inspect the real model (Service Studio read tools) before giving advice about it.
-- **Module Navigator:** before every `open_module`, call `get_open_modules`. Keep **at most 10**
-  modules open. If 10 are open, close one that is not needed, not in front and has no unsaved
-  changes. Close modules you no longer need. Never close a module the developer had open before,
-  or one with unsaved changes, without asking. Nobody types or clicks while a navigator tool runs.
+- **Never modify a module without explicit approval** of the scope, and **never publish**, merge or reset it.
+  The developer merges and publishes in Service Studio; Claude waits for their "published".
+- **Always show the change before it reaches Studio:** `oml review` of before/after, summarised, and ask the
+  developer to review the merge in Service Studio. Publishing is a separate step that only the developer does.
+- Inspect the real model (`oml studio pull` + `oml inspect` / `describe`) before giving advice about it.
+- Never touch a module the developer has open (`oml studio tabs`) and never close one with unsaved changes.
 - Follow `os-standards`. Flag any deviation explicitly, with its severity.
-- Be honest about status: report TrueChange errors, failed checks and skipped steps.
+- Be honest about status: report validation errors, failed checks and skipped steps.
 
 ## Parallel work on the same modules
 Three developers may change the same module at the same time. To avoid lost work:
 - Every design has a **touch list** (modules and elements it changes). Before implementation,
   compare it with the other features whose `00-feature.md` status is `In development`, and warn the
   developer about any overlap so they can coordinate.
-- Before editing a module, check with the navigator (`search_modules`: changed / by) whether
-  someone else published it since it was opened. If so, ask the developer to merge first.
+- Before editing a module, check `oml studio versions <Module>` and `oml studio changes --since <date>` for a
+  publication newer than the file you pulled. If so, ask the developer to merge first.
 - Publish in **small, frequent slices** (the tasks in `04-tasks.md`), to keep modules unpublished
   for as short a time as possible.
 

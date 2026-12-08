@@ -25,7 +25,7 @@ Ask me:
 
 Then check, and tell me what is missing, with the install command for my OS:
 - Git (Windows: Git for Windows), Node.js LTS, **uv** (Python tool manager), GitHub CLI `gh` (for
-  pull requests), Claude Code CLI `claude`, and **Service Studio 11** with its MCP Server.
+  pull requests), Claude Code CLI `claude`, and **Service Studio 11** (its own MCP Server stays off).
 - Windows: `winget install --id Git.Git -e`, `winget install --id OpenJS.NodeJS.LTS -e`,
   `winget install --id astral-sh.uv -e`, `winget install --id GitHub.cli -e`.
 - macOS: `brew install git node uv gh`.
@@ -38,37 +38,17 @@ If a `git clone` or `git push` fails with HTTP 400: `git config --global http.po
    the team works, so I know what the rules are.
 3. In `tools/browser`: `npm install` and `npx playwright install chromium`.
 
-## Phase 2: Module Navigator (by operating system)
-The navigator is a local MCP server that drives Service Studio to search, open and close modules,
-so the official `servicestudio` MCP can work on them. It is installed **per machine**, outside the
-team repository, and registered at **user scope** with the name `os-module-navigator` (the team
-rules and permissions use that name). It sends keystrokes to Service Studio: read its README and
-skim `src/` before the first run, and tell me if anything looks unsafe.
-
-**Windows:** source https://github.com/osman-yasser/OutSystemsServiceStudioNavigator (Python 3.12, uv).
-```powershell
-cd $env:USERPROFILE\Developer
-git clone https://github.com/osman-yasser/OutSystemsServiceStudioNavigator.git
-cd OutSystemsServiceStudioNavigator; uv sync
-```
-Ask me to start Service Studio, sign in, and leave an environment tab open with no dialog showing.
-Run `uv run os-nav-diagnose` and show me the result. Then register it:
-```powershell
-claude mcp add -s user os-module-navigator -- uv --directory "$env:USERPROFILE\Developer\OutSystemsServiceStudioNavigator" run --quiet os-module-navigator
-```
-
-**macOS:** the macOS port is private: https://github.com/PauloAtGenesys/os-module-navigator-macos.
-If I don't have access, stop this phase and tell me to ask Paulo for it.
-```sh
-cd ~/Developer
-git clone https://github.com/PauloAtGenesys/os-module-navigator-macos.git
-cd os-module-navigator-macos && uv sync && uv run pytest
-claude mcp add -s user os-module-navigator -- uv run --directory "$HOME/Developer/os-module-navigator-macos" os-module-navigator
-```
-Tell me to give **Accessibility** and **Screen Recording** permission (System Settings → Privacy &
-Security) to the app that runs Claude Code (Terminal or VS Code), then restart it.
-
-Both: to update later, `git pull` and `uv sync` in the navigator folder.
+## Phase 2: oml (by operating system)
+`oml` and its Service Studio add-on (`oml studio`) are the **only** route to OutSystems modules and to
+Service Studio (CLAUDE.md, `docs/oml-command-matrix.md`). Nothing else is installed for it: no extra MCP server.
+1. **Detect my operating system** (Windows / macOS / Linux) and ask me to confirm it. Then follow the matching
+   section of `setup/oml-setup.md` (pinned version, checksum, PATH) and `docs/platform-notes.md` (open a file, paths,
+   launchers). If `oml` has no build for my system, stop this phase and tell me.
+2. Run `oml doctor --selftest` and `oml doctor` and show me the result.
+3. Tell me to run, in my own terminal, `oml studio permit --until <HH:mm> --environment <dev host>` (you never grant
+   a permit yourself), then run `oml studio start`; I sign in to Service Studio. `oml studio status` must say `ready`.
+   Service Studio's own MCP server (Edit > MCP Server) stays **off**.
+*(Full per-OS install flow: to be written; this phase only holds the place.)*
 
 ## Phase 3: personal layer
 1. **Personal preferences.** Ask me, one question at a time, and suggest the team's usual choice in
@@ -93,20 +73,16 @@ Both: to update later, `git pull` and `uv sync` in the navigator folder.
 1. Start a check from the team repository folder (Claude Code must always be opened there):
    - the 6 agents (`os-analyst`, `os-architect`, `os-ux-designer`, `os-developer`, `os-qa-tester`,
      `os-reviewer`) and the skills (`os-standards`, `os-card`, `os-feature`, `os-review`,
-     `os-conventions`, `os-visual-check`, `servicestudio-mcp-oml`) are available;
-   - `claude mcp list` shows `servicestudio` (project, from `.mcp.json`; approve it on first use) and
-     `os-module-navigator` (user) as connected.
-2. Tell me to check the port in the Service Studio **MCP Server** dialog (expected `41820`) and that
-   **"allow automatic merge and publish" is OFF**. If the port differs, tell me (do not edit the
-   team `.mcp.json`; I will add a personal override).
-3. Navigator: call `get_service_studio_status`, then `search_modules` for a module name I give you.
-   Open it only after my "ok", then close it again.
+     `os-conventions`, `os-visual-check`) are available;
+   - `claude mcp list` shows no OutSystems MCP server.
+2. `pwsh tools/check-oml-matrix.ps1` (or `sh tools/check-oml-matrix.sh`) passes on my machine.
+3. `oml studio status` says `ready`; `oml studio tabs` shows what I have open (do not close anything).
 4. After I have filled `config.env`: run `os-visual-check` (`tools/browser/shot.js`) on one Dev page I
    choose, to prove that the shared scripts work with my personal credentials.
 5. `git status` in the team repository must be clean, and `git check-ignore` must confirm that
    `config.env` would be ignored.
 
 ## Final report
-What was installed where (team repository / navigator / personal files), the results of each check,
+What was installed where (team repository / oml / personal files), the results of each check,
 what is pending on my side, and a 5-line reminder of how to start work: open Claude Code in the team
 repository, paste the Aha! card, use `/os-card` to check it and `/os-feature` to deliver it.
