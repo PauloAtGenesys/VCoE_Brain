@@ -1,0 +1,16 @@
+# Platform notes (Windows, macOS, Linux)
+
+Skills, agents and `CLAUDE.md` are written OS-neutral: they name `oml` commands only. Anything that differs by system is here.
+Each team member's system is chosen in the install step (`setup/developer-setup-prompt.md`, Phase 2).
+Verified: **Windows 11**. macOS and Linux: **unverified** (and `oml` / Service Studio support per system is `oml`'s own).
+
+| Need | Windows (PowerShell 7) | macOS (zsh) | Linux (bash) |
+|---|---|---|---|
+| Open a `.oml` with the default handler | `Start-Process "<file.oml>"` | `open "<file.oml>"` | `xdg-open "<file.oml>"` |
+| Run the matrix check | `pwsh tools/check-oml-matrix.ps1 [-Studio]` | `sh tools/check-oml-matrix.sh [--studio]` | same as macOS |
+| Home / temp folder | `$env:USERPROFILE`, `$env:TEMP` | `$HOME`, `$TMPDIR` | `$HOME`, `/tmp` |
+| Path separator | `\` (forward slash also works in most tools) | `/` | `/` |
+| Environment variable | `$env:NAME = "x"` | `export NAME=x` | `export NAME=x` |
+
+Rules for instructions: no drive letters, `.exe`, `start ""`, or shell-specific syntax inside skills and agents; give the variants here.
+Every launcher script has a PowerShell form (`.ps1`, runs with `pwsh` everywhere) next to a `sh` wrapper.
