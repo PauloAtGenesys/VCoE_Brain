@@ -44,7 +44,7 @@ R27|absent|oml references X --list|2|Unknown option --list
 ```
 
 ## Matrix
-Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cannot do it, or only through Service Studio's own MCP server, which stays off.
+Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cannot do it. Rows marked "MCP on" were run with Service Studio's MCP server on (developer's choice) and the `oml-cli` dialog approved.
 
 | Operation | Old route | oml command | Exit | Result |
 |---|---|---|---|---|
@@ -62,12 +62,12 @@ Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cann
 | Compare before / after | MCP read + manual | `oml check --diff <before> <after>`, `oml review <before> <after>` | 0 or 1 (1 = a finding introduced) | ok (R13, R14) |
 | Put the staged file in place | `omlMerge` | `oml install <staged> <target>` (explicit yes) | not run | not run: forbidden for this task (install). The developer opens the file and merges |
 | Publish | `omlPublish` | none for Claude: the user publishes in Service Studio (`oml publish` is refused while Studio's own MCP is off) | n/a | by design |
-| Open a module from the server in Studio | navigator `open_module` | `oml studio open <Module>` | 2 | **gap**: needs Studio's own MCP (port retired); fails with "not reachable". Developer opens it in Studio |
-| Save the open copy of a module | MCP tool | `oml pull <Module> --out <file>` | 2 | **gap**: same reason. Use `oml studio pull ... --version published` |
-| Live query of the open module | MCP `runQuery` | `oml query <Module> "<ModelQL>" --live` | 2 | **gap**: same reason. Query the pulled file |
-| TrueChange messages of the open module | MCP `getValidationMessages` | `oml studio check <Module>` | 2 | **gap** while no module is open / Studio MCP off (the command exists; needs the module open in Studio) |
-| Refresh references | `omlRefreshReferences` | `oml references <Module>` | n/a | **gap**: needs Studio's own MCP; no `--list` option; not run |
-| Close a module tab | navigator `close_module` | `oml studio close <Module>` | 2 | **gap**: same reason (and closes saved tabs only) |
+| Open a module from the server in Studio | navigator `open_module` | `oml studio open <Module>` | 0 | ok (needs Studio's MCP on and the developer's approval of the `oml-cli` dialog) |
+| Save the open copy of a module | MCP tool | `oml pull <Module> --out <file>` | 0 | ok (MCP on) |
+| Live query of the open module | MCP `runQuery` | `oml query <Module> "<ModelQL>" --live` | 0 | ok (MCP on) |
+| TrueChange messages of the open module | MCP `getValidationMessages` | `oml studio check <Module>` | 0 | ok (MCP on; 0 errors, 21 warnings on SandboxMP1) |
+| Refresh references | `omlRefreshReferences` | `oml references <Module>` | 0 | ok (MCP on). It leaves the tab **unsaved**; no `--list` option |
+| Close a module tab | navigator `close_module` | `oml studio close <Module>` | 2 when unsaved | ok: refuses with unsaved changes, as expected. **Gap:** no way to discard (`--discard`) without the denied `omlReset` |
 | Merge a staged copy into the open module | `omlMerge` | none in 2.6.0 (`oml studio merge` does not exist) | 2 | **gap** (R24) |
 | Studio messages after a merge | MCP `getValidationMessages` | none in 2.6.0 (`oml studio messages` does not exist) | 2 | **gap** (R25) |
 | Close discarding changes | MCP `omlReset` | none in 2.6.0 (`oml studio close --discard`) | 2 | **gap** (R26) |
@@ -89,5 +89,5 @@ not the retired `os-module-navigator` MCP. It is always an exception. Old route 
 ## Gaps in oml (changes to ask the maintainer)
 1. Merge a staged copy into an open module without Studio's own MCP, with a report of Studio's messages.
 2. Close a tab discarding changes (`close --discard`) and a way to list references (`references --list`).
-3. `oml studio open|pull|close|check`, `oml query --live` and `oml references` should work through the add-on (port 48720) and not need Studio's own MCP.
+3. `oml studio open|pull|close|check`, `oml query --live` and `oml references` need Studio's own MCP (port 41820) and a dialog approval; they should work through the add-on (port 48720).
 4. Bare `oml studio` should exit 0 when the add-on is ready and Studio's own MCP is off.
