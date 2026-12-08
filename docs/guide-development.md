@@ -3,7 +3,7 @@
 Written for the three developers. Rules behind it: [../CLAUDE.md](../CLAUDE.md), [way-of-working.md](way-of-working.md), [team-guidelines.md](team-guidelines.md).
 
 ## A. Once: install (about 20 minutes)
-1. Install Git and GitHub CLI, then `gh auth login` (browser). Clone `gh repo clone PauloAtGenesys/VCoE_Brain`. If you have no access, ask Paulo.
+1. Install Git, GitHub CLI and PowerShell 7 (commands in [../setup/README.md](../setup/README.md), step 1), then `gh auth login` (browser). Clone `gh repo clone PauloAtGenesys/VCoE_Brain`. If you have no access, ask Paulo.
 2. Open Claude Code **in the repository folder** and type `/vcoe-setup development` (or "run VCoE development setup").
 3. Answer the language question. Claude shows a dry run; say "ok" to install. It installs prerequisites, `oml` (checked), your personal file and the browser tests.
 4. Do these yourself, Claude cannot: fill your own credentials in `~/.claude/tools/browser/config.env` (never share it); install Service Studio 11 if missing; keep Service Studio's own MCP **off**.
