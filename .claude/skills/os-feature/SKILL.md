@@ -20,15 +20,16 @@ Input: `$ARGUMENTS`
    Read the project's `CLAUDE.md` and `docs/`.
 2. **Resume or start.** If the feature folder exists, read `00-feature.md` and continue from its status.
    Otherwise create it with `00-feature.md` (template) and `card.md` (the pasted card).
-3. **Service Studio.** If the Service Studio MCP tools are available: call `createSessionToken` **once**,
-   then `listOpenModules`. Pass the token to every subagent ("Reuse sessionToken: <token>"). Open
-   modules with the Module Navigator rules in `CLAUDE.md`. If the target module is ambiguous, ask.
+3. **Service Studio.** Everything goes through `oml` (`docs/oml-command-matrix.md`). Run `oml studio status`
+   and `oml studio tabs`; never touch a module the developer has open. Identify the target module(s) with
+   `oml studio modules --filter <text>` and pull each one with `oml studio pull <Module> --version published --out <file.oml>`.
+   If the target module is ambiguous, ask.
 4. **Lite path.** For a small change (bug fix, single field), offer a lite path: spec and design in
    one `01-spec.md`, no UX. Approvals, review and tests still apply. The developer chooses.
 
 ## Phases and gates
 Run each phase with its subagent, passing the card, the paths of previous deliverables, the
-target modules, the session token and the output path. After each phase show a **short summary**
+target modules (and the pulled `.oml` paths) and the output path. After each phase show a **short summary**
 (key points, decisions needed, open questions) and **stop at the gate**. Apply requested changes by
 re-running the same agent with the feedback. Update `00-feature.md` (status, approvals log) at every gate.
 
@@ -49,8 +50,8 @@ Then, **for each slice** in `04-tasks.md`:
 |---|---|---|---|
 | 8 | `os-developer` | `06-implementation.md` | **Explicit OK to modify** the listed modules for this slice. |
 | 9 | `os-reviewer` (**`model: "opus"`**) | `07-review.md` | **APPROVED** (or only MAJOR/MINOR findings the developer explicitly accepts). Never a BLOCKER. Status `In review` while open. |
-| 10 | Delivery Lead | merge | Ask the developer to confirm "allow automatic merge and publish" is **OFF**, then `omlMerge`; summarise the changes and ask them to review the merge in Service Studio. |
-| 11 | Delivery Lead | publish | Separate explicit **"yes"**. If `omlPublish` returns blocked, ask for the 1-Click Publish and start `visual-check.js --wait-deploy` in the background. If it succeeds, stop and warn (option was ON). |
+| 10 | Delivery Lead | install | Show `oml review <before> <staged>`; after a separate explicit **"yes"** for that exact command run `oml install <staged> <target>` and report the backup path. Then ask the developer to open the file in Service Studio (see `docs/platform-notes.md`) and check the Compare-and-Merge. |
+| 11 | Delivery Lead | publish (**the developer**) | Claude never publishes. The developer merges and does the 1-Click Publish in Service Studio and says "published"; meanwhile start `visual-check.js --wait-deploy` in the background. |
 | 12 | `os-qa-tester` (execution + regression) | `05-test-plan.md` §5–7, `visual/report.*`, `regression.md` | All AC of the slice pass. Defects go back to step 8. |
 
 **Fix loop:** QA defects or review findings go back to `os-developer` (with approval), then re-review

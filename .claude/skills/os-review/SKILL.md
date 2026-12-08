@@ -7,11 +7,11 @@ disable-model-invocation: true
 
 # OutSystems Review
 
-Scope: `$ARGUMENTS` (if empty: the module currently selected in Service Studio).
+Scope: `$ARGUMENTS` (if empty: ask which module, after `oml studio tabs`).
 
-1. Call `createSessionToken` once, then `listOpenModules`. Resolve the target module(s).
-   If ambiguous, ask the user.
-2. Launch `os-reviewer` with the scope, the session token and the output path
+1. Resolve the target module(s) with `oml studio modules --filter <text>` and pull each one with
+   `oml studio pull <Module> --version published --out <file.oml>`. If ambiguous, ask the user.
+2. Launch `os-reviewer` with the scope, the pulled file paths and the output path
    `projects/<project>/reviews/<module>-<YYYY-MM-DD>.md`.
    `os-reviewer` runs on Opus (it replaces human code review).
 3. If `--architecture` is given, or the scope is a whole app/several modules, launch
