@@ -14,3 +14,11 @@ Verified: **Windows 11**. macOS and Linux: **unverified** (and `oml` / Service S
 
 Rules for instructions: no drive letters, `.exe`, `start ""`, or shell-specific syntax inside skills and agents; give the variants here.
 Every launcher script has a PowerShell form (`.ps1`, runs with `pwsh` everywhere) next to a `sh` wrapper.
+
+
+## Install
+| | Windows | macOS |
+|---|---|---|
+| Installer | `setup\install.cmd` (PowerShell 7 via winget) | `sh setup/install.sh` (Homebrew) |
+| oml 2.6.0 | win-x64 build, SHA-256 checked | **no build yet**: the installer stops at that step |
+| Setup check | `pwsh tools/check-setup.ps1` | `sh tools/check-setup.sh` |
