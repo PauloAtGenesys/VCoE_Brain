@@ -22,3 +22,4 @@ Every launcher script has a PowerShell form (`.ps1`, runs with `pwsh` everywhere
 | Installer | `setup\install.cmd` (PowerShell 7 via winget) | `sh setup/install.sh` (Homebrew) |
 | oml 2.6.0 | win-x64 build, SHA-256 checked | **no build yet**: the installer stops at that step |
 | Setup check | `pwsh tools/check-setup.ps1` | `sh tools/check-setup.sh` |
+| Start the day | `pwsh tools/start-day.ps1` | `sh tools/start-day.sh` |

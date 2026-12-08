@@ -51,7 +51,7 @@ Follow `docs/estimation-and-sprint.md`. Input: a card that meets the DoR (if not
 1. Split into vertical requirements `<AHA-ID>-R<n>` with Given/When/Then and a negative case each.
 2. For each requirement list slices of 1-2 days with expected modules (read `knowledge-base/README.md` and the
    module files; mark anything *unverified*), dependencies and risks. Do not design the solution.
-3. Estimate each slice with the proposed scale (S/M/L, never XL), confidence and the reason. Estimates are proposals
+3. Estimate each slice with the team's confirmed scale in `docs/estimation-and-sprint.md` (S/M/L, never XL), confidence and the reason. Estimates are proposals
    for the developers.
 4. Return: the requirements and the task list in the format of `docs/templates/04-tasks.md`, plus a text block per
    requirement ready to paste into Aha!. Mark inferences `[ASSUMPTION — confirm]`.

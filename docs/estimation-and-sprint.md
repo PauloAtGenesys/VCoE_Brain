@@ -6,7 +6,7 @@ the Aha! card standard ([aha-card-standard.md](aha-card-standard.md)), the Defin
 ([definition-of-ready.md](definition-of-ready.md)) and the slices in `04-tasks.md`
 ([templates/04-tasks.md](templates/04-tasks.md)).
 
-> Status: **proposed**. Paulo confirms the scale and the rules below in the pull request. Until then Claude says "proposed scale".
+> Status: the **estimation scale is confirmed** (Paulo, 2026-12-08). The sprint buffer (20%) is still **proposed** until the team confirms it.
 
 ## Refinement (card -> ready requirements)
 1. The card meets the DoR (`/os-card`). If not, refine nothing: answer the blocking questions first.
@@ -14,7 +14,7 @@ the Aha! card standard ([aha-card-standard.md](aha-card-standard.md)), the Defin
 3. Per requirement: slices of 1-2 days (data + logic + UI), expected modules (from `knowledge-base/`), dependencies, risks.
 4. Nothing technical is decided here: the developer owns the design (`os-architect`).
 
-## Estimation (proposed scale)
+## Estimation (confirmed scale)
 Estimate each **slice** in working days of one developer, never a whole feature:
 
 | Size | Days | Meaning |
