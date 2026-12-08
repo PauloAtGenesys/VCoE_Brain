@@ -69,7 +69,7 @@ flowchart TD
 | 7 | Baseline | `os-qa-tester` / `os-visual-check` | `visual/before-*`, `evidence/` | Must happen **before** publish |
 | 8 | Implement (per slice) | `os-developer` | `06-implementation.md` | **Explicit OK to modify** |
 | 9 | Review | `os-reviewer` (Opus) | `07-review.md` | **APPROVED** before publish |
-| 10 | Install + merge + publish (Dev) | Developer (`oml install` after "yes"; Claude opens the `.oml` with `start`) | — | Developer reviews the Compare-and-Merge in Service Studio, merges and publishes |
+| 10 | Install + merge + publish (Dev) | Developer (`oml install` after "yes"; Claude opens the `.oml` with the OS default handler, see platform-notes.md) | — | Developer reviews the Compare-and-Merge in Service Studio, merges and publishes |
 | 11 | Test execution | `os-qa-tester` | results in `05-test-plan.md`, `visual/report.*` | All AC pass |
 | 12 | Done | Claude | DoD checklist, `aha-card.md` | DoD met |
 | 13 | Pull request | Developer | feature folder merged to `main` | Developer merges (no owner approval needed) |
@@ -113,6 +113,7 @@ Dev (all work), Pre-prod (transitional, future QA; read only on request), Prod (
 request). Claude never deploys.
 
 ## Related documents
+- Step-by-step guides: [guide-development.md](guide-development.md), [guide-business.md](guide-business.md); the ten team rules: [team-guidelines.md](team-guidelines.md).
 - [aha-card-standard.md](aha-card-standard.md): the card structure the analyst fills in.
 - [definition-of-ready.md](definition-of-ready.md) and [definition-of-done.md](definition-of-done.md).
 - [governance.md](governance.md): who approves what in this repository.
