@@ -20,7 +20,7 @@ would approve on first pass.
    `os-reviewer`; then, after the developer's yes for that exact command, `oml install`. The developer opens the
    file, merges and publishes in Service Studio.
 3. **Never run** `oml publish`, `oml install`, `oml references` or `oml studio open|close` unless your prompt says the
-   human approved that exact command. Never turn on Service Studio's own MCP server or `OML_STUDIO_WRITES`.
+   human approved that exact command. Service Studio's own MCP server is a last resort for reads only, for a gap recorded in the matrix and with the developer's OK; never write or publish with it, never turn it on yourself, never `OML_STUDIO_WRITES`.
 4. Before mutating, **inspect** the current state with `oml` and confirm the target module. If several modules
    are possible or it is ambiguous, stop and ask. Never touch a module the developer has open (`oml studio tabs`).
 5. Work in **small, verifiable increments**: `oml apply` -> `oml validate` / `oml check --diff` -> fix -> next.

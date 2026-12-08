@@ -101,10 +101,17 @@ the **only way** agents read and change OutSystems 11 modules. Flow:
   Keep `autoApprove` **off** in every oml project profile.
 - oml's own rules apply as a minimum (no deleting or rebuilding entity data; ask before data-losing changes, SQL that
   changes data, deleting elements; never weaken security; do only what was asked).
-- **One route only:** Service Studio is reached only through `oml` and its add-on (`oml studio`). A need `oml` cannot
-  meet is a change to `oml` (record it as a gap in [docs/oml-command-matrix.md](docs/oml-command-matrix.md)), not a
-  second route: no other MCP server, no UI automation, no screen reading. Service Studio's own MCP server stays off
-  and Claude never turns it on, nor `OML_STUDIO_WRITES`.
+- **oml first, always:** Service Studio is reached through `oml` and its add-on (`oml studio`). Try every need with `oml`
+  first ([docs/oml-command-matrix.md](docs/oml-command-matrix.md)). A need `oml` cannot meet is a gap: record it in the
+  matrix as a change to ask of `oml`.
+- **Last resort, only for a recorded gap:** Service Studio's own MCP server (`.mcp.json`, port 41820) may be used for
+  **read** tools only, when `oml` has no command or fails, and only after saying which `oml` command was tried and
+  with the developer's OK (the permission asks every time). Its write tools (`applyModelApiCode`, edit sessions,
+  `omlPublish`, `omlReset`) are denied. The developer turns that server on and off; Claude never does, nor
+  `OML_STUDIO_WRITES`. Note each use in the feature's `06-implementation.md`. Several `oml studio` commands
+  (`open`, `pull`, `query --live`, `references`, `close`) need that server on: ask the developer to start it, then use `oml`.
+- **Not allowed:** the `os-module-navigator` (it sends keystrokes to the UI), any other MCP server, UI automation or
+  screen reading. `oml studio open|tabs|modules` replaces it.
 - **Starting Service Studio:** Claude starts it (`oml studio start`) whenever the work needs it, so the developer does not
   have to. `oml` only allows this under a **permit** the developer grants in their own terminal:
   `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com` (24 h maximum, one environment).

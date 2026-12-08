@@ -47,7 +47,8 @@ Service Studio (CLAUDE.md, `docs/oml-command-matrix.md`). Nothing else is instal
 2. Run `oml doctor --selftest` and `oml doctor` and show me the result.
 3. Tell me to run, in my own terminal, `oml studio permit --until <HH:mm> --environment <dev host>` (you never grant
    a permit yourself), then run `oml studio start`; I sign in to Service Studio. `oml studio status` must say `ready`.
-   Service Studio's own MCP server (Edit > MCP Server) stays **off**.
+   Service Studio's own MCP server (Edit > MCP Server) stays **off** by default; I turn it on only when `oml` needs it
+   (last resort, see CLAUDE.md). Do not install the Module Navigator.
 *(Full per-OS install flow: to be written; this phase only holds the place.)*
 
 ## Phase 3: personal layer
@@ -74,7 +75,7 @@ Service Studio (CLAUDE.md, `docs/oml-command-matrix.md`). Nothing else is instal
    - the 6 agents (`os-analyst`, `os-architect`, `os-ux-designer`, `os-developer`, `os-qa-tester`,
      `os-reviewer`) and the skills (`os-standards`, `os-card`, `os-feature`, `os-review`,
      `os-conventions`, `os-visual-check`) are available;
-   - `claude mcp list` shows no OutSystems MCP server.
+   - `claude mcp list` shows `servicestudio` (project, last resort) and no navigator.
 2. `pwsh tools/check-oml-matrix.ps1` (or `sh tools/check-oml-matrix.sh`) passes on my machine.
 3. `oml studio status` says `ready`; `oml studio tabs` shows what I have open (do not close anything).
 4. After I have filled `config.env`: run `os-visual-check` (`tools/browser/shot.js`) on one Dev page I

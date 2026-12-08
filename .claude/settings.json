@@ -36,10 +36,17 @@
       "Bash(oml studio open:*)",
       "Bash(oml studio close:*)",
       "Bash(oml studio permit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "mcp__servicestudio"
     ],
     "deny": [
-      "Bash(oml publish:*)"
+      "Bash(oml publish:*)",
+      "mcp__servicestudio__applyModelApiCode",
+      "mcp__servicestudio__startOmlEditSession",
+      "mcp__servicestudio__endOmlEditSession",
+      "mcp__servicestudio__omlPublish",
+      "mcp__servicestudio__omlReset"
     ]
-  }
+  },
+  "enableAllProjectMcpServers": false
 }

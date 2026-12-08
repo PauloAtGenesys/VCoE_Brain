@@ -1,7 +1,8 @@
 # oml command matrix
 
-Service Studio and OutSystems modules are reached **only** through `oml` and its add-on (`oml studio`). A need that `oml`
-cannot meet is a **gap** below: it becomes a change to `oml`, never a second route.
+Service Studio and OutSystems modules are reached through `oml` and its add-on (`oml studio`) **first**. A need that `oml`
+cannot meet is a **gap** below. For a gap, and only then, Service Studio's own MCP server may be used as a **last resort**
+(read tools only, developer's OK each time, see `CLAUDE.md`); the gap is also a change to ask of `oml`. The `os-module-navigator` is not used.
 Tested with oml 2.6.0 (the latest release at the time), Service Studio 11.55.100, environment Dev. Platform tested: Windows 11.
 macOS / Linux: **unverified** (see [platform-notes.md](platform-notes.md)). Re-check with `pwsh tools/check-oml-matrix.ps1`
 (`sh tools/check-oml-matrix.sh` on macOS/Linux; add `-Studio` / `--studio` for the rows that need a signed-in Studio).
@@ -74,7 +75,7 @@ Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cann
 | Visual checks of the deployed app | Playwright (`tools/browser`) | unchanged: not a route to the model | n/a | kept: drives the deployed app, not Service Studio |
 
 ## Retired routes (history)
-Retired in this change: the `servicestudio` MCP (`.mcp.json`, port 41820, tools `createSessionToken`, `listOpenModules`, `get*`, `applyModelApiCode`,
+Retired in this change (the Studio MCP stays only as the last resort above; the navigator is not needed, `oml studio` covers it): the `servicestudio` MCP (`.mcp.json`, port 41820, tools `createSessionToken`, `listOpenModules`, `get*`, `applyModelApiCode`,
 `startOmlEditSession`, `omlMerge`, `omlRefreshReferences`, `omlPublish`, `omlReset`), the `os-module-navigator` MCP (`get_service_studio_status`,
 `get_open_modules`, `search_modules`, `open_module`) and the `servicestudio-mcp-oml` skill. `oml` itself still calls Service Studio's own MCP for
 `open`, `pull`, `query --live`, `references`, `close`: that is oml's internal use, switched off here, hence the gaps above.
