@@ -79,6 +79,12 @@ Retired in this change: the `servicestudio` MCP (`.mcp.json`, port 41820, tools 
 `get_open_modules`, `search_modules`, `open_module`) and the `servicestudio-mcp-oml` skill. `oml` itself still calls Service Studio's own MCP for
 `open`, `pull`, `query --live`, `references`, `close`: that is oml's internal use, switched off here, hence the gaps above.
 
+## Search exceptions
+When searching the project for old routes, the word "navigator" in element names of the apps (for example `*NavigatorItem`,
+`*Navigators` block flows, section navigators in the knowledge base and in `team-conventions.md`) is an app element,
+not the retired `os-module-navigator` MCP. It is always an exception. Old route hits that count: `mcp__servicestudio`,
+`os-module-navigator`, port `41820` outside this file, and the MCP tool names listed above.
+
 ## Gaps in oml (changes to ask the maintainer)
 1. Merge a staged copy into an open module without Studio's own MCP, with a report of Studio's messages.
 2. Close a tab discarding changes (`close --discard`) and a way to list references (`references --list`).
