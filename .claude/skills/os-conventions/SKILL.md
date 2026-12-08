@@ -1,6 +1,6 @@
 ---
 name: os-conventions
-description: Scan one or more OutSystems 11 modules open in Service Studio (or found via searchApps) to discover the team's naming and structural conventions, and merge them into os-standards/team-conventions.md. Also used to list, confirm or reject conventions. Use when the user asks to learn, extract, show, confirm or reject the team's conventions.
+description: Scan one or more OutSystems 11 modules of the Dev environment (pulled with `oml`) to discover the team's naming and structural conventions, and merge them into os-standards/team-conventions.md. Also used to list, confirm or reject conventions. Use when the user asks to learn, extract, show, confirm or reject the team's conventions.
 argument-hint: [module names | "show" | "confirm TC-xx ..." | "reject TC-xx ..."]
 disable-model-invocation: true
 ---
@@ -20,12 +20,12 @@ pull request review. Update the status of those IDs. If the user gives a correct
 `Get` not `Fetch`"), update the convention text and mark it Confirmed.
 
 ## Scan (default)
-1. `createSessionToken` once, `listOpenModules`. Target: the modules in the arguments, or all open modules (ask if more than ~5).
-2. For a representative sample, use the read tools to collect element names and
-   structure: `getDataModel`, `getActionNames`, `getServerAction`/`getClientAction`
-   (signatures), `getScreenNames`, `getWebBlockNames`, `getStructures`, `getSettings`,
-   `getRoleNames`, `getUserExceptions`, `getTimers`, `getIntegrations`, `getThemeNames`/`getTheme` (CSS class names).
-   Also note module names and suffixes from `listOpenModules`/`searchApps`.
+1. Target: the modules in the arguments (ask if more than ~5). Pull each with
+   `oml studio pull <Module> --version published --out <file.oml>`.
+2. For a representative sample, use `oml inspect <file.oml> --own` (entities, actions, screens, blocks,
+   structures, roles, exceptions, timers, REST, site properties), `oml describe` (signatures) and
+   `oml describe <file.oml> <Theme> --css` (CSS class names). Note module names and suffixes from
+   `oml studio apps` / `oml studio modules`.
    For big modules, sample. Don't read every element body.
 3. Infer patterns per area. For each one: rule, examples, evidence (n/total), and
    consistency. Use ≥3 occurrences and ~70% as the bar. Below that, it's an inconsistency.

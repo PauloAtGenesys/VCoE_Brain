@@ -32,7 +32,7 @@ Script helpers with `node` (`python3` may be unavailable). On Windows, check tha
    and ask them to fill it in. Never ask for the password in the chat. Wait for them to confirm.
 2. **Explore** with `shot.js --dump` to learn the navigation path. Read the `.txt` for labels.
    If a label is duplicated (e.g. a hidden mega-menu), `--click` falls back to the last
-   visible DOM match; use `css=<selector>` for anything ambiguous. OutSystems accordions/navigators
+   visible DOM match; use `css=<selector>` for anything ambiguous. OutSystems accordions/tab bars
    usually need the section first (e.g. `Execution` → `Form Inspection`).
 3. **Write the scenario** at `projects/<project>/features/<feature>/visual-scenario.json` (format in the header of
    `visual-check.js`). One shot per state worth comparing, including the happy path, the empty
@@ -41,13 +41,13 @@ Script helpers with `node` (`python3` may be unavailable). On Windows, check tha
    Set `deployCheck` to the compiled artifact that changes plus a marker string only in the new
    code. For OutSystems Reactive the artifact is
    `https://<host>/<Module>/scripts/<Module>.<Flow>.<Block or Screen>.mvc.js`. For CSS it is
-   `/<Module>/css/<Module>.<Flow>.<Block>.css` (block CSS edits often don't deploy, see servicestudio-mcp-oml § 8).
+   `/<Module>/css/<Module>.<Flow>.<Block>.css` (block CSS edits often don't deploy: check the marker before trusting an "after" run).
 4. **Before:** `node visual-check.js <scenario> --phase before`, **before** anything is published.
    Read the screenshots and note the console errors. Confirm the baseline really is the old code:
    `curl` the deployCheck URL and check that the marker is absent.
 5. Make the change (os-developer, approval rules apply). **Publishing:**
-   - `omlPublish` needs a separate explicit "yes", and the MCP may answer `blocked`.
-   - When it is blocked, ask the user to 1-Click Publish in Service Studio and immediately start
+   - Claude never publishes: the user merges and 1-Click Publishes in Service Studio.
+   - When the user is about to publish, immediately start
      `node visual-check.js <scenario> --wait-deploy` with `run_in_background`, so the flow resumes by itself.
 6. **After:** `--phase after`, then `--report`. Open each `after-*.png` and compare it to its
    `before` (Read tool). Judge layout and placement, not only the counts.

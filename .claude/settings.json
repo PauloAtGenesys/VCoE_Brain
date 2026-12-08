@@ -1,21 +1,52 @@
 {
-  "env": {
-    "MCP_TIMEOUT": "60000",
-    "MCP_TOOL_TIMEOUT": "1800000"
-  },
   "permissions": {
     "allow": [
-      "mcp__servicestudio",
-      "mcp__os-module-navigator__get_service_studio_status",
-      "mcp__os-module-navigator__get_open_modules",
-      "mcp__os-module-navigator__search_modules"
+      "Bash(oml --version)",
+      "Bash(oml doctor:*)",
+      "Bash(oml commands:*)",
+      "Bash(oml inspect:*)",
+      "Bash(oml describe:*)",
+      "Bash(oml find:*)",
+      "Bash(oml query:*)",
+      "Bash(oml tree:*)",
+      "Bash(oml validate:*)",
+      "Bash(oml check:*)",
+      "Bash(oml review:*)",
+      "Bash(oml spec:*)",
+      "Bash(oml doc:*)",
+      "Bash(oml studio status:*)",
+      "Bash(oml studio tabs:*)",
+      "Bash(oml studio apps:*)",
+      "Bash(oml studio modules:*)",
+      "Bash(oml studio versions:*)",
+      "Bash(oml studio deps:*)",
+      "Bash(oml studio consumers:*)",
+      "Bash(oml studio uses:*)",
+      "Bash(oml studio api:*)",
+      "Bash(oml studio changes:*)",
+      "Bash(oml studio pull:*)",
+      "Bash(oml studio check:*)",
+      "Bash(oml apply:*)"
     ],
     "ask": [
-      "mcp__servicestudio__omlMerge",
+      "Bash(oml install:*)",
+      "Bash(oml publish:*)",
+      "Bash(oml references:*)",
+      "Bash(oml studio start:*)",
+      "Bash(oml studio open:*)",
+      "Bash(oml studio close:*)",
+      "Bash(oml studio permit:*)",
+      "Bash(git push:*)",
+      "mcp__servicestudio"
+    ],
+    "deny": [
+      "Bash(oml publish:*)",
+      "mcp__servicestudio__applyModelApiCode",
+      "mcp__servicestudio__startOmlEditSession",
+      "mcp__servicestudio__endOmlEditSession",
       "mcp__servicestudio__omlPublish",
-      "mcp__servicestudio__omlReset",
-      "Bash(git push:*)"
+      "mcp__servicestudio__omlReset"
     ]
   },
-  "enableAllProjectMcpServers": true
+  "enableAllProjectMcpServers": false
 }

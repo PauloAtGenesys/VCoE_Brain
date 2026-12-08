@@ -20,8 +20,8 @@ credentials stay on each machine.
 |---|---|---|
 | `CLAUDE.md` | Team rules for Claude Code | Paulo |
 | `.claude/agents/` | `os-analyst`, `os-architect`, `os-ux-designer`, `os-developer`, `os-qa-tester`, `os-reviewer` | Paulo |
-| `.claude/skills/` | `os-standards` (+ `team-conventions.md`), `os-card`, `os-feature`, `os-review`, `os-conventions`, `os-visual-check`, `servicestudio-mcp-oml` | Paulo |
-| `.claude/settings.json`, `.mcp.json` | Shared permissions and the Service Studio MCP | Paulo |
+| `.claude/skills/` | `os-standards` (+ `team-conventions.md`), `os-card`, `os-feature`, `os-review`, `os-conventions`, `os-visual-check` | Paulo |
+| `.claude/settings.json` | Shared permissions (`oml` commands) | Paulo |
 | `docs/` | Way of working, card standard, DoR, DoD, governance, templates | Paulo |
 | `tools/browser/` | Playwright scripts for testing in Dev (credentials are personal, outside the repo) | Paulo |
 | `setup/` | Setup prompt for developers, claude.ai project for the analyst, personal template | Paulo |

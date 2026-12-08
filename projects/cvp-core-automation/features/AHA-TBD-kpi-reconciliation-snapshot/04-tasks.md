@@ -7,7 +7,7 @@ separate "yes"; `os-reviewer` runs before every publish (team rules).
 ## Slice 0 — Pre-checks (read only, no approval needed)
 | # | Task | Module | Elements | Done when | Status |
 |---|---|---|---|---|---|
-| 0.1 | Confirm Q14: `CVP_CalculatorRunner_BL` is published in Dev (Service Studio shows version 0, no application) and who owns its unsaved changes; `search_modules` changed/by | CVP_CalculatorRunner_BL | — | Owner and publish state recorded in 00-feature.md | To do |
+| 0.1 | Confirm Q14: `CVP_CalculatorRunner_BL` is published in Dev (Service Studio shows version 0, no application) and who owns its unsaved changes; `oml studio versions` and `oml studio changes` | CVP_CalculatorRunner_BL | — | Owner and publish state recorded in 00-feature.md | To do |
 | 0.2 | Check that `CVP_VF_BusinessPerformance_CS` does not reference `CVP_BenefitAnalysis_CS` (cycle check for the new FK) | CVP_VF_BusinessPerformance_CS | references | Result recorded in 02-design §2; if it does, switch to the ADR-01 fallback | To do |
 | 0.3 | os-qa-tester: SQL Sandbox queries Q-VOL, Q-DQ1, Q-DQ2 and baseline capture (T-REG) on a chosen Dev analysis (Q16) | — (SQL Sandbox) | — | Evidence in `evidence/` | To do |
 | 0.4 | Decisions recorded: Q2 (KR-02), Q6 (stale rows), Q7 (failure) | — | spec, design | Spec/design versions raised and approved | To do (blocking) |

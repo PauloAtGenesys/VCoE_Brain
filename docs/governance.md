@@ -11,7 +11,7 @@ knowledge of every project.
 | Agents and skills | `.claude/` | Paulo | **Paulo** |
 | Team conventions | `.claude/skills/os-standards/team-conventions.md` | Paulo (Claude proposes `Observed`) | **Paulo** |
 | Shared docs, standards, templates | `docs/`, `setup/` | Paulo | **Paulo** |
-| Shared tooling | `tools/`, `.mcp.json`, `.github/` | Paulo | **Paulo** |
+| Shared tooling | `tools/`, `.github/` | Paulo | **Paulo** |
 | Projects: structure, features, specs, designs, tests, evidence | `projects/` | Developer + PO + analyst | None: the developer merges |
 | Architecture decisions | `adr/` | Any developer (team reviews later) | None: the developer merges |
 
