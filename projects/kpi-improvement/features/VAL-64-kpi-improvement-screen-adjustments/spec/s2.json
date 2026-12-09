@@ -1,0 +1,213 @@
+{
+ "edits": [
+  {
+   "op": "delete",
+   "element": "Block:KPIReconciliation/GetPerformanceMetrics/CombineSources1/AttributeSort[0]"
+  },
+  {
+   "op": "addToAggregate",
+   "aggregate": "Block:KPIReconciliation/GetPerformanceMetrics",
+   "sources": [
+    "EngagementChannel"
+   ],
+   "joins": [
+    {
+     "type": "with or without",
+     "left": "PerformanceMetric",
+     "right": "EngagementChannel",
+     "condition": "PerformanceMetric.EngagementChannel = EngagementChannel.Id"
+    }
+   ],
+   "calculated": [
+    {
+     "name": "NoChannelOrder",
+     "expression": "If(EngagementChannel.Id = NullIdentifier(), 1, 0)"
+    }
+   ],
+   "groupBy": [
+    {
+     "attribute": "NoChannelOrder",
+     "as": "NoChannel"
+    },
+    {
+     "attribute": "EngagementChannel.Name",
+     "as": "ChannelName"
+    }
+   ],
+   "groupSorts": [
+    {
+     "attribute": "NoChannel"
+    },
+    {
+     "attribute": "ChannelName"
+    },
+    {
+     "attribute": "KPIName"
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation/GetPerformanceMetrics",
+   "properties": {
+    "maxRecords": 100
+   }
+  },
+  {
+   "op": "addParts",
+   "screen": "Block:KPIReconciliation",
+   "aggregates": [
+    {
+     "name": "GetKPIChannels",
+     "sources": [
+      "BenefitAnalysisCalculator",
+      "CalculatorPerformanceMetric",
+      "PerformanceMetric",
+      "EngagementChannel"
+     ],
+     "joins": [
+      {
+       "type": "only with",
+       "left": "BenefitAnalysisCalculator",
+       "right": "CalculatorPerformanceMetric",
+       "condition": "BenefitAnalysisCalculator.CalculatorId = CalculatorPerformanceMetric.CalculatorId"
+      },
+      {
+       "type": "only with",
+       "left": "CalculatorPerformanceMetric",
+       "right": "PerformanceMetric",
+       "condition": "CalculatorPerformanceMetric.PerformanceMetricId = PerformanceMetric.Id"
+      },
+      {
+       "type": "with or without",
+       "left": "PerformanceMetric",
+       "right": "EngagementChannel",
+       "condition": "PerformanceMetric.EngagementChannel = EngagementChannel.Id"
+      }
+     ],
+     "filters": [
+      "BenefitAnalysisCalculator.BenefitAnalysiId = ClientSessionControl.BenefitAnalysisId",
+      "BenefitAnalysisCalculator.IsActive"
+     ],
+     "calculated": [
+      {
+       "name": "NoChannelOrder",
+       "expression": "If(EngagementChannel.Id = NullIdentifier(), 1, 0)"
+      }
+     ],
+     "groupBy": [
+      {
+       "attribute": "NoChannelOrder",
+       "as": "NoChannel"
+      },
+      {
+       "attribute": "EngagementChannel.Name",
+       "as": "ChannelName"
+      }
+     ],
+     "groupSorts": [
+      {
+       "attribute": "NoChannel"
+      },
+      {
+       "attribute": "ChannelName"
+      }
+     ],
+     "maxRecords": 100
+    }
+   ]
+  },
+  {
+   "op": "insertNodes",
+   "action": "Block:KPIReconciliation/OnParametersChanged",
+   "after": "refresh GetPerformanceMetrics",
+   "connector": "next",
+   "flow": [
+    {
+     "kind": "refreshData",
+     "dataSource": "GetKPIChannels"
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation",
+   "properties": {
+    "styleSheet": {
+     "find": ".kpi-list-item {",
+     "replace": ".kpi-list-group {\n  padding: 12px 14px 4px 14px;\n  font-size: 0.85rem;\n  font-weight: bold;\n  color: var(--gux-brand-navy);\n}\n\n.kpi-list-item {"
+    }
+   }
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Block:KPIReconciliation/Container[1]/Container[0]",
+   "widgets": [
+    {
+     "type": "List",
+     "name": "ChannelList",
+     "source": "GetKPIChannels.List",
+     "style": "\"list\"",
+     "children": [
+      {
+       "type": "Container",
+       "name": "ChannelGroup",
+       "children": [
+        {
+         "type": "Container",
+         "name": "ChannelHeader",
+         "style": "\"kpi-list-group\"",
+         "attributes": {
+          "role": "\"heading\"",
+          "aria-level": "\"3\""
+         },
+         "children": [
+          {
+           "type": "Expression",
+           "value": "If(GetKPIChannels.List.Current.ChannelName = \"\", \"No channel\", GetKPIChannels.List.Current.ChannelName)"
+          }
+         ]
+        },
+        {
+         "type": "List",
+         "name": "KPIList",
+         "source": "GetPerformanceMetrics.List",
+         "style": "\"list list-group\"",
+         "children": [
+          {
+           "type": "Container",
+           "name": "KPIRow",
+           "visible": "GetPerformanceMetrics.List.Current.ChannelName = GetKPIChannels.List.Current.ChannelName",
+           "children": [
+            {
+             "type": "Container",
+             "name": "KPIItem",
+             "style": "\"kpi-list-item\" + If(GetPerformanceMetrics.List.Current.KPIId = SelectedKPI, \" kpi-list-item-selected\", \"\")",
+             "children": [
+              {
+               "type": "Expression",
+               "value": "GetPerformanceMetrics.List.Current.KPIName",
+               "style": "\"bold\""
+              }
+             ],
+             "events": {
+              "onclick": {
+               "action": "SelectKPI",
+               "args": {
+                "NewKPI": "GetPerformanceMetrics.List.Current.KPIId"
+               }
+              }
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

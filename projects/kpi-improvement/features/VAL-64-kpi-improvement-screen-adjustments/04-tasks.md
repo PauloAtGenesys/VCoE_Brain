@@ -1,0 +1,43 @@
+# VAL-64 — Tasks
+
+Based on: 01-spec.md v0.3, 02-design.md v0.3
+
+Before starting: check `oml studio versions UseCaseValueProposition` (published v8565 on 2026-12-08); if there is a newer publication, the developer merges first. Take the baseline (task 0) **before** any publish.
+
+## Slice 0 — Baseline (no model change)
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| 0.1 | Choose the test analyses A1–A5 with the developer | — | — | Session 7977 chosen; A3, A4 and the report handled as static checks (see `05-test-plan.md` §1) | Done 2026-12-08 |
+| 0.2 | Create `visual-scenario.json` and capture `--phase before` (popup; the report cannot be captured by URL) | — | `Summary` | Screenshots and card values saved (`evidence/private/`) and tabulated in `05-test-plan.md` §5.1 | Done 2026-12-08 |
+
+## Slice 1 — Titles, Target sign and calculators limit (R1, R2, R4, R5; AC TC-01..05, 11..14)
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| 1.1 | Rename the four card titles (Baseline, Target, Net Difference, Improvement) | UseCaseValueProposition | `KPIReconciliationDetails` | Titles correct on the right cards; descriptions unchanged | Done 2026-12-08 |
+| 1.2 | Target expression: remove the "-" prefix and use `Abs(ImprovementMath)` in both `FormatDecimal` calls | UseCaseValueProposition | `KPIReconciliationDetails` | `ImprovementMath` untouched; Net Difference and Improvement formulas untouched | Done 2026-12-08 |
+| 1.3 | Set Max. Records of the calculators aggregate to 100 | UseCaseValueProposition | `KPIReconciliationDetails.GetBenefitAnalysisCalculatorsByBenefitAnalysiId` | Max. Records = 100; same filters and "on demand" | Done 2026-12-08 |
+| 1.4 | Rename the four card titles in the report block (titles only) | UseCaseValueProposition | `KPIReconciliationDetailsPDF` | "-" prefix and values unchanged | Done 2026-12-08 |
+| 1.5 | Build the staged `.oml` with `oml apply`; run `oml review` and `oml check --diff` | — | staged file | `saved: true`, no `newErrors`, no `newWarnings` | Done 2026-12-08 |
+| 1.6 | `os-reviewer` reviews the staged result against spec and design | — | `07-review.md` | Verdict APPROVED (no BLOCKER or MAJOR) | Done: APPROVED (07-review.md) |
+| 1.7 | Developer's "yes" for `oml install`; open the file; the developer merges and **publishes** | — | — | Developer says "published" | Done: installed, merged and published v8566 by the developer |
+| 1.8 | `os-qa-tester` runs `--phase after` and TC-01..05, 11..14 | — | `05-test-plan.md` §5 | Every case PASS or NOT VERIFIABLE with reason | Done 2026-12-08 (see 05-test-plan.md §5.2) |
+
+## Slice 2 — KPI list grouped by channel, limit 100 (R3, R4; AC TC-06..10)
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| 2.1 | Add `with or without EngagementChannel`, group by channel, set the sort (no-channel last, channel, KPI name), set Max. Records to 100, and add the aggregate `GetKPIChannels` (refreshed in `OnParametersChanged`) | UseCaseValueProposition | `KPIReconciliation.GetPerformanceMetrics` | Row count equals the KPI count; sort as in R3 | Done 2026-12-08 (staged) |
+| 2.2 | Replace the list by channels (outer list, header "No channel" when empty) with an inner KPI list filtered by channel, and add the CSS class `kpi-list-group` | UseCaseValueProposition | `KPIReconciliation` (list, module CSS) | Header only at the start of each channel; not clickable; heading semantics set | Done 2026-12-08 (staged) |
+| 2.3 | Keep first-KPI selection and `SelectKPI` | UseCaseValueProposition | `KPIReconciliation` | First KPI of the first group selected on open | Done 2026-12-08 (staged) |
+| 2.4 | `oml apply`, `oml review`, `oml check --diff` | — | staged file | `saved: true`, no `newErrors`, no `newWarnings` | Done 2026-12-08 (staged) |
+| 2.5 | `os-reviewer` review | — | `07-review.md` | Verdict APPROVED | Done: APPROVED WITH COMMENTS (07-review.md) |
+| 2.6 | `oml install` after the developer's "yes"; the developer merges and **publishes** | — | — | Developer says "published" | Done: installed, merged and published v8567 by the developer |
+| 2.7 | `os-qa-tester` runs `--phase after` and TC-06..10, 15, 16 | — | `05-test-plan.md` §5 | Every case PASS or NOT VERIFIABLE with reason | Done 2026-12-09 (see 05-test-plan.md §5.3) |
+
+## Closing
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| 3.1 | Update the knowledge base (popup, titles, channel grouping) and record it in `06-implementation.md` | — | `knowledge-base/02-apps/value-proposition-of-use-case.md` | File updated; unchecked statements marked *unverified* | Done 2026-12-09 |
+| 3.2 | Add the scenarios to `projects/kpi-improvement/regression.md` | — | — | Index lists the module and the scenario | Done 2026-12-09 |
+| 3.3 | Write `aha-card.md` (what changed, before/after, tests, review verdict, risks, "ready for deploy"); show the Definition of Done | — | `aha-card.md` | All DoD items met | Done 2026-12-09 |
+
+Publish after each slice (review → merge → publish → tests). Proposed estimate: S1 ≤ 0.5 day, S2 ≤ 0.5 day, plus about 0.5 day for baseline, tests and closing.
