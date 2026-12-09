@@ -1,6 +1,6 @@
 # VAL-64 — Tasks
 
-Based on: 01-spec.md v0.3, 02-design.md v0.3
+Based on: 01-spec.md v0.5 and 02-design.md v0.6 (both approved by the developer on 2026-12-09; S4 only). Slices 0 to 3 were built on up to spec v0.4 / design v0.5, approved by the developer on 2026-12-09.
 
 Before starting: check `oml studio versions UseCaseValueProposition` (published v8565 on 2026-12-08); if there is a newer publication, the developer merges first. Take the baseline (task 0) **before** any publish.
 
@@ -32,6 +32,34 @@ Before starting: check `oml studio versions UseCaseValueProposition` (published 
 | 2.5 | `os-reviewer` review | — | `07-review.md` | Verdict APPROVED | Done: APPROVED WITH COMMENTS (07-review.md) |
 | 2.6 | `oml install` after the developer's "yes"; the developer merges and **publishes** | — | — | Developer says "published" | Done: installed, merged and published v8567 by the developer |
 | 2.7 | `os-qa-tester` runs `--phase after` and TC-06..10, 15, 16 | — | `05-test-plan.md` §5 | Every case PASS or NOT VERIFIABLE with reason | Done 2026-12-09 (see 05-test-plan.md §5.3) |
+
+## Slice 3 — Clearer channel groups and selected KPI, no sign in the rows (R6, R7; v0.4)
+Spec and design v0.4 approved by the developer on 2026-12-09 (the PO still has to be told). Before starting: `oml studio versions UseCaseValueProposition` (last known v8567); pull the published module and build on it.
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| S3.0 | Baseline: capture the popup (list, calculator table, selected KPI) and the report rows before the change | — | `Summary` | Screenshots saved in `evidence/private/visual/` | Done 2026-12-09 (see 05-test-plan.md §5.4) |
+| S3.1 | Restyle the channel header and the KPI indent; selected KPI bold with a left blue bar and no background (CSS and the style expression of the list item) | UseCaseValueProposition | `KPIReconciliation`, module CSS | As the mockup (Proposal A, selection option 2); header not clickable | Done 2026-12-09 (staged; the CSS is in the block style sheet of `KPIReconciliation`) |
+| S3.2 | Improvement cell of the calculator row: absolute value, no "-" prefix | UseCaseValueProposition | `KPIReconciliationRowDetail` | Formula as in design §3.1; Initial and Result cells untouched | Done 2026-12-09 (staged) |
+| S3.3 | Report Target card: remove the "-" prefix and use `Abs(ImprovementMath)` | UseCaseValueProposition | `KPIReconciliationDetailsPDF` | Same expression as the popup | Done 2026-12-09 (staged) |
+| S3.4 | `oml apply`, `oml review`, `oml check --diff` (v0.5: also remove the unused input `PerformanceMetricImpactionDirectionId` and the argument in the two callers; review finding 2: `.kpi-list-group` font-size in `rem`) | — | staged file `UseCaseValueProposition_S3c.oml` (spec `spec/s3c.json`) | `saved: true`, no `newErrors`, no `newWarnings` | Done 2026-12-09 (staged S3c): saved, 0 errors, 0 warnings, 4 blocks changed; S3 and S3b staged files are superseded |
+| S3.5 | `os-reviewer` review | — | `07-review.md` | Verdict APPROVED | Done 2026-12-09 (APPROVED WITH COMMENTS, 07-review.md) |
+| S3.6 | `oml install` after the developer's "yes"; the developer merges and **publishes** | — | — | Developer says "published" | Done 2026-12-09 (v8568) |
+| S3.7 | `os-qa-tester` runs `--phase after` and TC-18..22 | — | `05-test-plan.md` | Every case PASS or NOT VERIFIABLE with reason | Done 2026-12-09 (05-test-plan.md §5.5; TC-22 runtime NOT VERIFIABLE) |
+| S3.8 | Update the knowledge base, `regression.md`, `aha-card.md`; show the Definition of Done again | — | KB, regression, aha-card | Done | Done 2026-12-09 |
+
+## Slice 4 — Popup polish after visual review (R8; v0.5)
+Spec v0.5 and design v0.6 approved by the developer on 2026-12-09. Check `oml studio versions` first (last known v8568); pull the published module.
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| S4.0 | Baseline of the popup before the change | — | `Summary` | Screenshots saved | Done 2026-12-09 (05-test-plan.md §5.6) |
+| S4.1 | CSS: smaller channel titles; selected KPI blue without bar | UseCaseValueProposition | `KPIReconciliation` | As R8 | Staged 2026-12-09 |
+| S4.2 | Title "Channel: KPI" above the cards | UseCaseValueProposition | `KPIReconciliation` | Updates on selection; only KPI name when no channel | Staged 2026-12-09 |
+| S4.3 | Remove the "Channel:" line; rename the two headers | UseCaseValueProposition | `KPIReconciliationDetails` | As R8 | Staged 2026-12-09 |
+| S4.4 | Rename the two headers in the report | UseCaseValueProposition | `KPIReconciliationDetailsPDF` | As R8 | Staged 2026-12-09 |
+| S4.5 | `oml apply`, `oml review`, `oml check --diff` | — | staged file | `saved: true`, no `newErrors`, no `newWarnings` | Staged 2026-12-09 |
+| S4.6 | `os-reviewer` review | — | `07-review.md` | APPROVED | Done 2026-12-09 (APPROVED WITH COMMENTS, 07-review.md) |
+| S4.7 | `oml install` after the developer's "yes"; the developer merges and publishes | — | — | "published" | Done 2026-12-09 (v8569) |
+| S4.8 | `os-qa-tester` after-checks (TC-23..27) and closing docs (KB, regression, aha-card) | — | — | Done | Done 2026-12-09 (after-checks in 05-test-plan.md §5.7; KB, regression, aha-card and 00-feature updated) |
 
 ## Closing
 | # | Task | Module | Elements | Done when | Status |

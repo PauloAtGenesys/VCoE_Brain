@@ -129,3 +129,116 @@ Other: none new.
 
 ## Accepted findings (S2)
 - Finding 1 (MINOR, header and rows matched by channel name text only): accepted by Paulo Resende (developer) on 2026-12-09 in conversation. Reason: in Dev the channel names are distinct and non-empty; TC-06 and TC-09 verify it after the publish.
+
+---
+
+# Slice 3 (R6, R7) — Code Review
+Date: 2026-12-09. Reviewer: os-reviewer. Reviewed: `evidence/private/staged/UseCaseValueProposition_S3b.oml` against the published v8567 (`evidence/private/working/UseCaseValueProposition_v8567.oml`), spec v0.4, design v0.5, `spec/s3b.json`. Read-only: `oml review`, `describe`, `check --diff`, `validate`. No `oml install`/`publish`/`references`, no Studio, no `.oml` edited.
+
+**Verdict:** APPROVED WITH COMMENTS
+
+## Summary
+The staged model contains exactly the four changed blocks of the design touch list and nothing else. Every acceptance criterion of R6 and R7 is met by the real model; the maths (BR1) is untouched; the removed input has no remaining reference. `oml check --diff`: 0 introduced, 0 fixed, 130 unchanged; `oml validate`: 0 errors (the 124 warnings are all pre-existing).
+
+## Evidence per acceptance criterion
+| AC | Result | Evidence in the staged model |
+|---|---|---|
+| R6 channel header | Met | `.kpi-list-group`: 17px, bold, navy token, background `#e6ebf5`, 5px orange left bar, radius 4px. Header container `ChannelHeader` still has `role="heading"`, `aria-level="3"`, no `onclick`. |
+| R6 KPI indent | Met | `.kpi-list-item` padding-left 26px (text starts about 12px right of the header text) + transparent 3px left border (no layout shift when selected). BR5 "about 14px" satisfied. |
+| R6 selected KPI | Met | `.kpi-list-item-selected`: bold, navy, `border-left-color: #2f6fe0`, `background-color: transparent`. Declared after `.kpi-list-item`, so the border colour wins. Others keep normal weight and a transparent bar. |
+| R6 selection logic intact | Met | `describe` of `KPIReconciliation` is identical before/after (only the style sheet differs): style expression `"kpi-list-item" + If(... KPIId = SelectedKPI, " kpi-list-item-selected", "")`, `SelectKPI` and first-KPI selection untouched. Header never gets the selected class. |
+| R7 Improvement cell | Met | `FormatDecimal(Abs(Result - If(IsCalculated, Rec, Initial)), 2, ".", ",")`: Decrease 120->90 gives "30.00"; Increase 10->12.5 gives "2.50"; worse 90->120 gives "30.00". Initial and Result cells unchanged. |
+| R7 report Target | Met | PDF Target: `If(ExpressionUnit = "secs", FormatDecimal(Abs(ImprovementMath), 0, ...), FormatDecimal(Abs(ImprovementMath), 2, ...)) + " " + ExpressionUnit`; the `"-"` prefix is gone and the same expression shape as the popup (S1). |
+| R7 report rows | Met | The report uses the same `KPIReconciliationRowDetail`. |
+| BR1 maths | Met | `ImprovementMath`, Net Difference, `% Improvement`, Baseline: no diff lines in `KPIReconciliationDetails`' logic or in the PDF beyond the Target expression and the removed argument. |
+| Removed input | Met | `PerformanceMetricImpactionDirectionId`: 0 occurrences in the four blocks of the staged file; both callers pass six arguments (CalculatorName, CapabilityName, Initial, IsCalculated, Rec, Result), matching the block's six inputs. Block is private; the earlier `describe` of all flow nodes found only these two callers. No new warning (the S3 UnusedElement warning is gone). |
+| Touch list | Met | `oml review`: 4 changed blocks (`KPIReconciliation`, `KPIReconciliationDetails`, `KPIReconciliationDetailsPDF`, `KPIReconciliationRowDetail`), 0 added/removed/renamed. 1 risk = the intended input delete (rule 3), approved in design v0.5. |
+| Security | Unaffected | No new input, query, action or role; IDOR KR-01 unchanged. Output is the same numeric formatting. |
+
+## Findings
+| # | Severity | Area | Module / Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MINOR | UI / Theme | `KPIReconciliation` style sheet | Two fixed colours (`#e6ebf5` tint, `#2f6fe0` selection blue) instead of theme tokens (A6/design §3.3: "if the theme has tokens, use them"). Developer report says the theme was not readable by name, so no token was checked. Also `#e6ebf5` overlaps nothing in the module but is hard-coded like the old `#dbeafe`. | Check `GenesysSpark_TH`/`GenesysGlobalWeb_TH` for an equivalent token in a follow-up; if none, accept and record. |
+| 2 | MINOR | UI / Accessibility | `.kpi-list-group` | `font-size: 17px` is in px; the neighbouring classes in the same sheet use `rem` (e.g. `1.1rem`, `0.95rem`). px does not follow the user's text-size setting. | Use `1.0625rem` (about 17px) or `1.1rem`, as `.app-list-header-opportunity`. |
+| 3 | MINOR | Process | `04-tasks.md` S3.0 | Baseline of the popup list, calculator table and report rows is not captured and the slice is staged. After publishing, the "before" is lost (v8567 is the only reference). | Capture the S3.0 baseline with `os-visual-check` before the developer publishes, or accept a before/after from the TC-18..22 screenshots only. |
+| 4 | INFO | UI / Accessibility (pre-existing) | `KPIItem` | The selected state is still not exposed to assistive tech (no `aria-current`, no keyboard access); finding 8 of S2 stays open. S3 improves the visual cue (bold + bar, not colour alone, so the WCAG "not by colour alone" point is met) but not the semantics. | Separate card, already in `aha-card.md` follow-ups. |
+| 5 | INFO | Contrast (unverified) | `.kpi-list-group` | Navy text on `#e6ebf5` and the 3px `#2f6fe0` bar on white: the value of `--gux-brand-navy` cannot be read through `oml`, so the 4.5:1 text contrast is not verified. A navy brand colour is expected to pass comfortably. | QA/visual check at TC-18. |
+| 6 | INFO | Business | `KPIReconciliationRowDetail` | With absolute values the column no longer shows when a calculator works against the KPI direction (BR6, A7: accepted by developer and PO rule). | None; mention to the PO in the notice (spec open point 1). |
+| 7 | INFO | Documentation | `02-design.md` §3.3, `04-tasks.md` S3.1 | Design says "module CSS"; the build (as in S2) puts the CSS in the block style sheet of `KPIReconciliation`. Same as S2, consistent with TC-UI conventions. | None, or align the wording. |
+
+No BLOCKER and no MAJOR.
+
+Follow-up 2026-12-09: finding 2 is fixed in the staged file `UseCaseValueProposition_S3c.oml` (`.kpi-list-group` now `1.0625rem`); finding 3 (S3.0 baseline) is being captured separately.
+
+## Positive notes
+- Minimal, exact change set; the unused input was removed rather than silenced, and both callers are consistent.
+- Selection logic and class names untouched; the bar reserves 3px of transparent border so the list does not jump on selection.
+- Selected state uses weight and a bar, not colour alone; heading role and level kept on the header.
+- Popup and report now agree on sign; the formulas are simpler (no direction branching).
+
+## Questions for the author
+1. Will the S3.0 baseline be captured before the publish (finding 3)?
+2. Is there a token for the tint and selection blue in the Genesys themes (finding 1)?
+
+Not run by me: `oml install`, `publish`, `references`, any `oml studio` command; no `.oml` file edited.
+
+## Observed conventions
+| Area | Convention | Examples (module -> element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
+|---|---|---|---|---|
+| UI | Block-specific CSS in the block's own style sheet, kebab-case with a block prefix; mix of `rem` (most) and `px` | UseCaseValueProposition -> KPIReconciliation (`kpi-list-*`, `app-list-*`) | 1 block | none new (matches S2 note) |
+
+
+---
+
+# Slice 4 (R8) — Code Review (Review 4)
+**Verdict:** APPROVED WITH COMMENTS
+**Reviewed:** staged `evidence/private/staged/UseCaseValueProposition_S4.oml` against published v8568 (`evidence/private/working/UseCaseValueProposition_v8568.oml`), spec v0.5 (R8, BR1, BR7, A8-A10), design v0.6, `spec/s4.json`, `04-tasks.md` Slice 4, `06-implementation.md` Slice 4 and `05-test-plan.md` 5.6. Read-only `oml review`, `describe` (also `--css`), `check --diff`, `validate`. Reviewed 2026-12-09.
+
+## Summary
+The staged model implements every R8 criterion with a minimal change set (3 blocks, no query, formula, signature or role change). No new errors or warnings (`check --diff`: 0 introduced, 0 fixed, 130 unchanged; `validate`: 0 errors, 124 warnings, the same as before). BR1 is untouched. Only minor maintainability and heading-hierarchy comments, none blocking.
+
+## Acceptance coverage (verified in the staged model)
+| R8 criterion | Verified | Evidence |
+|---|---|---|
+| Channel titles about 14px | Yes | `.kpi-list-group` `font-size: 0.875rem`; still bold, tint and orange bar kept |
+| Selected KPI bold, `#0774c1`, no bar, no background, indent not shifted | Yes | `.kpi-list-item-selected` = bold + `color: #0774c1` + transparent background, no `border-left-color`; `.kpi-list-item` keeps the 3px transparent left border and the 26px padding, so the text does not move on selection |
+| Title `<Channel>: <KPI>` above the cards, KPI name only without channel | Yes | List `SelectedKPITitleList` in the right-hand container, before the `KPIReconciliationDetails` instance; `If(ChannelName = "", KPIName, ChannelName + ": " + KPIName)`; style `kpi-detail-title` (1.25rem bold) |
+| Follows selection, right on first open | Yes (static) | Visible on `KPIId = SelectedKPI`; `GetPerformanceMetricsOnAfterFetch` sets `SelectedKPI` from the first row before the render. Runtime proof is TC-23/24 |
+| "Channel:" removed from the popup only, kept in the PDF | Yes | `KPIReconciliationDetails`: container with "Channel:" and the channel Expression gone, `EngagementChannel.Name` no longer read; `KPIReconciliationDetailsPDF` still has 1 "Channel:" |
+| Header renames in popup and PDF | Yes | "Contributing capability" and "Benefit or method" in both blocks; "Initial / Result / Improvement" unchanged |
+| BR1 | Yes | `oml review`: only text, one style sheet, one widget added, one container removed; Target / Net Difference / % expressions identical to v8568 |
+| Touch list | Yes | Only the three blocks of the S4 touch list changed; nothing else |
+
+## Findings
+| # | Severity | Area | Module / Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MINOR | UI / Accessibility | `KPIReconciliation` headings | aria-level hierarchy: the title is `aria-level="2"` but sits in the right pane, which comes **after** the channel headers (`aria-level="3"`) in DOM order, so a screen reader meets level 3 before any level 2. The popup title "KPI Reconciliation" is a plain Text (no heading), so the outline has no level 1 either. Not a regression (S2 already had level 3 without a parent) and the level 2 itself is the right choice for the content title. | Accept for now; in the follow-up on `KPIItem` semantics (already open) give the popup title a heading role and consider moving the channel list under a level 2 label. |
+| 2 | MINOR | Maintainability | `KPIReconciliationDetails` | Leftover empty widgets: after removing the "Channel:" container the row still holds an outer Container with one empty child Container (no style, no content). They are invisible and have no height (consistent with the developer's note), but they are dead structure. | Delete the two empty containers in a later cleanup or in the next change to this block (not needed to publish). |
+| 3 | MINOR | Maintainability / UI | `KPIReconciliation` style sheet | Fixed colour `#0774c1` is now repeated (`card-value--positive` in `KPIReconciliationDetails`, inline in `KPIReconciliationRowDetail`, and the new selected rule). No token could be read through `oml`. BR7 explicitly asks for the same colour, so this is accepted by spec; the cost is three places to change. Also `#e6ebf5` from S3 is still fixed (S3 finding 1). | Check `GenesysSpark_TH` / `GenesysGlobalWeb_TH` for a matching token in the follow-up. If none, add a single named CSS variable in the theme. |
+| 4 | INFO | Design choice | `SelectedKPITitleList` | A List used as a conditional is the cleanest option within scope: it adds no variable, no new query and no change to `SelectKPI` (which receives only the id), and the data comes from the already loaded `GetPerformanceMetrics` (max 100 rows, one row per KPI, one channel per KPI per BR3). Cost is up to 100 invisible containers rendered on each change of selection: negligible. The alternative (local `SelectedKPITitle` text set in `SelectKPI` and in `GetPerformanceMetricsOnAfterFetch`) would need a lookup of the row anyway, so it is not simpler. Not a defect; the intent of the List is only understood by reading the visible condition, so the container name `SelectedKPITitle` and the design note carry it. | None. Optionally add a Description to the List (`Shows only the row of the selected KPI`). |
+| 5 | INFO | UI / Layout | Header row of the calculator table | Header cells have no widths in the model; "Contributing capability" and "Benefit or method" are longer than before. The data rows use the same five-column structure, so headers and rows should wrap the same way, but this cannot be proven from the model. | Already planned: QA to check alignment in the popup (TC-27) and the manual check of the report. |
+| 6 | INFO | Performance | `KPIReconciliationDetails` aggregate | `GetBenefitAnalysisCalculatorsByBenefitAnalysiId` still left-joins `EngagementChannel`, now with no attribute read from it in this block. Design said not to touch the query. Cost is one extra left join on an indexed FK per KPI selection. | Drop the join in a later cleanup. |
+| 7 | INFO | Contrast | `.kpi-list-item-selected` | `#0774c1` on white is about 4.9:1, which passes AA for normal text. The selection is also shown by bold, not by colour alone. | None. |
+| 8 | INFO | Process | Staged file location | The staged file is under the repo-root `evidence/private/staged/` (as in earlier slices), not in the feature folder. It is git-ignored, which is right for evidence. | None. |
+
+Security: unaffected (no query, input, role or data exposure change; the title shows channel and KPI names already shown in the list). Architecture: unchanged (End-User block, no new reference). No BLOCKER, no MAJOR.
+
+## Positive notes
+- One edit for the whole CSS change; the indent is preserved by keeping the transparent border, so the list does not jump when the selection changes.
+- The title reuses the loaded aggregate: no extra server call, no new variable, no new query.
+- The "Channel:" line is kept in the report as agreed in A8, so the channel is not lost there.
+- `oml apply` was clean (saved, 0 new errors, 0 new warnings) and the developer recorded QA markers for the deploy.
+
+## Questions for the author
+1. Is the empty container pair in `KPIReconciliationDetails` (finding 2) to be removed now (one more staged spec) or left for the next change to the block?
+2. Is there a Genesys token for `#0774c1` (finding 3)?
+
+## Conditions before the developer's "yes" to `oml install`
+None blocking. Re-run `oml studio versions UseCaseValueProposition` to confirm v8568 is still the newest, and keep TC-23..27 (title on first open, no-channel title, selected style, header alignment) for the after-checks.
+
+Not run by me: `oml install`, `publish`, `references`, any `oml studio` command; no `.oml` file edited.
+
+## Observed conventions
+| Area | Convention | Examples (module -> element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
+|---|---|---|---|---|
+| UI | Block-specific CSS in the block's own style sheet (`kpi-detail-title`, `kpi-list-*`); fixed `#0774c1` for the positive/Target blue | UseCaseValueProposition -> KPIReconciliation, KPIReconciliationDetails (`card-value--positive`), KPIReconciliationRowDetail | 3 places | none new (matches S2/S3 note) |
