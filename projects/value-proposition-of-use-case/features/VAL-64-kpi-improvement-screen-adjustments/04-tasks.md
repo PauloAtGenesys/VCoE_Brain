@@ -1,6 +1,6 @@
 # VAL-64 — Tasks
 
-Based on: 01-spec.md v0.5 and 02-design.md v0.6 (both approved by the developer on 2026-12-09; S4 only). Slices 0 to 3 were built on up to spec v0.4 / design v0.5, approved by the developer on 2026-12-09.
+Based on: 01-spec.md v0.6 (approved by the developer on 2026-12-09) and 02-design.md v0.7 (S5, awaiting developer approval). Slices 0 to 4 were built on up to spec v0.5 / design v0.6, approved by the developer on 2026-12-09 (S4 published v8569).
 
 Before starting: check `oml studio versions UseCaseValueProposition` (published v8565 on 2026-12-08); if there is a newer publication, the developer merges first. Take the baseline (task 0) **before** any publish.
 
@@ -60,6 +60,22 @@ Spec v0.5 and design v0.6 approved by the developer on 2026-12-09. Check `oml st
 | S4.6 | `os-reviewer` review | — | `07-review.md` | APPROVED | Done 2026-12-09 (APPROVED WITH COMMENTS, 07-review.md) |
 | S4.7 | `oml install` after the developer's "yes"; the developer merges and publishes | — | — | "published" | Done 2026-12-09 (v8569) |
 | S4.8 | `os-qa-tester` after-checks (TC-23..27) and closing docs (KB, regression, aha-card) | — | — | Done | Done 2026-12-09 (after-checks in 05-test-plan.md §5.7; KB, regression, aha-card and 00-feature updated) |
+
+## Slice 5 — Title in two parts, one panel divider, spacing under the cards (R9, R10, R11; v0.6)
+Spec v0.6 approved by the developer on 2026-12-09 (PO to be told); design v0.7 section 12 awaiting developer approval. Before starting: the developer approves the design; Service Studio is running (developer starts it or grants the permit); `oml studio versions UseCaseValueProposition` shows v8569 or newer (else the developer merges first); the module is not open in Studio. Test cases TC-28..33.
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| S5.0 | Baseline with `os-visual-check` (popup with channel, without channel, long name; distances and positions measured) | — | `Summary` | Screenshots and measures in `evidence/private/` | Done (staged 2026-12-09; reworked to classes, v0.8) |
+| S5.1 | Pull published v8569, re-describe both blocks; confirm `SelectedKPITitle` content and the empty row content | UseCaseValueProposition | `KPIReconciliation`, `KPIReconciliationDetails` | Design section 12.3 checked against the real model; deviations raised before the apply | Done (staged 2026-12-09; reworked to classes, v0.8) |
+| S5.2 | Append classes `kpi-detail-title-divider` and `kpi-detail-title-kpi` to the style sheet, with three new colour tokens in `:root` (`--ucvp-kpi-accent`, `--ucvp-panel-line`, `--ucvp-title-divider`; design v0.9) | UseCaseValueProposition | `KPIReconciliation` style sheet | CSS exactly as in design 12.3; rest of sheet unchanged | Done (staged 2026-12-09; reworked to classes, v0.8) |
+| S5.3 | Rebuild the content of `SelectedKPITitle` (KPI name colour through `var(--ucvp-kpi-accent)`; selected KPI of S4 moved to the same token): channel Expression, divider Container (`aria-hidden`), KPI Expression; remove the ":" Expression | UseCaseValueProposition | `SelectedKPITitle` | Heading attributes kept; no channel shows only the KPI | Done (staged 2026-12-09; reworked to classes, v0.8) |
+| S5.4 | Left and right panel containers: inline style removed, classes `kpi-panel-list` / `kpi-panel-detail` (design v0.8, rule 'never inline styling') | UseCaseValueProposition | `KPIReconciliation` panels | Left has 1px `#c3c6c8` right border; right border transparent, 1px kept | Done (staged 2026-12-09; reworked to classes, v0.8) |
+| S5.5 | R11: remove (or hide, say which) the empty row; line container class `kpi-detail-line` (`margin-top: 28px; padding-top: 28px`); header row class `kpi-detail-table-header` (`margin-top: 0`); no inline style left on them (design v0.8) | UseCaseValueProposition | `KPIReconciliationDetails` | As design 12.3 | Done (staged 2026-12-09; reworked to classes, v0.8) |
+| S5.6 | One spec, `oml spec check`, `oml apply`, `oml review`, `oml check --diff` | — | staged file | `saved: true`, no `newErrors`, no `newWarnings`; changes only in the two blocks | Done (staged 2026-12-09; reworked to classes, v0.8) |
+| S5.7 | `os-reviewer` reviews the staged result against spec and design | — | `07-review.md` | Verdict APPROVED (no BLOCKER or MAJOR) | Done (APPROVED WITH COMMENTS, three reviews) |
+| S5.8 | Developer's "yes" for `oml install`; the developer merges and **publishes** | — | — | Developer says "published" | Done (published by the developer 2026-12-09; version number not read, TODO) |
+| S5.9 | `os-qa-tester`: deploy markers (design 12.5), then measures: title, colours, 28 / 28 px, panel lines, no shift (TC-28..33) | — | `05-test-plan.md` | Every scenario PASS or NOT VERIFIABLE with reason | Done 2026-12-09: TC-28..33 PASS (see 05-test-plan.md 5.8); version number not confirmed (oml studio down); report NOT VERIFIABLE |
+| S5.10 | Update regression entries (title test), KB section on the popup, `aha-card.md` text (refresh when S5 is done) | — | docs, KB | Updated and recorded in `06-implementation.md` | Done (2026-12-09) |
 
 ## Closing
 | # | Task | Module | Elements | Done when | Status |

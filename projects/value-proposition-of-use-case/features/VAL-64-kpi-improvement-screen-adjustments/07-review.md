@@ -242,3 +242,170 @@ Not run by me: `oml install`, `publish`, `references`, any `oml studio` command;
 | Area | Convention | Examples (module -> element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
 |---|---|---|---|---|
 | UI | Block-specific CSS in the block's own style sheet (`kpi-detail-title`, `kpi-list-*`); fixed `#0774c1` for the positive/Target blue | UseCaseValueProposition -> KPIReconciliation, KPIReconciliationDetails (`card-value--positive`), KPIReconciliationRowDetail | 3 places | none new (matches S2/S3 note) |
+
+---
+
+# Slice 5 (R9, R10, R11) — Code Review (Review 5)
+
+**Verdict:** APPROVED WITH COMMENTS (no BLOCKER, no MAJOR; 1 MINOR, 3 NIT/INFO)
+
+Reviewed: 2026-12-09, `os-reviewer`, Review 5.
+Staged file: `evidence/private/staged/UseCaseValueProposition_S5.oml` (in the feature folder).
+Source: published **v8570** pulled by the reviewer (`oml studio versions`: v8570 still the newest; `oml studio tabs` empty; nothing opened or started).
+Basis: `01-spec.md` v0.6 (R9, R10, R11, BR8, BR9), `02-design.md` v0.7 section 12, `04-tasks.md` S5.0-S5.6, `05-test-plan.md` TC-28..33, `06-implementation.md` S5, `spec/s5.json`. KB entry for the popup not re-read (no entity, action, role or integration change).
+
+## Summary
+`oml review` published vs staged: exactly 2 changed blocks (`KPIReconciliation`, `KPIReconciliationDetails`), 0 risks, 0 new findings. `oml check --diff`: 0 introduced, 0 fixed, 130 unchanged. The `describe` of both blocks (published vs staged) differs only in the items of R9, R10 and R11, and the style sheet gained only the two new classes (S1-S4 rules byte-identical). Every acceptance criterion is covered in the model.
+
+## Spec conformance
+| Criterion | Covered | Evidence in the staged model |
+|---|---|---|
+| R9 title in two parts, no ":" | Yes | `SelectedKPITitle` children: Expression `ChannelName`, Container `kpi-detail-title-divider`, Expression `KPIName`; the old `ChannelName + ": " + KPIName` Expression is gone |
+| R9 divider decorative | Yes | divider Container has `attr aria-hidden="true"`, no content |
+| R9 KPI in `#0774c1` | Yes | `.kpi-detail-title-kpi { color: #0774c1; }` on the KPI Expression |
+| R9 no divider and no channel when `ChannelName` is empty | Yes | divider `visible = ChannelName <> ""`; the channel Expression renders empty text for "" (its own Visible is ignored by Reactive, see finding 2) |
+| R9 heading role and level kept | Yes | `SelectedKPITitle` still `style="kpi-detail-title" role="heading" aria-level="2"`, same Visible (`KPIId = SelectedKPI`) |
+| R9 12 px gaps, no extra space | Yes | divider margin `0 12px` in CSS; both Expressions `marginLeft=0px` (no adaptive margin) |
+| R10 left panel `border-right: 1px #c3c6c8` | Yes | `border-color: #c3c6c8; border-style: solid; border-width: 0px 1px 0px 0px; margin-right: 0px; padding: 0px 20px 0px 0px;` (BR8 colour) |
+| R10 right panel transparent, 1 px kept (no shift) | Yes | `border-color: transparent; border-style: none none none solid; border-width: 0px 0px 0px 1px; ...` rest unchanged |
+| R11 28 px above the line | Yes | `benefit-kpi-chart-container` inline `margin-top: 28px; padding-top: 28px;` (inline padding overrides the class's 15 px on that side only) |
+| R11 28 px below the line, header margin 0 | Yes | padding-top 28 + header row `margin-top: 0px` (the 5 px `list-delimiter` margin is further down, under the header, unchanged) |
+| R11 empty row gone | Yes | the unnamed empty row Container (and its empty child) is removed; no hidden leftovers |
+| Nothing outside the two blocks | Yes | `oml review`: 2 blocks only; the PDF block, `KPIReconciliationRowDetail`, Summary, entities, roles untouched |
+| S1-S4 intact | Yes | channel groups, `SelectedKPI`, `GetPerformanceMetricsOnAfterFetch`, `SelectKPI`, `.kpi-list-*`, card expressions and the list/row structure identical in `describe` |
+
+## Findings
+| # | Severity | Area | Module / Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MINOR | Maintainability | `KPIReconciliation` style sheet | New fixed colour `#7a8794` (divider) and `#0774c1` (now 4 places: sheet x2, `card-value--positive`, `KPIReconciliationRowDetail`); the older rules of the same sheet use `var(--gux-...)` tokens. Colours are required by the spec (R9, A-values), so accepted for this slice. | Follow-up: map to a `GenesysSpark_TH` token or one theme CSS variable (already noted in design 12.7). |
+| 2 | NIT | Correctness / model | `SelectedKPITitle` > channel Expression | `visible = ChannelName <> ""` is set on an Expression, which Reactive ignores (the apply warned). No visual effect (empty text renders nothing); the divider's Visible does the real work. | Drop the property in the merge, or leave it. |
+| 3 | INFO | Accessibility | Title | Without ":" a screen reader reads "Inbound Voice Average Handle Time (AHT)" with no pause; the divider is aria-hidden by design (12.4). The aria-level outline remarks of S4 finding 1 still apply. | None now; a visually hidden separator would be a separate decision. |
+| 4 | INFO | Process | Source version | Spec A13 and the S5 text say "built on v8569", the real newest published is **v8570** (uploaded 2026-12-09 17:11). The implementation notes already state v8570 and the diff against v8570 shows only S5 changes, so nothing is lost. | Merge note: v8570 is the base; keep the "deploy VAL-64 as one unit" statement. |
+
+Resolved by S5: S4 finding 2 (empty containers left in `KPIReconciliationDetails`) is fixed by the removal.
+Security: unchanged (no query, role, input or exposure change; Expressions escaped by default). Architecture: unchanged (End-User block, no reference change). Performance: unchanged (same aggregate, same List).
+
+## Deploy markers (staged model)
+Present: CSS `kpi-detail-title-divider`, `7a8794`, `kpi-detail-title-kpi`; inline `border-width: 0px 1px 0px 0px` and `border-color: transparent` (KPIReconciliation); `margin-top: 28px; padding-top: 28px` (KPIReconciliationDetails). Exact spelling in the served `.mvc.js` is for QA after the publish.
+
+## Positive notes
+- Smallest possible change: one style-sheet append, three widgets, three inline-style edits and one deletion; one clean `oml apply`.
+- Zero-shift design for the right panel (transparent border keeps the 1 px).
+- Real model checked against the design before the apply; the empty row was removed after verifying it was empty, not hidden.
+- Existing aria heading attributes kept on the container, decorative divider hidden from assistive tech.
+
+## Questions for the author
+1. Is v8570 only the S4 closing publish (no other change in these two blocks)? The diff says nothing else differs from the staged file.
+
+## Conditions before the developer's "yes" to `oml install`
+None blocking. Re-run `oml studio versions UseCaseValueProposition` right before install to confirm v8570 is still the newest. Keep TC-28..33 for the after-checks (live measures: 28 / 28 px, full-height divider, no shift, long names wrapping), which could not be verified from the model.
+
+Not run by me: `oml install`, `publish`, `references`; no `.oml` edited; Studio not touched.
+
+## Observed conventions
+| Area | Convention | Examples (module -> element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
+|---|---|---|---|---|
+| UI | Block-specific CSS classes in the block's own style sheet, fixed hex colours for the popup (`#0774c1`, `#c3c6c8`, `#7a8794`) next to older `var(--gux-*)` rules | UseCaseValueProposition -> KPIReconciliation style sheet | 3 slices (S3, S4, S5) | none new (matches S2/S3/S4 note) |
+
+---
+
+## Slice 5, second review (v0.8)
+**Date:** 2026-12-09. **Reviewer:** os-reviewer. **Scope:** staged `evidence/private/staged/UseCaseValueProposition_S5.oml` (rework: no inline styling, token check) against published v8570 (pulled again; sha256 `cfd51957...7ba4`, identical to the earlier pull; `oml studio tabs` empty, `oml studio versions` newest = 8570).
+**Verdict:** APPROVED WITH COMMENTS
+
+### Summary
+The four S5 widgets no longer have an inline style or CustomStyle; each has its class and the two style sheets carry the matching rules. No inline style was added anywhere. `oml review`: 2 blocks changed, 0 risks, 0 newFindings; `oml check --diff`: 0 introduced, 0 fixed, 130 unchanged. No exact token exists for the three hex colours, so keeping them is acceptable. No BLOCKER or MAJOR.
+
+### Checks and evidence
+| Check | Result |
+|---|---|
+| (1) Inline style on the 4 widgets | `oml export` of the staged blocks: left panel `Container[1]/Container[0]` has only `style "kpi-panel-list"`; right panel `Container[1]/Container[1]` only `"kpi-panel-detail"`; line container `"benefit-kpi-chart-container kpi-detail-line"`; table header row `"kpi-detail-table-header"`. None has `inlineStyle`. Published had 3 inline styles on 3 of them plus a new one in v1; all moved to classes. |
+| Inline styles added | None. Staged `inlineStyle` count: KPIReconciliation 5 (all pre-existing, untouched), KPIReconciliationDetails 9 (pre-existing, untouched) = the 14 listed in 06-implementation.md; the paths and values match the published file one to one (the header-row cells, list-delimiter, its row, the confidence row and its Expression, the Tooltip placeholder, the card with `--gux-grey-50`, and the five in KPIReconciliation including the parent `Container[1]` with `border-color: #23272c`). |
+| Computed result = approved preview | Left panel: `border-width: 0 1px 0 0`, `#c3c6c8`, solid, `padding: 0 20px 0 0`. Right panel: `border-width: 0 0 0 1px`, `border-style: none none none solid`, `border-color: transparent`, `padding: 0 0 0 20px`, `margin-bottom: 10px` (same box as before, nothing shifts). Line: `margin-top: 28px; padding-top: 28px` (was `margin-top: 20px` inline). Header: `margin-top: 0` plus the same `font-size: 16px; font-weight: bold`. Empty row (`Container[1]/Container[0]`, with one empty child, no content) removed. |
+| Selectors | `.benefit-kpi-chart-container.kpi-detail-line` (specificity 0,2,0) beats the base class (0,1,0) whatever the sheet order; the base rule is unchanged (`border-top-style: solid; border-color: var(--gux-grey-40); border-top-width: 1px; padding: 15px` still intact, verified: the new sheet starts with the published text byte for byte). The new rules do not touch `border-top`. Both widget style strings contain the class. The panel classes are single classes (0,1,0); they replace inline declarations, so a theme rule on a plain Container would win only if it existed. See finding 3. |
+| (2) Tokens | The file of 299 custom properties read from the live `:root` (`tokens.json` in the scratchpad) contains none of `#0774c1`, `#c3c6c8`, `#7a8794` (hex, in any case, or the equivalent `rgb()`); the nearest are `--color-blue` `#1a79cb`, `--gux-grey-40` `#c3cad4`, `--gux-black-100` `#77828f`, as the developer reported. I could not see the theme module's sheets (not in this module), but the live computed list is the stronger evidence. Keeping the hex is acceptable: the standard asks for a token only where one with the exact value exists. The earlier MINOR is closed. |
+| (3) R9, R10, R11 | Title is two parts: channel Expression (visible when `ChannelName <> ""`), divider container (visible when `ChannelName <> ""`, `aria-hidden="true"`, class `kpi-detail-title-divider`), KPI name Expression (class `kpi-detail-title-kpi`, blue). The `": "` concatenation is gone. Heading `role="heading"` and `aria-level="2"` kept on `SelectedKPITitle`. With no channel only the KPI name renders. |
+| S1 to S4 intact | `KPIReconciliation` style sheet: the published 941 characters are a prefix of the staged one (+500, only new classes). `KPIReconciliationDetails` sheet: published text is a prefix (+188). `javaScript`, locals, inputs and every other widget identical; `KPIReconciliationDetailsPDF` exports identical to published (`cmp` equal). Selected-KPI class, channel groups and the four cards unchanged. |
+| Outside scope | `oml review` lists only the two blocks. Nothing else changed. |
+| Deploy markers | All present in the staged sheets: `kpi-detail-title-divider`, `7a8794`, `kpi-detail-title-kpi`, `.kpi-panel-list`, `border-width: 0 1px 0 0`, `.kpi-panel-detail`, `border-color: transparent` (KPIReconciliation); `.benefit-kpi-chart-container.kpi-detail-line`, `margin-top: 28px`, `padding-top: 28px`, `.kpi-detail-table-header` (KPIReconciliationDetails). |
+| Security | Unchanged: no query, role, input or exposure change; Expressions keep Escape Content. |
+
+### Findings
+| # | Severity | Area | Module / Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | INFO | UI | `KPIReconciliation` sheet | The three S5 colours stay hex (`#0774c1` also appears in `.kpi-list-item-selected` and `.card-value--positive`). No exact token exists. | Accept. If the team wants a token, ask the theme owner to add e.g. `--cvp-kpi-blue` and replace the four places in one change. |
+| 2 | INFO | UI / team rule | 14 untouched widgets | 14 inline styles remain on widgets S5 does not touch (5 in `KPIReconciliation`, 9 in `KPIReconciliationDetails`). Reported in 06-implementation.md as follow-up; count and paths verified. `KPIReconciliationDetailsPDF` (unchanged, identical to published) has 16 `inlineStyle` entries, not in the 14 and not mentioned as follow-up. | Open a follow-up card to move them into classes (the new rule applies when a widget is changed). Add the PDF block to that card. |
+| 3 | INFO | UI | `.kpi-panel-list`, `.kpi-panel-detail` | Single-class selectors replace inline declarations, which always won before. If the theme sets padding/border on these containers, the result could differ from the preview. I cannot see the rendered page. | QA TC-28..33 on live Dev must check the computed values (1px right border `#c3c6c8`, transparent 1px left border, 20px padding, no shift of the right content). If they differ, raise the selector (`.kpi-panel-list.kpi-panel-list` is not needed; prefer a parent-scoped selector) rather than `!important`. |
+| 4 | NIT | Correctness | `SelectedKPITitle` > channel Expression | `visible` on an Expression (ignored by Reactive; carried over from Review 5 finding 2) and `marginLeft: 0px` on both Expressions. Visual result is not affected (an empty Expression renders nothing). | Optional: drop the Expression `visible` and rely on the divider's visibility; confirm `marginLeft` is the widget's margin property and not CustomStyle (it is not an `inlineStyle`). |
+
+### Positive notes
+- Rule applied exactly: declarations moved 1:1 into named classes, same computed result, no `!important`.
+- The compound selector protects the base class and the existing `border-top` line.
+- Token claim backed by the full live list, and the nearest tokens reported with the decision left to the developer.
+- Spec v2 and v1 both kept for the diff; deploy markers updated to the new classes.
+
+### Questions for the author
+1. `oml export` shows the `groupBy` entries of `GetPerformanceMetrics` in a different order (ChannelName, NoChannel) than published (NoChannel, ChannelName), while `oml review` reports no aggregate change and 11 parts of the module are "unreadable" (GroupBy cast error, tool limitation). Is this an export ordering artefact of the staged save? The grouping result does not depend on the order, but please confirm in Service Studio's compare that the aggregate is shown as unchanged.
+
+### Conditions before the developer's "yes" to `oml install`
+None blocking. Re-run `oml studio versions UseCaseValueProposition` right before install (newest must still be 8570). In the Compare and Merge, confirm the aggregate (question 1) is not listed as changed. QA TC-28..33 must verify the computed values and that the four widgets have no `style` attribute in the live DOM.
+
+Not run by me: `oml install`, `publish`, `references`; no `.oml` or spec edited; Studio not opened or started.
+
+## Observed conventions
+| Area | Convention | Examples (module -> element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
+|---|---|---|---|---|
+| CSS | Widget styling in named classes in the block's own style sheet (new team rule 2026-12-09), compound selector on top of a shared class to override its padding/margin | UseCaseValueProposition -> KPIReconciliation (`kpi-panel-list`, `kpi-panel-detail`), KPIReconciliationDetails (`.benefit-kpi-chart-container.kpi-detail-line`) | 4/4 S5 widgets; 14 legacy inline styles remain | New (team rule, not a TC yet) |
+
+
+---
+
+## Slice 5, third review (v0.9, tokens)
+**Date:** 2026-12-09. **Reviewer:** os-reviewer. **Scope:** staged `evidence/private/staged/UseCaseValueProposition_S5.oml` (v3: colour tokens) against published v8570 (pulled again, sha256 `cfd51957...7ba4`, identical to the earlier pulls; `oml studio tabs` empty; `oml studio versions` newest = 8570). Studio not opened or started.
+**Verdict:** APPROVED WITH COMMENTS
+
+### Summary
+The three colours are now custom properties defined once, with the exact values, in a `:root` block of the `KPIReconciliation` sheet, and used by the four rules that need them (the S5 rules and S4's selected-KPI rule). The only change from v2-hex is that substitution plus the `:root` block: the model (widgets, aggregates, actions, locals, inputs) is identical to v2 (compared by export). `oml review` (published vs staged): 2 blocks changed, 0 risks, 0 newFindings; `oml check --diff`: 0 introduced, 0 fixed, 130 unchanged; `oml validate`: 0 errors (124 warnings = pre-existing). No BLOCKER, no MAJOR.
+
+### Checks and evidence
+| Check | Result |
+|---|---|
+| (1) Definitions | `oml describe Block:KPIReconciliation --css` (staged): exactly one `:root { --ucvp-kpi-accent: #0774c1; --ucvp-panel-line: #c3c6c8; --ucvp-title-divider: #7a8794; }`, after `.kpi-detail-title`. Each name is defined once (grep count: definition + usages only). No other sheet checked (`KPIReconciliationDetails`, `KPIReconciliationDetailsPDF`) contains `ucvp`. |
+| Name clash | The live computed `:root` list (299 custom properties, scratchpad `tokens.json`, read in the previous review) has no `--ucvp-*`; prefixes present: `--color-*` 112, `--gux-*` 85, `--space-*`, `--font-*`, `--ggwst-*`, ... No existing token touched (the module has no own web theme; `GenesysWeb_TH` not changed, `oml review` lists only the two blocks). Naming: module prefix (like `--ggwst-*`) + role, not colour: fits the module and team style. |
+| (2) Rules and computed colours | Diff v2-hex -> v3 of the `KPIReconciliation` sheet: only `.kpi-list-item-selected` (`color: var(--ucvp-kpi-accent)`), `.kpi-detail-title-divider` (`border-left: 2px solid var(--ucvp-title-divider)`), `.kpi-detail-title-kpi` (`color: var(--ucvp-kpi-accent)`), `.kpi-panel-list` (`border-color: var(--ucvp-panel-line)`) and the `:root` block. Resolved: `rgb(7,116,193)`, `rgb(122,135,148)`, `rgb(195,198,200)` = the old hex, so the approved preview holds. `.kpi-panel-detail` keeps `border-color: transparent` (correct: not a token). Published -> staged diff of the sheet: only additions plus the one S4 line moved to the token. |
+| Details sheet | Staged `KPIReconciliationDetails` sheet: v2-hex and v3 are byte-identical (`cmp`); published -> staged adds only `.benefit-kpi-chart-container.kpi-detail-line` (margin/padding) and `.kpi-detail-table-header` (font/margin). No `var(--ucvp-...)` in the Details sheet or its blocks; its 10 `var()` are `--gux-*`. `.card-value--positive { color: #0774c1 }` stays hex: right, because the Details block is also on the report screen where `KPIReconciliation` (and so the `:root`) is not loaded; a token there would lose the colour silently. `KPIReconciliationDetailsPDF`: export byte-identical to published (`cmp`), sheet identical, 0 `ucvp`. No rule in the Details sheet or the PDF block depends on a token of the other sheet. No MAJOR. |
+| (3) `var()` with no fallback | Rules and `:root` are in one sheet, delivered together with the block, so they load or fail together. A block's sheet comes with the block wherever it is rendered, and the popup is the block (no other sheet is needed). If the sheet did not load, none of the S5 rules would apply anyway. Residual effect of a missing token: the declaration is dropped (border colour falls to `currentcolor`, text colour inherits), still readable. A fallback hex would keep the duplicate, so omitting it is a fair choice. Runtime proof is TC-33 (`getPropertyValue` not empty). |
+| (4) Inline styles | `oml export` staged: the four S5 widgets (left panel, right panel, line container, table header row) have only `style` classes (`kpi-panel-list`, `kpi-panel-detail`, `benefit-kpi-chart-container kpi-detail-line`, `kpi-detail-table-header`), no `inlineStyle`. Counts staged: KPIReconciliation 5, KPIReconciliationDetails 9 = the 14 untouched, same paths and values as published; PDF 16 = published. None added. |
+| R9, R10, R11 | Unchanged from the second review: widgets and aggregates equal to v2 (export comparison after sorting `groupBy`: equal). Title in two parts (channel, divider with `aria-hidden`, KPI name), one panel divider, 28/28 spacing line and header margin 0. |
+| S1 to S4 intact; scope | Published sheet text is kept; S4's rule only changed to the token with the same value. `javaScript`, locals, inputs, actions unchanged. Only the two blocks and their sheets changed. |
+| Deploy markers | All in `06-implementation.md` (v0.9 list) and TC-33 exist in the staged sheets: the three definitions, `color: var(--ucvp-kpi-accent)` (twice), `border-color: var(--ucvp-panel-line)`, `border-left: 2px solid var(--ucvp-title-divider)`, `.kpi-panel-list`, `.kpi-panel-detail`, `border-color: transparent`, `kpi-detail-title-divider`, `kpi-detail-title-kpi`; Details: `.benefit-kpi-chart-container.kpi-detail-line`, `margin-top: 28px`, `padding-top: 28px`, `.kpi-detail-table-header`. TC-28..32 expected colours unchanged. |
+| Security | Unchanged: no query, role, input, exposure or Expression change. |
+| `GetPerformanceMetrics` GroupBy order (Q1 of review 2) | Same set of columns, different order only. The order differs in every saved version, not just S5: published 8570 `[KPIName, KPIId, ChannelName, NoChannel]`; published 8569 `[KPIId, NoChannel, ChannelName, KPIName]`; staged S4 and S5 `[KPIId, NoChannel, KPIName, ChannelName]`. All other aggregate properties are equal after sorting. Conclusion: export/save-order artifact, not a model change (grouping is a set; the result does not depend on the order). Not changed by S5 itself (S4 staged already had that order). |
+
+### Findings
+| # | Severity | Area | Module / Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | INFO | UI | `KPIReconciliation` sheet vs `KPIReconciliationDetails` sheet | `#0774c1` now lives in two places: token `--ucvp-kpi-accent` and the hex in `.card-value--positive` (Details sheet). Intentional (see Details sheet row); a later value change must be made in both. | Accept. Follow-up: when the theme owner can add tokens to `GenesysWeb_TH`, move the three there and drop the `:root` block (then the Details sheet can use it too). Note the pairing in the follow-up card. |
+| 2 | INFO | UI | `KPIReconciliation` sheet | `:root` sits in the middle of the sheet (after `.kpi-detail-title`) and the new rules use 2-space indent like the S3/S4 rules; fine. A block-sheet `:root` defines global properties once the block is loaded, but `ucvp` namespacing avoids clashes. | Optional: keep the `:root` at the top of the sheet for discoverability. |
+| 3 | INFO | UI / team rule | 14 untouched widgets + PDF block | 14 inline styles remain on widgets S5 does not touch (5 + 9) and 16 on `KPIReconciliationDetailsPDF`; count and paths verified, unchanged. | Follow-up card (include the PDF block). Tokens `--ucvp-panel-line` can replace the `#c3c6c8` in the 3 inline borders of the Details block when they move to classes (only within the KPIReconciliation sheet; in the Details sheet it stays hex). |
+| 4 | INFO | Correctness | `GetPerformanceMetrics` | GroupBy order differs from published: export artifact, see table. | In Compare and Merge the aggregate may be listed; it is safe to keep either side. |
+
+### Positive notes
+- Tokens named by role and namespaced; values exact; the preview holds by construction (diff v2 -> v3 shows only the substitution).
+- The developer correctly kept the hex in the Details sheet and documented why, with a runtime check for the tokens.
+- The `oml` diff of v2 vs v3 and the export comparison keep the review cheap and verifiable.
+
+### Questions for the author
+None.
+
+### Conditions before the developer's "yes" to `oml install`
+None blocking. Re-run `oml studio versions UseCaseValueProposition` right before install (newest must still be 8570). QA TC-28..33 on live Dev must confirm what the model cannot show: the three `getComputedStyle(document.documentElement).getPropertyValue(...)` values are non-empty, computed colours as above, no `style` attribute on the four widgets, and the report screen's `.card-value--positive` still blue.
+
+**Could not verify (no Studio, no live page):** runtime resolution of the tokens and the rendered measures (28/28 px, full-height divider), the absence of `--ucvp-*` in other sheets of the module outside the three blocks (`oml find --text` does not search CSS; the live list from the earlier review was reused, not re-read), and how Service Studio's Compare shows the GroupBy order. `spec/s5.json` was not re-read line by line: its effect was checked on the staged model.
+
+Not run by me: `oml install`, `publish`, `references`; no `.oml` or spec edited; no commit.
+
+## Observed conventions
+| Area | Convention | Examples (module -> element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
+|---|---|---|---|---|
+| CSS | Module-prefixed custom properties named by role, defined in a `:root` block of the block's own sheet when the module has no own theme (new 2026-12-09) | UseCaseValueProposition -> KPIReconciliation sheet (`--ucvp-kpi-accent`, `--ucvp-panel-line`, `--ucvp-title-divider`) | 3/3 new tokens (one module only) | New (weak: single module; sits next to the shared `--gux-*` and `--ggwst-*` prefixes) |

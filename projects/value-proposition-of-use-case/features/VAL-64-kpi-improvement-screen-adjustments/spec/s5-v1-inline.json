@@ -1,0 +1,72 @@
+{
+ "edits": [
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation",
+   "properties": {
+    "styleSheet": {
+     "find": ".kpi-detail-title {\n  margin-bottom: 12px;\n  font-size: 1.25rem;\n  font-weight: bold;\n}",
+     "replace": ".kpi-detail-title {\n  margin-bottom: 12px;\n  font-size: 1.25rem;\n  font-weight: bold;\n}\n\n.kpi-detail-title-divider {\n  display: inline-block;\n  height: 1.1em;\n  border-left: 2px solid #7a8794;\n  margin: 0 12px;\n  vertical-align: text-bottom;\n}\n\n.kpi-detail-title-kpi { color: #0774c1; }"
+    }
+   }
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Block:KPIReconciliation/Container[1]/Container[1]/List[0]/Container[0]",
+   "widgets": [
+    {
+     "type": "Expression",
+     "value": "GetPerformanceMetrics.List.Current.ChannelName",
+     "visible": "GetPerformanceMetrics.List.Current.ChannelName <> \"\"",
+     "marginLeft": "0px"
+    },
+    {
+     "type": "Container",
+     "style": "\"kpi-detail-title-divider\"",
+     "visible": "GetPerformanceMetrics.List.Current.ChannelName <> \"\"",
+     "attributes": {
+      "aria-hidden": "\"true\""
+     }
+    },
+    {
+     "type": "Expression",
+     "value": "GetPerformanceMetrics.List.Current.KPIName",
+     "style": "\"kpi-detail-title-kpi\"",
+     "marginLeft": "0px"
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation/Container[1]/Container[0]",
+   "properties": {
+    "inlineStyle": "border-color: #c3c6c8; border-style: solid; border-width: 0px 1px 0px 0px; margin-right: 0px; padding: 0px 20px 0px 0px;"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation/Container[1]/Container[1]",
+   "properties": {
+    "inlineStyle": "border-color: transparent; border-style: none none none solid; border-width: 0px 0px 0px 1px; margin-bottom: 10px; padding: 0px 0px 0px 20px;"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[1]",
+   "properties": {
+    "inlineStyle": "margin-top: 28px; padding-top: 28px;"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[1]/Container[1]",
+   "properties": {
+    "inlineStyle": "font-size: 16px; font-weight: bold; margin-top: 0px;"
+   }
+  },
+  {
+   "op": "delete",
+   "element": "Block:KPIReconciliationDetails/Container[1]/Container[0]"
+  }
+ ]
+}

@@ -1,9 +1,11 @@
 # VAL-64 — KPI Improvement Screen - Adjustments — Technical Design
 
-Status: Approved (v0.6) by the developer on 2026-12-09 (v0.5 implemented in v8568)
-Version: 0.6
-Approved by: Paulo Resende (developer) — v0.5 on 2026-12-09 (in conversation, remove the unused input); v0.4 on 2026-12-09 (in conversation); v0.2 on 2026-12-08, v0.3 (section 3.3, how the channel headers are built) on 2026-12-09, in conversation
-Based on: 01-spec.md v0.5
+Status: Approved (v0.7) by the developer on 2026-12-09 (in conversation), with the four choices of section 12 (existing inline styles edited in place; new classes for the divider and the blue KPI name; the 28 px below the line as top padding on the container; the empty row removed). Sections up to v0.6 were implemented in v8569.
+Version: 0.7
+Approved by: Paulo Resende (developer) — v0.7 (section 12, S5) on 2026-12-09 (in conversation); v0.5 on 2026-12-09 (in conversation, remove the unused input); v0.4 on 2026-12-09 (in conversation); v0.2 on 2026-12-08, v0.3 (section 3.3, how the channel headers are built) on 2026-12-09, in conversation
+Based on: 01-spec.md v0.6
+
+Change: v0.7 — slice S5 (R9, R10, R11; section 12): title in two parts with a divider and the KPI in blue (`KPIReconciliation`), one divider moved from the right panel to the left panel (`KPIReconciliation`), equal 28 px spacing around the line under the cards (`KPIReconciliationDetails`). Style sheet and widget properties only. S5 builds on S4 (published v8569) in the same blocks. Not yet checked against v8569 (see section 12, first part).
 
 Change: v0.6 — slice S4 (R8): CSS tweaks in `KPIReconciliation` (smaller header, selected KPI blue and no bar); a title above the cards built in `KPIReconciliation` from the selected row of `GetPerformanceMetrics` (`ChannelName`, `KPIName`); in `KPIReconciliationDetails` the "Channel:" container is removed and the two column headers renamed; the two headers renamed in `KPIReconciliationDetailsPDF` (its "Channel:" line stays). No data, query or signature change.
 Change: v0.5 — after the first staged S3, the input `PerformanceMetricImpactionDirectionId` of `KPIReconciliationRowDetail` is no longer read (UnusedElement warning). The developer chose to remove it: delete the input and the argument in the two callers (`KPIReconciliationDetails`, `KPIReconciliationDetailsPDF`). No behaviour change; the block is private to the module.
@@ -94,3 +96,112 @@ After the feature, `os-developer` updates `knowledge-base/02-apps/value-proposit
 
 ## 11. Verification (feeds `05-test-plan.md`)
 Baseline before publishing (`os-visual-check`): the popup and a report of the same analysis, with a Decrease KPI and an Increase KPI, and an analysis with more than 50 KPIs if one exists in Dev. After publishing: the same screens; compare values card by card (they must not change, only titles and the Target sign).
+
+## 12. Slice S5 (v0.7): title in two parts, one panel divider, spacing under the cards (R9, R10, R11)
+Path: Lite (style sheet and widget properties only; no UX step, the previews were approved by the developer on 2026-12-09, `evidence/private/s5-previews/`). S5 builds on S4 (published v8569) in the same blocks `KPIReconciliation` and `KPIReconciliationDetails`; it edits what S3 and S4 created (`SelectedKPITitle`, `kpi-detail-title`) and removes the empty row left by S4.
+
+### 12.1 Model basis (verified 2026-12-09)
+- Checked with `oml studio pull UseCaseValueProposition --version published`: the published version is **v8570**, not v8569. v8570 (2026-12-09 17:11, Paulo Resende) is the dependency republish of the VAL deployment plan (`docs/deployment-plan.md`); its content for these blocks is the same as v8569. **S5 is built on v8570.** The Studio MCP was not used; oml only.
+- Verified on that pull (`oml tree`, `oml export`):
+  - List `SelectedKPITitleList` > Container `SelectedKPITitle` (style `kpi-detail-title`, `role="heading"`, `aria-level="2"`, visible when `KPIId = SelectedKPI`) > one Expression with the `If(ChannelName = "", KPIName, ChannelName + ": " + KPIName)` text. Matches the design.
+  - Left panel `Container[1]/Container[0]`: `border-style: solid; border-width: 0px; margin-right: 0px; padding: 0px 20px 0px 0px;`. Right panel `Container[1]/Container[1]`: `border-color: #c3c6c8; border-style: none none none solid; border-width: 0px 0px 0px 1px; margin-bottom: 10px; padding: 0px 0px 0px 20px;`. Outer `Container[1]`: `border-color: #23272c;`. Matches 12.3 (R10).
+  - `KPIReconciliationDetails`: `benefit-kpi-chart-container` has `margin-top: 20px;`; its first child `Container[0]` holds only one empty nested Container (no text, no expression), so it can be **removed** (R11). The table header row has `font-size: 16px; font-weight: bold; margin-top: 10px;`. Matches 12.3 (R11).
+- Still to confirm at QA: the live 28 / 28 px measurement (TC-30) and that the removed row was the 21 px element (the model shows only empty containers, the live DOM measured 21 px).
+
+### 12.2 S5 touch list
+| Module | Layer | Elements (new / changed) | Change |
+|---|---|---|---|
+| UseCaseValueProposition | End-User (Reactive Web) | Block `KPIReconciliation`, container `SelectedKPITitle` inside List `SelectedKPITitleList` (changed, S4 element, verified on v8570) | R9: content becomes channel Expression + divider Container + KPI Expression |
+| UseCaseValueProposition | End-User | Block `KPIReconciliation`, style sheet (changed) | R9: two new classes `kpi-detail-title-divider`, `kpi-detail-title-kpi` |
+| UseCaseValueProposition | End-User | Block `KPIReconciliation`, left panel container (unnamed, `inlineStyle`) (changed) | R10: add right border |
+| UseCaseValueProposition | End-User | Block `KPIReconciliation`, right panel container (unnamed, `inlineStyle`, instance of `KPIReconciliationDetails`) (changed) | R10: border colour to transparent (width kept 1px) |
+| UseCaseValueProposition | End-User | Block `KPIReconciliationDetails`, container `benefit-kpi-chart-container` (`inlineStyle`) (changed) | R11: space above and below the line |
+| UseCaseValueProposition | End-User | Block `KPIReconciliationDetails`, empty row (first child of `benefit-kpi-chart-container`) (removed or hidden) | R11 |
+| UseCaseValueProposition | End-User | Block `KPIReconciliationDetails`, table header row container (`inlineStyle`) (changed) | R11: margin-top 10px to 0px |
+
+No other module, entity, action, role or signature. `KPIReconciliationDetailsPDF` is not touched (own sheet, no title, no panels). No ADR.
+
+### 12.3 Key decisions and changes in detail
+1. One slice, one publish. R9 and R10 live in `KPIReconciliation`; R11 in `KPIReconciliationDetails`.
+2. New elements (divider, blue KPI) use **classes in the block style sheet** (baseline: no inline styles). Existing containers that already carry `inlineStyle` (panels, line container, header row) are **edited in place**: inline wins over the class, so the values must be edited where they are.
+3. The line under the cards is the `border-top: 1px solid var(--gux-grey-40)` of the class `.benefit-kpi-chart-container` (sheet of `KPIReconciliationDetails`, also `padding: 15px`). The class is **not** edited (its name may also exist in other block sheets); the inline style of the widget overrides it.
+
+**R9 — Title (block `KPIReconciliation`).** Current (published v8569, per S4, *unverified*): List `SelectedKPITitleList` (source `GetPerformanceMetrics.List`) > Container `SelectedKPITitle` (style `kpi-detail-title`, `role="heading"`, `aria-level="2"`, visible when `...Current.KPIId = SelectedKPI`) > one Expression `If(...ChannelName = "", ...KPIName, ...ChannelName + ": " + ...KPIName)`. Class `.kpi-detail-title` (1.25rem, bold, margin-bottom 12px) is in the sheet.
+New content of `SelectedKPITitle` (container, its style, role and aria-level stay), three children in this order, `Current` = `GetPerformanceMetrics.List.Current`:
+| # | Widget | Type | Style | Visible | Value |
+|---|---|---|---|---|---|
+| 1 | channel | Expression | none (inherits the current dark text colour) | `Current.ChannelName <> ""` | `Current.ChannelName` |
+| 2 | divider | Container, attribute `aria-hidden="true"` | `kpi-detail-title-divider` | `Current.ChannelName <> ""` | empty |
+| 3 | KPI | Expression | `kpi-detail-title-kpi` | always | `Current.KPIName` |
+Set the margin-left of the two Expressions to `0px` (the model shows `Adaptive` on the Expressions of this module, which may add a space; the gap must be exactly 12 px from the divider margin). The old single Expression (with the ":") is deleted. With no channel only widget 3 renders: the KPI name in `#0774c1`, no line.
+CSS appended to the style sheet of `KPIReconciliation` (the rest of the sheet untouched; one edit, lesson of S2):
+```
+.kpi-detail-title-divider {
+  display: inline-block;
+  height: 1.1em;
+  border-left: 2px solid #7a8794;
+  margin: 0 12px;
+  vertical-align: text-bottom;
+}
+.kpi-detail-title-kpi { color: #0774c1; }
+```
+`display: inline-block` is needed because a Container is a `div`. Heights and margin as measured in the approved preview; `#0774c1` is the same fixed value already used in `.kpi-list-item-selected` and `.card-value--positive` (no theme token exists).
+
+**R10 — One divider, on the left panel (block `KPIReconciliation`).** Both panels are unnamed Containers with `inlineStyle` inside the container with `border-color: #23272c` (read in the v8568-equivalent model; S4 did not touch them, *unverified* for v8569).
+| Container | Today | New |
+|---|---|---|
+| Left (holds `ChannelList`) | `border-style: solid; border-width: 0px; margin-right: 0px; padding: 0px 20px 0px 0px;` | `border-color: #c3c6c8; border-style: solid; border-width: 0px 1px 0px 0px; margin-right: 0px; padding: 0px 20px 0px 0px;` |
+| Right (holds `KPIReconciliationDetails`) | `border-color: #c3c6c8; border-style: none none none solid; border-width: 0px 0px 0px 1px; margin-bottom: 10px; padding: 0px 0px 0px 20px;` | same text with `border-color: transparent;` (width 1px and style kept, so the content does not shift) |
+Full height: the left panel is a sibling of the right one in the same row, so it stretches to the row height as the old line did (checked in the preview). QA measures it.
+
+**R11 — Spacing under the four cards (block `KPIReconciliationDetails`).** Real structure (v8568-equivalent; the S4 removal of the "Channel:" container is *unverified*):
+```
+Container benefit-kpi-chart-container  inlineStyle="margin-top: 20px;"      <- class gives border-top 1px (the line) + padding 15px
+  Container                                  (row of the old "Channel:" label; unnamed, no style)
+    Container                                (empty sibling, unnamed, no style)
+    [Container text-align:right "Channel:" + channel Expression: removed by S4, *unverified*]
+  Container inlineStyle="font-size: 16px; font-weight: bold; margin-top: 10px;"   <- table header row
+  Container list-delimiter ...                (rows)
+```
+Arithmetic (matches the live measurement): above = `margin-top` 20; below = padding-top 15 + empty row 21 + header margin-top 10 = 46.
+| Widget | Change | Result |
+|---|---|---|
+| `benefit-kpi-chart-container` | `inlineStyle` `margin-top: 20px;` to `margin-top: 28px; padding-top: 28px;` (padding of the other three sides stays 15px from the class) | 28 above the line; 28 of padding below it |
+| Empty row (first child) | **Remove** the whole unnamed row Container with its empty child if `oml describe` of the v8569 pull shows no children and no text left in it. If it still holds something that cannot be deleted without data loss (a Text/`&nbsp;`, or any non-empty widget), do not delete: set **Visible = False** (Reactive does not render it, so it takes no space). os-developer states which in `06-implementation.md`. | 0 px |
+| Table header row | inline `margin-top: 10px;` to `margin-top: 0px;` (other declarations unchanged) | line to header = 28 |
+The 28 px below the line is padding on the container rather than a margin on the header, so it holds for both parts (spec BR9). If the 21 px row turns out not to be this element (it is empty `div`s in the model but 21 px live), the QA measurement fails and the developer reviews with a fresh DOM measurement: do not guess.
+
+**Order of changes (one apply, one publish).** (1) Pull v8569, check `oml studio versions` and `oml studio tabs` (module not open), re-describe both blocks. (2) Style sheet of `KPIReconciliation`. (3) `SelectedKPITitle` content (R9). (4) Panel `inlineStyle` of both containers (R10). (5) `KPIReconciliationDetails`: empty row, container inline, header row inline (R11). (6) `oml apply`, `oml review`, `oml check --diff`: expect 0 new errors/warnings; the review lists changes in exactly two blocks.
+
+### 12.4 Security, accessibility, deployment
+- Security: no change (no new input, entry point or role; `Summary` stays `Registered`; Expressions on existing data, escaped by default).
+- Accessibility: heading kept (`role="heading"`, `aria-level="2"` stay on `SelectedKPITitle`). The divider is decorative (`aria-hidden="true"`, empty); without ":" the screen reader reads "Inbound Voice Average Handle Time (AHT)" with no pause (a visually hidden separator would be a separate decision, not added). Contrast from the fixed values: `#0774c1` on white about 5.0:1 (AA); the `#7a8794` line is decorative. The panel divider is decorative too. QA re-measures live.
+- Deployment: one publish of `UseCaseValueProposition`; no site property, role, data migration or timer. S5 is built on v8569: deploy VAL-64 as one unit (S5 references `SelectedKPITitle` and the S3/S4 sheet). Say it in `aha-card.md`.
+
+### 12.5 Risks and QA deploy markers
+| Risk | Severity | Mitigation |
+|---|---|---|
+| Block CSS may not deploy | MINOR | Markers in the served file `css/UseCaseValueProposition.BlocksSupport.KPIReconciliation.css`: `kpi-detail-title-divider`, `7a8794`, `kpi-detail-title-kpi`. Inline styles live in the compiled script: `scripts/UseCaseValueProposition.BlocksSupport.KPIReconciliation.mvc.js` must contain `border-width: 0px 1px 0px 0px` (left panel) and `border-color: transparent`; `scripts/...KPIReconciliationDetails.mvc.js` must contain `margin-top: 28px` and `padding-top: 28px` (QA confirms the exact spelling after publish) |
+| The 21 px "empty row" is not the removed container | MEDIUM | Live measure after publish (28 / 28 px); if different, stop and re-measure, do not tune blindly |
+| Left panel gains 1 px (border) and the right content shifts 1 px | MINOR | Accepted in spec A12; QA measures x of the right content before and after and records it |
+| Left panel not full height | MINOR | QA checks the line spans the list height |
+| Long channel + KPI names wrap with the inline divider | MINOR | QA checks a long name once |
+| Adaptive margin adds a space around Expressions | MINOR | Margin-left `0px`, QA measures the 12 px gaps |
+| `SelectedKPITitle` structure differs from the S4 notes (read from docs, *unverified*) | MEDIUM | Re-describe after the v8569 pull before the apply; raise any deviation |
+| The S4 test TC-25 ("Channel: KPI" as one text) fails | MINOR | Updated in the test plan (TC-25 superseded by TC-28) |
+
+### 12.6 Overlap with other features (2026-12-09)
+S5 builds on S4 (published v8569) in the same blocks; there is no parallel work on them inside VAL-64. For other features see `00-feature.md`, Overlap check.
+
+### 12.7 Technical debt noted (not fixed here)
+Colours repeated as fixed values (`#0774c1`, `#c3c6c8`, `#2f6fe0`, `#e6ebf5`); no theme tokens. Inline styles in the two panels remain. Possible later clean-up, out of scope.
+
+### 12.8 Implementation plan
+See `04-tasks.md`, slice S5. Studio MCP use: none.
+
+### 12.9 v0.8 (2026-12-09): developer rule "never inline styling" and token fix
+Status: Approved by the developer's instruction (2026-12-09). New team rule: no inline styling. S5 styles live in classes, not in `inlineStyle`: `kpi-panel-list` and `kpi-panel-detail` (sheet of `KPIReconciliation`), `kpi-detail-line` (compound with `benefit-kpi-chart-container`) and `kpi-detail-table-header` (own sheet of `KPIReconciliationDetails`). The touched widgets end with no inline style; 12.3 values are unchanged, so **no change to the visual result**. Token check: no exact `--gux-*` or other token exists for `#0774c1`, `#c3c6c8`, `#7a8794`; they stay as hex (nearest tokens in `06-implementation.md`). Where 12.2, 12.3 and 12.5 say "inlineStyle" for S5, read "class" and, for QA markers, see `06-implementation.md` (S5 rework). Inline styles on 14 untouched widgets are listed there as follow-up.
+
+### 12.10 v0.9 (2026-12-09): colour tokens created and used; no visual change
+Status: Approved by the developer's instruction (2026-12-09: "create tokens from those colors and use them"). Three new custom properties in a `:root` block of the `KPIReconciliation` style sheet (the module has no own web theme; `GenesysWeb_TH` is shared and is not touched): `--ucvp-kpi-accent` `#0774c1`, `--ucvp-panel-line` `#c3c6c8`, `--ucvp-title-divider` `#7a8794`. Used by `.kpi-detail-title-kpi`, `.kpi-list-item-selected` (S4 rule, same value), `.kpi-panel-list` and `.kpi-detail-title-divider`. The `KPIReconciliationDetails` sheet rules of S5 use no token (the block is also on the report screen). Where 12.3 shows the hex in these rules, read the token; computed colours are unchanged, so no change to the visual result. Detail and QA markers in `06-implementation.md`.
+
