@@ -1,6 +1,6 @@
 # VAL-64 — KPI Improvement Screen - Adjustments — Test Plan & Cases
 
-Based on: 01-spec.md v0.3, 02-design.md v0.2. Status: Draft (not executed). Author role: os-qa-tester.
+Based on: 01-spec.md v0.3, 02-design.md v0.2 (TC-01..17, executed). TC-18..22 added for spec v0.4 (not executed, waiting for the approval and slice 3). Status: Draft (not executed). Author role: os-qa-tester.
 
 ## 1. Scope & Strategy
 - **Under test:** popup "KPI Improvement" of `Summary` (`KPIReconciliation`, `KPIReconciliationDetails`) and the report section of `AnalysisAsset` (`KPIReconciliationDetailsPDF`), module `UseCaseValueProposition`, Dev only.
@@ -28,6 +28,8 @@ Based on: 01-spec.md v0.3, 02-design.md v0.2. Status: Draft (not executed). Auth
 | BR2 Target absolute value | TC-03, TC-04, TC-05 |
 | BR3 channel of a KPI / "No channel" last | TC-06, TC-08 |
 | BR2 for KPIs without direction | TC-17 |
+| R6 channel groups and selected KPI (v0.4) | TC-18, TC-19 |
+| R7 no sign in rows and report Target (v0.4), BR6 | TC-20, TC-21, TC-22 |
 | Role (Summary Registered only; report roles unchanged) | TC-15 |
 | Regression of the touched module | TC-16 |
 
@@ -50,7 +52,12 @@ Based on: 01-spec.md v0.3, 02-design.md v0.2. Status: Draft (not executed). Auth
 | TC-14 | Popup and report agree on the numbers | Consistency | Medium | — | Compare popup Baseline/Net Difference/Improvement with the report for the same KPI | A1/A5 | Same values (Target differs only by the sign for Decrease KPIs, known) |
 | TC-15 | Roles unchanged | Security | Medium | — | Open `Summary` and the popup as Registered; open `AnalysisAsset?Key=` anonymously (as today) | Registered user; any Key | Same access as before the change; no new element exposes data; no console errors |
 | TC-16 | Regression of `UseCaseValueProposition` | Regression | Medium | `projects/kpi-improvement/regression.md` is empty today | Re-run the scenarios in the index (none yet) and the Summary smoke check: open `Summary`, open the other popups (Settings, Investment, Cost of Delay), no errors | A1 | Other popups still open; no new console errors |
-| TC-17 | KPIs without direction | Boundary | Medium | Baseline values (§5.1) | Select Cost Per Contact, Sales Conversion, Santa Believer Index and the second AHT (no direction in the model) | A1 | Target shows no sign; Net Difference and Improvement unchanged from the baseline |
+| TC-17 | KPIs without direction | Boundary | Medium | Baseline values (§5.1) | Select Cost Per Contact, Sales Conversion, Santa Believer Index and the second AHT (no direction in the model) | A1 | Target shows no sign; Net Difference and Improvement unchanged from the baseline || TC-18 | Channel header and indent | Functional / visual | Medium | Slice 3 published | Open the popup; screenshot the list | Session with several channels | Channel titles larger, bold, tinted with an orange bar; KPIs indented slightly to the right; headers not clickable |
+| TC-19 | Selected KPI marker | Functional / visual | High | Slice 3 published | Click each KPI in turn; screenshot | Any KPI of two channels | Only the selected KPI is bold with a blue bar and has no background; the previous one returns to normal; the first KPI is selected on open; values unchanged |
+| TC-20 | Calculator rows without sign (Decrease) | Functional | High | Baseline rows | Open a Decrease KPI (for example AHT) | Calculators with Initial > Result | Improvement column has no "-"; equals the absolute value of the baseline row |
+| TC-21 | Calculator rows, Increase and worse-than-baseline | Boundary | Medium | Baseline rows | Open an Increase KPI; a row whose change goes against the direction, if any (else static check of the expression) | — | No sign anywhere in the column; the Increase rows equal the baseline |
+| TC-22 | Report Target and rows without sign | Functional / regression | High | Report switch on | Static check of `KPIReconciliationDetailsPDF` and `KPIReconciliationRowDetail`; developer opens the report | Decrease KPI | No "-" in the Target card or rows; Baseline, Net Difference, Improvement unchanged; popup and report agree (TC-13 and TC-14 now expect no "-") |
+
 Security note: no new input and no new entry point, so no tampering test beyond TC-15. The existing IDOR on `BenefitAnalysisId` (KR-01) is not in scope.
 
 ## 4. Automation
@@ -133,11 +140,60 @@ Observations:
 - Sales Conversion now appears under "Inbound Voice" (its channel in the model) while its right pane still shows no channel (as announced in 5.1).
 - `visual-scenario.json`: the first shot now selects the third list row (AHT, Inbound Voice) so that its expected text stays valid.
 
+### 5.4 Baseline for S3 (before publish)
+Captured 2026-12-09 (Dev, published v8567, S2 live, S3 not installed or published), session 7977, popup of `Summary`. Screenshots in `evidence/private/visual/s3-before-*.png` (git-ignored): `s3-before-popup-list-first-selected.png` (list with channel groups, first KPI Santa Believer Index selected), `s3-before-popup-list-fcr-selected.png` (another KPI selected), `s3-before-calc-aht-decrease.png` (AHT Inbound Voice, Decrease), `s3-before-calc-ivr-increase.png` (IVR Containment Rate, Increase), plus one per KPI `s3-before-popup-<n>-<kpi>.png`. Values (cards and calculator rows of all 9 KPIs): `evidence/private/s3-before-values.json`. Console errors: 2 per load (the tag-manager CORS error already present in 5.1). The report page cannot be opened by URL: no report baseline (see §1, A5). Card labels now read Baseline / Target / Net Difference / Improvement (S1 text).
+
+List at baseline (S2 grouping, 9 KPIs, DOM order): Christmas Channel > Santa Believer Index; Inbound Digital > AHT; Inbound Voice > AHT, FCR, IVR Containment Rate, Occupancy Rate, Sales Conversion, Self-Service Containment Rate; No channel > Cost Per Contact. Channel titles are small dark-blue text and KPIs are not indented; the selected KPI has a light-blue background.
+
+Improvement column of the calculator (TC-20 / TC-21 compare against these; "after" must show the absolute value, no "-"):
+
+| KPI (channel) | Direction | Capability / Benefit | Initial | Result | Improvement (baseline) | Expected after S3 |
+|---|---|---|---|---|---|---|
+| AHT (Inbound Voice) | Decrease | Agent Copilot / Reduced Handle Time | 600.00 | 540.00 | -60.00 | 60.00 |
+| AHT (Inbound Voice) | Decrease | Predictive Routing / Reduced Handle Time PR | 600.00 | 588.00 | -12.00 | 12.00 |
+| AHT (Inbound Voice) | Decrease | Speech and text analytics / Reduced Handle Time STA | 600.00 | 552.00 | -48.00 | 48.00 |
+| AHT (Inbound Digital) | Decrease | Agent Copilot / Reduced Digital Handle Time with Auto-summarization | 480.00 | 238.68 | -241.32 | 241.32 |
+| Cost Per Contact (no channel) | Decrease | Agent Copilot / Improved First Contact Resolution | 100.00 | 2.82 | -97.18 | 97.18 |
+| IVR Containment Rate (Inbound Voice) | Increase | Speech and text analytics / Reduced Volume of Interactions | 20.00 | 20.68 | 0.68 | 0.68 (unchanged) |
+| Self-Service Containment Rate (Inbound Voice) | Increase | Virtual Agent / Reduced Volume of Interactions | 20.00 | 29.60 | 9.60 | 9.60 (unchanged) |
+| Occupancy Rate (Inbound Voice) | Increase | Agent Copilot / Reduced Transfers - Occ | 0.00 | 719.34 | 719.34 | 719.34 (unchanged) |
+| FCR (Inbound Voice) | Increase | Agent Copilot / Reduced Training Time for New and Current Employees | 25.00 | 7,011.22 | 6,986.22 | 6,986.22 (unchanged) |
+| FCR (Inbound Voice) | Increase | Predictive Routing / Improved First Contact Resolution 2A | 0.00 | 8.12 | 8.12 | 8.12 (unchanged) |
+| FCR (Inbound Voice) | Increase | Speech and text analytics / Improved First Contact Resolution 2B | 0.00 | 9.00 | 9.00 | 9.00 (unchanged) |
+
+Cards at baseline (Baseline / Target / Net Difference / Improvement): AHT Voice 600.00 Secs / 120.00 Secs / 480.00 Secs / 20.00 %; AHT Digital 480.00 / 241.32 / 238.68 / 50.28 %; FCR 0.00 / 7,003.34 / 7,003.34 / -7,003.34 %; IVR 20.00 % / 0.68 % / 20.68 % / 3.40 %; Occupancy 0.00 % / 719.34 % / 719.34 % / 719.34 %; Self-Service 20.00 % / 9.60 % / 29.60 % / 48.00 %; Cost Per Contact 100.00 / 97.18 / 2.82 / 97.18 %; Santa and Sales Conversion all 0.00. Cards already show no "-" on Target (S2); S3 does not change cards, only the rows, the list style and the report.
+
+Observations: no Increase row goes against its direction in session 7977 (no negative Increase row), so TC-21 needs a static check of the expression for that case. Sales Conversion has no calculator rows (empty table), and the right pane shows "Channel:" empty for it and for Cost Per Contact.
+
+
+### 5.5 After S3 (published v8568)
+Run 2026-12-09, Dev, session 7977. Published v8568 (uploaded 2026-12-09T14:24:47Z by paulo.resende; previous v8567). Deploy markers live in the served `css/UseCaseValueProposition.BlocksSupport.KPIReconciliation.css`: `1.0625rem`, `#2f6fe0`, `#e6ebf5` each found once. Static checks on `oml studio pull --version published` (v8568, scratch folder, read only with `oml describe`).
+Evidence (git-ignored): `evidence/private/s3-after-values.json` (vs `s3-before-values.json`), `s3-after-styles-initial.json` (computed styles), `s3-after-extra.json`, screenshots `evidence/private/visual/s3-after-popup-list-first-selected.png`, `s3-after-popup-<n>-<kpi>.png` (9 KPIs), `s3-after-popup-narrow-700.png`. Scripts (scratchpad, one-off): `s3after.js`, `s3extra.js`.
+
+| TC | Result | Evidence |
+|---|---|---|
+| TC-18 Channel groups | PASS | Computed style of the four headers: 17px (= 1.0625rem), bold navy `rgb(35,57,93)`, tint `rgb(230,235,245)`, 5px orange left bar `rgb(255,79,31)`; cursor `auto`; clicking a header changes nothing (selection stays on the same KPI, `selAfterHeaderClick` 1). KPIs have `padding-left` 26px (indented). Screenshot confirms the look. |
+| TC-19 Selected KPI | PASS | On open: exactly 1 of 9 items selected (Santa Believer Index): weight 700, navy, 3px left bar `rgb(47,111,224)`, background transparent. Others weight 400, transparent bar. After clicking IVR: still exactly 1 selected (IVR). Cards and rows unchanged (below). |
+| TC-20 Rows without sign (Decrease) | PASS | AHT Voice 60.00 / 12.00 / 48.00, AHT Digital 241.32, Cost Per Contact 97.18; no "-" in the six rows; Initial and Result cells identical to before. |
+| TC-21 Increase and worse-than-baseline | PASS (runtime for Increase rows) / static for the reversed case | IVR, Self-Service, Occupancy, FCR rows identical to baseline (0.68, 9.60, 719.34, 6,986.22, 8.12, 9.00). Published expression: `FormatDecimal(Abs(Result - If(IsCalculated, Rec, Initial)), 2, ...)`, so no sign can appear for any case; there is no runtime row that goes against its direction in session 7977. |
+| TC-22 Report Target and rows | NOT VERIFIABLE (runtime) / static PASS | Report cannot be opened by URL. Published `KPIReconciliationDetailsPDF` has `Abs(ImprovementMath)` in both `FormatDecimal` calls (0 and 2 decimals), the same as the popup; `ImprovementMath`, Baseline, Net Difference untouched; the removed input `PerformanceMetricImpactionDirectionId` has 0 occurrences in RowDetail, Details and PDF. |
+| BR1 values unchanged | PASS | All 9 KPIs: cards (Baseline, Target, Net Difference, Improvement) and channel label identical to `s3-before-values.json`; only the six Improvement cells above differ, as expected. Santa, FCR, IVR, Occupancy, Self-Service, Sales rows: 0 differences. |
+| TC-16 smoke | PASS | Popup opens and all 9 KPIs click through. 2 console errors, both the third-party tag manager CORS call (`web-fire.genesys.com/tacos/mp.php`) and its `ERR_FAILED`: not from this module, not new. (Other popups of `Summary` were not opened in this run: only the KPI popup was exercised.) |
+
+Contrast (computed from the live values): navy `#23395d` on tint `#e6ebf5` = 9.68:1 (AA and AAA for text); navy on white 11.57:1; selection bar `#2f6fe0` on white 4.70:1 (above the 3:1 needed for a non-text indicator). Selected KPI text is navy on white.
+Narrow window (viewport resized to 700 px with the popup open): no page scroll, but the popup content is clipped on the left (list pane and first card cut). No baseline at that width, so not attributed to S3; recorded as DEF-01 (MINOR, unverified origin).
+Remaining for the developer: manual script below (report) and the visual polish.
+
+Manual script for the report (3 lines):
+1. In session 7977 open the report with the KPI Improvement titles on and go to the AHT Inbound Voice KPI.
+2. Check the Target card and the Improvement column of its three rows: no "-" (60.00 / 12.00 / 48.00), Baseline and Net Difference as in the popup.
+3. Check Cost Per Contact (97.18) and one Increase KPI (IVR 0.68) the same way; popup and report must agree.
+
 ## 6. Defects
-None yet.
+| DEF-01 | MINOR | KPI popup at narrow width | At a 700 px viewport the popup is clipped on the left (list pane and part of the cards not visible). Expected: popup fits or scrolls. Actual: clipped. Origin not established (no narrow baseline); likely pre-existing popup sizing. Screenshot s3-after-popup-narrow-700.png. |
 
 ## 7. Exit Assessment
-S1 and S2: ready from QA's side for the popup (all verifiable cases PASS). Pending: the developer's manual check of the report titles (TC-12, TC-13, TC-14) and of the visual polish (manual script). TC-05 and the data above 50 rows stay NOT VERIFIABLE at runtime.
+S1 and S2: ready from QA's side for the popup (all verifiable cases PASS). S3 (v8568): TC-18..21 PASS, TC-22 static PASS and runtime NOT VERIFIABLE, 1 MINOR (DEF-01). Pending: the developer's manual check of the report titles (TC-12, TC-13, TC-14) and of the visual polish (manual script). TC-05 and the data above 50 rows stay NOT VERIFIABLE at runtime.
 
 ## Observed conventions
 none new

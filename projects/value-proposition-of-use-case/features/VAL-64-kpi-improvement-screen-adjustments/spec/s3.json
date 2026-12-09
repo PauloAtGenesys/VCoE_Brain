@@ -1,0 +1,28 @@
+{
+ "edits": [
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation",
+   "properties": {
+    "styleSheet": {
+     "find": ".kpi-list-group {\n  padding: 12px 14px 4px 14px;\n  font-size: 0.85rem;\n  font-weight: bold;\n  color: var(--gux-brand-navy);\n}\n\n.kpi-list-item {\n  padding: 10px 14px;\n  border-radius: 8px;\n  cursor: pointer;\n}\n\n.kpi-list-item-selected {\n  background-color: #dbeafe; /* light blue fill */\n}",
+     "replace": ".kpi-list-group {\n  margin: 10px 0 4px 0;\n  padding: 10px 12px;\n  font-size: 17px;\n  font-weight: bold;\n  color: var(--gux-brand-navy);\n  background-color: #e6ebf5;\n  border-left: 5px solid var(--gux-brand-orange, #ff4f1f);\n  border-radius: 4px;\n}\n\n.kpi-list-item {\n  padding: 10px 14px 10px 26px;\n  border-left: 3px solid transparent;\n  border-radius: 8px;\n  cursor: pointer;\n}\n\n.kpi-list-item-selected {\n  font-weight: bold;\n  color: var(--gux-brand-navy);\n  border-left-color: #2f6fe0;\n  background-color: transparent;\n}"
+    }
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationRowDetail/Container[0]/Container[4]/Expression[0]",
+   "properties": {
+    "Value": "FormatDecimal(Abs(Result - If(IsCalculated, Rec, Initial)), 2, \".\", \",\")"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetailsPDF/Container[1]/Container[1]/Container[1]/Expression[0]",
+   "properties": {
+    "Value": "If(GetBenefitAnalysisCalculatorsByBenefitAnalysiId.List.Current.CalculatorPerformanceMetric.ExpressionUnit = \"secs\",\nFormatDecimal(Abs(ImprovementMath), 0, \".\", \",\"),\nFormatDecimal(Abs(ImprovementMath), 2, \".\", \",\")) +\n\" \" + GetBenefitAnalysisCalculatorsByBenefitAnalysiId.List.Current.CalculatorPerformanceMetric.ExpressionUnit"
+   }
+  }
+ ]
+}

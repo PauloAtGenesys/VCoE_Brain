@@ -35,3 +35,39 @@ Updated `knowledge-base/02-apps/value-proposition-of-use-case.md`: new section 3
 
 ## Team conventions
 No new convention (the reviewer's table: none new; the block-level CSS class pattern already exists).
+
+## Slice 3 (R6, R7; spec and design v0.4) — staged 2026-12-09
+Source: published v8567 (`oml studio versions` showed nothing newer). Spec `spec/s3.json` (`oml spec check` ok); staged `evidence/private/staged/UseCaseValueProposition_S3.oml`.
+| Element | Module | Type | Change |
+|---|---|---|---|
+| `KPIReconciliation` (block style sheet) | UseCaseValueProposition | CSS | `.kpi-list-group`: 17px bold, navy (`--gux-brand-navy`), background `#e6ebf5`, 5px left bar (`--gux-brand-orange`, fallback `#ff4f1f`), radius 4px, padding 10px 12px, margin 10px 0 4px. `.kpi-list-item`: padding-left 26px, 3px transparent left border. `.kpi-list-item-selected`: bold, navy, left border `#2f6fe0`, transparent background. The style expression of `KPIItem` is unchanged (same selection logic and class names); the header stays a non-clickable container. |
+| `KPIReconciliationRowDetail` Improvement cell | UseCaseValueProposition | Expression | `FormatDecimal(Abs(Result - If(IsCalculated, Rec, Initial)), 2, ".", ",")` |
+| `KPIReconciliationDetailsPDF` Target card | UseCaseValueProposition | Expression | "-" prefix removed; `Abs(ImprovementMath)` in both `FormatDecimal` calls; `ImprovementMath` untouched |
+Results: `oml apply` saved, 0 new errors, 1 new warning; `oml review` 3 changes, 0 risks; `oml check --diff` 0 introduced, 0 fixed. Whole new text written in one edit per widget (lesson of S1); the three changes in the review match the intent. `oml install`, `publish` and `references` not run; Studio not touched; baseline S3.0 not captured.
+- **New warning (UnusedElement):** input `PerformanceMetricImpactionDirectionId` of `KPIReconciliationRowDetail` is no longer read, because the formula no longer branches on direction. The parameter was not removed (callers pass it; removing it is outside the design touch list). Decision for the developer: accept, or add a design change to remove it and its two callers.
+- **Colours:** the theme module is not readable by name through `oml`; only `--gux-brand-navy` and `--gux-brand-orange` are known tokens (already used in the module). The tint `#e6ebf5` and the selection blue `#2f6fe0` are fixed values (no token found).
+- Deploy marker for QA: `border-left-color: #2f6fe0` (or `e6ebf5`) in `css/UseCaseValueProposition.BlocksSupport.KPIReconciliation.css`.
+
+### Slice 3, update for design v0.5 (unused input removed) — staged 2026-12-09
+Source: published v8567 again (`oml studio versions` showed no newer version; no module open in Studio). Spec `spec/s3b.json` = `spec/s3.json` plus three deletions; staged `evidence/private/staged/UseCaseValueProposition_S3b.oml` (supersedes `UseCaseValueProposition_S3.oml`, which has the warning). `oml spec check --module` ok.
+| Element | Module | Type | Change |
+|---|---|---|---|
+| `KPIReconciliationRowDetail` input `PerformanceMetricImpactionDirectionId` | UseCaseValueProposition | Block input | Removed (block is private; the other six inputs are unchanged) |
+| `KPIReconciliationDetails` instance of `KPIReconciliationRowDetail` | UseCaseValueProposition | Block argument | Argument `PerformanceMetricImpactionDirectionId` removed |
+| `KPIReconciliationDetailsPDF` instance of `KPIReconciliationRowDetail` | UseCaseValueProposition | Block argument | Argument `PerformanceMetricImpactionDirectionId` removed |
+Callers checked: `oml describe` over all 84 flow nodes (screens and blocks) of v8567 found `KPIReconciliationRowDetail` only in `KPIReconciliationDetails` and `KPIReconciliationDetailsPDF`.
+Results: `oml apply --user-approved` saved, `newErrors` 0, `newWarnings` 0 (the delete of the input needed approval: given by the developer's v0.5 approval of exactly this removal, recorded in the `02-design.md` header). `oml review`: 4 changed blocks, 1 risk (rule 3, the intended input deletion, private block, no external consumers), `newFindings` 0 (the 11 "unreadable" parts are existing GroupBy aggregates, as in earlier slices). `oml check --diff`: 0 introduced, 0 fixed, 130 unchanged: the UnusedElement warning is gone. `oml describe` of the staged file: the three S3 changes intact (CSS of `KPIReconciliation`, Improvement cell `FormatDecimal(Abs(Result - If(IsCalculated, Rec, Initial)), 2, ".", ",")`, report Target card with `Abs(ImprovementMath)` and no "-" prefix); both callers pass six arguments, none for the removed input. `oml install`, `publish`, `references` not run; Studio not touched; S3.0 baseline still open.
+- Supersedes the "Decision for the developer" in the warning note above: removal chosen and done. Manual step for the developer in the merge: expect the deleted input and two deleted arguments in the Compare and Merge.
+
+### Slice 3, update for review finding 2 (font-size in rem) — staged 2026-12-09
+Source: published v8567 again (`oml studio versions UseCaseValueProposition` showed v8567 as the newest; no Studio module opened). Spec `spec/s3c.json` = `spec/s3b.json` with one value changed: in the single CSS edit of `KPIReconciliation`, `.kpi-list-group` `font-size: 17px` becomes `font-size: 1.0625rem` (reviewer finding 2, accepted by the developer 2026-12-09). Nothing else changed. `oml spec check --module` ok; staged `evidence/private/staged/UseCaseValueProposition_S3c.oml` (supersedes `UseCaseValueProposition_S3b.oml`).
+| Element | Module | Type | Change |
+|---|---|---|---|
+| `KPIReconciliation` (block style sheet) | UseCaseValueProposition | CSS | `.kpi-list-group` `font-size: 1.0625rem` (was `17px`; same visual size, follows the user's text-size setting) |
+Results: `oml apply --user-approved` (only for the input deletion approved in design v0.5) saved, `newErrors` 0, `newWarnings` 0. `oml review`: 4 changed blocks, 1 risk (rule 3, the intended input deletion), `newFindings` 0 (same 11 unreadable GroupBy parts as before). `oml check --diff`: 0 introduced, 0 fixed, 130 unchanged. `oml describe --css` of the staged file shows `font-size: 1.0625rem`; the other S3 changes are intact (Improvement cell formula, report Target card with `Abs(ImprovementMath)`, no reference left to the removed input). `oml install`, `publish`, `references` not run; Studio not touched. The deploy marker for QA becomes `1.0625rem` in `css/UseCaseValueProposition.BlocksSupport.KPIReconciliation.css`. S3.0 baseline is being captured separately.
+
+### Slice 3 published — 2026-12-09
+Published by the developer as v8568 (uploaded 2026-12-09T14:24:47Z by paulo.resende; v8567 before). Deploy markers `1.0625rem`, `#2f6fe0`, `#e6ebf5` confirmed live in the served block CSS. QA after-checks in `05-test-plan.md` §5.5. `oml install`, `publish`, `references` not run by QA.
+
+### Knowledge base, slice 3 (task S3.8) — 2026-12-09
+Updated `knowledge-base/02-apps/value-proposition-of-use-case.md`, section 3.4 and the "Updated" line (module version v8568): channel header style, selected KPI marker, Improvement column without sign, removed input `PerformanceMetricImpactionDirectionId` of `KPIReconciliationRowDetail`, report Target without sign. Marked unverified: the report at runtime (only the published block was checked statically) and the contrast of navy on the tint was computed from live values by QA, not by `oml`. No entity, public action, role or integration changed, so the data-model file and `05-open-questions.md` needed no change. `regression.md` and `aha-card.md` updated in the same task. No model change, no `oml install` or `publish`.
