@@ -6,7 +6,7 @@
 | Aha! card | VAL-64 |
 | Developer (owner) | Paulo Resende |
 | Product Owner | Marco Penuela |
-| Status | **Done in Dev, ready for deploy** (2026-12-09): spec v0.4 and design v0.5 implemented and published as v8568; QA passed (`05-test-plan.md` §5.5); review APPROVED WITH COMMENTS. **Pending, owned by the developer:** manual check of the report (script in `05-test-plan.md` §5.5), telling the PO (R6, R7, BR6, ceiling 100, popup opens on the first group), pull request with the documents merged |
+| Status | **S4 (spec v0.5, design v0.6) approved by the developer 2026-12-09, in development;** earlier: **Done in Dev, ready for deploy** (2026-12-09): spec v0.4 and design v0.5 implemented and published as v8568; QA passed (`05-test-plan.md` §5.5); review APPROVED WITH COMMENTS. **Pending, owned by the developer:** manual check of the report (script in `05-test-plan.md` §5.5), telling the PO (R6, R7, BR6, ceiling 100, popup opens on the first group), pull request with the documents merged |
 | Path | Lite (small UI change; approvals, review and tests still apply) |
 
 ## Touch list (current, from 02-design.md v0.5)
@@ -26,6 +26,7 @@ Not touched: Core modules, data. `oml review` of slice 3 listed exactly these fo
 | 2026-12-08 | 02-design.md | 0.1 | Paulo Resende (developer) | conversation |
 | 2026-12-08 | 01-spec.md / 02-design.md | 0.3 / 0.2 | Paulo Resende (developer): Max. Records ceiling 100 (Reactive requires a value); PO to be told | conversation |
 | 2026-12-09 | 02-design.md | 0.3 | Paulo Resende (developer): channel headers built with a second aggregate and nested lists | conversation |
+| 2026-12-09 | 01-spec.md / 02-design.md | 0.5 / 0.6 | Paulo Resende (developer): R8 popup polish (7 points of the visual review, channel titles 14px); PO to be told | conversation |
 | 2026-12-09 | 01-spec.md / 02-design.md | 0.4 / 0.4 | Paulo Resende (developer): R6 channel groups and selected KPI, R7 no sign in rows and report Target; PO to be told | conversation |
 | 2026-12-09 | 02-design.md | 0.5 | Paulo Resende (developer): remove the unused input `PerformanceMetricImpactionDirectionId` and the two arguments | conversation |
 | 2026-12-09 | 07-review.md S3 finding 2 | — | Paulo Resende (developer): font size in `rem`, fixed in the staged file before publish | conversation |

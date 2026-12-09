@@ -1,10 +1,11 @@
 # VAL-64 — KPI Improvement Screen - Adjustments — Technical Design
 
-Status: Approved (v0.5) by the developer on 2026-12-09
-Version: 0.5
+Status: Approved (v0.6) by the developer on 2026-12-09 (v0.5 implemented in v8568)
+Version: 0.6
 Approved by: Paulo Resende (developer) — v0.5 on 2026-12-09 (in conversation, remove the unused input); v0.4 on 2026-12-09 (in conversation); v0.2 on 2026-12-08, v0.3 (section 3.3, how the channel headers are built) on 2026-12-09, in conversation
-Based on: 01-spec.md v0.4
+Based on: 01-spec.md v0.5
 
+Change: v0.6 — slice S4 (R8): CSS tweaks in `KPIReconciliation` (smaller header, selected KPI blue and no bar); a title above the cards built in `KPIReconciliation` from the selected row of `GetPerformanceMetrics` (`ChannelName`, `KPIName`); in `KPIReconciliationDetails` the "Channel:" container is removed and the two column headers renamed; the two headers renamed in `KPIReconciliationDetailsPDF` (its "Channel:" line stays). No data, query or signature change.
 Change: v0.5 — after the first staged S3, the input `PerformanceMetricImpactionDirectionId` of `KPIReconciliationRowDetail` is no longer read (UnusedElement warning). The developer chose to remove it: delete the input and the argument in the two callers (`KPIReconciliationDetails`, `KPIReconciliationDetailsPDF`). No behaviour change; the block is private to the module.
 Change: v0.4 — slice S3 (R6, R7): new CSS for the channel header, the KPI indent and the selected-KPI marker (§3.3); the sign removed in `KPIReconciliationRowDetail` and in the report Target (§3.1, §3.2). `KPIReconciliationRowDetail` is shared by the popup and the report, so one change serves both. Touch list grows by that block and the module CSS.
 Change: v0.3 — §3.3: the channel headers cannot be built by comparing each row with the previous one (the oml expression parser rejects `List.Get(...)`, and Service Studio has no per-row access to the previous row in an expression). Instead: a second aggregate `GetKPIChannels` (one row per channel, no-channel last) drives an outer list of channels; inside each channel an inner list over `GetPerformanceMetrics` shows only the rows of that channel. Same touch list (block `KPIReconciliation`), same behaviour (R3), no change to the data or to the other blocks; one more aggregate to refresh in `OnParametersChanged`.
@@ -22,6 +23,13 @@ Model read: `UseCaseValueProposition` published v8565 (Dev, 2026-12-08), read on
 | UseCaseValueProposition | End-User | Module CSS / block stylesheet (changed, v0.4) | Classes `kpi-list-group` (restyled), `kpi-list-item` (indent), selected-item modifier |
 
 No other module, entity, public action or role changes. No Core, no Advanced SQL, no new dependency (`EngagementChannel` already comes from `CVP_VF_Channel_CS`, used by the same block). Consumers: `KPIReconciliation` only from `Summary` (`PopUpKPI`); `KPIReconciliationDetailsPDF` only from `AnalysisAsset` *(read in the model)*. The signatures of the blocks do not change.
+
+## S4 touch list (v0.6)
+| Element | Change |
+|---|---|
+| `KPIReconciliation` (CSS and layout) | `.kpi-list-group` font-size about 0.875rem (14px); `.kpi-list-item-selected`: no blue left bar, colour `#0774c1`, still bold; new title container above the `KPIReconciliationDetails` instance: `If(ChannelName = "", KPIName, ChannelName + ": " + KPIName)` for the selected KPI (read the selected row; if the selection is only an id, use a local variable set in `SelectKPI` and in `GetPerformanceMetricsOnAfterFetch`, same place as the first-KPI selection); bold, about 1.25rem, accessible as a heading |
+| `KPIReconciliationDetails` | remove the container with "Channel:" and the channel name expression (the aggregate keeps the join, still used by other things? check before removing; do not touch the query); header texts "Capability" → "Contributing capability", "Benefit name" → "Benefit or method" |
+| `KPIReconciliationDetailsPDF` | same two header texts only |
 
 ## Architecture decisions in this design
 None. No ADR needed (presentation change inside one module, same layer).

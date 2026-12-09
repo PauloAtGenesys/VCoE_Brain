@@ -30,6 +30,7 @@ Based on: 01-spec.md v0.3, 02-design.md v0.2 (TC-01..17, executed). TC-18..22 ad
 | BR2 for KPIs without direction | TC-17 |
 | R6 channel groups and selected KPI (v0.4) | TC-18, TC-19 |
 | R7 no sign in rows and report Target (v0.4), BR6 | TC-20, TC-21, TC-22 |
+| R8 popup polish (v0.5), BR7 | TC-23, TC-24, TC-25, TC-26, TC-27 |
 | Role (Summary Registered only; report roles unchanged) | TC-15 |
 | Regression of the touched module | TC-16 |
 
@@ -57,6 +58,11 @@ Based on: 01-spec.md v0.3, 02-design.md v0.2 (TC-01..17, executed). TC-18..22 ad
 | TC-20 | Calculator rows without sign (Decrease) | Functional | High | Baseline rows | Open a Decrease KPI (for example AHT) | Calculators with Initial > Result | Improvement column has no "-"; equals the absolute value of the baseline row |
 | TC-21 | Calculator rows, Increase and worse-than-baseline | Boundary | Medium | Baseline rows | Open an Increase KPI; a row whose change goes against the direction, if any (else static check of the expression) | — | No sign anywhere in the column; the Increase rows equal the baseline |
 | TC-22 | Report Target and rows without sign | Functional / regression | High | Report switch on | Static check of `KPIReconciliationDetailsPDF` and `KPIReconciliationRowDetail`; developer opens the report | Decrease KPI | No "-" in the Target card or rows; Baseline, Net Difference, Improvement unchanged; popup and report agree (TC-13 and TC-14 now expect no "-") |
+| TC-23 | Smaller channel titles | Visual | Low | S4 published | Open the popup; compare with the S3 screenshot | Session 7977 | Channel titles about 0.875rem (14px), bold, tinted, orange bar; KPI names unchanged |
+| TC-24 | Selected KPI in blue, no bar | Functional / visual | High | S4 published | Click several KPIs | Two channels | Selected name bold and rgb(7,116,193); no left bar, no background; one selected at a time |
+| TC-25 | Title above the cards | Functional | High | S4 published | Select KPIs of two channels and one "No channel" KPI | Occupancy Rate, Cost Per Contact | "Inbound Voice: Occupancy Rate"; "Cost Per Contact" alone; title follows the selection; card values unchanged |
+| TC-26 | Channel label removed | Functional | Medium | S4 published | Read the line above the table | Any KPI | No "Channel:" label in the popup; the report still has its line (static) |
+| TC-27 | Column names | Functional | Medium | S4 published | Read the table header; static check of the report block | Any KPI | "Contributing capability", "Benefit or method" in popup and report; other headers and values unchanged |
 
 Security note: no new input and no new entry point, so no tampering test beyond TC-15. The existing IDOR on `BenefitAnalysisId` (KR-01) is not in scope.
 
@@ -188,6 +194,25 @@ Manual script for the report (3 lines):
 1. In session 7977 open the report with the KPI Improvement titles on and go to the AHT Inbound Voice KPI.
 2. Check the Target card and the Improvement column of its three rows: no "-" (60.00 / 12.00 / 48.00), Baseline and Net Difference as in the popup.
 3. Check Cost Per Contact (97.18) and one Increase KPI (IVR 0.68) the same way; popup and report must agree.
+
+### 5.6 Baseline for S4 (before publish)
+Captured 2026-12-09 (Dev, published v8568, S3 live, nothing of S4 installed or published), session 7977, popup of `Summary`. Script (scratchpad, one-off): `s4cap.js`. Evidence (git-ignored): `evidence/private/s4-before-values.json` (styles, header cells, all 9 KPIs with 4 cards, channel line, selected-item style and rows) and screenshots in `evidence/private/visual/`: `s4-before-popup-first-selected.png` (Santa Believer Index selected), `s4-before-popup-5-occ-selected.png` (Occupancy Rate, Inbound Voice), `s4-before-popup-8-cpc-selected.png` (Cost Per Contact, No channel), `s4-before-popup-0-santa-selected.png`. Console errors: 2 (tag-manager CORS, as before).
+
+Values to compare after S4:
+
+| Item | Baseline (v8568) | Expected after S4 |
+|---|---|---|
+| Channel header size | 17px (1.0625rem), bold, navy `rgb(35,57,93)`, tint `rgb(230,235,245)`, 5px orange bar `rgb(255,79,31)` | about 14px (0.875rem), bold, tinted, orange bar kept |
+| KPI item size | 14px, weight 400, navy/dark text | unchanged |
+| Selected KPI | weight 700, colour navy `rgb(35,57,93)`, background transparent, 3px left bar `rgb(47,111,224)` | weight 700, colour `rgb(7,116,193)`, no left bar, no background |
+| Title above the cards | none | "Inbound Voice: Occupancy Rate"; "Cost Per Contact" alone |
+| "Channel:" line above the table | shown (right-aligned): "Channel: Inbound Voice" (Occupancy), empty "Channel:" for Cost Per Contact and Sales Conversion | not shown |
+| Table headers | Capability / Benefit name / Initial / Result / Improvement | Contributing capability / Benefit or method / Initial / Result / Improvement |
+| Table values | Occupancy: Agent Copilot, Reduced Transfers - Occ, 0.00, 719.34, 719.34; Cost Per Contact: Agent Copilot, Improved First Contact Resolution, 100.00, 2.82, 97.18 | unchanged |
+
+Cards at baseline (Baseline / Target / Net Difference / Improvement), identical to §5.4 after S3 and to be unchanged after S4 (BR1): Santa 0.00 / 0.00 / 0.00 / 0.00 %; AHT Digital 480.00 / 241.32 / 238.68 / 50.28 %; AHT Voice 600.00 / 120.00 / 480.00 / 20.00 %; FCR 0.00 / 7,003.34 / 7,003.34 / -7,003.34 %; IVR 20.00 % / 0.68 % / 20.68 % / 3.40 %; Occupancy 0.00 % / 719.34 % / 719.34 % / 719.34 %; Sales Conversion 0.00 all (empty table); Self-Service 20.00 % / 9.60 % / 29.60 % / 48.00 %; Cost Per Contact 100.00 / 97.18 / 2.82 / 97.18 %.
+
+Note: the selected item colour is already navy (not the target blue) and the left bar is 3px blue, so TC-24 must check both the colour change and the bar removal. The report cannot be opened by URL: no report baseline (static check only, as in §5.5).
 
 ## 6. Defects
 | DEF-01 | MINOR | KPI popup at narrow width | At a 700 px viewport the popup is clipped on the left (list pane and part of the cards not visible). Expected: popup fits or scrolls. Actual: clipped. Origin not established (no narrow baseline); likely pre-existing popup sizing. Screenshot s3-after-popup-narrow-700.png. |

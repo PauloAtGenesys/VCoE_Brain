@@ -1,0 +1,78 @@
+{
+ "edits": [
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation",
+   "properties": {
+    "styleSheet": {
+     "find": ".kpi-list-group {\n  margin: 10px 0 4px 0;\n  padding: 10px 12px;\n  font-size: 1.0625rem;\n  font-weight: bold;\n  color: var(--gux-brand-navy);\n  background-color: #e6ebf5;\n  border-left: 5px solid var(--gux-brand-orange, #ff4f1f);\n  border-radius: 4px;\n}\n\n.kpi-list-item {\n  padding: 10px 14px 10px 26px;\n  border-left: 3px solid transparent;\n  border-radius: 8px;\n  cursor: pointer;\n}\n\n.kpi-list-item-selected {\n  font-weight: bold;\n  color: var(--gux-brand-navy);\n  border-left-color: #2f6fe0;\n  background-color: transparent;\n}",
+     "replace": ".kpi-list-group {\n  margin: 10px 0 4px 0;\n  padding: 10px 12px;\n  font-size: 0.875rem;\n  font-weight: bold;\n  color: var(--gux-brand-navy);\n  background-color: #e6ebf5;\n  border-left: 5px solid var(--gux-brand-orange, #ff4f1f);\n  border-radius: 4px;\n}\n\n.kpi-list-item {\n  padding: 10px 14px 10px 26px;\n  border-left: 3px solid transparent;\n  border-radius: 8px;\n  cursor: pointer;\n}\n\n.kpi-list-item-selected {\n  font-weight: bold;\n  color: #0774c1;\n  background-color: transparent;\n}\n\n.kpi-detail-title {\n  margin-bottom: 12px;\n  font-size: 1.25rem;\n  font-weight: bold;\n}"
+    }
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[1]/Container[1]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Contributing capability"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[1]/Container[1]/Container[1]/Text[0]",
+   "properties": {
+    "Text": "Benefit or method"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetailsPDF/Container[2]/Container[1]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Contributing capability"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetailsPDF/Container[2]/Container[1]/Container[1]/Text[0]",
+   "properties": {
+    "Text": "Benefit or method"
+   }
+  },
+  {
+   "op": "delete",
+   "element": "Block:KPIReconciliationDetails/Container[1]/Container[0]/Container[1]"
+  },
+  {
+   "op": "addWidgets",
+   "screen": "Block:KPIReconciliation",
+   "parent": "Container[1]/Container[1]",
+   "index": 0,
+   "widgets": [
+    {
+     "type": "List",
+     "name": "SelectedKPITitleList",
+     "source": "GetPerformanceMetrics.List",
+     "tag": "div",
+     "children": [
+      {
+       "type": "Container",
+       "name": "SelectedKPITitle",
+       "style": "\"kpi-detail-title\"",
+       "visible": "GetPerformanceMetrics.List.Current.KPIId = SelectedKPI",
+       "attributes": {
+        "role": "\"heading\"",
+        "aria-level": "\"2\""
+       },
+       "children": [
+        {
+         "type": "Expression",
+         "value": "If(GetPerformanceMetrics.List.Current.ChannelName = \"\", GetPerformanceMetrics.List.Current.KPIName, GetPerformanceMetrics.List.Current.ChannelName + \": \" + GetPerformanceMetrics.List.Current.KPIName)"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

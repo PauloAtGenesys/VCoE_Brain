@@ -1,6 +1,6 @@
 # VAL-64 — Tasks
 
-Based on: 01-spec.md v0.4, 02-design.md v0.4 (both approved by the developer on 2026-12-09). Slices 0 to 2 were built on v0.3; slice 3 is v0.4.
+Based on: 01-spec.md v0.5 and 02-design.md v0.6 (both approved by the developer on 2026-12-09; S4 only). Slices 0 to 3 were built on up to spec v0.4 / design v0.5, approved by the developer on 2026-12-09.
 
 Before starting: check `oml studio versions UseCaseValueProposition` (published v8565 on 2026-12-08); if there is a newer publication, the developer merges first. Take the baseline (task 0) **before** any publish.
 
@@ -46,6 +46,20 @@ Spec and design v0.4 approved by the developer on 2026-12-09 (the PO still has t
 | S3.6 | `oml install` after the developer's "yes"; the developer merges and **publishes** | — | — | Developer says "published" | Done 2026-12-09 (v8568) |
 | S3.7 | `os-qa-tester` runs `--phase after` and TC-18..22 | — | `05-test-plan.md` | Every case PASS or NOT VERIFIABLE with reason | Done 2026-12-09 (05-test-plan.md §5.5; TC-22 runtime NOT VERIFIABLE) |
 | S3.8 | Update the knowledge base, `regression.md`, `aha-card.md`; show the Definition of Done again | — | KB, regression, aha-card | Done | Done 2026-12-09 |
+
+## Slice 4 — Popup polish after visual review (R8; v0.5)
+Spec v0.5 and design v0.6 approved by the developer on 2026-12-09. Check `oml studio versions` first (last known v8568); pull the published module.
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| S4.0 | Baseline of the popup before the change | — | `Summary` | Screenshots saved | Done 2026-12-09 (05-test-plan.md §5.6) |
+| S4.1 | CSS: smaller channel titles; selected KPI blue without bar | UseCaseValueProposition | `KPIReconciliation` | As R8 | Staged 2026-12-09 |
+| S4.2 | Title "Channel: KPI" above the cards | UseCaseValueProposition | `KPIReconciliation` | Updates on selection; only KPI name when no channel | Staged 2026-12-09 |
+| S4.3 | Remove the "Channel:" line; rename the two headers | UseCaseValueProposition | `KPIReconciliationDetails` | As R8 | Staged 2026-12-09 |
+| S4.4 | Rename the two headers in the report | UseCaseValueProposition | `KPIReconciliationDetailsPDF` | As R8 | Staged 2026-12-09 |
+| S4.5 | `oml apply`, `oml review`, `oml check --diff` | — | staged file | `saved: true`, no `newErrors`, no `newWarnings` | Staged 2026-12-09 |
+| S4.6 | `os-reviewer` review | — | `07-review.md` | APPROVED | Open |
+| S4.7 | `oml install` after the developer's "yes"; the developer merges and publishes | — | — | "published" | Open |
+| S4.8 | `os-qa-tester` after-checks (TC-23..27) and closing docs (KB, regression, aha-card) | — | — | Done | Open |
 
 ## Closing
 | # | Task | Module | Elements | Done when | Status |
