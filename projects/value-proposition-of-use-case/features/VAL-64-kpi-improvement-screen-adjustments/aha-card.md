@@ -1,5 +1,5 @@
 FEATURE: VAL-64 — KPI Improvement Screen - Adjustments
-STATUS: Done in Dev — ready for deploy (after the developer's manual check of the report titles, see RISKS & FOLLOW-UPS)
+STATUS: Closed in Dev — ready for deploy. Pending with the developer: manual check of the report titles and telling the PO (see RISKS & FOLLOW-UPS)
 
 SUMMARY
 The KPI Improvement popup of the Summary screen (Value Proposition of Use Case) now uses the requested card titles, shows the Target without a sign, and lists the KPIs grouped by channel. The report (PDF) got the same four card titles. No calculation changed.
