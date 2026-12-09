@@ -133,7 +133,7 @@ Code and model elements are in **English**, PascalCase unless noted.
 - **Security is enforced server-side**: client-side role checks are UX only.
 
 **UI/UX**
-- Use **OutSystems UI** patterns and the project theme (`_Th`); no inline styles. Put custom CSS in the theme with utility classes. No `!important` unless overriding a pattern with justification.
+- Use **OutSystems UI** patterns and the project theme (`_Th`); **NEVER use inline styling** (team rule from 2026-12-09: no inline style or CustomStyle on any widget, in new or changed code; any change to a widget that has one moves its declarations into a CSS class). Put custom CSS in the theme or the block style sheet as named classes, and use design tokens (`var(--...)`) instead of hard-coded colours where a token with the exact value exists. No `!important` unless overriding a pattern with justification.
 - Reusable UI → Blocks in `_CW` (business) or `_Pat`/`_Lib` (generic). Blocks communicate through **Input parameters + Events**, not by reaching into parents.
 - Accessibility (WCAG 2.1 AA): labels on inputs, alt text, keyboard navigation, contrast, error messages linked to fields.
 - Forms: built-in validation + server-side re-validation; feedback with `FeedbackMessage`; disable submit while processing to avoid double submit.

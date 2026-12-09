@@ -137,6 +137,7 @@ the **only way** agents read and change OutSystems 11 modules. Flow:
 - Inspect the real model (`oml studio pull` + `oml inspect` / `describe`) before giving advice about it.
 - Never touch a module the developer has open (`oml studio tabs`) and never close one with unsaved changes.
 - Follow `os-standards`. Flag any deviation explicitly, with its severity.
+- **Never use inline styling** (team rule, 2026-12-09): no inline style or CustomStyle on any widget. Styles go in CSS classes (theme or block style sheet), with design tokens where an exact one exists. When a change touches a widget that has an inline style, move that widget's declarations into a class. `os-reviewer` raises any new inline style as MAJOR.
 - Be honest about status: report validation errors, failed checks and skipped steps.
 
 ## Parallel work on the same modules

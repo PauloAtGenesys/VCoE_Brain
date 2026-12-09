@@ -1,13 +1,14 @@
 # VAL-64 — KPI Improvement Screen - Adjustments — Spec
 
-Status: Approved (v0.5) by the developer on 2026-12-09. v0.4 published as v8568. PO (Marco Penuela) still has to be told about R6, R7 and R8; no PO reply seen by Claude.
-Version: 0.5
+Status: Approved (v0.6) by the developer on 2026-12-09 (new wave S5: R9 to R11). v0.5 published as v8569. PO (Marco Penuela) still has to be told about R6 to R11; no PO reply seen by Claude.
+Version: 0.6
 Approved by (v0.3): Paulo Resende (developer) — 2026-12-08 (in conversation; v0.3 change to R4 chosen by the developer). v0.4: Paulo Resende (developer) approved the written spec on 2026-12-09, in conversation, after choosing the options (mockups, sign rule). Product Owner: Marco Penuela — the PO's answers to the open questions of v0.1 were relayed by the developer (2026-12-08); no separate PO message was seen by Claude. The v0.3 ceiling (100) is to be told to the PO.
-Source card: card.md (2026-12-08)
+Source card: card.md (2026-12-08). v0.6: new wave requested in conversation on 2026-12-09 for the same card (VAL-64); the three changes were previewed and approved visually by the developer the same day (screenshots in `evidence/private/s5-previews/`, see section 10).
 
 ## Change history
 | Version | Date | Change | Approved by |
 |---|---|---|---|
+| 0.6 | 2026-12-09 | New wave: R9, R10, R11 (title separator and colour, single panel divider, spacing around the line under the cards). Adds BR8 and BR9. R8 "Title above the cards" superseded in part by R9. | Paulo Resende (developer), 2026-12-09, in conversation (the same requirements he approved earlier as a separate draft, now folded into VAL-64); PO Marco Penuela to be told |
 | 0.5 | 2026-12-09 | Visual review of the popup (annotated screenshot, 7 points). R8: smaller channel titles; selected KPI in the Target blue, without the left bar; no "Channel:" label above the calculator table; table headers "Contributing capability" and "Benefit or method"; new title "Channel: KPI" above the four cards. | Paulo Resende (developer), 2026-12-09; PO to be told |
 | 0.4 | 2026-12-09 | Change request after the feature was closed. R6: the channel groups in the KPI list must be clearly visible (bigger title on a tinted background, calculators indented) and the selected KPI is marked without a background. R7: no minus sign in the Improvement column of the calculator table, and no "-" prefix on the Target card of the report; values shown as absolute values. Closes open question 1. | Paulo Resende (developer), 2026-12-09; PO to be told |
 | 0.1 | 2026-12-08 | First draft from the card, the published model (v8565) and the developer's answers | — |
@@ -20,14 +21,16 @@ The "KPI Improvement" popup on `Summary` (module `UseCaseValueProposition`) show
 left. Goal: use the business wording requested by the Value COE, show the Target without a sign, and list the KPIs
 grouped by channel, with no cap on the number of KPIs. The report (PDF) gets the same card titles. No calculation changes.
 v0.4: the channel groups are made easier to see, the selected KPI gets a clearer marker, and the minus sign is also removed from the Improvement column of the calculator table and from the Target card of the report.
+v0.6 (S5): three more visual changes on the right-hand part of the popup: a clearer title (channel, vertical line, KPI in blue), one thin divider between the two panels, and equal, larger spacing around the line under the four cards. No calculation, data or role change.
 
 ## 2. Scope (in / out)
-In: the popup of `Summary` (blocks `KPIReconciliation`, `KPIReconciliationDetails` and, from v0.4, `KPIReconciliationRowDetail`) and the **card titles and the Target sign** of the report block `KPIReconciliationDetailsPDF`.
+In: the popup of `Summary` (blocks `KPIReconciliation`, `KPIReconciliationDetails` and, from v0.4, `KPIReconciliationRowDetail`; v0.6: R9 to R11 touch only `KPIReconciliation` and `KPIReconciliationDetails`) and the **card titles and the Target sign** of the report block `KPIReconciliationDetailsPDF`.
 Out:
 - A truly unlimited list (not possible in Reactive; see R4).
 - Any other part of the PDF (there only the four titles and, from v0.4, the sign of the Target card and of the calculator rows change).
 - All maths: baseline, improvement, result, % difference, data evidence level.
 - Core modules, data model, the descriptions under the cards.
+- v0.6 (R9 to R11): the report block `KPIReconciliationDetailsPDF` (it has no title above the cards and no panels), the popup title "KPI Reconciliation" and its colour, and the selected-KPI style of R8.
 
 ## 3. Roles & Permissions
 No change. `Summary` stays open to role `Registered` only. The report screen `AnalysisAsset` keeps its roles.
@@ -144,6 +147,42 @@ Scenario: Column names
   Then the first column header reads "Contributing capability" and the second "Benefit or method" (was "Capability" and "Benefit name")
   And the other headers and all values are unchanged
 Business rules: BR1, BR7
+Note (v0.6): the separator and the colours of the title above the cards ("<Channel>: <KPI name>", one text) are **superseded in part by R9**: the title keeps its content rule (channel + KPI name, or only the KPI name without a channel) but is shown in two parts with a vertical line and no ":".
+
+### VAL-64-R9 — Title: channel, vertical line, KPI in blue (v0.6)
+As a seller, I want the channel and the KPI name in the title above the four cards to be separated by a vertical line and the KPI name to stand out in blue, so that I can read the two parts at a glance.
+Scenario: KPI with a channel
+  Given I open the popup and select "Average Handle Time (AHT)" of channel "Inbound Voice"
+  Then the title shows "Inbound Voice", then a vertical solid line, then "Average Handle Time (AHT)"
+  And there is no ":" between them
+  And the channel keeps the current dark text colour and the KPI name is in `#0774c1`, the same blue as the selected KPI in the left panel
+  And the line is 2 px wide, `#7a8794`, as tall as the text, with 12 px of space on each side
+Scenario: KPI without a channel
+  Given I select "Cost Per Contact" (no channel)
+  Then the title shows only the KPI name in `#0774c1`, with no line
+Scenario: Accessibility
+  Then the title keeps `role="heading"` and `aria-level="2"`
+  And the line is decorative (not read by a screen reader)
+Business rules: BR7
+
+### VAL-64-R10 — One divider between the panels, on the left panel (v0.6)
+As a seller, I want one thin divider between the KPI list and the details, so that the two panels are clearly separated without a heavy line.
+Scenario: Divider
+  Given I open the popup
+  Then the line on the left side of the right panel (today 1 px `#c3c6c8`) no longer exists
+  And the left panel has a 1 px solid line on its right edge, colour `#c3c6c8` (the same grey as the lines of the calculator table)
+  And the line has the full height of the left panel
+  And the content of the right panel does not move sideways
+Business rules: BR8
+
+### VAL-64-R11 — Equal, larger spacing around the line under the four cards (v0.6)
+As a seller, I want the line between the four cards and the calculator table to have the same space above and below, so that the right panel looks balanced.
+Scenario: Spacing
+  Given I open the popup
+  Then the space between the bottom of the four cards and the line is 28 px (today 20 px)
+  And the space between the line and the table header "Contributing capability" is 28 px (today 46 px)
+  And the empty row left under the line since S4 (the removed "Channel:" label) takes no space
+Business rules: BR9
 
 ## 5. Business Rules
 - BR1: No calculation changes. Baseline, improvement, result and % difference are computed exactly as today, at the benefit level of the session.
@@ -152,6 +191,8 @@ Business rules: BR1, BR7
 - BR7 (v0.5): The Target blue for the selected KPI is the colour already used by the Target value in the popup (`#0774c1`, also used in the Improvement column). The title above the cards uses the channel name and the KPI name already loaded for the list; no new query.
 - BR5: The indent of the KPIs under a channel is subtle (about 14 px more than the channel title padding); colours follow the existing Genesys palette (orange accent, navy text, blue selection).
 - BR6: The Improvement column of a calculator row shows the absolute value of the difference between Initial and Result; the direction is not shown as a sign. Only the display changes, not the maths (BR1).
+- BR8 (v0.6): The divider colour is the grey already used by the calculator table lines, `#c3c6c8`, so the popup uses one line colour.
+- BR9 (v0.6): The space above and below the line under the cards is always equal (28 px).
 - BR3: The channel of a KPI is the channel stored on the KPI itself (one channel per KPI). A KPI without a channel belongs to the group "No channel", listed last.
 
 ## 6. Data Impact
@@ -171,6 +212,7 @@ None. The channel master data is already read from the Value Framework (`CVP_VF_
 | S1 | R1, R2, R4 (calculators query, 100), R5 | Popup with new card titles, Target without sign, all calculators in the table; report with the new titles | UseCaseValueProposition (`KPIReconciliationDetails`, `KPIReconciliationDetailsPDF`) | — | XS (proposed ≤ 0.5 day) |
 | S2 | R3, R4 (KPI list) | Left list grouped by channel, up to 100 KPIs | UseCaseValueProposition (`KPIReconciliation`) | — | XS (proposed ≤ 0.5 day) |
 | S4 | R8 | Smaller channel titles, selected KPI in blue without bar, title "Channel: KPI", no channel label, new column names | UseCaseValueProposition (`KPIReconciliation`, `KPIReconciliationDetails`, `KPIReconciliationDetailsPDF`) | S3 published | XS (proposed ≤ 0.5 day) |
+| S5 | R9, R10, R11 | The popup looks like the approved preview: two-part title, one panel divider, 28 / 28 px around the line under the cards | UseCaseValueProposition (blocks `KPIReconciliation`, `KPIReconciliationDetails`; style sheets) | S4 published (v8569) | XS (proposed 0.5 day) |
 | S3 | R6, R7 | Clearer channel groups and selected KPI; no sign in the calculator rows; report Target without the "-" | UseCaseValueProposition (`KPIReconciliation`, `KPIReconciliationRowDetail`, `KPIReconciliationDetailsPDF`, module CSS) | S1, S2 published | XS (proposed ≤ 0.5 day) |
 
 Estimate is a proposal; the card has none.
@@ -185,8 +227,14 @@ Estimate is a proposal; the card has none.
 - A8 (v0.5): Points 5 and 6 of the screenshot (column names) apply to the popup **and** to the report, so both say the same. Points 4 and 7 (channel label, title) are for the popup only: the report has no title above its cards and keeps its "Channel:" line so the channel is not lost there. **To confirm with the developer.**
 - A9 (v0.5): "Decrease the font size" of the channel titles means from 1.0625rem to about 0.875rem (14px). 
 - A10 (v0.5): Removing the "left bracket" means the blue bar of the selected KPI; the selection is then shown by bold and blue only.
+- A11 (v0.6): **Previews approved by the developer (2026-12-09)** and kept as evidence in `evidence/private/s5-previews/`: `preview-title.png`, `preview-divider2.png` (line colour), `preview-divider3.png` (old line removed, 20 px), `preview-divider4.png` (28 px, the target). They were made in a headless browser on Dev (session 7977); the model was not changed.
+- A12 (v0.6): The right panel keeps a 1 px transparent left border (or equivalent) so its content does not shift. The preview shifted it by 1 px; the developer was told, no objection recorded.
+- A13 (v0.6): R9 to R11 are built on the published v8569 (S5 builds on S4, same blocks and style sheet). The S4 test that expects the title as one text "Channel: KPI" (TC-25) no longer matches after R9: the test plan is updated.
+- A14 (v0.6): No new colour except the title separator grey `#7a8794`; `#0774c1` and `#c3c6c8` already exist in the popup. Line widths and spacing in px; font sizes stay in rem.
 - A7 (v0.4): Absolute value in the calculator rows and in the report Target, as for the popup Target (developer, 2026-12-09, following the PO rule of BR2).
 
 ## 11. Open questions (non-blocking)
 1. ~~Should the report also drop the "-" prefix of its Target card?~~ Answered 2026-12-09 (developer): yes, see R7. PO to be told.
-2. Estimate for the Aha! card (proposed: 1 day in total).
+2. Estimate for the Aha! card (proposed: 1 day in total; S5 adds about 0.5 day).
+3. (v0.6) Keep the 1 px transparent border on the right panel (assumed, A12), or let the content shift 1 px? Default: keep it.
+4. (v0.6) PO to confirm the colours (`#7a8794`, `#c3c6c8`, `#0774c1`) and the 28 px when told.

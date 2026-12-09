@@ -1,0 +1,86 @@
+{
+ "edits": [
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation",
+   "properties": {
+    "styleSheet": {
+     "find": ".kpi-detail-title {\n  margin-bottom: 12px;\n  font-size: 1.25rem;\n  font-weight: bold;\n}",
+     "replace": ".kpi-detail-title {\n  margin-bottom: 12px;\n  font-size: 1.25rem;\n  font-weight: bold;\n}\n\n.kpi-detail-title-divider {\n  display: inline-block;\n  height: 1.1em;\n  border-left: 2px solid #7a8794;\n  margin: 0 12px;\n  vertical-align: text-bottom;\n}\n\n.kpi-detail-title-kpi { color: #0774c1; }\n\n.kpi-panel-list {\n  border-color: #c3c6c8;\n  border-style: solid;\n  border-width: 0 1px 0 0;\n  margin-right: 0;\n  padding: 0 20px 0 0;\n}\n\n.kpi-panel-detail {\n  border-color: transparent;\n  border-style: none none none solid;\n  border-width: 0 0 0 1px;\n  margin-bottom: 10px;\n  padding: 0 0 0 20px;\n}"
+    }
+   }
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Block:KPIReconciliation/Container[1]/Container[1]/List[0]/Container[0]",
+   "widgets": [
+    {
+     "type": "Expression",
+     "value": "GetPerformanceMetrics.List.Current.ChannelName",
+     "visible": "GetPerformanceMetrics.List.Current.ChannelName <> \"\"",
+     "marginLeft": "0px"
+    },
+    {
+     "type": "Container",
+     "style": "\"kpi-detail-title-divider\"",
+     "visible": "GetPerformanceMetrics.List.Current.ChannelName <> \"\"",
+     "attributes": {
+      "aria-hidden": "\"true\""
+     }
+    },
+    {
+     "type": "Expression",
+     "value": "GetPerformanceMetrics.List.Current.KPIName",
+     "style": "\"kpi-detail-title-kpi\"",
+     "marginLeft": "0px"
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation/Container[1]/Container[0]",
+   "properties": {
+    "style": "\"kpi-panel-list\"",
+    "inlineStyle": ""
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliation/Container[1]/Container[1]",
+   "properties": {
+    "style": "\"kpi-panel-detail\"",
+    "inlineStyle": ""
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[1]",
+   "properties": {
+    "style": "\"benefit-kpi-chart-container kpi-detail-line\"",
+    "inlineStyle": ""
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[1]/Container[1]",
+   "properties": {
+    "style": "\"kpi-detail-table-header\"",
+    "inlineStyle": ""
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails",
+   "properties": {
+    "styleSheet": {
+     "find": ".stat-card--info     { border-top-color: var(--gux-blue-50); }",
+     "replace": ".stat-card--info     { border-top-color: var(--gux-blue-50); }\n\n.benefit-kpi-chart-container.kpi-detail-line {\n    margin-top: 28px;\n    padding-top: 28px;\n}\n\n.kpi-detail-table-header {\n    font-size: 16px;\n    font-weight: bold;\n    margin-top: 0;\n}"
+    }
+   }
+  },
+  {
+   "op": "delete",
+   "element": "Block:KPIReconciliationDetails/Container[1]/Container[0]"
+  }
+ ]
+}
