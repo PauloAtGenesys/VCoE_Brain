@@ -1,0 +1,74 @@
+{
+ "edits": [
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[0]/Container[0]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Baseline"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[0]/Container[1]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Target"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[0]/Container[2]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Net Difference"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[0]/Container[3]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Improvement"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetailsPDF/Container[1]/Container[0]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Baseline"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetailsPDF/Container[1]/Container[1]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Target"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetailsPDF/Container[1]/Container[2]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Net Difference"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetailsPDF/Container[1]/Container[3]/Container[0]/Text[0]",
+   "properties": {
+    "Text": "Improvement"
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/GetBenefitAnalysisCalculatorsByBenefitAnalysiId",
+   "properties": {
+    "maxRecords": 100
+   }
+  },
+  {
+   "op": "set",
+   "element": "Block:KPIReconciliationDetails/Container[0]/Container[1]/Container[1]/Expression[0]",
+   "properties": {
+    "Value": "If(GetBenefitAnalysisCalculatorsByBenefitAnalysiId.List.Current.CalculatorPerformanceMetric.ExpressionUnit = \"secs\",\nFormatDecimal(Abs(ImprovementMath), 0, \".\", \",\"),\nFormatDecimal(Abs(ImprovementMath), 2, \".\", \",\")) +\n\" \" + GetBenefitAnalysisCalculatorsByBenefitAnalysiId.List.Current.CalculatorPerformanceMetric.ExpressionUnit"
+   }
+  }
+ ]
+}

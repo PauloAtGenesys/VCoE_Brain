@@ -1,0 +1,164 @@
+{
+  "name": "VAL-64-kpi-improvement-popup",
+  "url": "https://gcsi-dev.outsystemsenterprise.com/UseCaseValueProposition/Summary?Key=<SESSION_KEY>&SessionId=<SESSION_ID>",
+  "outDir": "./evidence/private/visual",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "shots": [
+    {
+      "id": "popup-aht-decrease",
+      "title": "Popup, first KPI (AHT, Decrease, Inbound Voice)",
+      "clicks": [
+        "KPI Improvement",
+        "css=.kpi-list-item >> nth=2"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline",
+        "Combined KPI Improvement",
+        "KPI projected",
+        "Improvement from baseline",
+        "Channel:Inbound Voice"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    },
+    {
+      "id": "popup-aht-ch14",
+      "title": "Popup, second AHT row (channel 14)",
+      "clicks": [
+        "KPI Improvement",
+        "css=.kpi-list-item >> nth=1"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    },
+    {
+      "id": "popup-no-channel",
+      "title": "Popup, Cost Per Contact (no channel)",
+      "clicks": [
+        "KPI Improvement",
+        "Cost Per Contact"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    },
+    {
+      "id": "popup-fcr-increase",
+      "title": "Popup, FCR (Increase)",
+      "clicks": [
+        "KPI Improvement",
+        "First Contact Resolution (FCR)"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline",
+        "Combined KPI Improvement"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    },
+    {
+      "id": "popup-ivr",
+      "title": "Popup, IVR Containment Rate (Increase)",
+      "clicks": [
+        "KPI Improvement",
+        "IVR Containment Rate"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    },
+    {
+      "id": "popup-occupancy",
+      "title": "Popup, Occupancy Rate (Increase)",
+      "clicks": [
+        "KPI Improvement",
+        "Occupancy Rate"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    },
+    {
+      "id": "popup-sales-conv",
+      "title": "Popup, Sales Conversion (no direction)",
+      "clicks": [
+        "KPI Improvement",
+        "Sales Conversion"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    },
+    {
+      "id": "popup-ch13",
+      "title": "Popup, Santa Believer Index (channel 13)",
+      "clicks": [
+        "KPI Improvement",
+        "Santa Believer Index"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    },
+    {
+      "id": "popup-self-service",
+      "title": "Popup, Self-Service Containment Rate (Increase)",
+      "clicks": [
+        "KPI Improvement",
+        "Self-Service Containment Rate"
+      ],
+      "waitText": "Pre-deployment baseline",
+      "expectText": [
+        "Pre-deployment baseline"
+      ],
+      "count": {
+        "kpiListItems": ".kpi-list-item",
+        "cards": ".card-value-header"
+      }
+    }
+  ],
+  "deployCheck": {
+    "url": "https://gcsi-dev.outsystemsenterprise.com/UseCaseValueProposition/scripts/UseCaseValueProposition.BlocksSupport.KPIReconciliationDetails.mvc.js",
+    "contains": "Net Difference"
+  }
+}
