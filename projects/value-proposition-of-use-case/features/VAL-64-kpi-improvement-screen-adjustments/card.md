@@ -19,4 +19,4 @@ Created by Di He on Nov 13, 2026. No requirements, no estimate. Linked idea: VAL
 - "Buttons" are the 4 cards of the popup. Only the sign is removed from Target (item 2); the double-sign defect is included.
 - The PDF report stays as it is.
 - The list of KPIs is not limited (no Max 50), on both the left list and the calculators query.
-- Project: KPI Improvement.
+- Project: Value Proposition of Use Case (first recorded as "KPI Improvement", corrected by the developer on 2026-12-09: KPI Improvement is a feature of this project).
