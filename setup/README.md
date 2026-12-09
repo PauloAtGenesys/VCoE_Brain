@@ -40,8 +40,8 @@ writes your personal preferences, prepares the browser tests (Playwright) and ru
 It never reads or prints credentials, never turns on Service Studio's MCP and never publishes.
 
 ## 3. What you do yourself
-`gh auth login`; fill your own credentials in `~/.claude/tools/browser/config.env`;
-`oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com` and sign in to Service Studio.
+`gh auth login`; fill your own credentials in `~/.claude/tools/browser/config.env`; sign in to Service Studio when Claude
+starts it. Windows only: `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com` first (macOS needs no permit).
 
 ## 4. Check at any time
 `pwsh tools/check-setup.ps1` (macOS: `sh tools/check-setup.sh`) proves the setup is the team's. Run it after every `git pull`.

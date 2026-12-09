@@ -1,0 +1,54 @@
+#!/bin/zsh
+# Starts Service Studio (macOS) with oml-cli's add-on loaded, which `oml studio start` cannot do on a Mac
+# (it hard-codes ServiceStudio.exe / cmd.exe). The startup hook goes to this one Service Studio process only.
+# Uses oml's default data folder on macOS, so `oml studio` works without OML_STUDIO_HOME.
+set -euo pipefail
+
+TOOLS="${0:A:h}"
+SS_APP="${OML_SS_APP:-/Applications/ServiceStudio.app}"
+SS_BIN="$SS_APP/Contents/Resources/app/ServiceStudio.app/Contents/MacOS"
+OML_SRC="$TOOLS/oml-cli/src/bin/Release/net10.0/studio"
+STUDIO_HOME="${OML_STUDIO_HOME:-$HOME/Library/Application Support/oml-cli/studio}"
+HOOK="ServiceStudioBridge.Hook.dll"
+
+die() { print -u2 "oml-studio-start: $1"; exit 1; }
+
+[[ -x "$SS_BIN/ServiceStudio" ]] || die "Service Studio not found in $SS_BIN"
+[[ -f "$OML_SRC/$HOOK" && -f "$OML_SRC/ServiceStudioBridge.dll" ]] || die "oml add-on not built: no $HOOK in $OML_SRC (run oml-cli-macos/install.sh again)"
+
+# Loop guard (the same limit as oml's own launcher): at most 3 starts in 10 minutes on this machine.
+# Team rule: Claude may start Service Studio without asking (no permit on macOS); this bounds an accidental loop.
+LIMIT=3; WINDOW=600
+RECORD="$STUDIO_HOME/launch-record.txt"
+mkdir -p "$STUDIO_HOME"
+now=$(date +%s)
+recent=()
+if [[ -f "$RECORD" ]]; then
+  for t in ${(f)"$(<"$RECORD")"}; do
+    if [[ "$t" == <-> ]] && (( now - t < WINDOW )); then recent+=("$t"); fi
+  done
+fi
+if (( ${#recent} >= LIMIT )); then
+  free=$(( ${recent[1]} + WINDOW - now ))
+  die "Service Studio was started $LIMIT times in the last 10 minutes. Refused, to stop a loop: try again in ${free}s."
+fi
+
+# The hook loads only when Service Studio starts: refuse if one is already running.
+if pgrep -x ServiceStudio >/dev/null; then
+  die "Service Studio is already running. Save your work, close it, then run this again (or run 'oml studio' if it was started by this script)."
+fi
+
+VERSION=$("$TOOLS/oml" version | sed -n 's/.*"oml":"\([^"]*\)".*/\1/p')
+[[ -n "$VERSION" ]] || die "could not read the oml version (does $TOOLS/oml work?)"
+
+BIN="$STUDIO_HOME/bin/$VERSION"
+mkdir -p "$BIN"
+cp -f "$OML_SRC"/* "$BIN/"
+
+LOG="$STUDIO_HOME/launch.log"
+cd "$SS_BIN"
+DOTNET_STARTUP_HOOKS="$BIN/$HOOK" OML_STUDIO_HOME="$STUDIO_HOME" nohup ./ServiceStudio >"$LOG" 2>&1 &!
+PID=$!
+print -l -- "${recent[@]}" "$now" > "$RECORD"
+
+print "{\"started\":true,\"pid\":$PID,\"version\":\"$VERSION\",\"home\":\"$STUDIO_HOME\",\"log\":\"$LOG\",\"next\":\"Sign in to the environment in Service Studio (or wait for the automatic sign-in), then: oml studio\"}"

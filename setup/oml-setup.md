@@ -16,9 +16,14 @@ sha256_win=75418f7bfc742412f01bf38de4525e8d8dc7850a8d83f3e45f8c567ea36d9600
 url_win=https://github.com/Topurrra/oml-cli/releases/download/v2.6.0/oml-2.6.0-win-x64.zip
 url_mac=
 sha256_mac=
+src_commit_mac=ae9d9a59d92cc7800554ca2237ebfb84c19fdb05
 ```
-`url_mac` is empty: release 2.6.0 has no macOS build. The macOS installer stops at the oml step and says so. Fill both
-lines only after Paulo reviews a release that has a macOS asset.
+`url_mac` is empty: release 2.6.0 has no macOS build. On a Mac the installer builds oml from source instead, at
+`src_commit_mac` (the commit of tag `v2.6.0`), with the macOS patches in
+[../tools/oml-cli-macos/](../tools/oml-cli-macos/README.md). When the pin moves, update `src_commit_mac` to the new tag's
+commit (`git rev-parse v<version>^{commit}` in a clone of oml-cli) and run that installer on a Mac before merging.
+Fill `url_mac` and `sha256_mac` only after Paulo reviews a release that has a macOS asset: a release build wins over the
+source build.
 
 ## Install (each developer, once; the installer does this for you)
 1. Download the zip from https://github.com/Topurrra/oml-cli/releases/tag/v2.6.0 into an empty folder
@@ -29,10 +34,12 @@ lines only after Paulo reviews a release that has a macOS asset.
 5. Never commit the oml folder, `.oml` files or backups to this repo.
 
 ## Daily use
-- Studio with oml inside is started by Claude (`oml studio start`), but only under a permit that **you** grant in your
-  own terminal, once per working day (24 h maximum):
-  `oml studio permit --until 18:00 --environment gcsi-dev.outsystemsenterprise.com`. Then log in to Service Studio.
-  Without a permit, `oml studio start` is refused. Revoke with `oml studio permit --revoke`.
+- Studio with oml inside is started by Claude whenever the work needs it.
+  - **macOS:** `oml-studio-start`, without asking and without a permit (it refuses a 4th start within 10 minutes).
+  - **Windows:** `oml studio start`. oml itself only lets an agent do this under a permit that **you** grant in your own
+    terminal, once per working day (24 h maximum):
+    `oml studio permit --until 18:00 --environment gcsi-dev.outsystemsenterprise.com`. Revoke with `oml studio permit --revoke`.
+  Then log in to Service Studio. Publishing always needs your explicit "yes", on every system.
 - `oml studio pull --all --out <folder>` downloads all applications (reruns download only what changed).
 - Keep `autoApprove` off in `.oml/oml-config.json`.
 - The skill for agents is in `<install>\app\skill\SKILL.md` (`oml doc rules` prints its rules).

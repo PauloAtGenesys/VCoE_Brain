@@ -1,0 +1,27 @@
+#!/bin/zsh
+# oml-cli (github.com/Topurrra/oml-cli) on macOS, as installed by oml-cli-macos/install.sh.
+# Lives in the tools folder next to oml-cli/ (the build) and ss-shadow/ (Service Studio's folder + the Version.txt the Mac
+# build lacks). ss-shadow is rebuilt automatically when Service Studio is updated.
+TOOLS="${0:A:h}"
+SS_APP="${OML_SS_APP:-/Applications/ServiceStudio.app}"
+SS_BIN="$SS_APP/Contents/Resources/app/ServiceStudio.app/Contents/MacOS"
+SHADOW="$TOOLS/ss-shadow"
+
+if [[ ! -d "$SS_BIN" ]]; then
+  print -u2 "oml: Service Studio not found in $SS_APP (set OML_SS_APP to its .app)"; exit 2
+fi
+
+# Keep ss-shadow in step with the installed Service Studio.
+ss_version=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$SS_APP/Contents/Info.plist" 2>/dev/null)
+if [[ -z "$ss_version" ]]; then print -u2 "oml: cannot read Service Studio's version from $SS_APP"; exit 2; fi
+if [[ ! -f "$SHADOW/Version.txt" || "$(<"$SHADOW/Version.txt")" != "$ss_version" || ! -e "$SHADOW/ServiceStudio" ]]; then
+  rm -rf "$SHADOW.tmp" && mkdir -p "$SHADOW.tmp" || exit 2
+  for f in "$SS_BIN"/*(N); do ln -s "$f" "$SHADOW.tmp/${f:t}"; done
+  print -n "$ss_version" > "$SHADOW.tmp/Version.txt"
+  rm -rf "$SHADOW" && mv "$SHADOW.tmp" "$SHADOW" || exit 2
+fi
+
+export DOTNET_ROOT="${DOTNET_ROOT:-$HOME/.dotnet}" DOTNET_CLI_TELEMETRY_OPTOUT=1
+export OML_SERVICE_STUDIO="$SHADOW"
+if [[ -z "${OML_NODE:-}" ]] && command -v node >/dev/null; then export OML_NODE="$(command -v node)"; fi
+exec "$DOTNET_ROOT/dotnet" "$TOOLS/oml-cli/src/bin/Release/net10.0/oml.dll" "$@"
