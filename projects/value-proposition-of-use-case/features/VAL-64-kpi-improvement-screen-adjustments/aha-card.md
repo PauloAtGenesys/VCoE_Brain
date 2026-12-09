@@ -31,6 +31,7 @@ os-reviewer: APPROVED (S1, 2026-12-08); APPROVED WITH COMMENTS (S2, 2026-12-09);
 
 DEPLOYMENT NOTES
 Deploy the module UseCaseValueProposition (Dev version 8567). No site property, role, data migration or other module involved. Re-open the popup of a saved analysis after the deploy to check the new titles and the channel groups.
+Documentation (spec, design, tests, knowledge base) is in the repository pull request #7.
 
 RISKS & FOLLOW-UPS
 - Report (PDF): the Target still shows a "-" for Decrease KPIs and the report block still limits 50 calculators; popup and report therefore differ on the sign. Decide with the PO whether to align them (spec open question 1).
