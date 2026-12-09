@@ -1,0 +1,40 @@
+From ccea0b5805479895cb42ba0066540ebf309fd63e Mon Sep 17 00:00:00 2001
+From: Paulo Resende <paulo2resende5@gmail.com>
+Date: Wed, 9 Dec 2026 14:45:56 +0000
+Subject: [PATCH 2/2] macOS port: dashboard walkthrough media uses the OS path
+ separator
+
+DashboardDif built the folder prefix and joined/split media paths with a
+hard-coded '\', so on macOS every walkthrough media file was refused as
+outside the walkthrough's folder.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/Dashboard/DashboardDif.cs | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/src/Dashboard/DashboardDif.cs b/src/Dashboard/DashboardDif.cs
+index 11c0ff5..9f36a32 100644
+--- a/src/Dashboard/DashboardDif.cs
++++ b/src/Dashboard/DashboardDif.cs
+@@ -79,13 +79,14 @@ static partial class Dashboard
+         if (parts.Length == 0 || parts.Any(p => p.Length == 0 || p.TrimEnd(' ', '.').Length == 0)) return (403, "Not a usable media path: " + rel);
+         if (!MediaTypes.ContainsKey(Path.GetExtension(parts[^1]))) return (403, "Not a media file (png, jpg, jpeg, gif, webp, svg, mp4, webm): " + rel);
+         var folder = Path.GetDirectoryName(mdFull)!;
+-        var prefix = folder.EndsWith('\\') ? folder : folder + "\\";
++        var sep = Path.DirectorySeparatorChar;   // macOS port: was a hard-coded '\'
++        var prefix = Path.EndsInDirectorySeparator(folder) ? folder : folder + sep;
+         string full;
+-        try { full = Path.GetFullPath(Path.Combine(folder, string.Join('\\', parts))); }
++        try { full = Path.GetFullPath(Path.Combine(folder, string.Join(sep, parts))); }
+         catch (Exception e) when (e is ArgumentException or NotSupportedException or PathTooLongException) { return (400, "Not a valid media path: " + rel); }
+         if (!full.StartsWith(prefix, StringComparison.OrdinalIgnoreCase)) return (403, "Outside the walkthrough's folder: " + rel);
+         var current = folder;
+-        foreach (var part in full[prefix.Length..].Split('\\'))
++        foreach (var part in full[prefix.Length..].Split(sep))
+         {
+             current = Path.Combine(current, part);
+             try { if (File.GetAttributes(current).HasFlag(FileAttributes.ReparsePoint)) return (403, "Links and junctions are not followed: " + rel); }
+-- 
+2.39.1
+

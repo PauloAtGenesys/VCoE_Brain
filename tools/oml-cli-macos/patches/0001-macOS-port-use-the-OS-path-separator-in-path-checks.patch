@@ -1,0 +1,53 @@
+From 4638fe9a95735a3dbe7ccf28893509520a0fc1aa Mon Sep 17 00:00:00 2001
+From: Paulo Resende <paulo2resende5@gmail.com>
+Date: Wed, 9 Dec 2026 14:45:15 +0000
+Subject: [PATCH 1/2] macOS port: use the OS path separator in path checks
+
+- PublishOrderSelfTest: Windows backslash paths -> '/' so the self-test passes on macOS
+- StudioBridge.DownloadMany: staging root used a hard-coded '\', so every
+  'oml studio pull' download was rejected as outside the folder
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ src/Core/PublishOrderSelfTest.cs | 4 ++--
+ src/StudioBridge.cs              | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/src/Core/PublishOrderSelfTest.cs b/src/Core/PublishOrderSelfTest.cs
+index 8dc6aa1..c664430 100644
+--- a/src/Core/PublishOrderSelfTest.cs
++++ b/src/Core/PublishOrderSelfTest.cs
+@@ -35,7 +35,7 @@ static class PublishOrderSelfTest
+         foreach (var bad in new[] { "", "[]", """{ "order": [] }""", """{ "order": [ { "name": "A" } ] }""", """{ "order": [ { "module": "A" }, { "module": "a" } ] }""", "{ not json" })
+             try { PublishBatch.ReadOrder(bad); failures.Add("PublishOrder: a bad order file was accepted: " + bad); } catch (CliError e) when (e.ExitCode == 2) { }
+ 
+-        string[] folder = [@"C:\w\Lib.oml", @"C:\w\sub\Core.oml", @"C:\w\App.oml"];
++        string[] folder = ["C:/w/Lib.oml", "C:/w/sub/Core.oml", "C:/w/App.oml"]; // macOS: '/' so Path.GetFileName works off Windows
+         string NameOf(string path) => Path.GetFileNameWithoutExtension(path);
+         var plan = PublishBatch.Plan(order, folder, NameOf);
+         Expect(plan.Select(i => i.file).SequenceEqual([folder[0], folder[1], folder[2]]) && plan[1].module == "Core", "plan: files found by name, in order, also in a subfolder");
+@@ -45,7 +45,7 @@ static class PublishOrderSelfTest
+             catch (CliError e) when (e.ExitCode == 2) { return e.Message; }
+         }
+         Expect(Refusal(order, [folder[0], folder[2]]) is { } missing && missing.Contains("Core") && missing.Contains("Nothing was published"), "plan: a module missing from the folder gives exit 2");
+-        Expect(Refusal(order, [.. folder, @"C:\w\x\App.oml"]).Contains("2 files named App.oml"), "plan: two files with one name are refused");
++        Expect(Refusal(order, [.. folder, "C:/w/x/App.oml"]).Contains("2 files named App.oml"), "plan: two files with one name are refused");
+         Expect(Refusal(order, folder, p => NameOf(p) == "Core" ? "Other" : NameOf(p)).Contains("holds module Other"), "plan: the module name in the file must match");
+ 
+         Expect(Refusal([new("Pkg", @"C:\wpp.oap!Pkg.oml")], folder).Contains("inside a package"), "plan: a module from a package is refused with a clear reason");
+diff --git a/src/StudioBridge.cs b/src/StudioBridge.cs
+index ce01d79..7ca5f28 100644
+--- a/src/StudioBridge.cs
++++ b/src/StudioBridge.cs
+@@ -1406,7 +1406,7 @@ static partial class StudioBridge
+         var result = Page.ResultOf(client.CallUntilDone("pull", "downloadModules", Args(("modules", string.Join(",", needs.Select(w => w.Name))), ("version", version),
+             ("outputDir", staging.Replace('\\', '/')), ("changedOnly", false), ("workers", 4)), "Downloading"));
+         var rows = Page.Of(Prop(result, "Modules")).Items.Where(r => r is not null).GroupBy(r => Text(r, "Name"), StringComparer.OrdinalIgnoreCase).ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+-        var root = Path.GetFullPath(staging).TrimEnd('\\') + "\\";
++        var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(staging)) + Path.DirectorySeparatorChar;   // macOS port: was a hard-coded '\'
+         foreach (var w in needs)
+         {
+             if (!rows.TryGetValue(w.Name, out var row)) { got[w] = (null, "oml studio did not reach it in time: run the pull again.", null); continue; }
+-- 
+2.39.1
+

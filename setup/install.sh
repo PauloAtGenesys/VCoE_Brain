@@ -47,8 +47,15 @@ get() { echo "$pin" | sed -n "s/^$1=//p" | tr -d '\r'; }
 url=$(get url_mac)
 if [ "$ROLE" = business ]; then info "skipped for the business role (no oml, no Service Studio)"
 elif [ -z "$url" ]; then
-  info "oml $(get version) has no macOS build (url_mac is empty in setup/oml-setup.md)."
-  todo "ask Paulo / the oml maintainer for a macOS build of oml; until then the agents cannot read or change modules on this Mac"
+  # No release build for macOS: build it from source at the pinned commit, with the team's macOS patches.
+  target="$OML_DIR/oml-$(get version)"
+  if "$target/oml" version 2>/dev/null | grep -q "\"oml\":\"$(get version)\".*\"selfTestPassed\":true"; then info "ok  oml $(get version) (macOS build) already at $target"
+  elif [ -z "$(get src_commit_mac)" ]; then todo "no macOS build and no src_commit_mac in setup/oml-setup.md: ask Paulo"
+  else
+    info "oml $(get version) has no macOS release: building it from source (tools/oml-cli-macos, a few minutes the first time)"
+    act "build oml $(get version) into $target" zsh "$repo/tools/oml-cli-macos/install.sh" --tools-dir "$target" --no-path --version "$(get version)" --commit "$(get src_commit_mac)"
+  fi
+  todo "add $target to your PATH (for zsh: echo 'export PATH=\"$target:\$PATH\"' >> ~/.zshrc), then open a new terminal"
 else
   target="$OML_DIR/oml-$(get version)"
   if [ -x "$target/app/bin/oml" ]; then info "ok  oml already at $target"; else
@@ -91,7 +98,7 @@ else todo "install pwsh (brew install powershell) to run the checks"; ok=0; fi
 
 step "7. What only you can do"
 if [ "$ROLE" = development ]; then
-  todo "in your own terminal: oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com (24 h max), then sign in to Service Studio"
+  todo "when Claude starts Service Studio (oml-studio-start, no permit needed on macOS), sign in to it"
   todo "keep Service Studio's own MCP server (Edit > MCP Server) OFF; it is a last resort, see CLAUDE.md"
 fi
 todo "open Claude Code in $repo (always from there) and ask it to confirm the team rules are loaded"

@@ -1,0 +1,28 @@
+From 12935cc141e532fcda49f17142cd34f3445d9d9b Mon Sep 17 00:00:00 2001
+From: topurrra <topurianika96@gmail.com>
+Date: Mon, 7 Dec 2026 14:57:34 +0400
+Subject: [PATCH] Build with only the .NET 10 SDK: OmlCodeMode targets net11.0
+ only on a .NET 11 SDK (restore failed with NETSDK1045 on SDK 10.0.404);
+ recorded in VENDORED.md
+
+---
+ src/OmlCodeMode/OmlCodeMode.csproj | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/OmlCodeMode/OmlCodeMode.csproj b/src/OmlCodeMode/OmlCodeMode.csproj
+index a9ccdc7..a0a33a8 100644
+--- a/src/OmlCodeMode/OmlCodeMode.csproj
++++ b/src/OmlCodeMode/OmlCodeMode.csproj
+@@ -1,7 +1,8 @@
+ <Project Sdk="Microsoft.NET.Sdk">
+ 
+   <PropertyGroup>
+-    <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
++    <TargetFrameworks Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">net10.0;net11.0</TargetFrameworks>
++    <TargetFramework Condition="!$([MSBuild]::VersionGreaterThanOrEquals('$(NETCoreSdkVersion)', '11.0'))">net10.0</TargetFramework>
+     <IsTrimmable>true</IsTrimmable>
+     <IsAotCompatible>true</IsAotCompatible>
+     <!-- LibraryImport (source-generated P/Invoke) for the Windows guest isolation in Sandbox/WindowsGuestIsolation.cs -->
+-- 
+2.39.1
+

@@ -26,7 +26,8 @@
       "Bash(oml studio changes:*)",
       "Bash(oml studio pull:*)",
       "Bash(oml studio check:*)",
-      "Bash(oml apply:*)"
+      "Bash(oml apply:*)",
+      "Bash(oml-studio-start)"
     ],
     "ask": [
       "Bash(oml install:*)",
