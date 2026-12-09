@@ -27,12 +27,12 @@
       "Bash(oml studio pull:*)",
       "Bash(oml studio check:*)",
       "Bash(oml apply:*)",
-      "Bash(oml-studio-start)"
+      "Bash(oml-studio-start)",
+      "Bash(oml references:*)"
     ],
     "ask": [
       "Bash(oml install:*)",
       "Bash(oml publish:*)",
-      "Bash(oml references:*)",
       "Bash(oml studio start:*)",
       "Bash(oml studio open:*)",
       "Bash(oml studio close:*)",

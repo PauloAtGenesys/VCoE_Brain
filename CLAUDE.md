@@ -97,7 +97,14 @@ the **only way** agents read and change OutSystems 11 modules. Flow:
    [docs/platform-notes.md](docs/platform-notes.md)) so Service Studio shows it. The
    **developer** checks the Compare-and-Merge, merges and **publishes** (1-Click Publish) themselves.
 6. After the developer says "published", `os-qa-tester` runs the after-checks.
-- Claude **never** runs `oml publish`, `oml references` or `oml install` without a clear yes for that exact command.
+- Claude **never** runs `oml publish` or `oml install` without a clear yes for that exact command.
+- **`oml references <Module>` (refresh references) Claude may run on its own**, when the work needs it (a feature, a
+  deployment plan, a producer changed). Conditions: the module is **not open** in Studio by the developer
+  (`oml studio tabs`) or its tab is saved; the module's published version is the one pulled (`oml studio versions`);
+  Claude says what it ran and the result. The command leaves the tab **unsaved**: Claude never saves, merges or
+  publishes; it tells the developer, who reviews the Compare-and-Merge, saves and publishes. A refresh that changes
+  the module goes through `os-reviewer` like any change and is recorded in the feature's `06-implementation.md`.
+  If the module has the developer's own unsaved changes, ask first.
   Keep `autoApprove` **off** in every oml project profile.
 - oml's own rules apply as a minimum (no deleting or rebuilding entity data; ask before data-losing changes, SQL that
   changes data, deleting elements; never weaken security; do only what was asked).
@@ -156,8 +163,24 @@ Three developers may change the same module at the same time. To avoid lost work
 | **Pre-prod** (transitional today, future QA) | Read only, and only when the developer explicitly asks |
 | **Prod** | Read only (logs, monitoring, queries), and only when the developer explicitly asks |
 
-- Claude **never deploys** (LifeTime). Deploys are done by a developer (usually Paulo).
+- Claude **never deploys** (LifeTime). Deploys are done by a developer (usually Paulo), always.
   The feature ends in Dev with "ready for deploy" in `aha-card.md`.
+- **Deployment preparation in LifeTime (allowed, when the developer asks for a deployment plan):** Claude may use LifeTime
+  and Service Center with the developer's own credentials (`~/.claude/tools/browser/config.env`, never printed) to
+  (a) read versions in every environment, (b) **create tags** in Dev, (c) **create a deployment plan** (Dev to the next
+  environment), and (d) **resolve its conflicts** (missing dependencies, outdated references, version clashes), so the
+  plan is ready for the developer to review and deploy. Limits: Claude never presses the plan's deploy or
+  continue-to-deploy button, never touches Pre-prod or Prod except to read them, and never deletes or edits
+  a tag or plan it did not create (it may change the versions of the plan it created).
+  **The plan must always be spotless** (no warning triangle after "Validate Now"). A triangle "has outdated
+  dependencies" means the module must be **republished**, which only the developer does. Claude then loops on its
+  own: find the modules with outdated dependencies (LifeTime tooltip, publish dates of producers vs consumers),
+  open them in Service Studio (`oml studio open <Module>`, without `--environment`) and give the developer the
+  **publish order** (producers first); after the developer says "published", create the new tags (a published
+  module makes the old tag stale), select them in the plan, validate again, and repeat until no warning is left. Tags cannot be undone, so before tagging Claude shows the list (application, version, who
+  changed it) and checks that each new number does not already exist in a later environment; a clash or anything
+  unexpected goes to the developer first. Record every tag, plan and conflict resolution in the deployment plan
+  document (`projects/<project>/docs/deployment-plan.md`) and give the developer the plan's LifeTime link.
 - Record in the report every read made in Pre-prod or Prod.
 
 ## Testing (the agents are the testers)

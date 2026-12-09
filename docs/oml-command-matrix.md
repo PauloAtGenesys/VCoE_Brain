@@ -62,7 +62,7 @@ Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cann
 | Compare before / after | MCP read + manual | `oml check --diff <before> <after>`, `oml review <before> <after>` | 0 or 1 (1 = a finding introduced) | ok (R13, R14) |
 | Put the staged file in place | `omlMerge` | `oml install <staged> <target>` (explicit yes) | not run | not run: forbidden for this task (install). The developer opens the file and merges |
 | Publish | `omlPublish` | none for Claude: the user publishes in Service Studio (`oml publish` is refused while Studio's own MCP is off) | n/a | by design |
-| Open a module from the server in Studio | navigator `open_module` | `oml studio open <Module>` | 0 | ok (needs Studio's MCP on and the developer's approval of the `oml-cli` dialog) |
+| Open a module from the server in Studio | navigator `open_module` | `oml studio open <Module>` | 0 | ok (needs Studio's MCP on and the developer's approval of the `oml-cli` dialog). **Run it without `--environment`** (the active Studio environment is used): with `--environment <host>` oml 2.6.0 + Service Studio 11.55.100.65504 fails with "The node already has a parent" (2026-12-09, twice, also after restarting Studio). Do not use the MCP `openModule` as a workaround |
 | Save the open copy of a module | MCP tool | `oml pull <Module> --out <file>` | 0 | ok (MCP on) |
 | Live query of the open module | MCP `runQuery` | `oml query <Module> "<ModelQL>" --live` | 0 | ok (MCP on) |
 | TrueChange messages of the open module | MCP `getValidationMessages` | `oml studio check <Module>` | 0 | ok (MCP on; 0 errors, 21 warnings on SandboxMP1) |

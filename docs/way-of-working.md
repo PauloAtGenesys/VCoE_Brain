@@ -110,7 +110,8 @@ small, frequent publishes. See [../CLAUDE.md](../CLAUDE.md).
 
 ## Environments
 Dev (all work), Pre-prod (transitional, future QA; read only on request), Prod (read only on
-request). Claude never deploys.
+request). Claude never deploys; it may prepare the deployment (tags, deployment plan, conflicts) in LifeTime so a developer
+reviews and deploys (see `CLAUDE.md`, Environments).
 
 ## Related documents
 - Step-by-step guides: [guide-development.md](guide-development.md), [guide-business.md](guide-business.md); the ten team rules: [team-guidelines.md](team-guidelines.md).
