@@ -6,7 +6,7 @@
 | Aha! card | VAL-64 |
 | Developer (owner) | Paulo Resende |
 | Product Owner | Marco Penuela |
-| Status | Done in Dev with open items (manual report check, tell the PO, pull request); `aha-card.md` ready |
+| Status | Closed 2026-12-09 (Done in Dev, ready for deploy). Pending, owned by the developer and outside this pull request: manual report check, tell the PO; merge of pull request #7; `aha-card.md` ready |
 | Path | Lite (small UI change; approvals, review and tests still apply) |
 
 ## Touch list (from 02-design.md v0.1)
@@ -58,6 +58,7 @@ Checked 2026-12-09 (Claude). Items marked "open" need the developer.
 ## Delivery
 - [x] Change made with `oml apply` (staged), reviewed by `os-reviewer`, installed after an explicit "yes"; merge and publish done by the developer (v8566, v8567).
 - [x] `aha-card.md` written.
-- [ ] Follow-ups and risks recorded in `aha-card.md`: done; the PO still has to be told (ceiling 100, popup opens on the first group, PDF sign): **open**.
-- [ ] Feature folder committed and its pull request merged: **open** (nothing was committed; only under `projects/`, so the developer can approve and merge it).
+- [x] Follow-ups and risks recorded in `aha-card.md`. Feature closed on 2026-12-09 with this item pending, by the developer's decision: the PO still has to be told (ceiling 100, popup opens on the first group, PDF sign).
+- [x] Feature folder committed (`79ca8b3`, `b146bce`) and pull request opened (#7, 2026-12-09).
+- [ ] Pull request #7 merged: **open** (only under `projects/`, so the developer can approve and merge it).
 

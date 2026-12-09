@@ -1,5 +1,5 @@
 FEATURE: VAL-64 — KPI Improvement Screen - Adjustments
-STATUS: Done in Dev — ready for deploy (after the developer's manual check of the report titles, see RISKS & FOLLOW-UPS)
+STATUS: Closed in Dev — ready for deploy. Pending with the developer: manual check of the report titles and telling the PO (see RISKS & FOLLOW-UPS)
 
 SUMMARY
 The KPI Improvement popup of the Summary screen (Value Proposition of Use Case) now uses the requested card titles, shows the Target without a sign, and lists the KPIs grouped by channel. The report (PDF) got the same four card titles. No calculation changed.
@@ -31,6 +31,7 @@ os-reviewer: APPROVED (S1, 2026-12-08); APPROVED WITH COMMENTS (S2, 2026-12-09);
 
 DEPLOYMENT NOTES
 Deploy the module UseCaseValueProposition (Dev version 8567). No site property, role, data migration or other module involved. Re-open the popup of a saved analysis after the deploy to check the new titles and the channel groups.
+Documentation (spec, design, tests, knowledge base) is in the repository pull request #7.
 
 RISKS & FOLLOW-UPS
 - Report (PDF): the Target still shows a "-" for Decrease KPIs and the report block still limits 50 calculators; popup and report therefore differ on the sign. Decide with the PO whether to align them (spec open question 1).
