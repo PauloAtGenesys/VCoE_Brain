@@ -50,7 +50,7 @@ none
 Checked 2026-12-09 (Claude), against `docs/definition-of-done.md`, after slice 4 (v8569). Open items are unticked and need the developer.
 
 ## Spec and design
-- [x] `01-spec.md` v0.5 approved by the developer on 2026-12-09; the approved version is the one implemented. The PO (Marco Penuela) has **not yet been told** about v0.4 and v0.5 (R6, R7, R8) nor about the ceiling of 100, and no direct PO confirmation was seen (earlier answers were relayed by the developer). PO notice: **open** (see Delivery).
+- [x] `01-spec.md` v0.5 approved by the developer on 2026-12-09; the approved version is the one implemented. The developer told the PO (Marco Penuela) about v0.4 and v0.5 (R6, R7, R8) and the ceiling of 100 on 2026-12-09 (reported by the developer in conversation); no PO reply was seen by Claude (earlier answers were relayed by the developer). PO notice: done by the developer, PO reply not seen (see Delivery).
 - [x] `02-design.md` v0.6 approved by the developer, with the touch list.
 - [x] Architecture decisions: none, so no ADR.
 
@@ -71,7 +71,7 @@ Checked 2026-12-09 (Claude), against `docs/definition-of-done.md`, after slice 4
 - [x] Change made with `oml apply` (staged), reviewed by `os-reviewer`, installed after an explicit "yes"; merge and publish done by the developer (v8566, v8567, v8568, v8569).
 - [x] `aha-card.md` written and updated for v0.5, marked ready for deploy.
 - [x] Follow-ups and risks recorded in `aha-card.md`.
-- [ ] **Open:** the PO (Marco Penuela) still has to be told about R6, R7 and R8, BR6 (absolute values hide calculators that work against the KPI direction), the ceiling of 100, the first-group selection, the new title above the cards, the removed "Channel:" line and the renamed headers.
+- [x] PO notice: the developer told the PO (Marco Penuela) about R6, R7, R8, BR6, the ceiling of 100, the first-group selection, the new title, the removed "Channel:" line and the renamed headers (reported by the developer, 2026-12-09). No PO reply seen by Claude.
 - [ ] **Open:** manual check of the report by the developer (`05-test-plan.md` §5.5 steps 1 to 5; TC-12..14, TC-22 and the report side of TC-27 at runtime).
 - [ ] **Open:** feature folder changes of slices 3 and 4 committed and the pull request merged (the developer decides when to commit; changes under `projects/` are the developer's, `knowledge-base/` needs Paulo's approval).
 
