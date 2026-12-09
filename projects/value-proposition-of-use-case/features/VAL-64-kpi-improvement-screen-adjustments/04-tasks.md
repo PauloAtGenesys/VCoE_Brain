@@ -57,9 +57,9 @@ Spec v0.5 and design v0.6 approved by the developer on 2026-12-09. Check `oml st
 | S4.3 | Remove the "Channel:" line; rename the two headers | UseCaseValueProposition | `KPIReconciliationDetails` | As R8 | Staged 2026-12-09 |
 | S4.4 | Rename the two headers in the report | UseCaseValueProposition | `KPIReconciliationDetailsPDF` | As R8 | Staged 2026-12-09 |
 | S4.5 | `oml apply`, `oml review`, `oml check --diff` | — | staged file | `saved: true`, no `newErrors`, no `newWarnings` | Staged 2026-12-09 |
-| S4.6 | `os-reviewer` review | — | `07-review.md` | APPROVED | Open |
-| S4.7 | `oml install` after the developer's "yes"; the developer merges and publishes | — | — | "published" | Open |
-| S4.8 | `os-qa-tester` after-checks (TC-23..27) and closing docs (KB, regression, aha-card) | — | — | Done | Open |
+| S4.6 | `os-reviewer` review | — | `07-review.md` | APPROVED | Done 2026-12-09 (APPROVED WITH COMMENTS, 07-review.md) |
+| S4.7 | `oml install` after the developer's "yes"; the developer merges and publishes | — | — | "published" | Done 2026-12-09 (v8569) |
+| S4.8 | `os-qa-tester` after-checks (TC-23..27) and closing docs (KB, regression, aha-card) | — | — | Done | Done 2026-12-09 (after-checks in 05-test-plan.md §5.7; KB, regression, aha-card and 00-feature updated) |
 
 ## Closing
 | # | Task | Module | Elements | Done when | Status |

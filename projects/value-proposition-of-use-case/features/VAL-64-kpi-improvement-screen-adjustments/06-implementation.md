@@ -87,5 +87,11 @@ Results: `oml apply` (no `--user-approved` needed) `saved: true`, `newErrors` 0,
 - **Deploy markers for QA:** in `css/UseCaseValueProposition.BlocksSupport.KPIReconciliation.css`: `0.875rem`, `kpi-detail-title`, `color: #0774c1`; in the compiled scripts of `KPIReconciliationDetails` and `KPIReconciliationDetailsPDF`: the texts `Contributing capability` and `Benefit or method`.
 - Manual step for the developer in the merge: expect one removed container in `KPIReconciliationDetails` and one added List in `KPIReconciliation`.
 
+### Slice 4 published — 2026-12-09
+Published by the developer as v8569 (uploaded 2026-12-09T15:37:39Z by paulo.resende; v8568 before). Deploy markers `0.875rem`, `kpi-detail-title`, `color: #0774c1` confirmed live in the served block CSS; the two new header texts confirmed in the published module. QA after-checks in `05-test-plan.md` §5.7. `oml install`, `publish`, `references` not run by QA.
+
+### Slice 4 closing documents (S4.8) — 2026-12-09
+Docs only (no model touched, no `oml install`/`publish`). **Knowledge base updated:** `knowledge-base/02-apps/value-proposition-of-use-case.md`, section 3.4 and header date: module version v8569; channel titles 14px; selected KPI bold `#0774c1` with no bar; title `<Channel>: <KPI>` above the cards (List over `GetPerformanceMetrics.List` filtered by `SelectedKPI`, `aria-level` 2); "Channel:" line removed from the popup block and kept in the report block; headers `Contributing capability` and `Benefit or method` in popup and report; fixed colour `#0774c1` repeated in three places; report runtime still *unverified*; leftover empty container and unused `EngagementChannel` join noted. Open question in `05-open-questions.md`: none answered. `regression.md` (TC-23..27) and `aha-card.md` (v0.5) updated; `00-feature.md` status and Definition of Done updated.
+
 ## Observed conventions
 none new
