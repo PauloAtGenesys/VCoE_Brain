@@ -37,7 +37,7 @@ Before starting: check `oml studio versions UseCaseValueProposition` (published 
 | # | Task | Module | Elements | Done when | Status |
 |---|---|---|---|---|---|
 | 3.1 | Update the knowledge base (popup, titles, channel grouping) and record it in `06-implementation.md` | — | `knowledge-base/02-apps/value-proposition-of-use-case.md` | File updated; unchecked statements marked *unverified* | Done 2026-12-09 |
-| 3.2 | Add the scenarios to `projects/kpi-improvement/regression.md` | — | — | Index lists the module and the scenario | Done 2026-12-09 |
+| 3.2 | Add the scenarios to `projects/value-proposition-of-use-case/regression.md` | — | — | Index lists the module and the scenario | Done 2026-12-09 |
 | 3.3 | Write `aha-card.md` (what changed, before/after, tests, review verdict, risks, "ready for deploy"); show the Definition of Done | — | `aha-card.md` | All DoD items met | Done 2026-12-09 |
 
 Publish after each slice (review → merge → publish → tests). Proposed estimate: S1 ≤ 0.5 day, S2 ≤ 0.5 day, plus about 0.5 day for baseline, tests and closing.

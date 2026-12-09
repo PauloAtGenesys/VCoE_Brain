@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Project | KPI Improvement |
+| Project | Value Proposition of Use Case |
 | Aha! card | VAL-64 |
 | Developer (owner) | Paulo Resende |
 | Product Owner | Marco Penuela |
@@ -51,7 +51,7 @@ Checked 2026-12-09 (Claude). Items marked "open" need the developer.
 ## Quality
 - [x] `os-reviewer`: S1 APPROVED, S2 APPROVED WITH COMMENTS; finding 1 accepted by Paulo Resende (MINOR, reason recorded). No open BLOCKER.
 - [x] `os-qa-tester`: every acceptance criterion has at least one passing test. R4 and R5 only by static check, TC-05 not verifiable at runtime (explained in `05-test-plan.md` §5).
-- [x] Regression scenarios of the touched module re-run (smoke: 3 popups, partial); the scenario is in `projects/kpi-improvement/regression.md`.
+- [x] Regression scenarios of the touched module re-run (smoke: 3 popups, partial); the scenario is in `projects/value-proposition-of-use-case/regression.md`.
 - [x] Before/after evidence in `evidence/private/visual/` (git-ignored).
 - [x] Manual test script handed to the developer (`05-test-plan.md` §4b). Its execution is **open**: the report titles and the layout in a narrow window.
 
