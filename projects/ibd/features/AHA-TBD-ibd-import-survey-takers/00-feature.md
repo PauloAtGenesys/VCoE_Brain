@@ -39,4 +39,28 @@
 None.
 
 ## Definition of Done
-To be filled in at the end from docs/definition-of-done.md.
+Checked 2026-12-10 for **slice 1** (R2 to R7, BR2 to BR6), UI v532 and Core v196 in Dev. The feature as a whole is not Done: R1 and BR1 (clean template, slice 2) are not built.
+
+### Spec and design
+- [x] `01-spec.md` v0.5 approved by the developer and the PO; v0.5 is the one implemented (known limit R10 accepted, spec unchanged).
+- [x] `02-design.md` v0.3.1 approved by the developer, with the touch list.
+- [x] ADR-01 (superseded), ADR-02 and ADR-03 in `adr/` (`Accepted — pending team review`).
+
+### Implementation
+- [x] Tasks 1.1 to 1.8 of `04-tasks.md` done. Slice 2 (task 2.1) not started.
+- [x] TrueChange: 0 errors; 25 warnings = baseline of v528 (the two public-action warnings were confirmed by the developer, see `06-implementation.md`).
+- [x] Follows `os-standards` and the team conventions; deviations justified in `06-implementation.md` and `07-review.md`.
+- [x] Advanced SQL: not applicable.
+
+### Quality
+- [x] `os-reviewer`: APPROVED WITH COMMENTS (Review 6); no open BLOCKER or MAJOR; accepted finding R5-1 recorded with who and why (`00-feature.md`, approvals log).
+- [x] `os-qa-tester`: every slice-1 acceptance criterion has at least one passing test with evidence (`05-test-run-slice1-rerun.md`). Exceptions: TC-35 (needs developer build), TC-37.
+- [x] Regression scenarios of the touched modules re-run and passing; new scenarios indexed in `projects/ibd/regression.md`.
+- [x] Before/after evidence: UAT-04 run (before) and the re-run (after); personal data only in `evidence/private/`.
+- [x] Manual test script for the business written: `manual-test/IBD-import-survey-takers-manual-test-script.xlsx` with 6 test files in `manual-test/files/` (expected texts checked against Dev on 2026-12-10). The developer's own checks (MT-1 to MT-5) stay in `05-test-plan.md` section 4b.
+
+### Delivery
+- [x] Changes made with `oml apply` (staged), reviewed by `os-reviewer`, installed after APPROVED; merge and publish in Dev by the developer (Core v196, UI v532).
+- [x] `aha-card.md` written. Marked ready for deploy for slice 1, with the deployment notes.
+- [x] Follow-ups and risks recorded in `aha-card.md`.
+- [ ] Feature folder committed and its pull request merged (PR #21 open).
