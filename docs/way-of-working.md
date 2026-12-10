@@ -112,6 +112,16 @@ Rules for everyone (people and agents), so a slice does not wait on avoidable st
   and merges it in Service Studio, `os-reviewer` reviews the merged copy (`oml pull` of the open
   module), then the developer publishes with no other edit. Publishing before the review, or
   editing after it, means a new review.
+- **Smoke before full run.** After a publish, `os-qa-tester` runs 2 to 3 central cases first and
+  stops at the first failure. The full run starts only after the smoke passes.
+- **Platform assumptions are tested in runtime.** A design that depends on how the platform or a
+  built-in node behaves tests the exact construct in the spike or in the first slice, and carries
+  the assumption as a risk until it passes in Dev.
+- **Light review for one-element fixes.** A staged fix of one element, already approved before,
+  is reviewed on the diff only (`os-reviewer`, "Light review"). Anything bigger gets the full review.
+- **The merged copy is checked before publishing.** After install and references, Claude pulls the
+  open module (`oml pull`) and `oml review staged -> pulled` must show 0 changes; only then does
+  it tell the developer "can publish". The publish itself stays with the developer.
 - **Agents report progress.** A long task writes its results file as it goes, so nobody waits blind.
 
 ## Parallel work

@@ -31,6 +31,9 @@ not actually verify.
 Only Dev is used for testing. Pre-prod/Prod: read only, and only when the developer asks.
 
 ## Fast test execution (team standard)
+0. **Smoke first.** After every publish, run the 2 to 3 central cases of the slice (the happy path
+   and the main negative case, ~3 minutes) before anything else. If one fails, stop, report it at
+   once and run nothing more: a full run on a broken build only wastes time.
 Execution is slow when every case logs in, opens a browser and writes nothing until the end. Always:
 1. **One login per run.** Log in once, keep the authenticated session in `.auth/` (git-ignored) and
    reuse it for every case. Never log in per case.

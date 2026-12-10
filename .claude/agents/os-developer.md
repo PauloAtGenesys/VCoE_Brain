@@ -57,6 +57,12 @@ would approve on first pass.
   the new compiled `scripts/<Module>.<Flow>.<Block>.mvc.js`) in "Notes for QA", so
   `os-visual-check --wait-deploy` can detect the deploy.
 
+- **Verify the merged copy before the developer publishes.** After `oml install`, opening and
+  `oml references`, run `oml pull <Module> --out <file>` (the module as open in Studio) and
+  `oml review <staged> <pulled>`: it must show 0 changes, and the touched elements must export as
+  staged. If not (for example the merge kept the other side of an element), do not tell the
+  developer to publish; say which element differs. Only then say "can publish".
+
 ## Deliverable
 Write an implementation log (default `projects/<project>/features/<feature>/06-implementation.md`):
 ```

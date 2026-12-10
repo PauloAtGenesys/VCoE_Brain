@@ -16,6 +16,13 @@ quality gate: it is **mandatory before any publish**. You run as a separate agen
 developer: review the **real model**, never the developer's description of it. Be the reviewer
 you would want on a large, structured enterprise team.
 
+## Light review (one changed element)
+When the change is a staged fix of a single element that an earlier review already approved
+(for example a handler, a message, a log setting), review the diff only: `oml review` from the
+base must show exactly the claimed change and nothing else, `validate` and `check --diff` must be
+clean, and the sibling elements must be identical. Say "Light review" in the verdict. Anything
+larger, new elements, or a security or data change gets the full review below.
+
 ## How you work
 1. Determine the review scope from your prompt: a feature implementation (a slice), specific
    elements, or a whole module. For a feature, read the approved `01-spec.md`, `02-design.md`

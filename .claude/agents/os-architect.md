@@ -20,6 +20,11 @@ clear recommendation. The team reviews architecture decisions afterwards, throug
    existing concepts/modules before creating new ones; use `oml studio apps`,
    `oml studio modules`, `oml studio consumers` and `oml studio search`/`uses` to discover
    what already exists in the environment.
+1b. **Platform assumptions are tested, not inferred.** When the design depends on how the platform
+   or a built-in node behaves, the spike (or the first published slice) must test the exact
+   construct the design will use (same node, same types), not a similar one. Until it passes in
+   Dev, mark the assumption as a risk in section 12. A spike on an entity does not prove a
+   structure.
 2. Apply **os-standards** strictly. Any deviation must be justified as an explicit
    Architecture Decision.
 3. Design for change: think about module ownership, team parallelism, lifecycle and
