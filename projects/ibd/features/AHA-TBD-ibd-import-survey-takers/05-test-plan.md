@@ -133,7 +133,7 @@ Type: A = automated (Playwright / SQL / export), M = manual. Priority: H, M, L. 
 ### 3.2 Slice S2
 | TC | Title | Type / Pri | Preconditions | Steps | Expected |
 |---|---|---|---|---|---|
-| TC-40 | Template content | A / H | S2 published; Study A with survey takers | Click "Download template" (`download.js`), read with `xlsxsummary.js` | File name `SurveyTakersImportTemplate.xlsx`; exactly 3 headers `Name`, `Email`, `Title`; 2 data rows; both e-mails on `example.invalid`; names and titles fictional (design: Alex Example, Sam Sample); no cell equal to the Name or Email of any `SurveyTaker` in Dev (SQL compare); no genesys.com address |
+| TC-40 | Template content | A / H | S2 published; Study A with survey takers | Click "Download template" (`download.js`), read with `xlsxsummary.js` | File name `SurveyTakersTemplate.xlsx` (unchanged existing name, decision 2026-12-10); exactly 3 headers `Name`, `Email`, `Title`; 2 data rows; both e-mails on `example.invalid`; names and titles fictional (design: Alex Example, Sam Sample); no cell equal to the Name or Email of any `SurveyTaker` in Dev (SQL compare); no genesys.com address |
 | TC-41 | Template is the same in every study | A / M | Study with 0 survey takers (C) and Study A with many | Download from both | Identical content (UAT-04 H6 gone); no query on `SurveyTaker` (static, TC-36) |
 | TC-42 | Template round trip | A / H | Template downloaded | Import the downloaded template unchanged into a clean study, then again | First: 2 created (Alex Example, Sam Sample are fake survey takers: clean later); second: 2 skipped. Confirms the template headers match the reader. Needs the default template in the study |
 

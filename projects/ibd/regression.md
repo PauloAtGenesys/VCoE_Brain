@@ -20,7 +20,9 @@ Scripts live in the feature folder `features/AHA-TBD-ibd-import-survey-takers/au
 | CVP_ValueDiscovery | Result popup states: persistent, Import disabled after a result, new file clears the result, Close resets (`tc24.js`) | same | TC-24, TC-25b | PASS (v531, also with the totals + table result: `tc24b.js`) |
 | CVP_ValueDiscovery | List pagination, 50 per page (`pagi.js` builds 52 survey takers by form, `tc26.js` reads both pages) | same | TC-26 | PASS (pagination part) |
 | CVP_ValueDiscovery | List pagination with 200 imported survey takers (F-21) | same | TC-25, TC-26 | PASS (v531: `dbl.js` double click, 200 created, list refreshed; `tc26b.js` start index reset) |
-| CVP_ValueDiscovery | Download template and compare with the fixed content | same | TC-40 | slice 2, not run |
+| CVP_ValueDiscovery | Download template and compare with the fixed content (headers Name, Email, Title in order, 2 fictional rows on example.invalid) | same | TC-40 | PASS (v533, `05-test-run-slice2.md`) |
+| CVP_ValueDiscovery | Template has no query on `SurveyTaker` (static, review) | same | TC-41 | PASS (v533, static, Review 7) |
+| CVP_ValueDiscovery | Import the downloaded template unchanged into a clean study, then again: 2 created, then 2 skipped; Service Center Errors clean | same | TC-42 | PASS (v533)
 | CVP_ValueDiscovery | Survey taker form: duplicate e-mail (active, inactive, other case, spaces) shows the message inside the popup; name of spaces and `a@b` rejected (`form.js`, `activate.js`) | same | TC-21, TC-21b, TC-52 | PASS |
 | CVP_ValueDiscovery | Survey taker form: create and edit (`form.js`, `tc61.js`); study list and Survey Takers list open without console errors (`reg60.js`); Add Template popup opens | same | TC-60, TC-61, TC-62 | PASS |
 | CVP_ValueDiscovery | Anonymous access redirects to login (`anon.js`) | same | TC-50 | PASS |
