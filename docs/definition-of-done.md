@@ -24,7 +24,7 @@ end of `/os-feature`, and copies it to `00-feature.md`.
 - [ ] Manual test script handed to the developer.
 
 ## Delivery
-- [ ] Change made with `oml apply` (staged), reviewed by `os-reviewer`, installed after an explicit "yes"; merge reviewed and published in Dev by the developer in Service Studio.
+- [ ] Change made with `oml apply` (staged), reviewed by `os-reviewer`, installed by Claude after the review is APPROVED; merge reviewed and published in Dev by the developer in Service Studio.
 - [ ] `aha-card.md` written, marked **ready for deploy**.
 - [ ] Follow-ups and risks recorded.
 - [ ] Feature folder committed and its pull request merged.

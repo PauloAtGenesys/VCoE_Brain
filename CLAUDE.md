@@ -92,12 +92,13 @@ the **only way** agents read and change OutSystems 11 modules. Flow:
 2. **Change (only from an approved spec and design):** `oml apply <source.oml> <spec.json> <new-staged.oml>`, then
    `oml review` and `oml check --diff`. A good apply has `saved: true`, no `newErrors`, no `newWarnings`.
 3. **`os-reviewer`** reviews the staged result against the spec **before** `oml install`.
-4. **`oml install`** only after the developer's explicit "yes" for that command. Report the backup path.
+4. **`oml install`** runs **by itself, without asking**, but only after `os-reviewer` has given APPROVED (step 3) and `oml review` of before/after has been shown. Report the backup path. (Decided by Paulo on 2026-12-10, for all developers; replaces the earlier "explicit yes for that command".)
 5. **Open the file for the developer** with the operating system's default handler for `.oml` (commands per system in
    [docs/platform-notes.md](docs/platform-notes.md)) so Service Studio shows it. The
    **developer** checks the Compare-and-Merge, merges and **publishes** (1-Click Publish) themselves.
 6. After the developer says "published", `os-qa-tester` runs the after-checks.
-- Claude **never** runs `oml publish`, `oml references` or `oml install` without a clear yes for that exact command.
+- Claude **never** runs `oml publish`: publishing and the merge in Service Studio are done only by the developer. `oml install` and
+  `oml references` run by themselves (the developers do not run them), `oml install` only after the review gate in step 3.
   Keep `autoApprove` **off** in every oml project profile.
 - oml's own rules apply as a minimum (no deleting or rebuilding entity data; ask before data-losing changes, SQL that
   changes data, deleting elements; never weaken security; do only what was asked).
@@ -117,15 +118,18 @@ the **only way** agents read and change OutSystems 11 modules. Flow:
   `oml studio tabs` first, and never starts a second one.
   - **macOS:** `oml-studio-start` ([tools/oml-cli-macos](tools/oml-cli-macos/README.md)). No permit. It refuses while
     Studio runs and refuses a 4th start within 10 minutes: when refused, Claude stops and tells the developer, never retries in a loop.
-  - **Windows:** `oml studio start`. `oml` itself only allows an agent to do this under a **permit** the developer grants
-    in their own terminal: `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com` (24 h
-    maximum, one environment). Claude never grants itself a permit nor edits the permit file. If `oml studio start` is
-    refused, Claude asks the developer to run the permit command, and reminds them when it has ended.
-  - Starting Studio is not publishing: `oml publish`, `oml install` and `oml references` still need a clear yes every time.
+  - **Windows:** `oml studio start`. `oml` itself only allows an agent to do this under a **permit**. Claude grants it
+    **itself, without asking**, when `oml studio status` / `oml studio start` shows there is none or it has ended:
+    `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com`. Limits: only that Dev
+    environment, `--until` no later than the end of the current working day (24 h maximum), only to start Service Studio
+    (never to publish, install or reference), and only with the `oml studio permit` command, never by editing the permit file.
+    Claude says in one line that it granted it, and revokes it (`oml studio permit --revoke`) when the Studio work is over.
+    Decided by Paulo on 2026-12-10; replaces the earlier rule that only the developer grants the permit.
+  - Starting Studio is not publishing: `oml publish` is never run by Claude. `oml install` and `oml references` run by themselves (see step 4 above).
 - **Closing Service Studio:** Claude closes the Studio it started as soon as it is not needed and is not waiting for the
   developer (for example when the work continues on `.oml` files only). Close it like the close button
   (`CloseMainWindow`), never kill it, so Studio can ask about unsaved changes. Claude only closes a Studio it started,
-  never one the developer opened, and never one with a module open (`oml studio tabs`). Restart it when needed again (on Windows, with the permit).
+  never one the developer opened, and never one with a module open (`oml studio tabs`). Restart it when needed again (on Windows, with a permit Claude grants itself, see above).
 - `oml` is third-party software with a single maintainer: use only the pinned, checksum-verified release
   (macOS: the pinned source commit, built by `setup/install.sh` with the patches in `tools/oml-cli-macos/`).
 

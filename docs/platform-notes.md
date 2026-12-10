@@ -21,6 +21,6 @@ Every launcher script has a PowerShell form (`.ps1`, runs with `pwsh` everywhere
 |---|---|---|
 | Installer | `setup\install.cmd` (PowerShell 7 via winget) | `sh setup/install.sh` (Homebrew) |
 | oml 2.6.0 | win-x64 build, SHA-256 checked | built from source at the pinned commit + macOS patches ([tools/oml-cli-macos](../tools/oml-cli-macos/README.md)) |
-| Start Service Studio with oml | `oml studio start` (agent: needs the developer's `oml studio permit`) | `oml-studio-start` (no permit) |
+| Start Service Studio with oml | `oml studio start` (agent: needs an `oml studio permit`, granted by Claude itself) | `oml-studio-start` (no permit) |
 | Setup check | `pwsh tools/check-setup.ps1` | `sh tools/check-setup.sh` |
 | Start the day | `pwsh tools/start-day.ps1` | `sh tools/start-day.sh` |

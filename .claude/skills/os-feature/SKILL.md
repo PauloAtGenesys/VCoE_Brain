@@ -50,7 +50,7 @@ Then, **for each slice** in `04-tasks.md`:
 |---|---|---|---|
 | 8 | `os-developer` | `06-implementation.md` | **Explicit OK to modify** the listed modules for this slice. |
 | 9 | `os-reviewer` (**`model: "opus"`**) | `07-review.md` | **APPROVED** (or only MAJOR/MINOR findings the developer explicitly accepts). Never a BLOCKER. Status `In review` while open. |
-| 10 | Delivery Lead | install | Show `oml review <before> <staged>`; after a separate explicit **"yes"** for that exact command run `oml install <staged> <target>` and report the backup path. Then ask the developer to open the file in Service Studio (see `docs/platform-notes.md`) and check the Compare-and-Merge. |
+| 10 | Delivery Lead | install | Show `oml review <before> <staged>`; once `os-reviewer` has given APPROVED, run `oml install <staged> <target>` without asking and report the backup path. Then ask the developer to open the file in Service Studio (see `docs/platform-notes.md`) and check the Compare-and-Merge. |
 | 11 | Delivery Lead | publish (**the developer**) | Claude never publishes. The developer merges and does the 1-Click Publish in Service Studio and says "published"; meanwhile start `visual-check.js --wait-deploy` in the background. |
 | 12 | `os-qa-tester` (execution + regression) | `05-test-plan.md` §5–7, `visual/report.*`, `regression.md` | All AC of the slice pass. Defects go back to step 8. |
 

@@ -11,7 +11,7 @@ Written for the three developers. Rules behind it: [../CLAUDE.md](../CLAUDE.md),
 
 ## B. Every working day
 1. Open Claude Code **in the repository folder** and type `/vcoe-start` (or "start the working day"). It updates the repository (safe `git pull`), tells you if the team rules changed, runs the setup check, checks `oml` and Service Studio, and lists the features in progress. Without Claude: `pwsh tools/start-day.ps1`.
-2. When the work needs Service Studio, Claude starts it; you sign in. macOS: no permit needed (`oml-studio-start`). Windows: first, in your own terminal, `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com` (24 h at most); Claude then runs `oml studio start`.
+2. When the work needs Service Studio, Claude starts it; you sign in. macOS: no permit needed (`oml-studio-start`). Windows: Claude grants the Studio permit itself (Dev only, 24 h at most, see CLAUDE.md) and runs `oml studio start`.
 3. `/vcoe-start` lists the features in progress; check their touch lists so you know who touches which module.
 
 ## C. Delivering a feature (`/os-feature <AHA-ID or pasted card>`)
@@ -25,7 +25,7 @@ Claude coordinates the agents and stops at every gate for your answer.
 | 6-7. Overlap and baseline | Claude warns about other features on the same modules; coordinate with the colleague. Baseline screenshots are taken **before** any publish. |
 | 8. Implement one slice | Say "OK to modify" for the listed modules only. Claude builds a staged `.oml` with `oml apply`; it never edits the module directly. |
 | 9. Review | `os-reviewer` must say APPROVED. A BLOCKER can never be accepted. |
-| 10. Install and publish | After your explicit "yes" Claude runs `oml install` and opens the file. **You** read the Compare-and-Merge in Service Studio, merge and 1-Click Publish. Then tell Claude "published". |
+| 10. Install and publish | After the review is APPROVED, Claude runs `oml install` by itself and opens the file. **You** read the Compare-and-Merge in Service Studio, merge and 1-Click Publish. Then tell Claude "published". |
 | 11. Tests | `os-qa-tester` runs the tests and the before/after screenshots and reports each acceptance criterion. Defects go back to step 8. |
 | 12-13. Done and PR | Check the Definition of Done list. Ask Claude to commit; open a pull request from `feature/<AHA-ID>-<slug>`; you merge it. Paste `aha-card.md` into the card. |
 | 14. Deploy | Outside Claude (usually Paulo, via LifeTime). |

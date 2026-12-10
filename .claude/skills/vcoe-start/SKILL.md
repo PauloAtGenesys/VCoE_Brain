@@ -15,4 +15,4 @@ Role: `$ARGUMENTS`, otherwise detected from the personal file (`My role: busines
    summarise the change from `git log` / `git diff` of those files), the result of the setup check, (developers) oml and Service Studio
    status and the open modules, the features in progress (warn about module overlap), and the TODO list.
 4. Do not fix things silently. Propose the next step (for example `/vcoe-setup <role>` if the check failed, or `/os-card` for the business role).
-5. Never run `oml studio permit` (only the developer does, in their own terminal). Do not start Service Studio at the start of the day; start it later, without asking, only when the work needs it (CLAUDE.md, "Starting Service Studio").
+5. Run `oml studio permit` only when the work needs Service Studio and no permit is active, within the limits in CLAUDE.md ("Starting Service Studio"). Do not grant one at the start of the day without need. Do not start Service Studio at the start of the day; start it later, without asking, only when the work needs it (CLAUDE.md, "Starting Service Studio").
