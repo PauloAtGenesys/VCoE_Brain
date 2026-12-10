@@ -65,8 +65,8 @@ and layers, data model per module, app functions, dependencies and integrations,
 - Facts only: mark anything inferred as *inferred* and anything not checked as *unverified*. Never put secrets, personal
   data or production data in the KB.
 - Refresh from the model with `oml` ([setup/oml-setup.md](setup/oml-setup.md)); a full refresh is a separate task, not part of a feature.
-- Ownership: `knowledge-base/` is not in a "free area" of `.github/CODEOWNERS`, so changes to it need **Paulo's approval**
-  in the pull request, like `docs/`. Paulo may later give the developers autonomy over it by adding a CODEOWNERS line.
+- Ownership: `knowledge-base/` is a **free area** in `.github/CODEOWNERS` (since 2026-12-10): the developer who changes it
+  merges their own pull request, with no approval request to Paulo.
 
 ## Spec-driven rules
 1. **Definition of Ready first.** Development starts only from a card that meets
@@ -205,9 +205,12 @@ conventions into `.claude/skills/os-standards/team-conventions.md`**:
 Governance details: [docs/governance.md](docs/governance.md).
 - **Never commit or push unless the developer asks.** Never push to `main` directly: use a branch
   and a pull request.
-- Changes to **rules, agents, skills, team conventions and shared docs** (`CLAUDE.md`, `.claude/`,
-  `docs/`, `tools/`, `setup/`) need **Paulo's approval** in the pull request (`CODEOWNERS`).
-- Changes **only under `projects/` or `adr/`** are decided by the developer with the PO and the
-  analyst: the developer can approve and merge their own pull request.
+- A pull request is addressed to **Paulo only** when it changes the **team rules, the way of working or the structure**:
+  `CLAUDE.md`, `.claude/` (agents, skills, team conventions), `docs/`, `setup/`, `tools/`, `.github/` and the folder
+  structure of the repository (`CODEOWNERS`). Creating a new project folder is **not** a structural change.
+- Changes **only under `projects/`, `knowledge-base/` or `adr/`** are decided by the developer (with the PO and the
+  analyst for projects): the developer approves and merges their own pull request, and nobody asks Paulo for a review.
+- **Keep the pull requests separate:** one that mixes a free area with a governed path (for example the KB and a file of
+  `docs/`) still needs Paulo, so put the project or KB work and the rule changes in different pull requests.
 - **Never commit** credentials, `config.env`, `.auth/`, or raw production data / exports with
   personal data. That evidence goes in `evidence/private/`, which git ignores.

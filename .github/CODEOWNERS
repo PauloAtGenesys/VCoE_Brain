@@ -4,6 +4,8 @@
 # Governed by default: everything
 *                                                   @PauloAtGenesys
 
-# Free areas: decided by developer + PO + analyst (no owner)
+# Free areas: decided by the developers (+ PO + analyst for projects). Paulo only reviews team rules,
+# way of working and structural changes (everything not listed here).
 /projects/
 /adr/
+/knowledge-base/
