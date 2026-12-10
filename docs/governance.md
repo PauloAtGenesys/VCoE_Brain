@@ -13,7 +13,12 @@ knowledge of every project.
 | Shared docs, standards, templates | `docs/`, `setup/` | Paulo | **Paulo** |
 | Shared tooling | `tools/`, `.github/` | Paulo | **Paulo** |
 | Projects: structure, features, specs, designs, tests, evidence | `projects/` | Developer + PO + analyst | None: the developer merges |
+| Environment knowledge base | `knowledge-base/` | The developer who changes it (from 2026-12-10) | None: the developer merges |
 | Architecture decisions | `adr/` | Any developer (team reviews later) | None: the developer merges |
+
+Paulo is asked for review **only** for team rules, the way of working and structural changes (the governed paths above,
+including the folder structure of the repository). Creating a new project is not a structural change. A pull request that
+mixes a free area with a governed path still needs Paulo: keep them in separate pull requests.
 
 Who owns what is defined **only** in [`.github/CODEOWNERS`](../.github/CODEOWNERS). To give other
 people autonomy later (for example over conventions or rules), add them to that file; nothing else
