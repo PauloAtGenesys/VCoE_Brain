@@ -6,7 +6,7 @@
 | Aha! card | AHA-TBD (to be created; source: UAT-04, UAT-03, UAT-02) |
 | Developer (owner) | Paulo Resende |
 | Product Owner | TBD |
-| Status | Spec approved by the developer (v0.3); PO approval pending |
+| Status | Spec v0.5 and design v0.2 approved by the developer; PO approval of the spec pending |
 | Path | Lite (proposed: a bug fix; condensed spec and design) |
 
 ## Touch list (from 02-design.md v0.2, Draft, pending the developer's approval; structure `SurveyTakerImportRow` now has 3 Text attributes)
@@ -24,6 +24,9 @@
 | 2026-12-09 | 01-spec.md | 0.2 | Paulo Resende (developer). **PO: pending** | conversation |
 | 2026-12-10 | 01-spec.md | 0.3 | Paulo Resende (developer). **PO: pending** | conversation |
 | 2026-12-10 | Spike T0 result: keep the built-in Excel node (decision 1 confirmed); decisions 2 and 3 confirmed | — | Paulo Resende (developer) | conversation |
+| 2026-12-10 | 01-spec.md | 0.4 | Paulo Resende (developer). **PO: pending** | conversation |
+| 2026-12-10 | 01-spec.md | 0.5 | Paulo Resende (developer). **PO: pending** | conversation |
+| 2026-12-10 | 02-design.md | 0.2 | Paulo Resende (developer) | conversation |
 | 2026-12-09 | 02-design.md decisions 1-3 (built-in Excel node with limited header tolerance; ADR-02 per-row commit; list pagination) | 0.1 | Paulo Resende (developer), **conditional on spike T0**; final design approval after T0 | conversation |
 
 ## Overlap check

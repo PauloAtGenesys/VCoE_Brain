@@ -1,7 +1,7 @@
 # AHA-TBD — Fix the Excel import of survey takers — Tasks
 
-Status: Draft (spec v0.3 approved by the developer, PO pending; design v0.2 **not yet approved**). Do not start before both approvals are recorded in `00-feature.md`.
-Based on: 01-spec.md v0.3, 02-design.md v0.2. Author: os-analyst, 2026-12-10.
+Status: Draft (spec v0.5 and design v0.2 approved by the developer; **PO approval of the spec pending**). Do not start development before it is recorded in `00-feature.md`.
+Based on: 01-spec.md v0.5, 02-design.md v0.2. Author: os-analyst, 2026-12-10.
 
 Order of publication: `CVP_ValueDiscovery_CS` first, then `CVP_ValueDiscovery` straight after (the UI handles the two new exceptions). Do the work in this order and in one go; other UAT groups touch `CVP_ValueDiscovery` too: do not run them in parallel.
 
