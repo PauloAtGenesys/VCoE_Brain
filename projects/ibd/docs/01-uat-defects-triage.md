@@ -49,9 +49,17 @@ The UAT list says the verification code is live and slow (UAT-01) and that a "UR
   4. One-off cleanup of the existing duplicates in Dev and Prod: **data change, needs your explicit approval**, done after the fix.
 - **Touch list:** `CVP_ValueDiscovery` (import, list), `CVP_ValueDiscovery_CS` (`SurveyTakerSetup`, entity index).
 
-### UAT-04 Name not pulled through on import (Medium)
-- **Confirmed:** the code maps `ExcelToRecordList1.Current.SurveyTaker.Name`, so the column name in the Excel file must match the template. Likely causes: a different header in the file used by the testers, or an older version. The list says "should be fixed" (unconfirmed).
-- **Next:** retest in Dev with the downloaded template. If it fails with the template, I analyse the Excel node mapping. Related improvement: the "Download template" exports only one sample row.
+### UAT-04 Excel import does not create survey takers properly (Medium -> raise to High after the Dev test)
+- **Developer (2026-12-09):** the import of survey takers from Excel does not create them correctly. So this is **not** only a retest of the Name column.
+- **Confirmed in the model (CVP_ValueDiscovery v528, CVP_ValueDiscovery_CS v195):**
+  1. `SurveyTakersList/ImportSurveyTakers` calls the import and **ends**: no list refresh, no popup close, no message, no count. The user cannot tell if it worked and imports again. This is a likely cause of the duplicates in **UAT-03** and of the 3 e-mails in **UAT-02**.
+  2. `ImportSurveyTakersList` has **no error handling**. `SurveyTakerSetup` raises `ExerciseTypeNotFound` when no active `ExerciseType` is named like the site property `ValueDiscoveryExerciseTypeName` ("Value Discovery & Design" by default). The first failing row would abort the import half way, leaving some rows created and others not.
+  3. Only Name, Email and Title are used. Business unit, role level, role type and access expiry are dropped, although the survey taker form has them.
+  4. The **template** (`GetSurveyTakersTemplate`) exports the first existing `SurveyTaker` row with an e-mail from **any study** (3 columns: Name, Email, Title; the row is a genesys.com address from study 24 "Demo Engagement", real person or demo row not known). If someone imports the file with that sample row, a real person is invited.
+  5. The default template and the questions total are attached by `SurveyTakerSetup` only if a default template is linked to the study when the import runs. Otherwise the survey taker exists but has no questions (and the completion % in UAT-06 is wrong).
+- **Dev test run (os-qa-tester, [04-uat-04-import-test-run.md](04-uat-04-import-test-run.md)):** success is silent and the list does not refresh (confirmed). Headers other than `Name`/`Email`/`Title` (or `E-mail`) are rejected with a toast that fades, nothing created. Name is stored correctly with the template. Same file twice = duplicates; same e-mail twice in one file = 2 rows; blank or invalid e-mails are accepted. A Name over 256 or a Title over 50 characters rolls back the **whole** file with "Error executing query." (the "partial import" was not reproduced). Without a default template the new survey takers have no template and show 0%. Business unit, role level, role type and expiry are dropped, and a text in `Business Unit` breaks the import.
+- **Most likely what the testers saw:** silent success -> second import -> duplicates (UAT-03) and repeated e-mails (UAT-02); own headers rejected; titles over 50 characters; studies without a default template (0%, UAT-06).
+- **Proposed fix (same card as UAT-03 and UAT-02):** validate the file, de-duplicate, process row by row with try/catch, show a result (created / skipped / rejected with reason), refresh the list, a clean template with headers and no real data, and map the remaining columns.
 
 ### UAT-05 Section numbering jumps from 2 to 12 (Medium, Linus)
 - Changed in Dev. `IBDSurveyTaker` last published v1471 (Linus Ng, 2026-12-07), which may contain it. Proposed rule: number sections, max 15 (5 business areas + 8 functional areas + 2 prioritisation pages).
@@ -80,20 +88,23 @@ The UAT list says the verification code is live and slow (UAT-01) and that a "UR
 - **Touch list:** `CVP_ValueDiscovery` (`ExtractData`) only.
 
 ### UAT-12 Duplicate Business Drivers / Functional Capability blocks with several surveys (High, Desiree)
+- **Dev test ([03-uat-12-13-test-run.md](03-uat-12-13-test-run.md)): reproduced** when a study links 2 templates that share a scope (navigator shows the scope twice). Not reproduced with several survey takers on one template. The fix is not in Dev.
 - Fixed in Dev, pending Prod. Related KB point: `DiscoveryScopesList` / `GetNestedScopes` resolve scopes with a loop, per survey taker or question.
 - **Next:** check the Dev fix with 2+ responses (with the QA plan), then push.
 
 ### UAT-13 Admin access via survey URL (Low)
+- **Dev test: reproduced.** The play button skips the code page but opens the survey of the participant stored in the single Session Control of the engagement, not the one clicked. A study with no Session Control opens an empty survey ("index 0 is out of range"). An anonymous browser can open the survey URL directly and see answers (OTP not enforced, confirmed at runtime). Priority should be raised above Low.
 - KB: only a logged-in Genesys **Employee** (`IdentifyUserType`) skips the code, through the Welcome screen. If the admin is not logged in on `IBDSurveyTaker`'s side (separate app, local login), the shortcut does not apply. Fixed in Dev per the list.
 - **Next:** confirm what "fixed" means, test as admin in Dev, and **document the correct path** (participant list, play button).
 - Security note: any "bypass by URL" has to stay limited to Employees. It must not become a general bypass.
 
 ### UAT-14 Zeros in Form Inspection (Low)
+- **Decisions (developer, 2026-12-09):** the active-only filter must be **on by default**; the Excel export must **not** include answers to deactivated questions (`ExtractData` and `GetDiscoveryAnswers` get an `Is_Active` filter). Both are still to be implemented. Not yet reviewed by the PO.
 - **Confirmed in v528:** `DiscoveryQuestionsList` has the input `ShowActiveOnly` and filters `Is_Active`. Remaining check: the **average score** (`AverageScore`) does not filter on the question being active, and both blocks have **Max Records 50**.
 - **Next:** test in Dev with deactivated questions, then push.
 
 ### UAT-15 Visual boxplot not delivered (High)
-- The row has no detail. In v528 the block `ChartBoxplot` has a Highcharts implementation and the action `PrepareAnswerDataPoints` exists, but I did **not find them placed** on the form inspection blocks I checked (`DiscoveryQuestionDetail`, `FormInspectionQuestionDetail`, `DiscoveryScopesList`, `FormInspection`, `SurveyResponses`, `AggregateView`). Not checked: the other blocks.
+- The row has no detail. **Correction (os-reviewer, 2026-12-09):** in v528 `ChartBoxplot` and `PrepareAnswerDataPoints` **are placed** in `DiscoveryQuestionDetail` (path: IBDDashboard > Form Inspection > AggregateView > DiscoveryScopesList > DiscoveryQuestionsList > DiscoveryQuestionDetail). My first check missed it. Runtime rendering is unverified, so a visual check in Dev is needed. See [02-uat-group-f-review.md](02-uat-group-f-review.md).
 - **Unknown:** what "export" means here (inside the Excel export, or a view in the app?), what each box shows (per question, per scope, per role level), and who reads it. Needs a definition from the PO / testers before any work. "Ready in Dev" is **unverified**.
 
 ## 4. Proposed grouping (for your approval)
