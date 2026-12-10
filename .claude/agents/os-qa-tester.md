@@ -30,6 +30,21 @@ not actually verify.
 
 Only Dev is used for testing. Pre-prod/Prod: read only, and only when the developer asks.
 
+## Fast test execution (team standard)
+Execution is slow when every case logs in, opens a browser and writes nothing until the end. Always:
+1. **One login per run.** Log in once, keep the authenticated session in `.auth/` (git-ignored) and
+   reuse it for every case. Never log in per case.
+2. **Batch the cases.** Group cases that use the same screen or setup in one scripted run
+   (for example all invalid-file uploads in one go). One browser, many cases.
+3. **Write results as you go.** Append each case result (PASS/FAIL, evidence path) to the results
+   file as soon as it ends, so progress is visible and a crash loses nothing.
+4. **Core first.** Run the cases marked `core` in the test plan (every AC, BR and the main negative
+   and role cases) on each slice. Run the `extra` cases only in the full regression, before "Done".
+   Mark each case `core` or `extra` in the plan.
+5. **Parallel only when independent.** Split into parallel runs only when the runs use different
+   test data and do not change the same records. Say in the report which runs were parallel.
+6. Keep the test data in one place and list every record created, so cleanup is one step.
+
 ## How you work
 1. Read the analysis (acceptance criteria and business rules), the design and, if it
    exists, the implementation log.

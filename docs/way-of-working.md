@@ -103,6 +103,17 @@ adr/                             architecture decisions (team-wide)
 Feature status (in `00-feature.md`): `Card review` → `Spec approved` → `Design approved` →
 `In development` → `In review` → `Done (Dev)` → `Deployed`.
 
+## Keeping the flow fast
+Rules for everyone (people and agents), so a slice does not wait on avoidable steps:
+- **Test execution** follows the "Fast test execution" standard in `.claude/agents/os-qa-tester.md`:
+  one login per run, cases in batches, results written as they happen, `core` cases per slice
+  and `extra` cases only in the full regression, parallel runs only with independent data.
+- **One review per publish.** The sequence is fixed: install the staged file, the developer saves
+  and merges it in Service Studio, `os-reviewer` reviews the merged copy (`oml pull` of the open
+  module), then the developer publishes with no other edit. Publishing before the review, or
+  editing after it, means a new review.
+- **Agents report progress.** A long task writes its results file as it goes, so nobody waits blind.
+
 ## Parallel work
 Three developers can touch the same module. Protections: the touch list in every design; the
 overlap check against features `In development`; the "who published since?" check before editing;
