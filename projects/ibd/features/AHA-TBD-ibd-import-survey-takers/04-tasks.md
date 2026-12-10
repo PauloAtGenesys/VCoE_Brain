@@ -1,6 +1,6 @@
 # AHA-TBD — Fix the Excel import of survey takers — Tasks
 
-Status: Ready (spec v0.5 approved by the developer and the PO, design v0.2 approved by the developer, 2026-12-10). Development starts only after the developer's explicit OK to modify the modules.
+Status: Slice 1 and slice 2 **Done in Dev, 2026-12-10** (Core v196, UI v533). Spec v0.5 approved by the developer and the PO, design v0.3.1 approved by the developer.
 Based on: 01-spec.md v0.5, 02-design.md v0.2. Author: os-analyst, 2026-12-10.
 
 Order of publication: `CVP_ValueDiscovery_CS` first, then `CVP_ValueDiscovery` straight after (the UI handles the two new exceptions). Do the work in this order and in one go; other UAT groups touch `CVP_ValueDiscovery` too: do not run them in parallel.
@@ -20,7 +20,7 @@ Order of publication: `CVP_ValueDiscovery_CS` first, then `CVP_ValueDiscovery` s
 ## Slice 2 — Clean template (R1)
 | # | Task | Module | Elements | Done when | Status |
 |---|---|---|---|---|---|
-| 2.1 | `GetSurveyTakersTemplate`: generated list with 2 fictional rows on `example.invalid`, only Name, Email, Title, no query on `SurveyTaker` | CVP_ValueDiscovery | `GetSurveyTakersTemplate` | The downloaded file has 3 headers, 2 fictional rows, no data of any existing survey taker (AC R1) | To do |
+| 2.1 | `GetSurveyTakersTemplate`: generated list with 2 fictional rows on `example.invalid`, only Name, Email, Title, no query on `SurveyTaker` | CVP_ValueDiscovery | `GetSurveyTakersTemplate` | The downloaded file has 3 headers, 2 fictional rows, no data of any existing survey taker (AC R1) | **Done in Dev, 2026-12-10**: UI CVP_ValueDiscovery v533 published (= reviewed s2, os-reviewer Review 7 APPROVED WITH COMMENTS; `oml review` 0 changes); verified by QA (`05-test-run-slice2.md`: TC-40, TC-41, TC-42 PASS). Column order came out Name, Email, Title, no manual step. History in `06-implementation.md` revisions 10 to 12 |
 
 ## After each slice
 `oml review` and `oml check --diff` -> `os-reviewer` (APPROVED) -> `oml install` (automatic, then the developer opens the file) -> the developer reviews the Compare-and-Merge, merges and publishes -> `os-qa-tester` runs `05-test-plan.md` (to be written from the spec and the test ideas in the design, section "Test ideas") -> update the KB files of `CVP_ValueDiscovery` and `CVP_ValueDiscovery_CS` in the same feature (new actions, exceptions, structures and site property).

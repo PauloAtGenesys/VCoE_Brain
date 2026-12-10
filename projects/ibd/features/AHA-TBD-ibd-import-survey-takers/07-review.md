@@ -1,6 +1,6 @@
 # AHA-TBD — Fix the Excel import of survey takers — Code Review
 
-Status: Review 6 (2026-12-10, DEF-02 fix h5): **APPROVED WITH COMMENTS for install** of `slice1/h3/CVP_ValueDiscovery.h5.oml` (sha256 `d7427a4e…0d177`). Condition: the pulled copy after the merge must equal h5 before the publish. Earlier: Review 5 approved h4; Review 4 approved h1 (temporary); Review 3b approved the publish of v529; Review 3 approved for install; Review 2 approved for install with conditions; Review 1 changes requested.
+Status: Review 7 (2026-12-10, slice 2, R1/BR1 template): **APPROVED WITH COMMENTS for install** of `slice2/CVP_ValueDiscovery.s2.oml` (sha256 `8ea83534…246d`). Condition: the pulled copy equals s2 before the publish; header order checked at runtime (TC-40). Slice 1 is done in Dev (v532 = h5, Review 6). Earlier reviews: 6 (h5), 5 (h4), 4 (h1, temporary), 3b, 3, 2, 1.
 Author: os-reviewer
 Date: 2026-12-10
 Scope: Slice 1 (R2 to R7, BR2 to BR6). R1 and BR1 (template) are slice 2 and are not reviewed here.
@@ -454,6 +454,48 @@ No BLOCKER or MAJOR.
 
 ## Verdict: install gate: **APPROVED WITH COMMENTS** (install `CVP_ValueDiscovery.h5.oml`, sha256 `d7427a4e…0d177`)
 Condition before the publish: R6-1 (1) and (2). `oml install` and `oml references` each need the developer's explicit yes. After the publish, QA re-checks DEF-02 (an export of the published version shows `logError: false`) and continues with TC-01 / TC-09 (Review 5, R5-3).
+
+## Observed conventions
+| Area | Convention | Examples | Evidence | New / Matches / Contradicts |
+|---|---|---|---|---|
+| none new | none new | none new | n/a | none new |
+
+---
+
+# Review 7 (2026-12-10, os-reviewer): slice 2, clean template (task 2.1, R1 / BR1)
+
+## Files reviewed (read only, scratchpad `slice2/`)
+| File | What | sha256 (recomputed) |
+|---|---|---|
+| `CVP_ValueDiscovery.v532.oml` | Baseline, published v532 (`oml review h5 → v532` shows 0 changes, so it is the h5 of Review 6) | `ed628e83f77e9da3a0e3477f3b2f882f646b183a867fe361f0cceb7e76c23454` (matches) |
+| `CVP_ValueDiscovery.s2.oml` | Staged | `8ea835341527fe3b7a85288d0d9e6143cce587cf414143a8946f934e8962246d` (matches) |
+
+## Checks
+| Check | Result |
+|---|---|
+| `oml review v532 → s2` (light diff) | 1 changed (`GetSurveyTakersTemplate`), 0 added or removed, 0 risks. Items: aggregate `GetSurveyTakers` and node `RecordListToExcel1` removed; locals `TemplateRows` (List of `SurveyTakerImportRow`) and `ExampleRow` added, both with descriptions; `SetExampleRow1/2` and `AppendExampleRow1/2` added; `ExportTemplate` (RecordListToExcel on `TemplateRows`) added; `Assign1` now `DataFile = ExportTemplate` |
+| `validate` / `check --diff` | 0 errors, 25 warnings (= v532); 0 introduced |
+| **No personal data (full check)** | The flow of `GetSurveyTakersTemplate` (export) is only Assign, ListAppend, RecordListToExcel and Assign. **No aggregate, SQL or server call** remains, and nothing reads `SurveyTaker` or any other entity. The only data written are the two literal rows `Alex Example` / `alex.example@example.invalid` / `Operations Manager` and `Sam Sample` / `sam.sample@example.invalid` / `IT Director`: fictional and on the reserved `.invalid` domain. This closes the data leak of v528 to v532, where the template exported the first real survey taker (`GetSurveyTakers`, max 1). BR1 is met |
+| Attribute selection | `ExportTemplate.AttributeSelection` = {`Name`, `Email`, `Title`}: exactly the 3 attributes, none other (ModelQL; the reader returns them in a different order on each query, so it is an unordered set). The baseline selection was `SurveyTaker.Title/Name/Email` |
+| **Consumers (full check)** | The only caller is `SurveyTakersList.GetSurveyTakersListTemplate` (`oml find`): `GetSurveyTakersTemplate` → `Download1` (`fileContent = GetSurveyTakersTemplate.DataFile`, file name `"SurveyTakersTemplate.xlsx"`). Signature unchanged (no input, output `DataFile: Binary Data`). `SurveyTakersList` export identical to v532 |
+| Node type risk | `RecordListToExcel` takes its columns from the record list. A list of a **structure** is a supported source in O11 (entity or structure records). The same module already exports a structure-typed list: `RecordListToExcel1` over `DataExtractionStructure` (*inferred from the name and its selection; not opened further*). This is not the DEF-01 problem: that node had a DataType key of its own, while this one has none. Proven by the first download (TC-40) |
+| Column order | oml can neither set nor read the stored order (rev 11). The import matches headers **by name** (spike T0, ADR-03), so any order still imports: TC-42 round trip. **Risk is cosmetic only** for R1 ("headers Name, Email, Title"). The developer requires Name, Email, Title, and TC-40 checks it |
+| Docs | Design section 4 (file name note `SurveyTakersTemplate.xlsx`), TC-40 (same name), `06-implementation.md` revisions 10 and 11, and `04-tasks.md` 2.1 match the model |
+
+## Findings
+| # | Severity | Finding | Fix / condition |
+|---|---|---|---|
+| R7-1 | INFO | Header order is unknown until runtime (see above). If TC-40 shows another order, the manual reorder in Studio (rev 11) **is a model change**: it needs a short re-review of the pulled copy (only `ExportTemplate`'s selection order changed) before that publish | As stated |
+| R7-2 | INFO | `GetSurveyTakersTemplate` has no description (private, existing; not required) | Optional: "Builds the import template: headers Name, Email, Title and two fictional rows on example.invalid; reads no data." |
+| R7-3 | INFO | The example names and domain are literals. Design section 4 accepts them as file content, not business values | None |
+
+No BLOCKER or MAJOR.
+
+## Verdict: install gate: **APPROVED WITH COMMENTS** (install `CVP_ValueDiscovery.s2.oml`, sha256 `8ea83534…246d`)
+Conditions:
+1. `oml install` and `oml references` each need the developer's explicit yes.
+2. **Before the publish:** after install, merge and save, `oml pull CVP_ValueDiscovery --out …/slice2/CVP_ValueDiscovery.merged-s2.oml`. Then `oml review s2 → merged` must show **0 changes** (keep the installed side for `GetSurveyTakersTemplate`; see DEF-02).
+3. After the publish, smoke test first: **TC-40** (file name, exactly the 3 headers, **order Name, Email, Title**, 2 fictional rows, no real data), then **TC-41** and **TC-42** (round trip through `ParseFile`; needs a study with a default template). On a wrong order, follow R7-1.
 
 ## Observed conventions
 | Area | Convention | Examples | Evidence | New / Matches / Contradicts |

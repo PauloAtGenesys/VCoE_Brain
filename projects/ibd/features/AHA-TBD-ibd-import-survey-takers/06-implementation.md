@@ -1,6 +1,6 @@
 # AHA-TBD — Fix the Excel import of survey takers — Implementation Log (Slice 1)
 
-Status: Slice 1 STAGED in files (revision 2, after 07-review.md CHANGES REQUESTED and the developer's decisions of 2026-12-10), validated with oml, **not installed**. Slice 2 (template, task 2.1) is not started.
+Status: Slice 1 STAGED in files (revision 2, after 07-review.md CHANGES REQUESTED and the developer's decisions of 2026-12-10), validated with oml, **not installed**. Slice 2 (template, task 2.1) is published as UI v533, see revision 12.
 Author: os-developer, 2026-12-10. Scope given by the developer on 2026-12-10: tasks 1.1 to 1.7, modules `CVP_ValueDiscovery_CS` and `CVP_ValueDiscovery`, nothing else.
 Source of truth: `01-spec.md` v0.5 (approved), `02-design.md` v0.2 (approved), ADR-01 and ADR-02.
 Route: only `oml apply` to staged files. No `oml install|publish|references|studio ...`, no Service Studio UI or MCP. Service Studio was not running.
@@ -248,3 +248,39 @@ Files changed in `knowledge-base/`:
 | `03-integrations.md` | Not affected (no new integration, no new module reference) |
 Unverified in the KB: the Studio warning "Potential Incompatible Consumer"; the number of UI calls on the Core (the 19/14 count dates from 2026-12-07); `SurveyTakerImportRow` text length 2000 and static-entity Use Translations (taken from this log, not re-read); the cause of the structure failure of the oml-made Excel node; the public-action count 52 (inferred 50 + 2). No test data, e-mails or secrets were written to the KB.
 Not done: `docs/oml-command-matrix.md` gap text (needs Paulo's approval, outside the touch list).
+
+## Revision 10 (2026-12-10, slice 2, task 2.1: clean template, R1 / BR1)
+Approved by the developer in conversation ("avança com a slice 2"). Spec v0.5, design v0.3.1 (section 4, `GetSurveyTakersTemplate`). Module `CVP_ValueDiscovery` only. Base: published **v532** (`oml studio versions --refresh`: 532 is the latest; tabs empty), pulled to `.../scratchpad/slice2/CVP_ValueDiscovery.v532.oml`, sha256 `ed628e83f77e9da3a0e3477f3b2f882f646b183a867fe361f0cceb7e76c23454`.
+What (only `GetSurveyTakersTemplate`): the aggregate `GetSurveyTakers` (query on `SurveyTaker`) is replaced by `SetExampleRow1` (assign); new locals `TemplateRows: List of SurveyTakerImportRow` and `ExampleRow: SurveyTakerImportRow`; nodes `AppendExampleRow1`, `SetExampleRow2`, `AppendExampleRow2` (`ListAppend`); the `RecordListToExcel` node is now `ExportTemplate` (list `TemplateRows`, selection Name, Email, Title); `DataFile = ExportTemplate`. Rows: `Alex Example` / `alex.example@example.invalid` / `Operations Manager` and `Sam Sample` / `sam.sample@example.invalid` / `IT Director`. No query on `SurveyTaker` remains in the action.
+Node type: the `RecordListToExcel` node has **no DataType of its own** (model members: RecordList expression, AttributeSelection), so the DEF-01 problem (Excel node typed from a name) does not apply; its type follows the source list, now a local of the structure `SurveyTakerImportRow`.
+oml notes: `replaceNode` with the same kind and name does not change `attributeSelection` and clearing the old list made the selection empty (error "At least one attribute must be selected"), so the node was rebuilt under a new name (`ExportTemplate`) in the same apply and the one reader (`Assign1`) rewritten with `rewrite`. No deletion needing approval, no `--user-approved`. The stored order of the selection is not controllable (the model returned a different order from the one given); column order in the file is therefore a runtime check.
+Files in `.../scratchpad/slice2/`:
+| File | sha256 |
+|---|---|
+| `slice2.spec.json` | `3806eb094f965c31c249b33ce0f7be35673309e360a53b4c43d209b712d9ccdd` |
+| `CVP_ValueDiscovery.s2.oml` (**staged**) | `8ea835341527fe3b7a85288d0d9e6143cce587cf414143a8946f934e8962246d` |
+| `review-s2.md` | `78c63f00194b5410d57877e153c96003b963716341d66ecd219ff3a2438ddec2` |
+Results: `oml spec check` ok; apply `saved: true`, 0 new errors, 0 new warnings; `validate` 0 errors, 25 warnings (= baseline); `check --diff` 0 introduced, 0 fixed (54 unchanged); `review` 1 changed (`GetSurveyTakersTemplate`), 0 added/removed, 0 risks, 0 findings; `oml export`/`describe` confirm the flow above.
+Untested at runtime (platform assumptions, to smoke-test in Dev first): (1) `RecordListToExcel` accepts a list of a structure and writes headers equal to the attribute names (`Name`, `Email`, `Title`); (2) column order in the file; (3) TC-42 round trip (the file imports through `ParseFile`).
+Observation, not changed (outside the touch list; design says `GetSurveyTakersListTemplate` unchanged): the Download node in `SurveyTakersList.GetSurveyTakersListTemplate` uses the file name `SurveyTakersTemplate.xlsx`, while design section 4 and TC-40 say `SurveyTakersImportTemplate.xlsx`. Decision needed: change TC-40 or add the screen action to the touch list.
+Not installed, not published, `oml references` not run. KB update (`cvp-app-value-discovery.md`: template no longer reads SurveyTaker) to be done after publish.
+
+## Observed conventions
+none new
+
+## Revision 11 (2026-12-10, slice 2: file name decision and column order)
+Developer decisions: (1) the file name stays `SurveyTakersTemplate.xlsx` (Download node untouched); `02-design.md` section 4 (one-line note, version stays 0.3.1) and TC-40 in `05-test-plan.md` updated. (2) Column order must read Name, Email, Title.
+Column order, routes tried: `AttributeSelection` of the node is exposed by the Model API as an unordered collection (`AddAttributeSelection` / `RemoveAttributeSelection` only; no insert or move). The same staged file read back with `oml query` returned a different order on each read: `Title, Email, Name`, `Title, Name, Email`, `Email, Title, Name`. Giving the selection in different orders in the spec also produced different stored orders (`Name, Email, Title` given -> `Title, Email, Name`; `Title, Email, Name` given -> `Email, Name, Title`; `Email, Title, Name` given -> same). So oml can neither set nor read the stored order; `describe`/`export` do not read the selection. The structure `SurveyTakerImportRow` declares the attributes in the order Name, Email, Title. Whether the file follows the selection order or the structure order is unknown until the Dev smoke test.
+No model change was made in this revision, so there is no `s2b`: the staged file stays `slice2/CVP_ValueDiscovery.s2.oml`, sha256 `8ea835341527fe3b7a85288d0d9e6143cce587cf414143a8946f934e8962246d` (checks as in revision 10).
+Manual step only if the downloaded file does not read Name, Email, Title: in Service Studio open `GetSurveyTakersTemplate`, select `ExportTemplate`, and reorder the attributes in its property (Record List To Excel, attributes) to Name, Email, Title; then publish. TC-40 must check the header order.
+
+## Revision 12 (2026-12-10, slice 2 published (v533), KB updated)
+Docs only, no model change. UI `CVP_ValueDiscovery` **v533** published by the developer = the reviewed `s2` (sha256 `8ea83534…246d`); the lead checked with `oml review` against `s2`: 0 changes (condition 2 of Review 7 met). Review 7: APPROVED WITH COMMENTS (R7-1 to R7-3 INFO). Task 2.1 Done in Dev.
+QA (`05-test-run-slice2.md`, Dev, 2026-12-10): TC-40 PASS (file `SurveyTakersTemplate.xlsx`, headers Name, Email, Title in order, 2 fictional rows on example.invalid), TC-41 PASS (static, Review 7), TC-42 PASS (2 created, then 2 skipped; Service Center Dev Errors: no import error). The column order, a platform assumption (revision 11), came out right: the manual reorder in Studio was not needed.
+Test data created in Dev: 2 survey takers (`alex.example@example.invalid`, `sam.sample@example.invalid`) in study 44.
+Docs updated: `04-tasks.md` (2.1 Done), `00-feature.md` (status, touch list header, Definition of Done), `aha-card.md` (ready for deploy, whole feature), `projects/ibd/regression.md` (TC-40 to TC-42 indexed).
+KB updated: `knowledge-base/02-apps/cvp-app-value-discovery.md` (header, section 5.4 Download template: generated, no query on `SurveyTaker`, the old leak of another study's person data removed; section 11 deviation row). `05-open-questions.md`: no question about the template there, nothing to change. Not re-pulled from the model in this step: the statements rest on Review 7, the QA run and the `oml review` 0 changes (the read of the published model itself is *unverified* by this step).
+Deploy order: Core v196 first, then UI v533; do not deploy anything older than v532.
+
+## Observed conventions
+none new
