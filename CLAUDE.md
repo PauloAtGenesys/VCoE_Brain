@@ -118,18 +118,18 @@ the **only way** agents read and change OutSystems 11 modules. Flow:
   `oml studio tabs` first, and never starts a second one.
   - **macOS:** `oml-studio-start` ([tools/oml-cli-macos](tools/oml-cli-macos/README.md)). No permit. It refuses while
     Studio runs and refuses a 4th start within 10 minutes: when refused, Claude stops and tells the developer, never retries in a loop.
-  - **Windows:** `oml studio start`. `oml` itself only allows an agent to do this under a **permit**. Claude grants it
-    **itself, without asking**, when `oml studio status` / `oml studio start` shows there is none or it has ended:
-    `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com`. Limits: only that Dev
-    environment, `--until` no later than the end of the current working day (24 h maximum), only to start Service Studio
-    (never to publish, install or reference), and only with the `oml studio permit` command, never by editing the permit file.
-    Claude says in one line that it granted it, and revokes it (`oml studio permit --revoke`) when the Studio work is over.
-    Decided by Paulo on 2026-12-10; replaces the earlier rule that only the developer grants the permit.
+  - **Windows:** `oml studio start`. `oml` itself only allows an agent to do this under a **permit**, and `oml studio permit`
+    **refuses an agent** (it must be "the person's own act", with a person at a console). So the developer grants it in their
+    own terminal (the VS Code integrated terminal works, Ctrl+`): `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com`
+    (Dev only, 24 h maximum). Good habit: once at the start of the working day, until the end of the day.
+    Claude never tries to get around this: no pseudo-terminal, no editing the permit file. If `oml studio start` is
+    refused, Claude gives the developer the exact command above and waits; once the permit exists, Claude runs `oml studio start`
+    without asking. Corrected on 2026-12-10 (the first attempt to let Claude grant it was refused by `oml`).
   - Starting Studio is not publishing: `oml publish` is never run by Claude. `oml install` and `oml references` run by themselves (see step 4 above).
 - **Closing Service Studio:** Claude closes the Studio it started as soon as it is not needed and is not waiting for the
   developer (for example when the work continues on `.oml` files only). Close it like the close button
   (`CloseMainWindow`), never kill it, so Studio can ask about unsaved changes. Claude only closes a Studio it started,
-  never one the developer opened, and never one with a module open (`oml studio tabs`). Restart it when needed again (on Windows, with a permit Claude grants itself, see above).
+  never one the developer opened, and never one with a module open (`oml studio tabs`). Restart it when needed again (on Windows, with the developer's permit, see above).
 - `oml` is third-party software with a single maintainer: use only the pinned, checksum-verified release
   (macOS: the pinned source commit, built by `setup/install.sh` with the patches in `tools/oml-cli-macos/`).
 

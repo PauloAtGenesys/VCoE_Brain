@@ -11,7 +11,7 @@ Written for the three developers. Rules behind it: [../CLAUDE.md](../CLAUDE.md),
 
 ## B. Every working day
 1. Open Claude Code **in the repository folder** and type `/vcoe-start` (or "start the working day"). It updates the repository (safe `git pull`), tells you if the team rules changed, runs the setup check, checks `oml` and Service Studio, and lists the features in progress. Without Claude: `pwsh tools/start-day.ps1`.
-2. When the work needs Service Studio, Claude starts it; you sign in. macOS: no permit needed (`oml-studio-start`). Windows: Claude grants the Studio permit itself (Dev only, 24 h at most, see CLAUDE.md) and runs `oml studio start`.
+2. When the work needs Service Studio, Claude starts it; you sign in. macOS: no permit needed (`oml-studio-start`). Windows: first, in your own terminal, `oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com` (24 h at most); Claude then runs `oml studio start`.
 3. `/vcoe-start` lists the features in progress; check their touch lists so you know who touches which module.
 
 ## C. Delivering a feature (`/os-feature <AHA-ID or pasted card>`)

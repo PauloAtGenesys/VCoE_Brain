@@ -29,8 +29,6 @@
       "Bash(oml apply:*)",
       "Bash(oml-studio-start)",
       "Bash(oml studio start:*)",
-      "Bash(oml studio permit --until * --environment gcsi-dev.outsystemsenterprise.com)",
-      "Bash(oml studio permit --revoke)",
       "Bash(oml install:*)",
       "Bash(oml references:*)"
     ],

@@ -59,7 +59,7 @@ if ($Role -eq 'development') {
       Write-Host 'Service Studio with the oml add-on: ready'
       $tabs = (& oml studio tabs 2>&1 | Out-String)
       Write-Host "open modules: $((($tabs | ConvertFrom-Json -ErrorAction SilentlyContinue).tabs | ForEach-Object { $_.module }) -join ', ')"
-    } else { Write-Host 'Service Studio is not running with the oml add-on'; $todo.Add('when you need Studio: ask Claude to start it (it grants the Studio permit itself) and sign in') }
+    } else { Write-Host 'Service Studio is not running with the oml add-on'; $todo.Add('when you need Studio: oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com (your terminal), then ask Claude to start it and sign in') }
   }
 }
 
