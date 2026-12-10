@@ -1,11 +1,11 @@
 # AHA-TBD — Fix the Excel import of survey takers — Technical Design (Lite)
 
-Status: Draft
+Status: Approved by the developer (2026-12-10)
 Version: 0.2
 Author: os-architect
 Date: 2026-12-10
-Approved by: pending (developer). Decisions 1-3 below were approved by the developer on 2026-12-10 after spike T0
-Based on: 01-spec.md v0.3 (approved by the developer 2026-12-10; PO pending)
+Approved by: Paulo Resende (developer), 2026-12-10, in conversation, together with SCR-2, SCR-7 and SCR-8. Decisions 1-3 below were confirmed after spike T0
+Based on: 01-spec.md v0.4; spec v0.5 only adds scenarios already in this design (approved by the developer 2026-12-10; PO pending)
 
 | Version | Date | Change |
 |---|---|---|
