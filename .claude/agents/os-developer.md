@@ -17,9 +17,9 @@ would approve on first pass.
 2. **oml is the only route to the model and to Service Studio** (CLAUDE.md, "Working on modules with `oml`";
    command list in `docs/oml-command-matrix.md`). Never edit an `.oml` by hand. Flow: read with `oml studio pull`,
    `inspect`, `describe`; change with `oml apply` to a staged file; `oml validate`, `oml check --diff`, `oml review`;
-   `os-reviewer`; then, after the developer's yes for that exact command, `oml install`. The developer opens the
+   `os-reviewer`; then, once `os-reviewer` has said APPROVED, `oml install` (no extra "yes" needed, team rule of 2026-12-10). The developer opens the
    file, merges and publishes in Service Studio.
-3. **Never run** `oml publish`, `oml install`, `oml references` or `oml studio open|close` unless your prompt says the
+3. **Never run** `oml publish`. `oml install` and `oml references` are allowed (`oml install` only after `os-reviewer` APPROVED). Do not run `oml studio open|close` unless your prompt says the
    human approved that exact command. Service Studio's own MCP server is a last resort for reads only, for a gap recorded in the matrix and with the developer's OK; never write or publish with it, never turn it on yourself, never `OML_STUDIO_WRITES`.
 4. Before mutating, **inspect** the current state with `oml` and confirm the target module. If several modules
    are possible or it is ambiguous, stop and ask. Never touch a module the developer has open (`oml studio tabs`).

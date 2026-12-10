@@ -60,7 +60,7 @@ Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cann
 | Validate a module | MCP `getValidationMessages` | `oml validate <file>`, `oml check <file>` | 0 | ok (R06, R12) |
 | Change a module (staged file) | MCP `applyModelApiCode` + edit session | `oml spec check <spec> --module <src>`, `oml apply <src> <spec> <staged>` | 0 | ok (R04, R05) |
 | Compare before / after | MCP read + manual | `oml check --diff <before> <after>`, `oml review <before> <after>` | 0 or 1 (1 = a finding introduced) | ok (R13, R14) |
-| Put the staged file in place | `omlMerge` | `oml install <staged> <target>` (explicit yes) | not run | not run: forbidden for this task (install). The developer opens the file and merges |
+| Put the staged file in place | `omlMerge` | `oml install <staged> <target>` (automatic after the review is APPROVED) | not run | not run: forbidden for this task (install). The developer opens the file and merges |
 | Publish | `omlPublish` | none for Claude: the user publishes in Service Studio (`oml publish` is refused while Studio's own MCP is off) | n/a | by design |
 | Open a module from the server in Studio | navigator `open_module` | `oml studio open <Module>` | 0 | ok (needs Studio's MCP on and the developer's approval of the `oml-cli` dialog) |
 | Save the open copy of a module | MCP tool | `oml pull <Module> --out <file>` | 0 | ok (MCP on) |
@@ -71,7 +71,7 @@ Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cann
 | Merge a staged copy into the open module | `omlMerge` | none in 2.6.0 (`oml studio merge` does not exist) | 2 | **gap** (R24) |
 | Studio messages after a merge | MCP `getValidationMessages` | none in 2.6.0 (`oml studio messages` does not exist) | 2 | **gap** (R25) |
 | Close discarding changes | MCP `omlReset` | none in 2.6.0 (`oml studio close --discard`) | 2 | **gap** (R26) |
-| Start / permit Studio | manual | `oml studio start` (needs the developer's `oml studio permit`) | 0 | ok (started on this machine; sign-in done by the user) |
+| Start / permit Studio | manual | `oml studio start` (needs an `oml studio permit`, which Claude grants itself) | 0 | ok (started on this machine; sign-in done by the user) |
 | Visual checks of the deployed app | Playwright (`tools/browser`) | unchanged: not a route to the model | n/a | kept: drives the deployed app, not Service Studio |
 
 ## Retired routes (history)

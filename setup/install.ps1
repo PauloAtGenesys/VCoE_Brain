@@ -108,7 +108,7 @@ if ($Role -eq 'development' -and -not $Check -and (Test-Path $exe)) { & pwsh -No
 
 Step '7. What only you can do'
 if ($Role -eq 'development') {
-Todo 'in your own terminal: oml studio permit --until <HH:mm> --environment gcsi-dev.outsystemsenterprise.com (24 h max), then sign in to Service Studio'
+Todo 'sign in to Service Studio when Claude starts it (Claude grants the Studio permit itself, Dev only)'
 Todo "keep Service Studio's own MCP server (Edit > MCP Server) OFF; it is a last resort, see CLAUDE.md"
 }
 Todo "open Claude Code in $repo (always from there) and ask it to confirm the team rules are loaded"

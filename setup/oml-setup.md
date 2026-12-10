@@ -36,10 +36,11 @@ source build.
 ## Daily use
 - Studio with oml inside is started by Claude whenever the work needs it.
   - **macOS:** `oml-studio-start`, without asking and without a permit (it refuses a 4th start within 10 minutes).
-  - **Windows:** `oml studio start`. oml itself only lets an agent do this under a permit that **you** grant in your own
-    terminal, once per working day (24 h maximum):
-    `oml studio permit --until 18:00 --environment gcsi-dev.outsystemsenterprise.com`. Revoke with `oml studio permit --revoke`.
-  Then log in to Service Studio. Publishing always needs your explicit "yes", on every system.
+  - **Windows:** `oml studio start`. oml itself only lets an agent do this under a permit. Claude grants it **itself** when
+    it needs Studio (Dev environment only, until the end of the working day, 24 h maximum):
+    `oml studio permit --until 18:00 --environment gcsi-dev.outsystemsenterprise.com`. You can also grant it yourself, and
+    you can revoke it at any time with `oml studio permit --revoke`.
+  Then log in to Service Studio. Merging and publishing are always done by you in Service Studio, on every system; Claude never publishes.
 - `oml studio pull --all --out <folder>` downloads all applications (reruns download only what changed).
 - Keep `autoApprove` off in `.oml/oml-config.json`.
 - The skill for agents is in `<install>\app\skill\SKILL.md` (`oml doc rules` prints its rules).
