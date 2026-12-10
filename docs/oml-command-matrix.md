@@ -71,7 +71,7 @@ Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cann
 | Merge a staged copy into the open module | `omlMerge` | none in 2.6.0 (`oml studio merge` does not exist) | 2 | **gap** (R24) |
 | Studio messages after a merge | MCP `getValidationMessages` | none in 2.6.0 (`oml studio messages` does not exist) | 2 | **gap** (R25) |
 | Close discarding changes | MCP `omlReset` | none in 2.6.0 (`oml studio close --discard`) | 2 | **gap** (R26) |
-| Start / permit Studio | manual | `oml studio start` (needs an `oml studio permit`, which Claude grants itself) | 0 | ok (started on this machine; sign-in done by the user) |
+| Start / permit Studio | manual | `oml studio start` (needs the developer's `oml studio permit`) | 0 | ok (started on this machine; sign-in done by the user) |
 | Visual checks of the deployed app | Playwright (`tools/browser`) | unchanged: not a route to the model | n/a | kept: drives the deployed app, not Service Studio |
 
 ## Retired routes (history)
