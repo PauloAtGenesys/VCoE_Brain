@@ -1,0 +1,20 @@
+const {open,settle,shot,txt,EV}=require('./lib.js');
+(async()=>{
+ const name=process.argv[2];
+ const {b,page}=await open();
+ await page.goto('https://gcsi-dev.outsystemsenterprise.com/CVP_ValueDiscovery/IBDDashboard?ValueDiscoveryId=0&IsEdit=false',{waitUntil:'domcontentloaded'});
+ await settle(page);
+ await page.fill('#b6-Input_Name',name);
+ await page.fill('#b6-TextArea_Brief','QA test study for AHA-TBD import slice 1. Delete me.');
+ await page.fill('#b6-Input_Name2','ZZ QA Account');
+ await page.fill('#b6-Input_Name3','QA Contact');
+ await page.fill('#b6-Input_Name4','qa.contact@example.invalid');
+ await page.fill('#b6-Input_Name5','https://example.invalid/opp');
+ await page.fill('#b6-Input_Name8','QA Lead');
+ await page.fill('#b6-Input_Name7','2027-03-31');
+ await page.locator('#b6-SaveButton').click();
+ await page.waitForTimeout(6000);
+ console.log(page.url());
+ console.log(page.errs);
+ await b.close();
+})();

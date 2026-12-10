@@ -1,5 +1,5 @@
 # ADR-01: Read the survey taker Excel with the built-in node and a Text-only structure (no extension, no client-side parsing)
-Status: Accepted — pending team review
+Status: **Superseded by ADR-03** (`03-excel-read-into-survey-taker-entity.md`, 2026-12-10): with the Text-only structure as record definition the node rejected every file (DEF-01). The option analysis below (A vs extension vs client parsing) still stands; only the record definition changed. Previously: Accepted — pending team review
 Date: 2026-12-10 (updated after spike T0; first written 2026-12-09)   Decided by: proposed by os-architect, confirmed by the developer (Paulo Resende) on 2026-12-10   Feature: AHA-TBD ibd-import-survey-takers
 
 ## Context

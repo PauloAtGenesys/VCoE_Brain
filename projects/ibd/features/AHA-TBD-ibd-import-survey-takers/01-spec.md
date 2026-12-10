@@ -1,8 +1,8 @@
 # AHA-TBD — Fix the Excel import of survey takers — Spec
 
-Status: approved by the developer (v0.5, 2026-12-10); PO approval pending
+Status: Approved (v0.5)
 Version: 0.5
-Approved by: developer (Paulo Resende) 2026-12-10, in conversation. PO: pending
+Approved by: developer (Paulo Resende) + Product Owner (name TBD) — 2026-12-10 (developer and PO approval of v0.5; the PO approval was reported by the developer in conversation)
 Source card: card.md (2026-12-09)
 
 ## Change history

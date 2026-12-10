@@ -1,0 +1,33 @@
+// TC-22/24/25b/26 with a real result (totals + table): re-import F-12 in study 44 (all good rows skipped, 3 rejected) after moving to page 2
+const {open,settle,shot,gotoST,S}=require('./lib.js');
+(async()=>{
+ const {b,page}=await open(); const log=(k,v)=>console.log(k,JSON.stringify(v));
+ await gotoST(page,44);
+ const cnt=async()=> (await page.innerText('body')).match(/\d+ to \d+ of \d+ items?/g);
+ log('list before',await cnt());
+ await page.locator('button[aria-label="go to next page"]').first().click(); await settle(page,2000);
+ log('list on page 2',await cnt());
+ await page.getByRole('button',{name:'Import Survey Takers'}).click(); await page.waitForTimeout(1200);
+ await page.locator('input[type=file]').first().setInputFiles(S+'/files/F-12.xlsx'); await page.waitForTimeout(800);
+ page.posts.length=0; await page.locator('#b8-SaveButton').click(); await page.waitForTimeout(3000);
+ const res=page.locator('#b8-ImportResult');
+ const r1=(await res.innerText()).trim(); log('result1',r1.replace(/\n+/g,' | '));
+ log('role/attrs',await res.evaluate(e=>({role:e.getAttribute('role'),ariaLive:e.getAttribute('aria-live'),inner:[...e.querySelectorAll('[role]')].map(x=>x.tagName+':'+x.getAttribute('role')),th:e.querySelectorAll('th,.table-header *').length})));
+ log('type classes',await res.evaluate(e=>[...e.querySelectorAll('[class*=survey-taker-import-message]')].map(x=>x.className)));
+ await shot(page,'R-TC22-table');
+ log('import disabled after result',await page.locator('#b8-SaveButton').isDisabled());
+ await page.locator('#b8-SaveButton').click({force:true,timeout:3000}).catch(()=>log('forced click refused',true)); await page.waitForTimeout(1500);
+ log('import posts after forced click',page.posts.filter(r=>/ImportSurveyTakers/.test(r.url())).length);
+ await page.waitForTimeout(15000);
+ log('result unchanged after 15 s',(await res.innerText()).trim()===r1);
+ log('toasts',await page.$$eval('.feedback-message-wrapper,.feedback-message',e=>e.length));
+ await page.locator('input[type=file]').first().setInputFiles(S+'/files/F-01.xlsx'); await page.waitForTimeout(1200);
+ log('result after other file (empty expected)',(await res.innerText()).trim());
+ log('import enabled after other file',!(await page.locator('#b8-SaveButton').isDisabled()));
+ await page.locator('#b8-DiscardButton').click(); await page.waitForTimeout(2500);
+ log('list after close (start index reset?)',await cnt());
+ await page.getByRole('button',{name:'Import Survey Takers'}).click(); await page.waitForTimeout(1200);
+ log('reopen result empty',(await res.innerText()).trim()==='');log('reopen import disabled',await page.locator('#b8-SaveButton').isDisabled());
+ log('reopen text',(await page.locator('[role=dialog]').innerText()).replace(/\n+/g,' | ').slice(0,200));
+ log('errs',page.errs); await b.close();
+})();
