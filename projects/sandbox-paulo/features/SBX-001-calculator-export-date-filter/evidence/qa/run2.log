@@ -1,0 +1,52 @@
+[INFO] A0-payload-no-period: {"note":"what the client sends for the null date on first load","body":"{\"versionInfo\":{\"moduleVersion\":\"8InP2p8cgpwLmaPUVxMa2g\",\"apiVersion\":\"B5WnjXNJQswEh6DAIbbZhw\"},\"viewName\":\"MainFlow.CalculatorExport\",\"screenData\":{\"variables\":{\"TableSort\":\"\",\"StartIndex\":0,\"MaxRecords\":25,\"OnlySalesforceLinked\":true,\"OnlyActive\":false,\"FromDate\":\"1900-01-01\",\"ToDate\":\"1900-01-01\",\"AppliedFromDate\":\"1900-01-01\",\"AppliedToDate\":\"1900-01-01\"}}}"}
+[PASS] TC-A1 default state: dates empty, Salesforce on, active off: ["","",true,false]
+[PASS] TC-A2 no period, default switches = baseline 54 / 2156: {"calcs":54,"uses":2156,"range":"1 to 25 of 54 items"}
+[PASS] TC-A3 no period, no switches = baseline 65 / 20899: {"calcs":65,"uses":20899,"range":"1 to 25 of 65 items"}
+[PASS] TC-A4 no period, only active = baseline 57 / 18270: {"calcs":57,"uses":18270}
+[PASS] TC-A5 no period, both switches = baseline 47 / 1550: {"calcs":47,"uses":1550}
+[PASS] TC-B-p02 table 2025-09-01..- switches off: {"calcs":56,"uses":11651,"expected":[56,11651],"range":"1 to 25 of 56 items","emptyText":""}
+[PASS] TC-B-p02-SF same period, Salesforce on: {"calcs":29,"uses":763,"expected":[29,763],"emptyText":""}
+[PASS] TC-B-p03 table 2025-09-01..2025-09-30 switches off: {"calcs":29,"uses":6509,"expected":[29,6509],"range":"1 to 25 of 29 items","emptyText":""}
+[PASS] TC-B-p03-SF same period, Salesforce on: {"calcs":0,"uses":0,"expected":[0,0],"emptyText":"No results for the selected period."}
+[PASS] TC-B-p04 table 2025-11-01..2025-11-30 switches off: {"calcs":26,"uses":67,"expected":[26,67],"range":"1 to 25 of 26 items","emptyText":""}
+[PASS] TC-B-p04-SF same period, Salesforce on: {"calcs":0,"uses":0,"expected":[0,0],"emptyText":"No results for the selected period."}
+[PASS] TC-B-p05 table -..2023-12-31 switches off: {"calcs":51,"uses":1867,"expected":[51,1867],"range":"1 to 25 of 51 items","emptyText":""}
+[PASS] TC-B-p05-SF same period, Salesforce on: {"calcs":43,"uses":200,"expected":[43,200],"emptyText":""}
+[PASS] TC-B-p06 table 2026-12-09..2026-12-09 switches off: {"calcs":6,"uses":6,"expected":[6,6],"range":"1 to 6 of 6 items","emptyText":""}
+[PASS] TC-B-p06-SF same period, Salesforce on: {"calcs":0,"uses":0,"expected":[0,0],"emptyText":"No results for the selected period."}
+[PASS] TC-B-p07 table 2026-12-09..- switches off: {"calcs":6,"uses":6,"expected":[6,6],"range":"1 to 6 of 6 items","emptyText":""}
+[PASS] TC-B-p07-SF same period, Salesforce on: {"calcs":0,"uses":0,"expected":[0,0],"emptyText":"No results for the selected period."}
+[PASS] TC-B-p08 table 2026-11-01..2026-12-31 switches off: {"calcs":19,"uses":82,"expected":[19,82],"range":"1 to 19 of 19 items","emptyText":""}
+[PASS] TC-B-p08-SF same period, Salesforce on: {"calcs":0,"uses":0,"expected":[0,0],"emptyText":"No results for the selected period."}
+[PASS] TC-B-p09 table 2026-12-10..- switches off: {"calcs":0,"uses":0,"expected":[0,0],"range":null,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p09-SF same period, Salesforce on: {"calcs":0,"uses":0,"expected":[0,0],"emptyText":"No results for the selected period."}
+[PASS] TC-B-p11 table 2024-01-01..2025-08-31 switches off: {"calcs":46,"uses":7381,"expected":[46,7381],"range":"1 to 25 of 46 items","emptyText":""}
+[PASS] TC-B-p11-SF same period, Salesforce on: {"calcs":46,"uses":1193,"expected":[46,1193],"emptyText":""}
+[PASS] TC-C1 Clear empties both dates and shows all data (65 / 20899): {"v":["",""],"calcs":65,"uses":20899}
+[INFO] TC-C2 Clear with nothing chosen: {"dataActionCallsAfterClick":1}
+[PASS] TC-D1 From = To + 1 day: message "From date must not be after To date." under To: {"toClass":"form-control OSFillParent not-valid","fromClass":"form-control OSFillParent","toAria":null,"msgs":["From date must not be after To date."],"msgNearTo":true}
+[PASS] TC-D2 invalid range: no table refresh (no data action call) and table unchanged: {"dataActionCallsDuringInvalid":2,"tableSame":true,"note":"calls include the pagination reads done by this test itself"}
+[PASS] TC-D3 Export with invalid range: no server call to GetCalculatorData, no file, Error toast: {"downloaded":false,"file":null,"toasts":["From date must not be after To date."],"calls":0}
+[PASS] TC-D4 fixing the range clears the message and refreshes (29 / 6509): {"msg2":[],"calcs":29,"uses":6509}
+[PASS] TC-D5 Clear while invalid: message gone, all data back: {"msgBefore":["From date must not be after To date."],"msgAfter":[],"calcs":65,"uses":20899}
+[INFO] TC-D6 observe: switch toggled while range invalid (design 4.2: does nothing): {"dataActionCalls":0}
+[PASS] TC-E1 export no period: {"header":"Calculator|Calculator Name|Calculator Status|Calculator Is Vertical|Calculator Is Essential|Calculator Is Active|Engagement Channel|Engagement Channel Name|Times Used","dataRows":54,"sumTimesUsed":2156,"expected":[54,2156],"sameAsTableSFPerCalculator":true,"diff":[],"toasts":["Preparing file..."]}
+[PASS] TC-E2 export To only 2023-12-31: {"header":"Calculator|Calculator Name|Calculator Status|Calculator Is Vertical|Calculator Is Essential|Calculator Is Active|Engagement Channel|Engagement Channel Name|Times Used","dataRows":43,"sumTimesUsed":200,"expected":[43,200],"sameAsTableSFPerCalculator":true,"diff":[],"toasts":["Preparing file..."]}
+[PASS] TC-E3 export From only 2025-09-01: {"header":"Calculator|Calculator Name|Calculator Status|Calculator Is Vertical|Calculator Is Essential|Calculator Is Active|Engagement Channel|Engagement Channel Name|Times Used","dataRows":29,"sumTimesUsed":763,"expected":[29,763],"sameAsTableSFPerCalculator":true,"diff":[],"toasts":["Preparing file..."]}
+[PASS] TC-E4 export both dates 2024-01-01..2025-08-31: {"header":"Calculator|Calculator Name|Calculator Status|Calculator Is Vertical|Calculator Is Essential|Calculator Is Active|Engagement Channel|Engagement Channel Name|Times Used","dataRows":46,"sumTimesUsed":1193,"expected":[46,1193],"sameAsTableSFPerCalculator":true,"diff":[],"toasts":["Preparing file..."]}
+[FAIL] TC-E5 export empty period Sep 2025 (Salesforce-linked none): {"downloaded":false,"file":null,"toasts":[],"calls":1}
+[FAIL] TC-E6 export empty period one day 2026-12-09: {"downloaded":false,"file":null,"toasts":[],"calls":1}
+[FAIL] TC-E7 export empty period From 2026-12-10: {"downloaded":false,"file":null,"toasts":[],"calls":1}
+[PASS] TC-E8 export ignores switches (To 2023-12-31, Salesforce off, active on): {"header":"Calculator|Calculator Name|Calculator Status|Calculator Is Vertical|Calculator Is Essential|Calculator Is Active|Engagement Channel|Engagement Channel Name|Times Used","dataRows":43,"sumTimesUsed":200,"expected":[43,200],"sameAsTableSFPerCalculator":true,"diff":[],"toasts":["Preparing file..."]}
+[PASS] TC-E9 export after Clear gives the full Excel again: {"header":"Calculator|Calculator Name|Calculator Status|Calculator Is Vertical|Calculator Is Essential|Calculator Is Active|Engagement Channel|Engagement Channel Name|Times Used","dataRows":54,"sumTimesUsed":2156,"expected":[54,2156],"sameAsTableSFPerCalculator":true,"diff":[],"toasts":["Preparing file..."]}
+[PASS] TC-F1 pagination with period: 25 + 4 rows, 29 items: {"p1":25,"p2":4,"range2":"26 to 29 of 29 items"}
+[PASS] TC-F2 changing the period resets to page 1: {"range":"1 to 25 of 43 items","total":43}
+[PASS] TC-F3 sort by Times Used keeps the period (29 items) and orders both ways: {"first":[1,1,1,1,1],"second":[497,495,494,494,493],"total1":29,"total2":29}
+[PASS] TC-F4 sort by Name keeps the period and orders: {"first":["gio:reduction of transfer time through presence information","improved conversion rates","improved conversion rates"],"total":29}
+[PASS] TC-X1 From = 1800-01-01 (before 1900), switches off: {"calcs":65,"uses":20899,"emptyText":""}
+[FAIL] TC-X2 To = 9999-12-31, switches off: {"calcs":75,"uses":29496}
+[PASS] TC-X3 labels From / To bound to inputs (label for=): ["From","To"]
+[INFO] TC-X4 keyboard Tab order after the Only active switch: ["FromDateInput","FromDateInput","FromDateInput","FromDateInput"]
+[FAIL] TC-X5 keyboard typing a date (mm/dd/yyyy locale) applies the filter: {"value":"2025-01-09","calcs":58,"uses":17342}
+[PASS] TC-X6 phone width 375: filters visible, no horizontal overflow: {"sw":375,"iw":375,"fromVisible":true,"clearVisible":true}
+[FAIL] TC-CONSOLE console and page errors during the whole run: ["[2026-12-11T13:09:11.856Z]: Error executing query. ","[2026-12-11T13:09:13.102Z]: Error executing query. ","[2026-12-11T13:09:14.378Z]: Error executing query. ","[2026-12-11T13:09:15.622Z]: Error executing query. "]

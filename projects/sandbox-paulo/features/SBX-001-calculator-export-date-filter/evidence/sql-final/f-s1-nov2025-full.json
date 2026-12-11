@@ -1,0 +1,19 @@
+{
+  "err": [],
+  "header": [
+    "CalculatorId",
+    "CalculatorName",
+    "CalculatorStatus",
+    "CalculatorIsVertical",
+    "CalculatorIsEssential",
+    "CalculatorIsActive",
+    "EngagementChannelId",
+    "EngagementChannelName",
+    "TimesUsed"
+  ],
+  "rows": [
+    [
+      "No results returned..."
+    ]
+  ]
+}

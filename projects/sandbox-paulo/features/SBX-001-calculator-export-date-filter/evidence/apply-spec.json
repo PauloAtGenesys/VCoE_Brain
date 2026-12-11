@@ -1,0 +1,410 @@
+{
+ "clientActions": [
+  {
+   "name": "ValidateDateRange",
+   "description": "True unless both dates are filled and From is after To.",
+   "inputs": [
+    {
+     "name": "FromDate",
+     "type": "Date",
+     "description": "Start of the period; the null date means not filled."
+    },
+    {
+     "name": "ToDate",
+     "type": "Date",
+     "description": "End of the period; the null date means not filled."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IsValid",
+     "type": "Boolean",
+     "description": "False only when From and To are both filled and From is after To."
+    }
+   ],
+   "flow": [
+    {
+     "kind": "assign",
+     "name": "SetIsValid",
+     "assign": {
+      "IsValid": "not (FromDate <> NullDate() and ToDate <> NullDate() and FromDate > ToDate)"
+     }
+    }
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "addVariables",
+   "action": "GetCalculatorData",
+   "inputs": [
+    {
+     "name": "FromDate",
+     "type": "DateTime",
+     "mandatory": false,
+     "default": "NullDate()",
+     "description": "Start of the period (whole day, included). Empty = no limit."
+    },
+    {
+     "name": "ToDate",
+     "type": "DateTime",
+     "mandatory": false,
+     "default": "NullDate()",
+     "description": "End of the period (whole day, included). Empty = no limit."
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IsEmpty",
+     "type": "Boolean",
+     "description": "True when a period was given and no calculator has usage in it; ExcelFile is then empty and no file must be offered."
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "GetCalculatorData/SQL1",
+   "properties": {
+    "statement": "-- Period filter (SBX-001): reference date = UpdatedOn if filled, else CreatedOn (BR1); end date inclusive for the whole day (BR2).\n--   @FromDate / @ToDate: NULL or the null date (1900-01-01) = no limit on that side. Keep this rule identical in GetCalculatorUsageList and GetCalculatorData.SQL1 (BR3).\nSELECT\n    {Calculator}.[Id]                AS CalculatorId,\n    {Calculator}.[Name]              AS CalculatorName,\n    {CalculatorStatus}.[Label]       AS CalculatorStatus,\n    {Calculator}.[Is_Vertical]       AS CalculatorIsVertical,\n    {Calculator}.[Is_Essential]      AS CalculatorIsEssential,\n    {Calculator}.[Is_Active]         AS CalculatorIsActive,\n    {EngagementChannel}.[Id]         AS EngagementChannelId,\n    {EngagementChannel}.[Name]       AS EngagementChannelName,\n    Usage.TimesUsed                  AS TimesUsed\nFROM {Calculator}\nINNER JOIN (\n    -- Only benefit analyses whose Value Proposition session is linked to a Salesforce Opportunity or Account.\n    -- Link: ExerciseData (Label 'BenefitId', Data = {\"BenefitId\":n}) -> ExerciseSession -> ProfileSalesforce.\n    SELECT {BenefitAnalysisCalculator}.[CalculatorId] AS CalculatorId,\n           COUNT(DISTINCT {BenefitAnalysisCalculator}.[BenefitAnalysiId]) AS TimesUsed\n    FROM {BenefitAnalysisCalculator}\n    INNER JOIN {BenefitAnalysis}\n            ON {BenefitAnalysis}.[Id] = {BenefitAnalysisCalculator}.[BenefitAnalysiId]\n    CROSS APPLY (\n        SELECT CASE WHEN {BenefitAnalysis}.[UpdatedOn] IS NOT NULL\n                     AND {BenefitAnalysis}.[UpdatedOn] > '19000101'\n                    THEN {BenefitAnalysis}.[UpdatedOn]\n                    ELSE {BenefitAnalysis}.[CreatedOn] END AS RefDate\n    ) Ref\n    INNER JOIN {ExerciseData}\n            ON {ExerciseData}.[Label] = 'BenefitId'\n           AND TRY_CAST(CASE WHEN ISJSON({ExerciseData}.[Data]) = 1\n                             THEN JSON_VALUE({ExerciseData}.[Data], '$.BenefitId') END AS BIGINT)\n               = {BenefitAnalysis}.[Id]\n    INNER JOIN {ProfileSalesforce}\n            ON {ProfileSalesforce}.[Id] = {ExerciseData}.[ExerciseSessionId]\n    WHERE ({ProfileSalesforce}.[OpportunityProfileId] IS NOT NULL\n        OR {ProfileSalesforce}.[AccountProfileId]     IS NOT NULL)\n      AND (@FromDate IS NULL OR @FromDate <= '19000101'\n           OR Ref.RefDate >= CAST(@FromDate AS DATE))\n      AND (@ToDate IS NULL OR @ToDate <= '19000101'\n           OR Ref.RefDate < DATEADD(DAY, 1, CAST(@ToDate AS DATE)))\n    GROUP BY {BenefitAnalysisCalculator}.[CalculatorId]\n) Usage\n       ON Usage.CalculatorId = {Calculator}.[Id]\nLEFT JOIN {CalculatorStatus}\n       ON {CalculatorStatus}.[Id] = {Calculator}.[CalculatorStatusId]\nLEFT JOIN {EngagementChannel}\n       ON {EngagementChannel}.[Id] = {Calculator}.[EngagementChannelId]\nORDER BY {Calculator}.[Name]\nOPTION (RECOMPILE)"
+   }
+  },
+  {
+   "op": "add",
+   "parent": "GetCalculatorData/SQL1",
+   "type": "ISQLInputParameter",
+   "name": "FromDate",
+   "properties": {
+    "DataType": "DateTime"
+   }
+  },
+  {
+   "op": "add",
+   "parent": "GetCalculatorData/SQL1",
+   "type": "ISQLInputParameter",
+   "name": "ToDate",
+   "properties": {
+    "DataType": "DateTime"
+   }
+  },
+  {
+   "op": "setArgs",
+   "element": "GetCalculatorData/SQL1",
+   "args": {
+    "FromDate": "FromDate",
+    "ToDate": "ToDate"
+   }
+  },
+  {
+   "op": "insertNodes",
+   "action": "GetCalculatorData",
+   "after": "Assign[1]",
+   "flow": [
+    {
+     "kind": "if",
+     "name": "IsPeriodEmpty",
+     "condition": "SQL1.List.Empty and (FromDate <> NullDate() or ToDate <> NullDate())",
+     "true": "SetIsEmpty",
+     "false": "RecordListToExcel1"
+    },
+    {
+     "kind": "assign",
+     "name": "SetIsEmpty",
+     "assign": {
+      "IsEmpty": "True"
+     },
+     "next": "End"
+    }
+   ]
+  },
+  {
+   "op": "addParts",
+   "screen": "CalculatorExport",
+   "locals": [
+    {
+     "name": "FromDate",
+     "type": "Date"
+    },
+    {
+     "name": "ToDate",
+     "type": "Date"
+    },
+    {
+     "name": "AppliedFromDate",
+     "type": "Date"
+    },
+    {
+     "name": "AppliedToDate",
+     "type": "Date"
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "CalculatorExport/GetCalculatorUsage/GetCalculatorUsageList",
+   "properties": {
+    "statement": "-- Screen CalculatorExport table: one row per calculator, same columns as the Excel (Id, Name, Times Used).\n-- TimesUsed = number of distinct benefit analyses that use the calculator, after the filters:\n-- @OnlySalesforceLinked = True: only analyses whose Value Proposition session is linked to a Salesforce Opportunity or Account\n--   (ExerciseData with Label BenefitId holds the analysis id as JSON -> ProfileSalesforce). Same rule as GetCalculatorData.SQL1.\n--   Performance: the set of Salesforce-linked analysis ids is computed once (SFLinked), not per calculator-analysis row.\n-- @OnlyActive = True: only active calculators and active calculator-analysis links.\n-- Calculators with no usage after the filters are not listed (same as the Excel).\n-- Sorting: fixed whitelist on TableSort (no Expand Inline): CalculatorId, CalculatorName or TimesUsed, with a trailing DESC for descending.\n--   Default (empty TableSort): Times Used descending, then Id.\n-- OPTION (RECOMPILE): the optional filters are parameters, so a fresh plan per call avoids a generic catch-all plan.\n-- Columns map by position to CalculatorUsageRow: CalculatorId, CalculatorName, TimesUsed, TotalCount.\n-- Period filter (SBX-001): reference date = UpdatedOn if filled, else CreatedOn (BR1); end date inclusive for the whole day (BR2).\n--   @FromDate / @ToDate: NULL or the null date (1900-01-01) = no limit on that side. Keep this rule identical in GetCalculatorUsageList and GetCalculatorData.SQL1 (BR3).\nSELECT {Calculator}.[Id] AS CalculatorId,\n       {Calculator}.[Name] AS CalculatorName,\n       Usage.TimesUsed AS TimesUsed,\n       COUNT(*) OVER () AS TotalCount\nFROM (\n    SELECT {BenefitAnalysisCalculator}.[CalculatorId] AS CalculatorId,\n           COUNT(DISTINCT {BenefitAnalysisCalculator}.[BenefitAnalysiId]) AS TimesUsed\n    FROM {BenefitAnalysisCalculator}\n    INNER JOIN {BenefitAnalysis} ON {BenefitAnalysis}.[Id] = {BenefitAnalysisCalculator}.[BenefitAnalysiId]\n    CROSS APPLY (\n        SELECT CASE WHEN {BenefitAnalysis}.[UpdatedOn] IS NOT NULL\n                     AND {BenefitAnalysis}.[UpdatedOn] > '19000101'\n                    THEN {BenefitAnalysis}.[UpdatedOn]\n                    ELSE {BenefitAnalysis}.[CreatedOn] END AS RefDate\n    ) Ref\n    INNER JOIN {Calculator} ON {Calculator}.[Id] = {BenefitAnalysisCalculator}.[CalculatorId]\n    LEFT JOIN (\n        SELECT DISTINCT TRY_CAST(CASE WHEN ISJSON({ExerciseData}.[Data]) = 1\n                                      THEN JSON_VALUE({ExerciseData}.[Data], '$.BenefitId') END AS BIGINT) AS BenefitAnalysisId\n        FROM {ExerciseData}\n        INNER JOIN {ProfileSalesforce} ON {ProfileSalesforce}.[Id] = {ExerciseData}.[ExerciseSessionId]\n        WHERE {ExerciseData}.[Label] = 'BenefitId'\n          AND ({ProfileSalesforce}.[OpportunityProfileId] IS NOT NULL OR {ProfileSalesforce}.[AccountProfileId] IS NOT NULL)\n    ) SFLinked ON SFLinked.BenefitAnalysisId = {BenefitAnalysis}.[Id]\n    WHERE (@OnlyActive = 0 OR ({Calculator}.[Is_Active] = 1 AND {BenefitAnalysisCalculator}.[IsActive] = 1))\n      AND (@OnlySalesforceLinked = 0 OR SFLinked.BenefitAnalysisId IS NOT NULL)\n      AND (@FromDate IS NULL OR @FromDate <= '19000101'\n           OR Ref.RefDate >= CAST(@FromDate AS DATE))\n      AND (@ToDate IS NULL OR @ToDate <= '19000101'\n           OR Ref.RefDate < DATEADD(DAY, 1, CAST(@ToDate AS DATE)))\n    GROUP BY {BenefitAnalysisCalculator}.[CalculatorId]\n) Usage\nINNER JOIN {Calculator} ON {Calculator}.[Id] = Usage.CalculatorId\nORDER BY\n    CASE WHEN CHARINDEX('CalculatorId', @SortBy) > 0   AND RIGHT(@SortBy, 5) <> ' DESC' THEN {Calculator}.[Id]   END ASC,\n    CASE WHEN CHARINDEX('CalculatorId', @SortBy) > 0   AND RIGHT(@SortBy, 5) = ' DESC'  THEN {Calculator}.[Id]   END DESC,\n    CASE WHEN CHARINDEX('CalculatorName', @SortBy) > 0 AND RIGHT(@SortBy, 5) <> ' DESC' THEN {Calculator}.[Name] END ASC,\n    CASE WHEN CHARINDEX('CalculatorName', @SortBy) > 0 AND RIGHT(@SortBy, 5) = ' DESC'  THEN {Calculator}.[Name] END DESC,\n    CASE WHEN CHARINDEX('TimesUsed', @SortBy) > 0      AND RIGHT(@SortBy, 5) <> ' DESC' THEN Usage.TimesUsed     END ASC,\n    CASE WHEN CHARINDEX('TimesUsed', @SortBy) > 0      AND RIGHT(@SortBy, 5) = ' DESC'  THEN Usage.TimesUsed     END DESC,\n    CASE WHEN CHARINDEX('CalculatorId', @SortBy) = 0 AND CHARINDEX('CalculatorName', @SortBy) = 0 AND CHARINDEX('TimesUsed', @SortBy) = 0\n         THEN Usage.TimesUsed END DESC,\n    {Calculator}.[Id]\nOFFSET @StartIndex ROWS FETCH NEXT @MaxRecords ROWS ONLY\nOPTION (RECOMPILE)"
+   }
+  },
+  {
+   "op": "add",
+   "parent": "CalculatorExport/GetCalculatorUsage/GetCalculatorUsageList",
+   "type": "ISQLInputParameter",
+   "name": "FromDate",
+   "properties": {
+    "DataType": "DateTime"
+   }
+  },
+  {
+   "op": "add",
+   "parent": "CalculatorExport/GetCalculatorUsage/GetCalculatorUsageList",
+   "type": "ISQLInputParameter",
+   "name": "ToDate",
+   "properties": {
+    "DataType": "DateTime"
+   }
+  },
+  {
+   "op": "setArgs",
+   "element": "CalculatorExport/GetCalculatorUsage/GetCalculatorUsageList",
+   "args": {
+    "FromDate": "AppliedFromDate",
+    "ToDate": "AppliedToDate"
+   }
+  },
+  {
+   "op": "addParts",
+   "screen": "CalculatorExport",
+   "actions": [
+    {
+     "name": "ClearDatesOnClick",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "ClearDates",
+       "assign": {
+        "FromDate": "NullDate()",
+        "ToDate": "NullDate()"
+       }
+      },
+      {
+       "kind": "execute",
+       "name": "OnFilterChange",
+       "action": "OnFilterChange"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "addWidgets",
+   "screen": "CalculatorExport",
+   "parent": "WebBlockInstance[0]/MainContent/Filters",
+   "area": "children",
+   "widgets": [
+    {
+     "type": "Label",
+     "name": "FromDateLabel",
+     "targetWidget": "FromDateInput",
+     "style": "\"margin-left-s margin-right-s\"",
+     "children": [
+      {
+       "type": "Text",
+       "text": "From"
+      }
+     ]
+    },
+    {
+     "type": "Input",
+     "name": "FromDateInput",
+     "variable": "FromDate",
+     "mandatory": "False",
+     "onChange": "OnFilterChange"
+    },
+    {
+     "type": "Label",
+     "name": "ToDateLabel",
+     "targetWidget": "ToDateInput",
+     "style": "\"margin-left-m margin-right-s\"",
+     "children": [
+      {
+       "type": "Text",
+       "text": "To"
+      }
+     ]
+    },
+    {
+     "type": "Input",
+     "name": "ToDateInput",
+     "variable": "ToDate",
+     "mandatory": "False",
+     "onChange": "OnFilterChange"
+    },
+    {
+     "type": "Button",
+     "name": "ClearDatesButton",
+     "style": "\"btn margin-left-m\"",
+     "onClick": "ClearDatesOnClick",
+     "children": [
+      {
+       "type": "Text",
+       "text": "Clear"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "setArgs",
+   "element": "ExportOnClick/GetCalculatorData",
+   "args": {
+    "FromDate": "AppliedFromDate",
+    "ToDate": "AppliedToDate"
+   }
+  },
+  {
+   "op": "insertNodes",
+   "action": "OnFilterChange",
+   "after": "Start",
+   "flow": [
+    {
+     "kind": "assign",
+     "name": "ResetValidation",
+     "assign": {
+      "FromDateInput.Valid": "True",
+      "ToDateInput.Valid": "True"
+     }
+    },
+    {
+     "kind": "execute",
+     "name": "ValidatePeriod",
+     "action": "ValidateDateRange",
+     "args": {
+      "FromDate": "FromDate",
+      "ToDate": "ToDate"
+     }
+    },
+    {
+     "kind": "if",
+     "name": "IsPeriodValid",
+     "condition": "ValidatePeriod.IsValid",
+     "true": "ApplyPeriod",
+     "false": "ShowRangeError"
+    },
+    {
+     "kind": "assign",
+     "name": "ShowRangeError",
+     "assign": {
+      "ToDateInput.Valid": "False",
+      "ToDateInput.ValidationMessage": "\"From date must not be after To date.\""
+     },
+     "next": "End"
+    },
+    {
+     "kind": "assign",
+     "name": "ApplyPeriod",
+     "assign": {
+      "AppliedFromDate": "FromDate",
+      "AppliedToDate": "ToDate"
+     }
+    }
+   ]
+  },
+  {
+   "op": "insertNodes",
+   "action": "ExportOnClick",
+   "after": "Start",
+   "flow": [
+    {
+     "kind": "execute",
+     "name": "ValidateExportPeriod",
+     "action": "ValidateDateRange",
+     "args": {
+      "FromDate": "FromDate",
+      "ToDate": "ToDate"
+     }
+    },
+    {
+     "kind": "if",
+     "name": "IsExportPeriodValid",
+     "condition": "ValidateExportPeriod.IsValid",
+     "true": "FeedbackMessage[0]",
+     "false": "ShowExportRangeError"
+    },
+    {
+     "kind": "assign",
+     "name": "ShowExportRangeError",
+     "assign": {
+      "ToDateInput.Valid": "False",
+      "ToDateInput.ValidationMessage": "\"From date must not be after To date.\""
+     },
+     "next": "End"
+    }
+   ]
+  },
+  {
+   "op": "insertNodes",
+   "action": "ExportOnClick",
+   "after": "ShowExportRangeError",
+   "flow": [
+    {
+     "kind": "message",
+     "name": "RangeErrorMessage",
+     "message": "\"From date must not be after To date.\"",
+     "type": "error",
+     "next": "End"
+    }
+   ]
+  },
+  {
+   "op": "insertNodes",
+   "action": "ExportOnClick",
+   "after": "GetCalculatorData",
+   "flow": [
+    {
+     "kind": "if",
+     "name": "IsExportEmpty",
+     "condition": "GetCalculatorData.IsEmpty",
+     "true": "NoResultsMessage",
+     "false": "Download[0]"
+    },
+    {
+     "kind": "message",
+     "name": "NoResultsMessage",
+     "message": "\"No results for the selected period.\"",
+     "type": "info",
+     "next": "End"
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "WebBlockInstance[0]/MainContent/IsTableLoadingOrEmpty/IsEmpty/IfBranch[0]/Container[0]",
+   "widgets": [
+    {
+     "type": "If",
+     "name": "IsPeriodApplied",
+     "condition": "AppliedFromDate <> NullDate() or AppliedToDate <> NullDate()",
+     "trueBranch": [
+      {
+       "type": "Text",
+       "text": "No results for the selected period."
+      }
+     ],
+     "falseBranch": [
+      {
+       "type": "Text",
+       "text": "No items to show..."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "WebBlockInstance[0]/MainContent/ExportNote/Text[0]",
+   "properties": {
+    "text": "Export includes only Salesforce-linked usage and follows the selected period."
+   }
+  }
+ ]
+}

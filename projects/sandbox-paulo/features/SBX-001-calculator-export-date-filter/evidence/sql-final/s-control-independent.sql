@@ -1,0 +1,28 @@
+WITH SF AS (
+  SELECT DISTINCT TRY_CAST(CASE WHEN ISJSON(ed.[Data]) = 1 THEN JSON_VALUE(ed.[Data], '$.BenefitId') END AS BIGINT) AS BAId
+  FROM {ExerciseData} ed INNER JOIN {ProfileSalesforce} ps ON ps.[Id] = ed.[ExerciseSessionId]
+  WHERE ed.[Label] = 'BenefitId' AND (ps.[OpportunityProfileId] IS NOT NULL OR ps.[AccountProfileId] IS NOT NULL)
+), PR AS (
+  SELECT * FROM (VALUES
+   ('sep2025', CAST('2025-09-01' AS DATETIME), CAST('2025-09-30 23:59:59.997' AS DATETIME)),
+   ('nov2025', CAST('2025-11-01' AS DATETIME), CAST('2025-11-30 23:59:59.997' AS DATETIME)),
+   ('fromonly 2026-12-09', CAST('2026-12-09' AS DATETIME), CAST('9999-12-31' AS DATETIME)),
+   ('toonly 2023-12-31', CAST('1753-01-01' AS DATETIME), CAST('2023-12-31 23:59:59.997' AS DATETIME)),
+   ('both 2026-11-01..12-31', CAST('2026-11-01' AS DATETIME), CAST('2026-12-31 23:59:59.997' AS DATETIME)),
+   ('day 2026-12-09', CAST('2026-12-09' AS DATETIME), CAST('2026-12-09 23:59:59.997' AS DATETIME)),
+   ('to1208 2026-12-01..12-08', CAST('2026-12-01' AS DATETIME), CAST('2026-12-08 23:59:59.997' AS DATETIME)),
+   ('from1210', CAST('2026-12-10' AS DATETIME), CAST('9999-12-31' AS DATETIME))
+  ) v(Pname, F, T)
+)
+SELECT PR.Pname,
+  COUNT(DISTINCT CAST(bac.[BenefitAnalysiId] AS VARCHAR(20)) + '-' + CAST(bac.[CalculatorId] AS VARCHAR(20))) AS PairsAll,
+  COUNT(DISTINCT bac.[CalculatorId]) AS CalcsAll,
+  COUNT(DISTINCT CASE WHEN SF.BAId IS NOT NULL THEN CAST(bac.[BenefitAnalysiId] AS VARCHAR(20)) + '-' + CAST(bac.[CalculatorId] AS VARCHAR(20)) END) AS PairsSF,
+  COUNT(DISTINCT CASE WHEN SF.BAId IS NOT NULL THEN bac.[CalculatorId] END) AS CalcsSF
+FROM PR
+LEFT JOIN {BenefitAnalysis} ba
+  ON COALESCE(NULLIF(ba.[UpdatedOn], '19000101'), ba.[CreatedOn]) BETWEEN PR.F AND PR.T
+LEFT JOIN {BenefitAnalysisCalculator} bac ON bac.[BenefitAnalysiId] = ba.[Id]
+LEFT JOIN SF ON SF.BAId = ba.[Id]
+GROUP BY PR.Pname
+ORDER BY PR.Pname
