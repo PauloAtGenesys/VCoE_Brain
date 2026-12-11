@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SBX-001 DEF-02 layout preview v2</title>
+<style>
+:root{--primary:#1e9e50;--bg:#f1f4f7;--white:#fff;--n3:#e1e5ea;--n5:#a0a7b1;--n7:#5f6773;--n9:#1c2129;--error:#e0293a}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Open Sans","Segoe UI",Arial,sans-serif;font-size:14px;color:var(--n9);background:var(--bg)}
+/* ---- OutSystems UI-like (existing classes) ---- */
+.layout-top{height:56px;background:var(--white);border-bottom:1px solid var(--n3)}
+.layout-top .in{max-width:1200px;margin:0 auto;height:100%;display:flex;align-items:center;padding:0 16px}
+.logo{width:32px;height:32px;border-radius:4px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;margin-right:8px}
+.user{margin-left:auto;color:var(--n7)}
+.content{max-width:1200px;margin:0 auto;padding:40px 16px}
+.display-flex{display:flex}.flex-wrap{flex-wrap:wrap}.align-items-center{align-items:center}.align-items-flex-start{align-items:flex-start}
+.flex-direction-column{flex-direction:column}.justify-content-space-between{justify-content:space-between}
+.gap-base{gap:16px}.gap-s{gap:8px}
+.margin-bottom-s{margin-bottom:8px}.margin-bottom-base{margin-bottom:16px}.margin-bottom-l{margin-bottom:24px}
+.margin-right-base{margin-right:16px}.margin-right-s{margin-right:8px}
+.font-size-s{font-size:12px}.text-neutral-7{color:var(--n7)}
+.btn{font:inherit;font-weight:600;height:40px;padding:0 20px;border-radius:4px;border:1px solid var(--primary);background:var(--white);color:var(--primary)}
+.btn-primary{background:var(--primary);color:#fff}
+.form-control{font:inherit;height:40px;width:100%;padding:0 12px;border:1px solid var(--n3);border-radius:4px;background:#fff;color:var(--n9)}
+.not-valid{border-color:var(--error)}
+.validation-message{color:var(--error);font-size:12px;margin-top:4px}
+.card{background:#fff;border:1px solid var(--n3);border-radius:4px}
+.label{font:inherit;color:var(--n9)}
+.switch{width:50px;height:30px;border-radius:15px;background:var(--n3);position:relative;flex:none;margin-right:12px}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+.switch.on{background:var(--primary)}.switch.on::after{left:23px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:14px 20px;border-bottom:1px solid var(--n3);font-weight:600}
+td{padding:16px 20px;border-bottom:1px solid var(--n3)}
+h1{font-size:30px;font-weight:600;margin:0}
+.hidden{display:none}
+/* ---- NEW classes (module style sheet) ---- */
+.filter-switch{white-space:nowrap}
+.period-field{flex:0 1 220px;min-width:0}
+.period-message{min-height:20px}
+.period-clear{padding-top:28px}
+</style></head>
+<body>
+<div class="layout-top"><div class="in"><span class="logo">Sp</span><span>CalculatorExport</span><span class="user">Paulo Resende</span></div></div>
+<div class="content">
+ <div class="display-flex align-items-center justify-content-space-between margin-bottom-l"><h1>Calculator Export</h1><button class="btn btn-primary">Export</button></div>
+
+ <!-- Row 1: switches, as today -->
+ <div class="display-flex flex-wrap align-items-center gap-base margin-bottom-s">
+  <div class="display-flex align-items-center filter-switch"><span class="switch on"></span><span class="label">Only Salesforce-linked analyses</span></div>
+  <div class="display-flex align-items-center filter-switch"><span class="switch"></span><span class="label">Only active records</span></div>
+ </div>
+
+ <!-- Row 2: period -->
+ <div class="display-flex flex-wrap align-items-flex-start gap-base margin-bottom-s">
+  <div class="period-field display-flex flex-direction-column">
+   <label class="label margin-bottom-s" for="from">From</label>
+   <input class="form-control" type="date" id="from">
+   <div class="period-message"></div>
+  </div>
+  <div class="period-field display-flex flex-direction-column">
+   <label class="label margin-bottom-s" for="to">To</label>
+   <input class="form-control" type="date" id="to" aria-describedby="vmsg">
+   <div class="period-message"><div class="validation-message hidden" id="vmsg" role="alert">From date must not be after To date.</div></div>
+  </div>
+  <div class="period-clear"><button class="btn">Clear</button></div>
+ </div>
+
+ <div class="font-size-s text-neutral-7 margin-bottom-base">Export includes only Salesforce-linked usage and follows the selected period.</div>
+ <div class="card"><table><thead><tr><th>Id</th><th>Calculator Name</th><th>Times Used</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div>
+<script>
+var s=(location.hash||"#f1").slice(1);
+var d={f1:[[228,"Reduced Training Time for New and Current Employees",150],[229,"Reduced Handle Time",132],[230,"Improved First Contact Resolution",106],[152,"Improved Conversion Rates",103]],
+f2:[[152,"Improved Conversion Rates",97],[165,"Reduced Volume of Interactions",80],[4,"Reduction of Handle Time Through Screen Integration (Chat)",61]]};
+var r=d[s]||d.f2;
+document.getElementById("rows").innerHTML=r.map(function(x){return"<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td>"+x[2]+"</td></tr>"}).join("");
+var f=document.getElementById("from"),t=document.getElementById("to");
+if(s==="f2"){f.value="2025-09-01";t.value="2025-09-30"}
+if(s==="f3"||s==="f4"){f.value="2025-10-01";t.value="2025-09-30";t.classList.add("not-valid");document.getElementById("vmsg").classList.remove("hidden")}
+</script></body></html>
