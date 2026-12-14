@@ -1,5 +1,7 @@
 # Sandbox Paulo
 
+> **2026-12-14: the application no longer exists.** `CalculatorExport` moved to the application Backend Tools (Dev v25), see [backend-tools.md](backend-tools.md); the other modules are outside the scope of the team's work. Text below is the state of 2026-12-07 / 2026-12-11 and is kept as history.
+
 Source: Dev (gcsi-dev), local `.oml` read with `oml` (read-only), 2026-12-07, os-architect (Wave 3, normal depth). 7 modules, last modified between 2024-04 and 2026-12-07 (`SandboxMP1` v11.55.100 modified today, i.e. actively edited). Statements marked *(inferred)* or *(unverified)* were not read from the logic. Personal experiment space of the developer; **not part of the production landscape**.
 
 **Function (landscape row):** Personal sandbox application of one developer with proofs of concept: calculator usage export to Excel, an e-mail sending API, client-side PowerPoint generation, a questionnaire builder, ad hoc queries over the Value Framework / Benchmark data and chart tests.

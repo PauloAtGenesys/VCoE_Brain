@@ -1,10 +1,10 @@
 # SBX-001 — Date range filter on CalculatorExport — Technical Design
 
 Status: Approved
-Version: 0.4
+Version: 0.5
 Author: os-architect
 Date: 2026-12-11
-Approved by: Paulo Resende (developer) — v0.2 and v0.3 on 2026-12-11 (in conversation)
+Approved by: Paulo Resende (developer) — v0.2 and v0.3 on 2026-12-11, v0.5 on 2026-12-14 (in conversation)
 Based on: 01-spec.md v1.1
 Path: Lite (one module, one slice, no data model change)
 Real model read: `CalculatorExport` published v22 (read-only copy, `oml describe/tree/query`). Knowledge base `02-apps/sandbox-paulo.md` is partly stale for this module: the real model wins (one row per calculator, `CalculatorUsageRow`, `GetCalculatorUsage` with `GetCalculatorUsageList`, own SQL in `GetCalculatorData`).
@@ -245,3 +245,9 @@ From QA of v23 (08-test-results.md): DEF-01 and DEF-02. Spec unchanged (BR2 stay
 - **DEF-01:** in both SQLs (`GetCalculatorUsageList`, `GetCalculatorData.SQL1`) replace the end predicate `RefDate < DATEADD(DAY,1,CAST(@ToDate AS DATE))` with `CAST(RefDate AS DATE) <= CAST(@ToDate AS DATE)`. Same result, no overflow with 9999-12-31. Keep the null-date handling for @ToDate.
 - **DEF-02:** layout of the Filters area as in `preview-v2/` (approved: f1 to f4) and `preview-v2/layout-notes.md`: switches row stays; new `Period` row with stacked From / To fields (label above input, message container under To with reserved space) and Clear. Accepted: 20px gap under From on the phone, fixed 28px offset of `period-clear`. Classes: OutSystems UI classes (check `gap-base`, `align-items-flex-start`, `flex-direction-column` in the real theme; any missing one becomes a named class) plus new `filter-switch`, `period-field`, `period-message`, `period-clear` in the module's own style sheet, never inline.
 - QA re-runs: the DEF-01 case (To = 9999-12-31), the SQL checks of periods and boundaries, and the visual cases (screenshots at 1280 and 375 px).
+
+
+## Change v0.5 (2026-12-14): drop the SandboxPaulo dependency (deployment of Backend Tools to Prod)
+**Why.** `CalculatorExport` referenced the sandbox theme module `SandboxPaulo` only for look and feel (blocks `LayoutTopMenu`, `Menu`, `MenuIcon`, `UserInfo`, `ApplicationTitle`; images `Logo`, `User`; theme `SandboxPaulo`). No logic, entity or action. The module has to go to Prod inside Backend Tools and the Sandbox Paulo application must not.
+**Touch list.** Module `CalculatorExport` only: screen `CalculatorExport` (layout block instance and the `Menu` instance in `Header` point to `GenesysGlobalWeb_TH.LayoutTopMenu` / `.Menu`, as in `DataExportTool`); module setting default theme `SandboxPaulo` -> `OutSystemsUI`; references: `SandboxPaulo` removed (Remove Unused Dependencies, which also drops the unused `OutSystemsCharts` reference and unused elements of other references; references only, no data). Not touched: SQL, actions, screens' widgets, roles, style sheet.
+**Risk.** Visual only: header, menu and base colours follow `GenesysGlobalWeb_TH` / `OutSystemsUI`. The three named utility classes in the screen style sheet keep working (they were already module-owned). Check by screenshots (before/after) at 1280 and 375 px.

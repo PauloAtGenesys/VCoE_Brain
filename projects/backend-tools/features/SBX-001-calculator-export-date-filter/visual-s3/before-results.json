@@ -1,0 +1,20 @@
+{
+  "phase": "before",
+  "at": "2026-12-14T13:06:33.236Z",
+  "results": [
+    {
+      "id": "landing",
+      "title": "Default screen (header, menu, filters, table)",
+      "file": "before-landing.png",
+      "elements": [],
+      "errors": [],
+      "missingText": [],
+      "foundText": [
+        "From",
+        "To",
+        "Clear",
+        "Calculator Export"
+      ]
+    }
+  ]
+}

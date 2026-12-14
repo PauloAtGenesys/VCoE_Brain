@@ -198,3 +198,10 @@ None in scope or behaviour. Notes that need no re-approval but you should know:
 | UI | Optional filters as Input bound to a Date local variable, applied through a second "Applied" variable that the data action reads; Clear action resets and re-runs the filter action | CalculatorExport → FromDate/ToDate, AppliedFromDate/AppliedToDate, ClearDatesOnClick | 1 module | New (weak, one module) |
 | ACT | Pure client validation action `Validate<Thing>` returning `IsValid` | CalculatorExport → ValidateDateRange | 1 | New (weak) |
 | OTHER | none further | | | none new |
+
+## Slice 3 — Theme swap (2026-12-14, spec 1.3, design 0.5)
+Why: Backend Tools goes to Prod and `CalculatorExport` depended on `SandboxPaulo` (Sandbox Paulo application, not for Prod) only for look and feel. Spec: `evidence/theme-swap/theme-spec.json`.
+- Source: published v24 (pulled 2026-12-14, `oml studio versions` showed v24 latest). Applied with `oml apply`: `saved: true`, `newErrors 0`, `newWarnings 0`, `oml check --diff` introduced 0.
+- Changes: references added for `GenesysGlobalWeb_TH` (`LayoutTopMenu`, `Menu`); the layout block instance and the `Menu` instance in `Header` now use them; default theme `SandboxPaulo` -> `OutSystemsUI` (as `DataExportTool`); `removeUnusedDependencies` removed the `SandboxPaulo` reference.
+- **Side effect (disclosed to the developer):** `removeUnusedDependencies` has no per-module option, so it also removed the **unused** `OutSystemsCharts` reference and unused elements of the `OutSystemsUI`, `Users` and `(System)` references. References only, no data, nothing used by the module.
+- Baseline screenshot before: `visual-s3/before-landing.png`. After: to do once published (`05`/`08` results).

@@ -1,8 +1,8 @@
 # SBX-001 — Date range filter on CalculatorExport — Spec
 
 Status: Approved
-Version: 1.2
-Approved by: Paulo Resende (developer; sandbox, no PO) — 2026-12-11 (in conversation)
+Version: 1.3
+Approved by: Paulo Resende (developer; sandbox, no PO) — v1.0 to v1.2 on 2026-12-11, v1.3 on 2026-12-14 (in conversation)
 Source card: none; request in conversation, 2026-12-11
 
 ## Change history
@@ -12,6 +12,7 @@ Source card: none; request in conversation, 2026-12-11
 | 1.0 | 2026-12-11 | Empty result: message and no file (Q1 closed); approved | Paulo Resende |
 | 1.1 | 2026-12-11 | Aligned to the real model read in Dev (published v22): table is one row per calculator with Times Used; the export has its own SQL and fixed Salesforce-linked rule; null UpdatedOn handling | Paulo Resende |
 | 1.2 | 2026-12-11 | §8 wording only: native Input Date instead of 'Date pickers from OutSystems UI' (design decision Q1); no behaviour change | Paulo Resende |
+| 1.3 | 2026-12-14 | Non-functional (deployment): the module must not depend on the sandbox theme module `SandboxPaulo`, so the app Backend Tools can go to Prod without the Sandbox Paulo application. Layout and default theme move to the team's (`GenesysGlobalWeb_TH` layout blocks, `OutSystemsUI` theme, as `DataExportTool`). No change to behaviour, SQL, roles or acceptance criteria; the screen header and menu look like the other Backend Tools screens. | Paulo Resende |
 
 ## 1. Context & Goal
 The `CalculatorExport` screen (Dev, published v22) lists **one row per calculator** (Id, Name, Times Used = distinct benefit analyses that use it) with two switches (Only Salesforce-linked analyses, Only active records), and exports calculator data to Excel. The export always counts Salesforce-linked usage only and ignores the switches. Neither has a time limit. The developer wants to choose a period and see (and export) only the data of that period.
