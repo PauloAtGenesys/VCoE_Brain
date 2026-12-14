@@ -1,0 +1,1268 @@
+{
+ "1280-default": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "switches": [
+   {
+    "x": 40,
+    "y": 168,
+    "w": 251,
+    "h": 37
+   },
+   {
+    "x": 307,
+    "y": 168,
+    "w": 176,
+    "h": 37
+   }
+  ],
+  "fromLabel": {
+   "x": 40,
+   "y": 221,
+   "w": 220,
+   "h": 21
+  },
+  "fromInput": {
+   "x": 40,
+   "y": 250,
+   "w": 220,
+   "h": 40
+  },
+  "toLabel": {
+   "x": 276,
+   "y": 221,
+   "w": 220,
+   "h": 21
+  },
+  "toInput": {
+   "x": 276,
+   "y": 250,
+   "w": 220,
+   "h": 40
+  },
+  "clear": {
+   "x": 512,
+   "y": 249,
+   "w": 66,
+   "h": 40
+  },
+  "fields": [
+   {
+    "x": 40,
+    "y": 221,
+    "w": 220,
+    "h": 89
+   },
+   {
+    "x": 276,
+    "y": 221,
+    "w": 220,
+    "h": 89
+   }
+  ],
+  "periodMsgs": [
+   {
+    "x": 40,
+    "y": 290,
+    "w": 220,
+    "h": 20
+   },
+   {
+    "x": 276,
+    "y": 290,
+    "w": 220,
+    "h": 20
+   }
+  ],
+  "periodRow": {
+   "x": 40,
+   "y": 221,
+   "w": 1200,
+   "h": 89
+  },
+  "table": {
+   "x": 40,
+   "y": 355,
+   "w": 1200,
+   "h": 1450
+  },
+  "noteText": "Export includes only Salesforce-linked usage and follows the selected period.",
+  "note": {
+   "x": 40,
+   "y": 318,
+   "w": 1200,
+   "h": 21
+  },
+  "validationMessages": [],
+  "ariaInvalidTo": null,
+  "toClass": "form-control OSFillParent",
+  "css": {
+   "period": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "flex-start",
+    "paddingTop": "0px",
+    "minHeight": "0px"
+   },
+   "clearField": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "28px",
+    "minHeight": "auto"
+   },
+   "msg": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "20px"
+   },
+   "field": {
+    "display": "flex",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   },
+   "switchRow": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   }
+  },
+  "formAncestors": [],
+  "styleAttrs": [
+   "INPUT#FromDateInput style=user-select: auto;",
+   "INPUT#ToDateInput style=user-select: auto;"
+  ],
+  "liveCssRules": [
+   ".flex-wrap { flex-wrap: wrap; }",
+   ".align-items-flex-start { align-items: flex-start; }",
+   ".gap-base { gap: var(--space-base); }",
+   ".filter-switch { white-space: nowrap; }",
+   ".period-field { flex: 0 1 220px; min-width: 0px; }",
+   ".period-message { min-height: 20px; }",
+   ".period-clear { padding-top: 28px; }"
+  ]
+ },
+ "1280-period": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "switches": [
+   {
+    "x": 40,
+    "y": 168,
+    "w": 251,
+    "h": 37
+   },
+   {
+    "x": 307,
+    "y": 168,
+    "w": 176,
+    "h": 37
+   }
+  ],
+  "fromLabel": {
+   "x": 40,
+   "y": 221,
+   "w": 220,
+   "h": 21
+  },
+  "fromInput": {
+   "x": 40,
+   "y": 250,
+   "w": 220,
+   "h": 40
+  },
+  "toLabel": {
+   "x": 276,
+   "y": 221,
+   "w": 220,
+   "h": 21
+  },
+  "toInput": {
+   "x": 276,
+   "y": 250,
+   "w": 220,
+   "h": 40
+  },
+  "clear": {
+   "x": 512,
+   "y": 249,
+   "w": 66,
+   "h": 40
+  },
+  "fields": [
+   {
+    "x": 40,
+    "y": 221,
+    "w": 220,
+    "h": 89
+   },
+   {
+    "x": 276,
+    "y": 221,
+    "w": 220,
+    "h": 89
+   }
+  ],
+  "periodMsgs": [
+   {
+    "x": 40,
+    "y": 290,
+    "w": 220,
+    "h": 20
+   },
+   {
+    "x": 276,
+    "y": 290,
+    "w": 220,
+    "h": 20
+   }
+  ],
+  "periodRow": {
+   "x": 40,
+   "y": 221,
+   "w": 1200,
+   "h": 89
+  },
+  "table": {
+   "x": 40,
+   "y": 355,
+   "w": 1200,
+   "h": 50
+  },
+  "noteText": "Export includes only Salesforce-linked usage and follows the selected period.",
+  "note": {
+   "x": 40,
+   "y": 318,
+   "w": 1200,
+   "h": 21
+  },
+  "validationMessages": [],
+  "ariaInvalidTo": null,
+  "toClass": "form-control OSFillParent",
+  "css": {
+   "period": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "flex-start",
+    "paddingTop": "0px",
+    "minHeight": "0px"
+   },
+   "clearField": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "28px",
+    "minHeight": "auto"
+   },
+   "msg": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "20px"
+   },
+   "field": {
+    "display": "flex",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   },
+   "switchRow": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   }
+  },
+  "formAncestors": [],
+  "styleAttrs": [
+   "INPUT#FromDateInput style=user-select: auto;",
+   "INPUT#ToDateInput style=user-select: auto;"
+  ],
+  "liveCssRules": [
+   ".flex-wrap { flex-wrap: wrap; }",
+   ".align-items-flex-start { align-items: flex-start; }",
+   ".gap-base { gap: var(--space-base); }",
+   ".filter-switch { white-space: nowrap; }",
+   ".period-field { flex: 0 1 220px; min-width: 0px; }",
+   ".period-message { min-height: 20px; }",
+   ".period-clear { padding-top: 28px; }"
+  ]
+ },
+ "1280-invalid": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "switches": [
+   {
+    "x": 40,
+    "y": 168,
+    "w": 251,
+    "h": 37
+   },
+   {
+    "x": 307,
+    "y": 168,
+    "w": 176,
+    "h": 37
+   }
+  ],
+  "fromLabel": {
+   "x": 40,
+   "y": 221,
+   "w": 220,
+   "h": 21
+  },
+  "fromInput": {
+   "x": 40,
+   "y": 250,
+   "w": 220,
+   "h": 40
+  },
+  "toLabel": {
+   "x": 276,
+   "y": 221,
+   "w": 220,
+   "h": 21
+  },
+  "toInput": {
+   "x": 276,
+   "y": 250,
+   "w": 220,
+   "h": 40
+  },
+  "clear": {
+   "x": 512,
+   "y": 249,
+   "w": 66,
+   "h": 40
+  },
+  "fields": [
+   {
+    "x": 40,
+    "y": 221,
+    "w": 220,
+    "h": 89
+   },
+   {
+    "x": 276,
+    "y": 221,
+    "w": 220,
+    "h": 110
+   }
+  ],
+  "periodMsgs": [
+   {
+    "x": 40,
+    "y": 290,
+    "w": 220,
+    "h": 20
+   },
+   {
+    "x": 276,
+    "y": 311,
+    "w": 220,
+    "h": 20
+   }
+  ],
+  "periodRow": {
+   "x": 40,
+   "y": 221,
+   "w": 1200,
+   "h": 110
+  },
+  "table": {
+   "x": 40,
+   "y": 376,
+   "w": 1200,
+   "h": 50
+  },
+  "noteText": "Export includes only Salesforce-linked usage and follows the selected period.",
+  "note": {
+   "x": 40,
+   "y": 339,
+   "w": 1200,
+   "h": 21
+  },
+  "validationMessages": [
+   {
+    "text": "From date must not be after To date.",
+    "rect": {
+     "x": 276,
+     "y": 293,
+     "w": 194,
+     "h": 16
+    },
+    "lines": 1,
+    "pos": "static",
+    "parentClass": "input-date"
+   }
+  ],
+  "ariaInvalidTo": null,
+  "toClass": "form-control OSFillParent not-valid",
+  "css": {
+   "period": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "flex-start",
+    "paddingTop": "0px",
+    "minHeight": "0px"
+   },
+   "clearField": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "28px",
+    "minHeight": "auto"
+   },
+   "msg": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "20px"
+   },
+   "field": {
+    "display": "flex",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   },
+   "switchRow": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   }
+  },
+  "formAncestors": [],
+  "styleAttrs": [
+   "INPUT#FromDateInput style=user-select: auto;",
+   "INPUT#ToDateInput style=user-select: auto;"
+  ],
+  "liveCssRules": [
+   ".flex-wrap { flex-wrap: wrap; }",
+   ".align-items-flex-start { align-items: flex-start; }",
+   ".gap-base { gap: var(--space-base); }",
+   ".filter-switch { white-space: nowrap; }",
+   ".period-field { flex: 0 1 220px; min-width: 0px; }",
+   ".period-message { min-height: 20px; }",
+   ".period-clear { padding-top: 28px; }"
+  ]
+ },
+ "1280-labelFocus": [
+  "FromDateInput",
+  "ToDateInput"
+ ],
+ "1280-afterClear": {
+  "vw": 1280,
+  "scrollW": 1280,
+  "switches": [
+   {
+    "x": 40,
+    "y": 168,
+    "w": 251,
+    "h": 37
+   },
+   {
+    "x": 307,
+    "y": 168,
+    "w": 176,
+    "h": 37
+   }
+  ],
+  "fromLabel": {
+   "x": 40,
+   "y": 221,
+   "w": 220,
+   "h": 21
+  },
+  "fromInput": {
+   "x": 40,
+   "y": 250,
+   "w": 220,
+   "h": 40
+  },
+  "toLabel": {
+   "x": 276,
+   "y": 221,
+   "w": 220,
+   "h": 21
+  },
+  "toInput": {
+   "x": 276,
+   "y": 250,
+   "w": 220,
+   "h": 40
+  },
+  "clear": {
+   "x": 512,
+   "y": 249,
+   "w": 66,
+   "h": 40
+  },
+  "fields": [
+   {
+    "x": 40,
+    "y": 221,
+    "w": 220,
+    "h": 89
+   },
+   {
+    "x": 276,
+    "y": 221,
+    "w": 220,
+    "h": 89
+   }
+  ],
+  "periodMsgs": [
+   {
+    "x": 40,
+    "y": 290,
+    "w": 220,
+    "h": 20
+   },
+   {
+    "x": 276,
+    "y": 290,
+    "w": 220,
+    "h": 20
+   }
+  ],
+  "periodRow": {
+   "x": 40,
+   "y": 221,
+   "w": 1200,
+   "h": 89
+  },
+  "table": {
+   "x": 40,
+   "y": 355,
+   "w": 1200,
+   "h": 1450
+  },
+  "noteText": "Export includes only Salesforce-linked usage and follows the selected period.",
+  "note": {
+   "x": 40,
+   "y": 318,
+   "w": 1200,
+   "h": 21
+  },
+  "validationMessages": [],
+  "ariaInvalidTo": null,
+  "toClass": "form-control OSFillParent",
+  "css": {
+   "period": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "flex-start",
+    "paddingTop": "0px",
+    "minHeight": "0px"
+   },
+   "clearField": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "28px",
+    "minHeight": "auto"
+   },
+   "msg": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "20px"
+   },
+   "field": {
+    "display": "flex",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   },
+   "switchRow": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   }
+  },
+  "formAncestors": [],
+  "styleAttrs": [
+   "INPUT#FromDateInput style=user-select: auto;",
+   "INPUT#ToDateInput style=user-select: auto;"
+  ],
+  "liveCssRules": [
+   ".flex-wrap { flex-wrap: wrap; }",
+   ".align-items-flex-start { align-items: flex-start; }",
+   ".gap-base { gap: var(--space-base); }",
+   ".filter-switch { white-space: nowrap; }",
+   ".period-field { flex: 0 1 220px; min-width: 0px; }",
+   ".period-message { min-height: 20px; }",
+   ".period-clear { padding-top: 28px; }"
+  ]
+ },
+ "375-default": {
+  "vw": 375,
+  "scrollW": 375,
+  "switches": [
+   {
+    "x": 16,
+    "y": 219,
+    "w": 251,
+    "h": 37
+   },
+   {
+    "x": 16,
+    "y": 272,
+    "w": 176,
+    "h": 37
+   }
+  ],
+  "fromLabel": {
+   "x": 16,
+   "y": 325,
+   "w": 220,
+   "h": 21
+  },
+  "fromInput": {
+   "x": 16,
+   "y": 354,
+   "w": 220,
+   "h": 48
+  },
+  "toLabel": {
+   "x": 16,
+   "y": 438,
+   "w": 220,
+   "h": 21
+  },
+  "toInput": {
+   "x": 16,
+   "y": 467,
+   "w": 220,
+   "h": 48
+  },
+  "clear": {
+   "x": 252,
+   "y": 466,
+   "w": 71,
+   "h": 48
+  },
+  "fields": [
+   {
+    "x": 16,
+    "y": 325,
+    "w": 220,
+    "h": 97
+   },
+   {
+    "x": 16,
+    "y": 438,
+    "w": 220,
+    "h": 97
+   }
+  ],
+  "periodMsgs": [
+   {
+    "x": 16,
+    "y": 402,
+    "w": 220,
+    "h": 20
+   },
+   {
+    "x": 16,
+    "y": 515,
+    "w": 220,
+    "h": 20
+   }
+  ],
+  "periodRow": {
+   "x": 16,
+   "y": 325,
+   "w": 343,
+   "h": 210
+  },
+  "table": {
+   "x": 16,
+   "y": 601,
+   "w": 343,
+   "h": 3180
+  },
+  "noteText": "Export includes only Salesforce-linked usage and follows the selected period.",
+  "note": {
+   "x": 16,
+   "y": 543,
+   "w": 343,
+   "h": 42
+  },
+  "validationMessages": [],
+  "ariaInvalidTo": null,
+  "toClass": "form-control OSFillParent",
+  "css": {
+   "period": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "flex-start",
+    "paddingTop": "0px",
+    "minHeight": "0px"
+   },
+   "clearField": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "28px",
+    "minHeight": "auto"
+   },
+   "msg": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "20px"
+   },
+   "field": {
+    "display": "flex",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   },
+   "switchRow": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   }
+  },
+  "formAncestors": [],
+  "styleAttrs": [
+   "INPUT#FromDateInput style=user-select: auto;",
+   "INPUT#ToDateInput style=user-select: auto;"
+  ],
+  "liveCssRules": [
+   ".flex-wrap { flex-wrap: wrap; }",
+   ".align-items-flex-start { align-items: flex-start; }",
+   ".gap-base { gap: var(--space-base); }",
+   ".filter-switch { white-space: nowrap; }",
+   ".period-field { flex: 0 1 220px; min-width: 0px; }",
+   ".period-message { min-height: 20px; }",
+   ".period-clear { padding-top: 28px; }"
+  ]
+ },
+ "375-period": {
+  "vw": 375,
+  "scrollW": 375,
+  "switches": [
+   {
+    "x": 16,
+    "y": 219,
+    "w": 251,
+    "h": 37
+   },
+   {
+    "x": 16,
+    "y": 272,
+    "w": 176,
+    "h": 37
+   }
+  ],
+  "fromLabel": {
+   "x": 16,
+   "y": 325,
+   "w": 220,
+   "h": 21
+  },
+  "fromInput": {
+   "x": 16,
+   "y": 354,
+   "w": 220,
+   "h": 48
+  },
+  "toLabel": {
+   "x": 16,
+   "y": 438,
+   "w": 220,
+   "h": 21
+  },
+  "toInput": {
+   "x": 16,
+   "y": 467,
+   "w": 220,
+   "h": 48
+  },
+  "clear": {
+   "x": 252,
+   "y": 466,
+   "w": 71,
+   "h": 48
+  },
+  "fields": [
+   {
+    "x": 16,
+    "y": 325,
+    "w": 220,
+    "h": 97
+   },
+   {
+    "x": 16,
+    "y": 438,
+    "w": 220,
+    "h": 97
+   }
+  ],
+  "periodMsgs": [
+   {
+    "x": 16,
+    "y": 402,
+    "w": 220,
+    "h": 20
+   },
+   {
+    "x": 16,
+    "y": 515,
+    "w": 220,
+    "h": 20
+   }
+  ],
+  "periodRow": {
+   "x": 16,
+   "y": 325,
+   "w": 343,
+   "h": 210
+  },
+  "table": {
+   "x": 16,
+   "y": 601,
+   "w": 343,
+   "h": 2
+  },
+  "noteText": "Export includes only Salesforce-linked usage and follows the selected period.",
+  "note": {
+   "x": 16,
+   "y": 543,
+   "w": 343,
+   "h": 42
+  },
+  "validationMessages": [],
+  "ariaInvalidTo": null,
+  "toClass": "form-control OSFillParent",
+  "css": {
+   "period": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "flex-start",
+    "paddingTop": "0px",
+    "minHeight": "0px"
+   },
+   "clearField": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "28px",
+    "minHeight": "auto"
+   },
+   "msg": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "20px"
+   },
+   "field": {
+    "display": "flex",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   },
+   "switchRow": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   }
+  },
+  "formAncestors": [],
+  "styleAttrs": [
+   "INPUT#FromDateInput style=user-select: auto;",
+   "INPUT#ToDateInput style=user-select: auto;"
+  ],
+  "liveCssRules": [
+   ".flex-wrap { flex-wrap: wrap; }",
+   ".align-items-flex-start { align-items: flex-start; }",
+   ".gap-base { gap: var(--space-base); }",
+   ".filter-switch { white-space: nowrap; }",
+   ".period-field { flex: 0 1 220px; min-width: 0px; }",
+   ".period-message { min-height: 20px; }",
+   ".period-clear { padding-top: 28px; }"
+  ]
+ },
+ "375-invalid": {
+  "vw": 375,
+  "scrollW": 375,
+  "switches": [
+   {
+    "x": 16,
+    "y": 219,
+    "w": 251,
+    "h": 37
+   },
+   {
+    "x": 16,
+    "y": 272,
+    "w": 176,
+    "h": 37
+   }
+  ],
+  "fromLabel": {
+   "x": 16,
+   "y": 325,
+   "w": 220,
+   "h": 21
+  },
+  "fromInput": {
+   "x": 16,
+   "y": 354,
+   "w": 220,
+   "h": 48
+  },
+  "toLabel": {
+   "x": 16,
+   "y": 438,
+   "w": 220,
+   "h": 21
+  },
+  "toInput": {
+   "x": 16,
+   "y": 467,
+   "w": 220,
+   "h": 48
+  },
+  "clear": {
+   "x": 252,
+   "y": 466,
+   "w": 71,
+   "h": 48
+  },
+  "fields": [
+   {
+    "x": 16,
+    "y": 325,
+    "w": 220,
+    "h": 97
+   },
+   {
+    "x": 16,
+    "y": 438,
+    "w": 220,
+    "h": 118
+   }
+  ],
+  "periodMsgs": [
+   {
+    "x": 16,
+    "y": 402,
+    "w": 220,
+    "h": 20
+   },
+   {
+    "x": 16,
+    "y": 536,
+    "w": 220,
+    "h": 20
+   }
+  ],
+  "periodRow": {
+   "x": 16,
+   "y": 325,
+   "w": 343,
+   "h": 231
+  },
+  "table": {
+   "x": 16,
+   "y": 622,
+   "w": 343,
+   "h": 2
+  },
+  "noteText": "Export includes only Salesforce-linked usage and follows the selected period.",
+  "note": {
+   "x": 16,
+   "y": 564,
+   "w": 343,
+   "h": 42
+  },
+  "validationMessages": [
+   {
+    "text": "From date must not be after To date.",
+    "rect": {
+     "x": 16,
+     "y": 518,
+     "w": 194,
+     "h": 16
+    },
+    "lines": 1,
+    "pos": "static",
+    "parentClass": "input-date"
+   }
+  ],
+  "ariaInvalidTo": null,
+  "toClass": "form-control OSFillParent not-valid",
+  "css": {
+   "period": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "flex-start",
+    "paddingTop": "0px",
+    "minHeight": "0px"
+   },
+   "clearField": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "28px",
+    "minHeight": "auto"
+   },
+   "msg": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "20px"
+   },
+   "field": {
+    "display": "flex",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   },
+   "switchRow": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   }
+  },
+  "formAncestors": [],
+  "styleAttrs": [
+   "INPUT#FromDateInput style=user-select: auto;",
+   "INPUT#ToDateInput style=user-select: auto;"
+  ],
+  "liveCssRules": [
+   ".flex-wrap { flex-wrap: wrap; }",
+   ".align-items-flex-start { align-items: flex-start; }",
+   ".gap-base { gap: var(--space-base); }",
+   ".filter-switch { white-space: nowrap; }",
+   ".period-field { flex: 0 1 220px; min-width: 0px; }",
+   ".period-message { min-height: 20px; }",
+   ".period-clear { padding-top: 28px; }"
+  ]
+ },
+ "375-labelFocus": [
+  "FromDateInput",
+  "ToDateInput"
+ ],
+ "375-afterClear": {
+  "vw": 375,
+  "scrollW": 375,
+  "switches": [
+   {
+    "x": 16,
+    "y": 219,
+    "w": 251,
+    "h": 37
+   },
+   {
+    "x": 16,
+    "y": 272,
+    "w": 176,
+    "h": 37
+   }
+  ],
+  "fromLabel": {
+   "x": 16,
+   "y": 325,
+   "w": 220,
+   "h": 21
+  },
+  "fromInput": {
+   "x": 16,
+   "y": 354,
+   "w": 220,
+   "h": 48
+  },
+  "toLabel": {
+   "x": 16,
+   "y": 438,
+   "w": 220,
+   "h": 21
+  },
+  "toInput": {
+   "x": 16,
+   "y": 467,
+   "w": 220,
+   "h": 48
+  },
+  "clear": {
+   "x": 252,
+   "y": 466,
+   "w": 71,
+   "h": 48
+  },
+  "fields": [
+   {
+    "x": 16,
+    "y": 325,
+    "w": 220,
+    "h": 97
+   },
+   {
+    "x": 16,
+    "y": 438,
+    "w": 220,
+    "h": 97
+   }
+  ],
+  "periodMsgs": [
+   {
+    "x": 16,
+    "y": 402,
+    "w": 220,
+    "h": 20
+   },
+   {
+    "x": 16,
+    "y": 515,
+    "w": 220,
+    "h": 20
+   }
+  ],
+  "periodRow": {
+   "x": 16,
+   "y": 325,
+   "w": 343,
+   "h": 210
+  },
+  "table": {
+   "x": 16,
+   "y": 601,
+   "w": 343,
+   "h": 3180
+  },
+  "noteText": "Export includes only Salesforce-linked usage and follows the selected period.",
+  "note": {
+   "x": 16,
+   "y": 543,
+   "w": 343,
+   "h": 42
+  },
+  "validationMessages": [],
+  "ariaInvalidTo": null,
+  "toClass": "form-control OSFillParent",
+  "css": {
+   "period": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "flex-start",
+    "paddingTop": "0px",
+    "minHeight": "0px"
+   },
+   "clearField": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "28px",
+    "minHeight": "auto"
+   },
+   "msg": {
+    "display": "block",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "20px"
+   },
+   "field": {
+    "display": "flex",
+    "gap": "normal",
+    "flexWrap": "nowrap",
+    "alignItems": "normal",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   },
+   "switchRow": {
+    "display": "flex",
+    "gap": "16px",
+    "flexWrap": "wrap",
+    "alignItems": "center",
+    "paddingTop": "0px",
+    "minHeight": "auto"
+   }
+  },
+  "formAncestors": [],
+  "styleAttrs": [
+   "INPUT#FromDateInput style=user-select: auto;",
+   "INPUT#ToDateInput style=user-select: auto;"
+  ],
+  "liveCssRules": [
+   ".flex-wrap { flex-wrap: wrap; }",
+   ".align-items-flex-start { align-items: flex-start; }",
+   ".gap-base { gap: var(--space-base); }",
+   ".filter-switch { white-space: nowrap; }",
+   ".period-field { flex: 0 1 220px; min-width: 0px; }",
+   ".period-message { min-height: 20px; }",
+   ".period-clear { padding-top: 28px; }"
+  ]
+ }
+}

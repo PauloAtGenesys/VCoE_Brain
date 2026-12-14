@@ -1,0 +1,62 @@
+{
+ "edits": [
+  {
+   "op": "replaceWidgets",
+   "at": "CalculatorExport/WebBlockInstance[0]/MainContent/Filters",
+   "widgets": [
+    {
+     "type": "Container",
+     "style": "\"display-flex flex-wrap align-items-center gap-base margin-bottom-s\"",
+     "children": [
+      {
+       "type": "Container",
+       "style": "\"display-flex align-items-center filter-switch\"",
+       "children": [
+        {
+         "type": "Switch",
+         "name": "OnlySalesforceLinkedSwitch",
+         "variable": "OnlySalesforceLinked",
+         "onChange": "OnFilterChange"
+        },
+        {
+         "type": "Label",
+         "targetWidget": "OnlySalesforceLinkedSwitch",
+         "style": "\"margin-left-s\"",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Only Salesforce-linked analyses"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "style": "\"display-flex align-items-center filter-switch\"",
+       "children": [
+        {
+         "type": "Switch",
+         "name": "OnlyActiveSwitch",
+         "variable": "OnlyActive",
+         "onChange": "OnFilterChange"
+        },
+        {
+         "type": "Label",
+         "targetWidget": "OnlyActiveSwitch",
+         "style": "\"margin-left-s\"",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Only active records"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

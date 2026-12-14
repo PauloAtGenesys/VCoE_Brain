@@ -1,0 +1,25 @@
+{
+  "phase": "after",
+  "at": "2026-12-11T13:12:40.955Z",
+  "results": [
+    {
+      "id": "landing",
+      "title": "Default: date filter row visible, no period",
+      "file": "after-landing.png",
+      "elements": [],
+      "errors": [],
+      "missingText": [],
+      "foundText": [
+        "From",
+        "To",
+        "Clear",
+        "Export includes only Salesforce-linked usage and follows the selected period.",
+        "1 to 25 of 54 items"
+      ],
+      "counts": {
+        "dateInputs": 2,
+        "clearButton": 1
+      }
+    }
+  ]
+}

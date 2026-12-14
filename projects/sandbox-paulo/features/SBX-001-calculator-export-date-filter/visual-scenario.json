@@ -1,0 +1,12 @@
+{
+  "name": "sbx-001-calculator-export-date-filter",
+  "url": "https://gcsi-dev.outsystemsenterprise.com/CalculatorExport/CalculatorExport",
+  "outDir": "./visual",
+  "viewport": { "width": 1440, "height": 900 },
+  "shots": [
+    { "id": "landing", "title": "Default: date filter row visible, no period", "full": true,
+      "expectText": ["From", "To", "Clear", "Export includes only Salesforce-linked usage and follows the selected period.", "1 to 25 of 54 items"],
+      "count": { "dateInputs": "input[type=date]", "clearButton": "#ClearDatesButton" } }
+  ],
+  "deployCheck": { "url": "https://gcsi-dev.outsystemsenterprise.com/CalculatorExport/scripts/CalculatorExport.MainFlow.CalculatorExport.mvc.js", "contains": "From date must not be after To date." }
+}

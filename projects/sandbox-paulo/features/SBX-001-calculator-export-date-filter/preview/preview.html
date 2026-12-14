@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SBX-001 preview</title>
+<style>
+:root{--n0:#fff;--n1:#f8f9fa;--n2:#f1f3f5;--n3:#e4e7eb;--n5:#9aa1ab;--n7:#4a5260;--n9:#1c2129;--p:#1068eb;--err:#e63946;--ok:#1c7c4d;--info:#1068eb}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Open Sans",Segoe UI,Arial,sans-serif;font-size:14px;color:var(--n9);background:var(--n1)}
+.topmenu{height:56px;background:var(--n0);border-bottom:1px solid var(--n3);display:flex;align-items:center;padding:0 24px;gap:28px}
+.logo{font-weight:700;color:var(--p)}
+.topmenu .item{color:var(--n7)}
+.topmenu .item.active{color:var(--p);font-weight:600;border-bottom:2px solid var(--p);padding:18px 0 16px}
+.user{margin-left:auto;color:var(--n7)}
+.content{padding:24px 32px;max-width:1200px}
+.titlebar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+h1{font-size:24px;margin:0;font-weight:600}
+.btn{font:inherit;border:1px solid var(--n5);background:var(--n0);color:var(--n9);border-radius:6px;padding:8px 16px;height:36px;cursor:pointer}
+.btn-primary{background:var(--p);border-color:var(--p);color:#fff;font-weight:600}
+.card{background:var(--n0);border:1px solid var(--n3);border-radius:8px;padding:20px}
+.filters{display:flex;align-items:flex-start;flex-wrap:wrap;gap:8px 0;margin-bottom:8px}
+.switchgrp{display:flex;align-items:center;margin-right:24px;height:36px}
+.switch{width:36px;height:20px;border-radius:10px;background:var(--n5);position:relative;margin-right:8px}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.switch.on{background:var(--p)}.switch.on::after{left:18px}
+.fld{display:flex;flex-direction:column}
+.fldrow{display:flex;align-items:center;height:36px}
+.lbl{margin-left:8px;margin-right:8px;color:var(--n7)}
+.lbl.to{margin-left:16px}
+.inp{font:inherit;border:1px solid var(--n5);border-radius:6px;height:36px;padding:0 10px;width:150px;color:var(--n9);background:var(--n0)}
+.inp.invalid{border-color:var(--err);box-shadow:0 0 0 1px var(--err)}
+.vmsg{color:var(--err);font-size:12px;margin-top:4px;margin-left:0}
+.vmsg.hidden{display:none}
+.btn-clear{margin-left:16px}
+.note{font-size:12px;color:var(--n7);margin-bottom:16px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:10px 12px;border-bottom:2px solid var(--n3);color:var(--n7);font-weight:600}
+th .arrow{color:var(--n5);font-size:11px;margin-left:4px}
+td{padding:10px 12px;border-bottom:1px solid var(--n3)}
+td.num,th.num{text-align:right}
+.empty{padding:48px 0;text-align:center;color:var(--n7)}
+.pager{display:flex;justify-content:flex-end;gap:6px;margin-top:16px;color:var(--n7)}
+.pg{border:1px solid var(--n3);border-radius:6px;padding:4px 10px}.pg.cur{background:var(--p);color:#fff;border-color:var(--p)}
+.toast{position:fixed;top:72px;left:50%;transform:translateX(-50%);min-width:380px;background:var(--n0);border:1px solid var(--n3);border-left:6px solid var(--info);border-radius:6px;padding:14px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18);font-weight:600}
+.toast.hidden{display:none}
+.new{outline:0}
+.s-rows,.s-empty,.s-noperiod{display:none}
+body[data-state="a"] .s-noperiod,body[data-state="a"] .s-rows{display:revert}
+body[data-state="a"] .s-rows{display:table-row-group}
+body[data-state="b"] .s-rows,body[data-state="c"] .s-rows{display:table-row-group}
+body[data-state="d"] .s-empty,body[data-state="e"] .s-empty{display:block}
+body[data-state="d"] .t,body[data-state="e"] .t{display:none}
+</style></head>
+<body data-state="a">
+<div class="topmenu"><span class="logo">Sandbox Paulo</span><span class="item active">Calculator Export</span><span class="user">Paulo Resende</span></div>
+<div class="content">
+ <div class="titlebar"><h1>Calculator Export</h1><button class="btn btn-primary" id="export">Export</button></div>
+ <div class="card">
+  <div class="filters">
+   <div class="switchgrp"><span class="switch on"></span><span>Only Salesforce-linked analyses</span></div>
+   <div class="switchgrp"><span class="switch on"></span><span>Only active records</span></div>
+   <div class="fld">
+    <div class="fldrow">
+     <label class="lbl" for="from">From</label><input class="inp" type="date" id="from">
+     <label class="lbl to" for="to">To</label><input class="inp" type="date" id="to">
+     <button class="btn btn-clear">Clear</button>
+    </div>
+    <div class="vmsg hidden" id="vmsg" role="alert"></div>
+   </div>
+  </div>
+  <div class="note" id="note">Export includes only Salesforce-linked usage and follows the selected period.</div>
+  <table class="t"><thead><tr><th>Id <span class="arrow">&#8597;</span></th><th>Calculator Name <span class="arrow">&#9650;</span></th><th class="num">Times Used <span class="arrow">&#8597;</span></th></tr></thead>
+   <tbody class="s-rows" id="rows"></tbody></table>
+  <div class="empty s-empty" id="empty">No results for the selected period.</div>
+  <div class="pager s-rows2" id="pager"><span>&lsaquo;</span><span class="pg cur">1</span><span class="pg">2</span><span>&rsaquo;</span></div>
+ </div>
+</div>
+<div class="toast hidden" id="toast" role="status">No results for the selected period.</div>
+<script>
+var st=(location.hash||"#a").slice(1);document.body.dataset.state=st;
+var data={a:[[12,"ROI Calculator",48],[7,"TCO Calculator",31],[3,"Agent Efficiency Calculator",27],[21,"Channel Mix Calculator",14],[9,"Value Proposition Calculator",6]],
+b:[[12,"ROI Calculator",9],[3,"Agent Efficiency Calculator",5],[7,"TCO Calculator",2]],c:null};
+if(st==="c")data.c=data.b,data.b=null;
+var r=data[st==="c"?"c":st]||[];
+document.getElementById("rows").innerHTML=r.map(function(x){return"<tr><td>"+x[0]+"</td><td>"+x[1]+"</td><td class=num>"+x[2]+"</td></tr>"}).join("");
+var f=document.getElementById("from"),t=document.getElementById("to");
+if(st==="b"||st==="d"||st==="e"){f.value="2026-11-01";t.value="2026-11-30"}
+if(st==="c"){f.value="2026-12-10";t.value="2026-11-30";t.classList.add("invalid");var m=document.getElementById("vmsg");m.textContent="From date must not be after To date.";m.classList.remove("hidden")}
+if(st==="e"){document.getElementById("toast").classList.remove("hidden")}
+if(st==="d"||st==="e")document.getElementById("pager").style&&document.getElementById("pager").classList.add("hidden");
+</script>
+<style>.hidden{display:none!important}</style>
+</body></html>
