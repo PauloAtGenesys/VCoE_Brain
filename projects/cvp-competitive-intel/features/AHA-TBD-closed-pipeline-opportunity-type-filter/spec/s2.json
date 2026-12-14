@@ -1,0 +1,64 @@
+{
+ "edits": [
+  {
+   "op": "addParts",
+   "screen": "ClosedPipeline",
+   "actions": [
+    {
+     "name": "CloseOpportunityType",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetClosed",
+       "assign": {
+        "OpportunityTypeOpen": "False"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "ClosedPipeline/OpportunityTypeToggle",
+   "properties": {
+    "style": "\"opportunity-type-toggle\""
+   }
+  },
+  {
+   "op": "addWidgets",
+   "screen": "ClosedPipeline",
+   "parent": "WebBlockInstance[0]/ContentRightColumn/Container[0]/FiltersForm/FiltersParameters/OpportunityTypeFilter/OpportunityTypeDropdown",
+   "index": 0,
+   "widgets": [
+    {
+     "type": "Button",
+     "name": "OpportunityTypeBackdrop",
+     "visible": "OpportunityTypeOpen",
+     "style": "\"opportunity-type-backdrop\"",
+     "onClick": "CloseOpportunityType",
+     "attributes": {
+      "aria-hidden": "\"true\"",
+      "tabindex": "\"-1\""
+     },
+     "children": [
+      {
+       "type": "Expression",
+       "value": "\"\""
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "Block:ClosedPipeline",
+   "properties": {
+    "styleSheet": {
+     "find": ".opportunity-type-dropdown {\n    position: relative;\n}\n\n.opportunity-type-toggle {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    width: 100%;\n    text-align: left;\n}\n\n.opportunity-type-panel {\n    position: absolute;\n    z-index: 10;\n    left: 0;\n    right: 0;\n    max-height: 200px;\n    overflow-y: auto;\n    padding: var(--space-s);\n    background: var(--color-neutral-0);\n    border: var(--border-size-s) solid var(--color-neutral-5);\n    border-radius: var(--border-radius-soft);\n    box-shadow: var(--shadow-m);\n}\n\n.opportunity-type-row {\n    display: flex;\n    align-items: center;\n    gap: var(--space-s);\n    padding: var(--space-xs) 0;\n}",
+     "replace": ".opportunity-type-dropdown {\n    position: relative;\n    z-index: 10;\n    margin-bottom: var(--space-base);\n}\n\n.opportunity-type-backdrop {\n    position: fixed;\n    top: 0;\n    right: 0;\n    bottom: 0;\n    left: 0;\n    z-index: -1;\n    padding: 0;\n    border: 0;\n    background: transparent;\n    cursor: default;\n}\n\n.opportunity-type-toggle {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    width: 100%;\n    height: 40px;\n    padding: 0 var(--space-base);\n    border: var(--border-size-s) solid var(--color-neutral-5);\n    border-radius: var(--border-radius-soft);\n    background: var(--color-neutral-0);\n    color: var(--color-neutral-9);\n    font-family: inherit;\n    font-size: var(--font-size-s);\n    font-weight: 400;\n    text-align: left;\n    cursor: pointer;\n}\n\n.opportunity-type-toggle:focus-visible {\n    outline: 2px solid var(--color-primary);\n    outline-offset: 0;\n}\n\n.opportunity-type-toggle .icon {\n    color: var(--color-neutral-7);\n    font-size: 20px;\n}\n\n.opportunity-type-panel {\n    position: absolute;\n    left: 0;\n    right: 0;\n    max-height: 240px;\n    overflow-y: auto;\n    margin-top: 4px;\n    padding: var(--space-xs) var(--space-s);\n    background: var(--color-neutral-0);\n    border: var(--border-size-s) solid var(--color-neutral-5);\n    border-radius: var(--border-radius-soft);\n    box-shadow: var(--shadow-m);\n    color: var(--color-neutral-9);\n    font-size: var(--font-size-s);\n}\n\n.opportunity-type-row {\n    display: flex;\n    align-items: center;\n    gap: var(--space-xs);\n    padding: var(--space-xs) 0;\n}\n\n.opportunity-type-panel .opportunity-type-row label {\n    font-weight: 400;\n}"
+    }
+   }
+  }
+ ]
+}

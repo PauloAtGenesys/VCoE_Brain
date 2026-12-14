@@ -8,6 +8,7 @@ Purpose: UI navigation only. Business data is owned by `CVP_CompetitiveIntel_CS`
 | CompetitiveIntelBackofficeNavigatorItem | Static | Yes | `Id` Integer, `Label` Text(50) mandatory, `Order` Integer mandatory, `Is_Active` Boolean mandatory | Categories 1, Statements 2, Landmines 3, BattleCards "BattleCards" 4, Resources 5, EnhancedWire "Enhanced Wire" 6, FieldEngagement "Field Engagement" 7, ClosedPipeline "Closed Pipeline" 8, Themes 9 (**Is_Active = False**) |
 
 Structure: `IntelCategoriesTierStructure` (IntelCategory, IntelCategoryTier records) used by the landmine category cascade.
+Structure: `OpportunityTypeOption` (private; `Value` Text, `IsSelected` Boolean), added 2026-12-14 (v417) for the Closed Pipeline opportunity-type filter. Server action `GetOpportunityTypeFilterItems() -> Items: List of OpportunityTypeOption` (grouped aggregate over `Pipeline.OpportunityType`, non-empty, alphabetical; public, no consumer outside `ClosedPipeline`). Unverified: no index on `Pipeline.OpportunityType` (small table today).
 
 ```mermaid
 erDiagram
