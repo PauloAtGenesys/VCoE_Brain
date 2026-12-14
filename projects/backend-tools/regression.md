@@ -1,4 +1,4 @@
-# Sandbox Paulo — Regression index
+# Backend Tools — Regression index (moved from Sandbox Paulo, 2026-12-14)
 
 When a feature touches a module, re-run that module's scenarios (one login, one browser; run from the repo root, session cached by `node tools/browser/reactive-login.js https://gcsi-dev.outsystemsenterprise.com/CalculatorExport/`).
 

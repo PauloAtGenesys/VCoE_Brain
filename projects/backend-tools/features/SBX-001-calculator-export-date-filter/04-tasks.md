@@ -28,3 +28,12 @@ Publish after the slice (review → merge → publish → tests).
 | 2.5 | DEF-02: Filters area as in `preview-v2/` (switches row, `Period` row, Clear), classes in the screen style sheet, no inline style | CalculatorExport | `Filters`, `Period` and children, screen style sheet | Applies, no new errors | Done |
 | 2.6 | `oml validate`, `oml check --diff`, `oml review` against v23 | CalculatorExport | staged file | Clean; summary shown | Done |
 | 2.7 | `os-reviewer`, then `oml install`, merge and publish by the developer, `os-qa-tester` re-runs (To = 9999-12-31, SQL checks, screenshots at 1280 and 375 px) | CalculatorExport | n/a | Reviewer APPROVED; developer says "published"; tests pass | Done (v24 published, QA run 2 pass; DEF-03 accepted) |
+
+## Slice 3 — Theme swap (spec 1.3, design 0.5), for the deployment of Backend Tools to Prod
+| # | Task | Module | Elements | Done when | Status |
+|---|---|---|---|---|---|
+| 3.1 | Pull published CalculatorExport (v24), check no newer publication | CalculatorExport | .oml (scratchpad) | `oml studio versions` shows v24 | Done |
+| 3.2 | Apply: references to `GenesysGlobalWeb_TH` (LayoutTopMenu, Menu), set the two block instances, default theme `OutSystemsUI`, Remove Unused Dependencies | CalculatorExport | screen `CalculatorExport`, module settings, references | `saved: true`, no new errors or warnings | Done |
+| 3.3 | `oml review`, `oml check --diff`, `os-reviewer` | CalculatorExport | staged file | APPROVED | In progress |
+| 3.4 | `oml install`, merge and publish by the developer | CalculatorExport | n/a | Published | Open |
+| 3.5 | `os-qa-tester`: screen opens, filter and export still give the same numbers (smoke), screenshots 1280 and 375 px | CalculatorExport | n/a | Pass | Open |

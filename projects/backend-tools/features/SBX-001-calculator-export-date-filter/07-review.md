@@ -123,3 +123,46 @@ Previous MINORs 1 and 2 of Review 1 (design v0.3 note OK, spec wording): not par
 | UI | Optional date filters: Input (Date) bound to a Date local variable, copied to an "Applied" variable that the data action reads; Clear action resets and re-runs the filter action | CalculatorExport → FromDate/ToDate, AppliedFromDate/AppliedToDate, ClearDatesOnClick | 1 module | New (weak, one module) |
 | ACT | Pure client validation action `Validate<Thing>` returning `IsValid` | CalculatorExport → ValidateDateRange | 1 | New (weak) |
 | OTHER | none further | | | none new |
+
+---
+
+## Review 3 (SBX-002 theme swap), 2026-12-14 (os-reviewer)
+**Scope:** staged `CalculatorExport.staged.oml` vs source v24 (`CalculatorExport.oml`), spec v1.3 / design v0.5: stop using the sandbox theme `SandboxPaulo`, take `LayoutTopMenu` and `Menu` from `GenesysGlobalWeb_TH`, default theme `OutSystemsUI` (as DataExportTool). Read only, with `oml export/describe/inspect/review/check/validate`.
+**Verdict:** APPROVED WITH COMMENTS (0 BLOCKER, 0 MAJOR).
+
+### Verification
+| # | Check | Result |
+|---|---|---|
+| 1 | Screen diff v24 vs staged (full `oml export` JSON walk) | Exactly 2 differences: `widgets[0].sourceBlock` `SandboxPaulo.LayoutTopMenu` -> `GenesysGlobalWeb_TH.LayoutTopMenu` and its Header placeholder `Menu` likewise. Style sheet, locals, roles, widgets, actions identical. |
+| 2 | Placeholders | Same four arguments with the same content before and after (Header: Menu; Title: "Calculator Export"; Actions: Export button; MainContent: 6 widgets); the new layout has Header, Breadcrumbs, Title, Actions, MainContent, Footer, so every argument binds. |
+| 3 | Role access | `roles Registered`, unchanged. |
+| 4 | Unchanged logic | `GetCalculatorData` (SQL1, inputs, IsEmpty logic): export JSON identical; `describe` of `GetCalculatorData`, `ValidateDateRange`, `OnException`, `AppCommon`, `MainFlow`, `CalculatorDataStructure` and the screen text (data action, `GetCalculatorUsageList` SQL) byte-identical. |
+| 5 | Residual SandboxPaulo use | `grep` of the staged file: 0 hits; no module image (Images empty); `AppCommon` uses only `GenesysGlobalWeb_TH.InvalidPermissions/Login` (already TH in v24). Nothing but the two layout blocks came from SandboxPaulo. |
+| 6 | Style sheet / classes | Screen style sheet is self-contained: it defines `flex-wrap`, `align-items-flex-start`, `gap-base`, `filter-switch`, `period-field`, `period-message`, `period-clear`. Every other class on the screen is an OutSystemsUI one (`btn`, `form-control`, `switch`, `table`, `display-flex`, `flex-direction-column`, `align-items-center`, `margin-*`, `font-size-s`, `text-neutral-7`, `table-empty`, `list-updating`, `icon`); the OutSystemsUI theme is kept as default theme and reference. |
+| 7 | Inline styling | None: no CustomStyle/inline style on any widget (class names only). |
+| 8 | Dependencies after cleanup | OutSystemsUI keeps `OutSystemsUI` (theme) and `Pagination` (the only block the screen uses); (System) keeps its 9 entities; Users keeps `User_GetUnifiedLoginUrl` (used by `OnException`). The removed elements (OutSystemsCharts, unused OutSystemsUI blocks/actions, `(System)` list/login/logout actions, `Users.User_*`) are not used by any action or widget (describe shows none; validate 0 errors). Review/check: 0 findings added or resolved, `check` has the same single low finding as v24 (module without description). |
+| 9 | Architecture | End-User module referencing a Foundation theme (`_TH`): allowed, no upward or side reference; removes a dependency on a sandbox app so Prod deploy no longer needs "Sandbox Paulo". `removeUnusedDependencies` also removing the unused OutSystemsCharts is a plus (baseline "reference only what you use"). |
+| 10 | Security | No change to roles, SQL, Expand Inline, data exposure or exceptions. |
+
+### Findings
+| # | Severity | Area | Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MINOR | Maintainability | `AppCommon` description; `team-conventions.md` TC-SEC-01 text | The description still says the flow is named AppCommon "because the SandboxPaulo theme already has a Common flow". After this change it is stale (the module no longer references SandboxPaulo). The name itself can stay. | Follow-up (next apply, or do it together with the next slice): reword to "Global exception handling ... same method as UseCaseValueProposition." The Delivery Lead updates the TC-SEC-01 example text. Not blocking. |
+| 2 | INFO | Merge | GenesysGlobalWeb_TH reference | Images appear as `Logo2` / `User2` (DataExportTool has `Logo` / `User`): these are local aliases created while SandboxPaulo's `Logo`/`User` still existed. The module uses no image directly; validate 0 errors. | In the Compare-and-Merge and TrueChange, confirm no "missing element" appears; no action expected. |
+| 3 | INFO | UI / QA | Layout look | The Genesys layout differs from the sandbox one (header, `content-top` row, `ThemeGrid_Container` width), and the period-row alignment (`period-clear` padding 28px, 220px fields) was tuned on the sandbox layout. Not verifiable from the model. | After publish, QA repeats items 2 to 4 of the Review 2 checklist (1280 and 375 px: alignment, message shift, no `form` ancestor, no `style=`), plus the menu/title/user info of the new header and the Registered redirect to Login. |
+| 4 | INFO | Deploy | Prod readiness | `GenesysGlobalWeb_TH` (and its own producers) must exist in Prod; DataExportTool already depends on it, so it should be, but this was not verified here. | Check at deploy time (LifeTime), Paulo's step. |
+| 5 | INFO | KB | `knowledge-base/02-apps/sandbox-paulo.md` | The KB entry lists CalculatorExport under Sandbox Paulo with the SandboxPaulo theme; it must record the app move to Backend Tools / `GenesysGlobalWeb_TH` and the removed references, after publish. | `os-developer` updates the KB file and `06-implementation.md` in the same feature. |
+| 6 | INFO | Maintainability | Module | Pre-existing: module has no description (low TrueChange/check finding, same as v24). | Optional. |
+
+### Positive notes
+- Minimal, exact change: 2 widget sources + default theme + reference cleanup; the logic, SQL and filter UI are untouched (verified byte-identical).
+- The three utility classes were already defined in the screen style sheet, so nothing depended on the sandbox theme.
+- Cleanup of the unused OutSystemsCharts reference and of unused element references is a net improvement; the side effect touches references only.
+
+### Questions for the author
+- None blocking. Confirm that finding 1 may wait for the next slice (record who and when if accepted).
+
+## Observed conventions
+| Area | Convention | Examples (module → element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
+|---|---|---|---|---|
+| UI | End-User Reactive web tools use `LayoutTopMenu` + `Menu` from `GenesysGlobalWeb_TH` and OutSystemsUI as default theme | DataExportTool → EntityExport; CalculatorExport (after SBX-002) | 2 modules | New (weak); matches TC-SEC-01 use of GenesysGlobalWeb_TH |

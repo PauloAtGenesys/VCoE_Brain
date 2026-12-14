@@ -1,0 +1,22 @@
+{
+  "name": "sbx-002-theme-swap",
+  "url": "https://gcsi-dev.outsystemsenterprise.com/CalculatorExport/CalculatorExport",
+  "outDir": "./visual-s3",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "shots": [
+    {
+      "id": "landing",
+      "title": "Default screen (header, menu, filters, table)",
+      "full": true,
+      "expectText": [
+        "From",
+        "To",
+        "Clear",
+        "Calculator Export"
+      ]
+    }
+  ]
+}

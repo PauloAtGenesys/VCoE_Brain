@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Project | sandbox-paulo |
+| Project | backend-tools (moved from sandbox-paulo on 2026-12-14) |
 | Aha! card | none (sandbox) |
 | Developer (owner) | Paulo Resende |
 | Product Owner | none (sandbox) |
@@ -26,6 +26,10 @@
 | 2026-12-11 | 07-review.md: Review 1 and Review 2 APPROVED WITH COMMENTS (MINOR/INFO only) | - | os-reviewer | files |
 | 2026-12-11 | DEF-03 (21 px layout shift when the validation message appears, MINOR cosmetic) accepted: no functional effect, CSS-only follow-up optional | - | Paulo Resende | conversation |
 | 2026-12-11 | UI preview (preview/a-e.png), as in design, no adjustments | - | Paulo Resende | conversation |
+| 2026-12-14 | 01-spec.md 1.3 and 02-design.md 0.5: drop the SandboxPaulo theme dependency (theme swap, for the deployment of Backend Tools to Prod) | 1.3 / 0.5 | Paulo Resende (no PO, sandbox) | conversation |
+
+## Move (2026-12-14)
+The module `CalculatorExport` now belongs to the application **Backend Tools** (Dev v25) and the Sandbox Paulo application no longer exists. This folder, the regression index and the project rules moved from `projects/sandbox-paulo/` to `projects/backend-tools/`. Older files keep the original paths and wording of the time they were written (Sandbox Paulo, `projects/sandbox-paulo/...`).
 
 ## Overlap check
 2026-12-11: VAL-65 and IBD do not touch CalculatorExport (no other feature mentions it); `oml studio versions` showed no other publication between v22 and v24.
@@ -43,7 +47,7 @@ none
 - [x] Advanced SQL tested in the SQL Sandbox before and after (both slices; evidence in `evidence/sql-final`, `evidence/sql-fix`).
 - [x] `os-reviewer`: APPROVED WITH COMMENTS twice (Review 1 on v22 -> staged, Review 2 on the fix slice). No BLOCKER or MAJOR. Accepted non-critical findings: DEF-03 (Paulo Resende, 2026-12-11), review MINOR 2 (fixed 28 px offset of `period-clear`, accepted 2026-12-11).
 - [x] `os-qa-tester`: every acceptance criterion passes (v23, then v24); evidence in `evidence/qa` and `evidence/qa-run2`.
-- [x] Regression scenarios indexed in `projects/sandbox-paulo/regression.md`; v23 suite re-run on v24 and passing.
+- [x] Regression scenarios indexed in `projects/backend-tools/regression.md`; v23 suite re-run on v24 and passing.
 - [x] Before/after evidence in `evidence/`, `preview/`, `preview-v2/` (Dev data only, ids/names/counts).
 - [x] Manual test script handed to the developer (`08-test-results.md` section 5 and 8.6).
 - [x] Change made with `oml apply` (staged), reviewed, installed after APPROVED; merge and publish by the developer (v23, v24).

@@ -1,0 +1,11 @@
+{
+  "references": [
+    { "producer": "GenesysGlobalWeb_TH.oml", "elements": ["LayoutTopMenu", "Menu"] }
+  ],
+  "module": { "defaultTheme": "OutSystemsUI" },
+  "edits": [
+    { "op": "set", "element": "CalculatorExport/WebBlockInstance[0]", "properties": { "sourceBlock": "GenesysGlobalWeb_TH.LayoutTopMenu" } },
+    { "op": "set", "element": "CalculatorExport/WebBlockInstance[0]/Header/WebBlockInstance[0]", "properties": { "sourceBlock": "GenesysGlobalWeb_TH.Menu" } }
+  ],
+  "removeUnusedDependencies": true
+}
