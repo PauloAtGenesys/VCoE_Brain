@@ -130,6 +130,9 @@ the **only way** agents read and change OutSystems 11 modules. Flow:
   developer (for example when the work continues on `.oml` files only). Close it like the close button
   (`CloseMainWindow`), never kill it, so Studio can ask about unsaved changes. Claude only closes a Studio it started,
   never one the developer opened, and never one with a module open (`oml studio tabs`). Restart it when needed again (on Windows, with the developer's permit, see above).
+- **Cleanup at the end of every task (standing rule, 2026-12-14):** Claude closes every module tab it opened in Service Studio
+  (`oml studio close <Module>`), as soon as nothing waits on it. Only tabs Claude opened and only saved ones: never one the
+  developer opened, never one with unsaved changes (say so instead). Check `oml studio tabs` before and after.
 - `oml` is third-party software with a single maintainer: use only the pinned, checksum-verified release
   (macOS: the pinned source commit, built by `setup/install.sh` with the patches in `tools/oml-cli-macos/`).
 
@@ -162,6 +165,8 @@ Three developers may change the same module at the same time. To avoid lost work
 | **Prod** | Read only (logs, monitoring, queries), and only when the developer explicitly asks |
 
 - Claude **never deploys** (LifeTime). Deploys are done by a developer (usually Paulo).
+- **Preparing a deployment plan** (tags and plans in LifeTime, never executing them) always follows
+  [docs/deployment-prep.md](docs/deployment-prep.md): `tools/deploy-preflight.js`, then `tools/browser/lifetime.js` (`sync`, `tag`, `plan`).
   The feature ends in Dev with "ready for deploy" in `aha-card.md`.
 - Record in the report every read made in Pre-prod or Prod.
 
