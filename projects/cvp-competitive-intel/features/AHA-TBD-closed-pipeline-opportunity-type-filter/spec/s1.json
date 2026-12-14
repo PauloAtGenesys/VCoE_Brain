@@ -1,0 +1,404 @@
+{
+  "structures": [
+    {
+      "name": "OpportunityTypeOption",
+      "description": "Option of the Opportunity Type filter on the Closed Pipeline tab.",
+      "attributes": [
+        {
+          "name": "Value",
+          "type": "Text"
+        },
+        {
+          "name": "IsSelected",
+          "type": "Boolean"
+        }
+      ]
+    }
+  ],
+  "serverActions": [
+    {
+      "name": "GetOpportunityTypeFilterItems",
+      "description": "Distinct non-empty Pipeline.OpportunityType values, as options for the Closed Pipeline filter.",
+      "outputs": [
+        {
+          "name": "Items",
+          "type": "List of OpportunityTypeOption"
+        }
+      ],
+      "locals": [
+        {
+          "name": "Item",
+          "type": "OpportunityTypeOption"
+        }
+      ],
+      "flow": [
+        {
+          "kind": "aggregate",
+          "name": "GetTypes",
+          "sources": [
+            "Pipeline"
+          ],
+          "filters": [
+            "Pipeline.OpportunityType <> \"\""
+          ],
+          "groupBy": [
+            {
+              "attribute": "Pipeline.OpportunityType",
+              "as": "OpportunityType"
+            }
+          ],
+          "aggregates": [
+            {
+              "name": "Total",
+              "function": "Count",
+              "attribute": "Pipeline.Id"
+            }
+          ],
+          "groupSorts": [
+            {
+              "attribute": "OpportunityType"
+            }
+          ]
+        },
+        {
+          "kind": "forEach",
+          "name": "EachType",
+          "recordList": "GetTypes.List",
+          "cycle": "SetItem",
+          "next": "End"
+        },
+        {
+          "kind": "assign",
+          "name": "SetItem",
+          "assign": {
+            "Item.Value": "GetTypes.List.Current.OpportunityType",
+            "Item.IsSelected": "False"
+          }
+        },
+        {
+          "kind": "execute",
+          "name": "AddItem",
+          "action": "ListAppend",
+          "args": {
+            "List": "Items",
+            "Element": "Item"
+          },
+          "next": "EachType"
+        }
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "op": "addParts",
+      "screen": "ClosedPipeline",
+      "locals": [
+        {
+          "name": "OpportunityTypeOptions",
+          "type": "List of OpportunityTypeOption"
+        },
+        {
+          "name": "FilterOpportunityTypeKey",
+          "type": "Text"
+        },
+        {
+          "name": "OpportunityTypeOpen",
+          "type": "Boolean"
+        },
+        {
+          "name": "OpportunityTypeSelectedCount",
+          "type": "Integer"
+        }
+      ],
+      "dataActions": [
+        {
+          "name": "GetOpportunityTypeItems",
+          "onAfterFetch": "FillOpportunityTypeOptions",
+          "outputs": [
+            {
+              "name": "Items",
+              "type": "List of OpportunityTypeOption"
+            }
+          ],
+          "flow": [
+            {
+              "kind": "execute",
+              "name": "LoadItems",
+              "action": "GetOpportunityTypeFilterItems"
+            },
+            {
+              "kind": "assign",
+              "name": "SetItems",
+              "assign": {
+                "Items": "LoadItems.Items"
+              }
+            }
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "name": "FillOpportunityTypeOptions",
+          "flow": [
+            {
+              "kind": "assign",
+              "name": "SetOptions",
+              "assign": {
+                "OpportunityTypeOptions": "GetOpportunityTypeItems.Items"
+              }
+            }
+          ]
+        },
+        {
+          "name": "ApplyOpportunityTypeKey",
+          "flow": [
+            {
+              "kind": "assign",
+              "name": "StartKey",
+              "assign": {
+                "FilterOpportunityTypeKey": "\"\""
+              }
+            },
+            {
+              "kind": "forEach",
+              "name": "EachOption",
+              "recordList": "OpportunityTypeOptions",
+              "cycle": "IsPicked",
+              "next": "WrapKey"
+            },
+            {
+              "kind": "if",
+              "name": "IsPicked",
+              "condition": "OpportunityTypeOptions.Current.IsSelected",
+              "true": "AddToKey",
+              "false": "EachOption"
+            },
+            {
+              "kind": "assign",
+              "name": "AddToKey",
+              "assign": {
+                "FilterOpportunityTypeKey": "FilterOpportunityTypeKey + OpportunityTypeOptions.Current.Value + \"|\""
+              },
+              "next": "EachOption"
+            },
+            {
+              "kind": "assign",
+              "name": "WrapKey",
+              "assign": {
+                "FilterOpportunityTypeKey": "If(FilterOpportunityTypeKey <> \"\", \"|\" + FilterOpportunityTypeKey, \"\")"
+              }
+            },
+            {
+              "kind": "assign",
+              "name": "ClosePanel",
+              "assign": {
+                "OpportunityTypeOpen": "False"
+              }
+            }
+          ]
+        },
+        {
+          "name": "ToggleOpportunityType",
+          "flow": [
+            {
+              "kind": "assign",
+              "name": "ToggleOpen",
+              "assign": {
+                "OpportunityTypeOpen": "not OpportunityTypeOpen"
+              }
+            }
+          ]
+        },
+        {
+          "name": "OpportunityTypeOnChange",
+          "flow": [
+            {
+              "kind": "assign",
+              "name": "StartCount",
+              "assign": {
+                "OpportunityTypeSelectedCount": "0"
+              }
+            },
+            {
+              "kind": "forEach",
+              "name": "CountEach",
+              "recordList": "OpportunityTypeOptions",
+              "cycle": "CountIf",
+              "next": "End"
+            },
+            {
+              "kind": "if",
+              "name": "CountIf",
+              "condition": "OpportunityTypeOptions.Current.IsSelected",
+              "true": "CountAdd",
+              "false": "CountEach"
+            },
+            {
+              "kind": "assign",
+              "name": "CountAdd",
+              "assign": {
+                "OpportunityTypeSelectedCount": "OpportunityTypeSelectedCount + 1"
+              },
+              "next": "CountEach"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "addToAggregate",
+      "aggregate": "ClosedPipeline/GetClosedPipeline",
+      "filters": [
+        "If(FilterOpportunityTypeKey<>\"\", Index(FilterOpportunityTypeKey, \"|\" + Pipeline.OpportunityType + \"|\") >= 0, True)"
+      ]
+    },
+    {
+      "op": "insertNodes",
+      "action": "ClosedPipeline/OnFilter",
+      "after": "StartIndex = 0",
+      "flow": [
+        {
+          "kind": "execute",
+          "name": "ApplyKey",
+          "action": "ApplyOpportunityTypeKey"
+        }
+      ]
+    },
+    {
+      "op": "insertNodes",
+      "action": "ClosedPipeline/OnClearFilters",
+      "after": "Keyword",
+      "flow": [
+        {
+          "kind": "forEach",
+          "name": "ClearEach",
+          "recordList": "OpportunityTypeOptions",
+          "cycle": "ClearOne",
+          "next": "ClearKey"
+        },
+        {
+          "kind": "assign",
+          "name": "ClearOne",
+          "assign": {
+            "OpportunityTypeOptions.Current.IsSelected": "False"
+          },
+          "next": "ClearEach"
+        },
+        {
+          "kind": "assign",
+          "name": "ClearKey",
+          "assign": {
+            "FilterOpportunityTypeKey": "\"\"",
+            "OpportunityTypeSelectedCount": "0",
+            "OpportunityTypeOpen": "False"
+          }
+        }
+      ]
+    },
+    {
+      "op": "addWidgets",
+      "screen": "ClosedPipeline",
+      "parent": "WebBlockInstance[0]/ContentRightColumn/Container[0]/FiltersForm/FiltersParameters",
+      "index": 3,
+      "widgets": [
+        {
+          "type": "Container",
+          "name": "OpportunityTypeFilter",
+          "children": [
+            {
+              "type": "Label",
+              "name": "OpportunityTypeLegend",
+              "children": [
+                {
+                  "type": "Text",
+                  "text": "Opportunity Type"
+                }
+              ]
+            },
+            {
+              "type": "Container",
+              "name": "OpportunityTypeDropdown",
+              "style": "\"opportunity-type-dropdown\"",
+              "children": [
+                {
+                  "type": "Button",
+                  "name": "OpportunityTypeToggle",
+                  "style": "\"form-control opportunity-type-toggle\"",
+                  "onClick": "ToggleOpportunityType",
+                  "attributes": {
+                    "aria-haspopup": "\"true\"",
+                    "aria-expanded": "If(OpportunityTypeOpen, \"true\", \"false\")"
+                  },
+                  "children": [
+                    {
+                      "type": "Expression",
+                      "name": "OpportunityTypeSummary",
+                      "value": "If(OpportunityTypeSelectedCount = 0, \"All types\", IntegerToText(OpportunityTypeSelectedCount) + \" selected\")"
+                    },
+                    {
+                      "type": "Icon",
+                      "icon": "angle-down"
+                    }
+                  ]
+                },
+                {
+                  "type": "Container",
+                  "name": "OpportunityTypePanel",
+                  "visible": "OpportunityTypeOpen",
+                  "style": "\"opportunity-type-panel\"",
+                  "attributes": {
+                    "role": "\"group\"",
+                    "aria-labelledby": "OpportunityTypeLegend.Id"
+                  },
+                  "children": [
+                    {
+                      "type": "List",
+                      "name": "OpportunityTypeItems",
+                      "source": "OpportunityTypeOptions",
+                      "children": [
+                        {
+                          "type": "Container",
+                          "name": "OpportunityTypeRow",
+                          "style": "\"opportunity-type-row\"",
+                          "children": [
+                            {
+                              "type": "Checkbox",
+                              "name": "OpportunityTypeCheck",
+                              "variable": "OpportunityTypeOptions.Current.IsSelected",
+                              "onChange": "OpportunityTypeOnChange"
+                            },
+                            {
+                              "type": "Label",
+                              "name": "OpportunityTypeCheckLabel",
+                              "targetWidget": "OpportunityTypeCheck",
+                              "children": [
+                                {
+                                  "type": "Expression",
+                                  "value": "OpportunityTypeOptions.Current.Value"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "op": "set",
+      "element": "Block:ClosedPipeline",
+      "properties": {
+        "styleSheet": {
+          "find": ".tooltip-fieldname {",
+          "replace": ".opportunity-type-dropdown {\n    position: relative;\n}\n\n.opportunity-type-toggle {\n    display: flex;\n    justify-content: space-between;\n    align-items: center;\n    width: 100%;\n    text-align: left;\n}\n\n.opportunity-type-panel {\n    position: absolute;\n    z-index: 10;\n    left: 0;\n    right: 0;\n    max-height: 200px;\n    overflow-y: auto;\n    padding: var(--space-s);\n    background: var(--color-neutral-0);\n    border: var(--border-size-s) solid var(--color-neutral-5);\n    border-radius: var(--border-radius-soft);\n    box-shadow: var(--shadow-m);\n}\n\n.opportunity-type-row {\n    display: flex;\n    align-items: center;\n    gap: var(--space-s);\n    padding: var(--space-xs) 0;\n}\n\n.tooltip-fieldname {"
+        }
+      }
+    }
+  ]
+}
