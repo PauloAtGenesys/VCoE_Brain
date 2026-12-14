@@ -1,0 +1,45 @@
+[PASS] TC-A1 default state unchanged: dates empty, Salesforce on, active off: ["","",true,false]
+[PASS] TC-A2 no period, Salesforce off, active off = 65 / 11399 and per calculator equal to the QA control: {"calcs":65,"uses":11399,"range":"1 to 25 of 65 items","perCalculatorDiff":[]}
+[PASS] TC-A3 no period, Salesforce off, active on = 57 / 8813 and per calculator equal to the QA control: {"calcs":57,"uses":8813,"range":"1 to 25 of 57 items","perCalculatorDiff":[]}
+[PASS] TC-A4 no period, Salesforce on, active off = 54 / 1629 and per calculator equal to the QA control: {"calcs":54,"uses":1629,"range":"1 to 25 of 54 items","perCalculatorDiff":[]}
+[PASS] TC-A5 no period, Salesforce on, active on = 47 / 1024 and per calculator equal to the QA control: {"calcs":47,"uses":1024,"range":"1 to 25 of 47 items","perCalculatorDiff":[]}
+[PASS] TC-A0 build under test is v27 (no period, switches off: 65 / 11,399; v26 showed 20,899): {"calcs":65,"uses":11399}
+[PASS] TC-B-p02-0 2025-09-01..- SF 0 Act 0: expected 56/2151, QA control 56/2151: {"calcs":56,"uses":2151,"emptyText":""}
+[PASS] TC-B-p02-1 2025-09-01..- SF 0 Act 1: expected 55/1998, QA control 55/1998: {"calcs":55,"uses":1998,"emptyText":""}
+[PASS] TC-B-p02-2 2025-09-01..- SF 1 Act 0: expected 29/236, QA control 29/236: {"calcs":29,"uses":236,"emptyText":""}
+[PASS] TC-B-p02-3 2025-09-01..- SF 1 Act 1: expected 28/234, QA control 28/234: {"calcs":28,"uses":234,"emptyText":""}
+[PASS] TC-B-p03-0 2025-09-01..2025-09-30 SF 0 Act 0: expected 29/1282, QA control 29/1282: {"calcs":29,"uses":1282,"emptyText":""}
+[PASS] TC-B-p03-1 2025-09-01..2025-09-30 SF 0 Act 1: expected 25/1272, QA control 25/1272: {"calcs":25,"uses":1272,"emptyText":""}
+[PASS] TC-B-p03-2 2025-09-01..2025-09-30 SF 1 Act 0: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p03-3 2025-09-01..2025-09-30 SF 1 Act 1: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p05-0 -..2023-12-31 SF 0 Act 0: expected 51/1867, QA control 51/1867: {"calcs":51,"uses":1867,"emptyText":""}
+[PASS] TC-B-p05-1 -..2023-12-31 SF 0 Act 1: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p05-2 -..2023-12-31 SF 1 Act 0: expected 43/200, QA control 43/200: {"calcs":43,"uses":200,"emptyText":""}
+[PASS] TC-B-p05-3 -..2023-12-31 SF 1 Act 1: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p06-0 2026-12-09..2026-12-09 SF 0 Act 0: expected 6/6, QA control 6/6: {"calcs":6,"uses":6,"emptyText":""}
+[PASS] TC-B-p06-1 2026-12-09..2026-12-09 SF 0 Act 1: expected 6/6, QA control 6/6: {"calcs":6,"uses":6,"emptyText":""}
+[PASS] TC-B-p06-2 2026-12-09..2026-12-09 SF 1 Act 0: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p06-3 2026-12-09..2026-12-09 SF 1 Act 1: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p11-0 2024-01-01..2025-08-31 SF 0 Act 0: expected 46/7381, QA control 46/7381: {"calcs":46,"uses":7381,"emptyText":""}
+[PASS] TC-B-p11-1 2024-01-01..2025-08-31 SF 0 Act 1: expected 46/6815, QA control 46/6815: {"calcs":46,"uses":6815,"emptyText":""}
+[PASS] TC-B-p11-2 2024-01-01..2025-08-31 SF 1 Act 0: expected 46/1193, QA control 46/1193: {"calcs":46,"uses":1193,"emptyText":""}
+[FAIL] TC-B-p11-3 2024-01-01..2025-08-31 SF 1 Act 1: expected 46/790, QA control 46/790: {"calcs":50,"uses":2060,"emptyText":""}
+[PASS] TC-B-p12-0 2026-12-10..- SF 0 Act 0: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p12-1 2026-12-10..- SF 0 Act 1: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p12-2 2026-12-10..- SF 1 Act 0: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-B-p12-3 2026-12-10..- SF 1 Act 1: expected 0/0, QA control 0/0: {"calcs":0,"uses":0,"emptyText":"No results for the selected period."}
+[PASS] TC-C1 Clear empties both dates and shows all data (65 / 11,399): {"v":["",""],"calcs":65,"uses":11399}
+[PASS] TC-C2 invalid range (From = To + 1 day): message, Export blocked (no call, no file, Error toast): {"msg":["From date must not be after To date."],"ex":{"downloaded":false,"file":null,"toasts":["From date must not be after To date."],"calls":0}}
+[PASS] TC-C3 fixing the range refreshes with the new rule (Sep 2025 = 29 / 1,282): {"calcs":29,"uses":1282}
+[PASS] TC-D1 Excel no period = 54 / 1,629, equal per calculator to table with Salesforce on and to the QA control: {"dataRows":54,"sumTimesUsed":1629,"expected":[54,1629],"diffVsTableSF":[],"diffVsQAControl":[],"toasts":["Preparing file..."]}
+[PASS] TC-D2 Excel From 2025-09-01 = 29 / 236, equal to table with Salesforce on: {"dataRows":29,"sumTimesUsed":236,"expected":[29,236],"diffVsTableSF":[],"diffVsQAControl":"n/a","toasts":["Preparing file..."]}
+[PASS] TC-D3 Excel To 2023-12-31 = 43 / 200 (period before the automation: unchanged): {"dataRows":43,"sumTimesUsed":200,"expected":[43,200],"diffVsTableSF":"n/a","diffVsQAControl":"n/a","toasts":["Preparing file..."]}
+[PASS] TC-D4 Excel 2024-01-01..2025-08-31 = 46 / 1,193 (unchanged): {"dataRows":46,"sumTimesUsed":1193,"expected":[46,1193],"diffVsTableSF":"n/a","diffVsQAControl":"n/a","toasts":["Preparing file..."]}
+[FAIL] TC-D5 Excel Sep 2025: empty (no Salesforce-linked, user analyses): Info toast, no file, one call: {"downloaded":false,"file":null,"toasts":[],"calls":1}
+[FAIL] TC-D6 Excel From 2026-12-10: empty period: Info toast, no file: {"downloaded":false,"file":null,"toasts":[],"calls":1}
+[PASS] TC-D7 Excel ignores the switches (From 2025-09-01, Salesforce off + active on): same 29 / 236: {"dataRows":29,"sumTimesUsed":236,"expected":[29,236],"diffVsTableSF":[],"diffVsQAControl":"n/a","toasts":["Preparing file..."]}
+[PASS] TC-E1 paging 65 items: 25 + 25 (page 2 range 26 to 50 of 65): {"p1":25,"p2":25,"range2":"26 to 50 of 65 items"}
+[PASS] TC-E2 default sort Times Used descending: [849,797,791,755,751,725]
+[PASS] TC-E3 sort by Times Used orders both ways: {"s1":[3,3,3,4,4],"s2":[849,797,791,755,751]}
+[PASS] TC-E4 sort by Calculator Name orders: ["decrease elf burnout index","gio:reduced handle time (enhanced context)","gio:reduction of transfer time through presence information","gio:reduction of voice transfers"]
+[PASS] TC-CONSOLE console and page errors during the whole run: []

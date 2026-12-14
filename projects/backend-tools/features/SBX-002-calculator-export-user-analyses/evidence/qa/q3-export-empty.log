@@ -1,0 +1,4 @@
+[PASS] TC-D5 export empty period Sep 2025: Info toast, no file, one server call: {"toasts":["Preparing file...","No results for the selected period."],"downloaded":false,"calls":1}
+[PASS] TC-D6 export empty period From 2026-12-10 only: Info toast, no file, one server call: {"toasts":["Preparing file...","No results for the selected period."],"downloaded":false,"calls":1}
+[PASS] TC-D6b export empty period one day 2026-12-09: Info toast, no file, one server call: {"toasts":["Preparing file...","No results for the selected period."],"downloaded":false,"calls":1}
+[PASS] TC-CONSOLE-q3 console errors in the empty-export run: []

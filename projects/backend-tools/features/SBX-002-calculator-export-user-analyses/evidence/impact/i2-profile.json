@@ -1,0 +1,53 @@
+{
+  "err": [],
+  "header": [
+    "Metric",
+    "N"
+  ],
+  "rows": [
+    [
+      "analyses total",
+      "3145"
+    ],
+    [
+      "analyses with no linked session",
+      "959"
+    ],
+    [
+      "analyses with >=1 linked session",
+      "2186"
+    ],
+    [
+      "analyses with >1 linked session",
+      "12"
+    ],
+    [
+      "analyses MIXED (some sessions excluded, some not)",
+      "0"
+    ],
+    [
+      "analyses with a session whose status is NULL",
+      "0"
+    ],
+    [
+      "analyses all sessions excluded (BR1)",
+      "603"
+    ],
+    [
+      "ExerciseData BenefitId rows (all)",
+      "2203"
+    ],
+    [
+      "ExerciseData BenefitId rows with no matching session (orphans)",
+      "0"
+    ],
+    [
+      "ExerciseData BenefitId rows with non-JSON/unparsable Data",
+      "0"
+    ],
+    [
+      "ExerciseData rows with Label BenefitId, total in table",
+      "18303"
+    ]
+  ]
+}

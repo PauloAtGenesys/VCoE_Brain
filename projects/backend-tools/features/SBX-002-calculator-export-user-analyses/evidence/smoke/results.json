@@ -1,0 +1,22 @@
+[
+ {
+  "id": "S1 no period, switches off: 65 calculators / 11,399 (v26: 20,899)",
+  "ok": true,
+  "d": "n=65 sum=11399 total=65 loadMs=10540"
+ },
+ {
+  "id": "S2 Salesforce switch + Excel: 54 / 1,629 on both",
+  "ok": true,
+  "d": "table n=54 sum=1629; excel {\"n\":54,\"sum\":1629} downloaded=true exportMs=2291"
+ },
+ {
+  "id": "S3 From 2025-09-01 only, switches off: 56 calculators / 2,151 (v26: 56 / 11,651)",
+  "ok": true,
+  "d": "n=56 sum=2151"
+ },
+ {
+  "id": "S4 Sep 2025 closed period, switches off: 29 calculators / 1,282 (v26: 29 / 6,509)",
+  "ok": true,
+  "d": "n=29 sum=1282"
+ }
+]
