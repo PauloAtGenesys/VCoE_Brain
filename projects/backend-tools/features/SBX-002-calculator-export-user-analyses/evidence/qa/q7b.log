@@ -1,0 +1,14 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+  [2m- waiting for locator('.CodeMirror') to be visible[22m
+
+    at run (C:\Users\presende\Developer\VCoE_Brain\projects\backend-tools\features\SBX-002-calculator-export-user-analyses\qa\q7b-timing-p11.js:10:153)
+    at C:\Users\presende\Developer\VCoE_Brain\projects\backend-tools\features\SBX-002-calculator-export-user-analyses\qa\async C:\Users\presende\Developer\VCoE_Brain\projects\backend-tools\features\SBX-002-calculator-export-user-analyses\qa\q7b-timing-p11.js:16:142 {
+  name: 'TimeoutError'
+}
+
+Node.js v22.14.0

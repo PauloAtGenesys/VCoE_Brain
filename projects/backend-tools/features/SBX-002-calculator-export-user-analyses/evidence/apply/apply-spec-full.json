@@ -1,0 +1,83 @@
+{
+ "references": [
+  {
+   "producer": "C:\\Users\\presende\\AppData\\Local\\Temp\\claude\\s\\733376980924\\scratchpad\\sbx2\\CVP_ValueProposition_CS.oml",
+   "elements": [
+    "ExerciseSession",
+    "ExerciseStatus"
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "set",
+   "element": "CalculatorExport/GetCalculatorUsage/GetCalculatorUsageList",
+   "properties": {
+    "statement": "-- Screen CalculatorExport table: one row per calculator, same columns as the Excel (Id, Name, Times Used).\n-- TimesUsed = number of distinct benefit analyses that use the calculator, after the filters:\n-- @OnlySalesforceLinked = True: only analyses whose Value Proposition session is linked to a Salesforce Opportunity or Account\n--   (ExerciseData with Label BenefitId holds the analysis id as JSON -> ProfileSalesforce). Same rule as GetCalculatorData.SQL1.\n--   Performance: the set of Salesforce-linked analysis ids is computed once (SFLinked), not per calculator-analysis row.\n-- @OnlyActive = True: only active calculators and active calculator-analysis links.\n-- Calculators with no usage after the filters are not listed (same as the Excel).\n-- Sorting: fixed whitelist on TableSort (no Expand Inline): CalculatorId, CalculatorName or TimesUsed, with a trailing DESC for descending.\n--   Default (empty TableSort): Times Used descending, then Id.\n-- OPTION (RECOMPILE): the optional filters are parameters, so a fresh plan per call avoids a generic catch-all plan.\n-- User analyses only (SBX-002): analyses created only by the automation (every linked session Lead-generated or Automated) are not counted.\n--   @LeadGeneratedStatusId / @AutomatedStatusId are set to ExerciseStatus.LeadGenerated / ExerciseStatus.Automated in the SQL node (no ids in the text). Same rule as GetCalculatorData.SQL1 (BR3).\n-- Columns map by position to CalculatorUsageRow: CalculatorId, CalculatorName, TimesUsed, TotalCount.\n-- Period filter (SBX-001): reference date = UpdatedOn if filled, else CreatedOn (BR1); end date inclusive for the whole day (BR2).\n--   @FromDate / @ToDate: NULL or the null date (1900-01-01) = no limit on that side. Keep this rule identical in GetCalculatorUsageList and GetCalculatorData.SQL1 (BR3).\nSELECT {Calculator}.[Id] AS CalculatorId,\n       {Calculator}.[Name] AS CalculatorName,\n       Usage.TimesUsed AS TimesUsed,\n       COUNT(*) OVER () AS TotalCount\nFROM (\n    SELECT {BenefitAnalysisCalculator}.[CalculatorId] AS CalculatorId,\n           COUNT(DISTINCT {BenefitAnalysisCalculator}.[BenefitAnalysiId]) AS TimesUsed\n    FROM {BenefitAnalysisCalculator}\n    INNER JOIN {BenefitAnalysis} ON {BenefitAnalysis}.[Id] = {BenefitAnalysisCalculator}.[BenefitAnalysiId]\n    CROSS APPLY (\n        SELECT CASE WHEN {BenefitAnalysis}.[UpdatedOn] IS NOT NULL\n                     AND {BenefitAnalysis}.[UpdatedOn] > '19000101'\n                    THEN {BenefitAnalysis}.[UpdatedOn]\n                    ELSE {BenefitAnalysis}.[CreatedOn] END AS RefDate\n    ) Ref\n    INNER JOIN {Calculator} ON {Calculator}.[Id] = {BenefitAnalysisCalculator}.[CalculatorId]\n    LEFT JOIN (\n        SELECT DISTINCT TRY_CAST(CASE WHEN ISJSON({ExerciseData}.[Data]) = 1\n                                      THEN JSON_VALUE({ExerciseData}.[Data], '$.BenefitId') END AS BIGINT) AS BenefitAnalysisId\n        FROM {ExerciseData}\n        INNER JOIN {ProfileSalesforce} ON {ProfileSalesforce}.[Id] = {ExerciseData}.[ExerciseSessionId]\n        WHERE {ExerciseData}.[Label] = 'BenefitId'\n          AND ({ProfileSalesforce}.[OpportunityProfileId] IS NOT NULL OR {ProfileSalesforce}.[AccountProfileId] IS NOT NULL)\n    ) SFLinked ON SFLinked.BenefitAnalysisId = {BenefitAnalysis}.[Id]\n    LEFT JOIN (\n        -- SBX-002 (BR1): analyses created only by the automation = at least one linked session and ALL linked sessions Lead-generated or Automated.\n        -- One row per analysis (GROUP BY), so the join never multiplies rows. A session with NULL status counts as a user session. No linked session: no row here.\n        SELECT Link.BenefitAnalysisId\n        FROM (\n            SELECT TRY_CAST(CASE WHEN ISJSON({ExerciseData}.[Data]) = 1\n                                 THEN JSON_VALUE({ExerciseData}.[Data], '$.BenefitId') END AS BIGINT) AS BenefitAnalysisId,\n                   CASE WHEN {ExerciseSession}.[SessionStatus] IN (@LeadGeneratedStatusId, @AutomatedStatusId) THEN 1 ELSE 0 END AS IsAutomation\n            FROM {ExerciseData}\n            INNER JOIN {ExerciseSession} ON {ExerciseSession}.[Id] = {ExerciseData}.[ExerciseSessionId]\n            WHERE {ExerciseData}.[Label] = 'BenefitId'\n        ) Link\n        GROUP BY Link.BenefitAnalysisId\n        HAVING MIN(Link.IsAutomation) = 1\n    ) AutomationOnly ON AutomationOnly.BenefitAnalysisId = {BenefitAnalysis}.[Id]\n    WHERE (@OnlyActive = 0 OR ({Calculator}.[Is_Active] = 1 AND {BenefitAnalysisCalculator}.[IsActive] = 1))\n      AND (@OnlySalesforceLinked = 0 OR SFLinked.BenefitAnalysisId IS NOT NULL)\n      AND AutomationOnly.BenefitAnalysisId IS NULL\n      AND (@FromDate IS NULL OR @FromDate <= '19000101'\n           OR Ref.RefDate >= CAST(@FromDate AS DATE))\n      AND (@ToDate IS NULL OR @ToDate <= '19000101'\n           OR CAST(Ref.RefDate AS DATE) <= CAST(@ToDate AS DATE))\n    GROUP BY {BenefitAnalysisCalculator}.[CalculatorId]\n) Usage\nINNER JOIN {Calculator} ON {Calculator}.[Id] = Usage.CalculatorId\nORDER BY\n    CASE WHEN CHARINDEX('CalculatorId', @SortBy) > 0   AND RIGHT(@SortBy, 5) <> ' DESC' THEN {Calculator}.[Id]   END ASC,\n    CASE WHEN CHARINDEX('CalculatorId', @SortBy) > 0   AND RIGHT(@SortBy, 5) = ' DESC'  THEN {Calculator}.[Id]   END DESC,\n    CASE WHEN CHARINDEX('CalculatorName', @SortBy) > 0 AND RIGHT(@SortBy, 5) <> ' DESC' THEN {Calculator}.[Name] END ASC,\n    CASE WHEN CHARINDEX('CalculatorName', @SortBy) > 0 AND RIGHT(@SortBy, 5) = ' DESC'  THEN {Calculator}.[Name] END DESC,\n    CASE WHEN CHARINDEX('TimesUsed', @SortBy) > 0      AND RIGHT(@SortBy, 5) <> ' DESC' THEN Usage.TimesUsed     END ASC,\n    CASE WHEN CHARINDEX('TimesUsed', @SortBy) > 0      AND RIGHT(@SortBy, 5) = ' DESC'  THEN Usage.TimesUsed     END DESC,\n    CASE WHEN CHARINDEX('CalculatorId', @SortBy) = 0 AND CHARINDEX('CalculatorName', @SortBy) = 0 AND CHARINDEX('TimesUsed', @SortBy) = 0\n         THEN Usage.TimesUsed END DESC,\n    {Calculator}.[Id]\nOFFSET @StartIndex ROWS FETCH NEXT @MaxRecords ROWS ONLY\nOPTION (RECOMPILE)\n"
+   }
+  },
+  {
+   "op": "add",
+   "parent": "CalculatorExport/GetCalculatorUsage/GetCalculatorUsageList",
+   "type": "ISQLInputParameter",
+   "name": "LeadGeneratedStatusId",
+   "properties": {
+    "DataType": "ExerciseStatus Identifier",
+    "Description": "Session status that marks an analysis created by the automation (SBX-002)"
+   }
+  },
+  {
+   "op": "add",
+   "parent": "CalculatorExport/GetCalculatorUsage/GetCalculatorUsageList",
+   "type": "ISQLInputParameter",
+   "name": "AutomatedStatusId",
+   "properties": {
+    "DataType": "ExerciseStatus Identifier",
+    "Description": "Session status that marks an analysis created by the automation (SBX-002)"
+   }
+  },
+  {
+   "op": "setArgs",
+   "element": "CalculatorExport/GetCalculatorUsage/GetCalculatorUsageList",
+   "args": {
+    "LeadGeneratedStatusId": "Entities.ExerciseStatus.LeadGenerated",
+    "AutomatedStatusId": "Entities.ExerciseStatus.Automated"
+   }
+  },
+  {
+   "op": "set",
+   "element": "GetCalculatorData/SQL1",
+   "properties": {
+    "statement": "-- Period filter (SBX-001): reference date = UpdatedOn if filled, else CreatedOn (BR1); end date inclusive for the whole day (BR2).\n--   @FromDate / @ToDate: NULL or the null date (1900-01-01) = no limit on that side. Keep this rule identical in GetCalculatorUsageList and GetCalculatorData.SQL1 (BR3).\n-- User analyses only (SBX-002): analyses created only by the automation (every linked session Lead-generated or Automated) are not counted.\n--   @LeadGeneratedStatusId / @AutomatedStatusId are set to ExerciseStatus.LeadGenerated / ExerciseStatus.Automated in the SQL node. Same rule as GetCalculatorUsageList (BR3).\nSELECT\n    {Calculator}.[Id]                AS CalculatorId,\n    {Calculator}.[Name]              AS CalculatorName,\n    {CalculatorStatus}.[Label]       AS CalculatorStatus,\n    {Calculator}.[Is_Vertical]       AS CalculatorIsVertical,\n    {Calculator}.[Is_Essential]      AS CalculatorIsEssential,\n    {Calculator}.[Is_Active]         AS CalculatorIsActive,\n    {EngagementChannel}.[Id]         AS EngagementChannelId,\n    {EngagementChannel}.[Name]       AS EngagementChannelName,\n    Usage.TimesUsed                  AS TimesUsed\nFROM {Calculator}\nINNER JOIN (\n    -- Only benefit analyses whose Value Proposition session is linked to a Salesforce Opportunity or Account.\n    -- Link: ExerciseData (Label 'BenefitId', Data = {\"BenefitId\":n}) -> ExerciseSession -> ProfileSalesforce.\n    SELECT {BenefitAnalysisCalculator}.[CalculatorId] AS CalculatorId,\n           COUNT(DISTINCT {BenefitAnalysisCalculator}.[BenefitAnalysiId]) AS TimesUsed\n    FROM {BenefitAnalysisCalculator}\n    INNER JOIN {BenefitAnalysis}\n            ON {BenefitAnalysis}.[Id] = {BenefitAnalysisCalculator}.[BenefitAnalysiId]\n    CROSS APPLY (\n        SELECT CASE WHEN {BenefitAnalysis}.[UpdatedOn] IS NOT NULL\n                     AND {BenefitAnalysis}.[UpdatedOn] > '19000101'\n                    THEN {BenefitAnalysis}.[UpdatedOn]\n                    ELSE {BenefitAnalysis}.[CreatedOn] END AS RefDate\n    ) Ref\n    INNER JOIN {ExerciseData}\n            ON {ExerciseData}.[Label] = 'BenefitId'\n           AND TRY_CAST(CASE WHEN ISJSON({ExerciseData}.[Data]) = 1\n                             THEN JSON_VALUE({ExerciseData}.[Data], '$.BenefitId') END AS BIGINT)\n               = {BenefitAnalysis}.[Id]\n    INNER JOIN {ProfileSalesforce}\n            ON {ProfileSalesforce}.[Id] = {ExerciseData}.[ExerciseSessionId]\n    LEFT JOIN (\n        -- SBX-002 (BR1): analyses created only by the automation = at least one linked session and ALL linked sessions Lead-generated or Automated.\n        -- One row per analysis (GROUP BY), so the join never multiplies rows. A session with NULL status counts as a user session. No linked session: no row here.\n        SELECT Link.BenefitAnalysisId\n        FROM (\n            SELECT TRY_CAST(CASE WHEN ISJSON({ExerciseData}.[Data]) = 1\n                                 THEN JSON_VALUE({ExerciseData}.[Data], '$.BenefitId') END AS BIGINT) AS BenefitAnalysisId,\n                   CASE WHEN {ExerciseSession}.[SessionStatus] IN (@LeadGeneratedStatusId, @AutomatedStatusId) THEN 1 ELSE 0 END AS IsAutomation\n            FROM {ExerciseData}\n            INNER JOIN {ExerciseSession} ON {ExerciseSession}.[Id] = {ExerciseData}.[ExerciseSessionId]\n            WHERE {ExerciseData}.[Label] = 'BenefitId'\n        ) Link\n        GROUP BY Link.BenefitAnalysisId\n        HAVING MIN(Link.IsAutomation) = 1\n    ) AutomationOnly ON AutomationOnly.BenefitAnalysisId = {BenefitAnalysis}.[Id]\n    WHERE ({ProfileSalesforce}.[OpportunityProfileId] IS NOT NULL\n        OR {ProfileSalesforce}.[AccountProfileId]     IS NOT NULL)\n      AND AutomationOnly.BenefitAnalysisId IS NULL\n      AND (@FromDate IS NULL OR @FromDate <= '19000101'\n           OR Ref.RefDate >= CAST(@FromDate AS DATE))\n      AND (@ToDate IS NULL OR @ToDate <= '19000101'\n           OR CAST(Ref.RefDate AS DATE) <= CAST(@ToDate AS DATE))\n    GROUP BY {BenefitAnalysisCalculator}.[CalculatorId]\n) Usage\n       ON Usage.CalculatorId = {Calculator}.[Id]\nLEFT JOIN {CalculatorStatus}\n       ON {CalculatorStatus}.[Id] = {Calculator}.[CalculatorStatusId]\nLEFT JOIN {EngagementChannel}\n       ON {EngagementChannel}.[Id] = {Calculator}.[EngagementChannelId]\nORDER BY {Calculator}.[Name]\nOPTION (RECOMPILE)\n"
+   }
+  },
+  {
+   "op": "add",
+   "parent": "GetCalculatorData/SQL1",
+   "type": "ISQLInputParameter",
+   "name": "LeadGeneratedStatusId",
+   "properties": {
+    "DataType": "ExerciseStatus Identifier",
+    "Description": "Session status that marks an analysis created by the automation (SBX-002)"
+   }
+  },
+  {
+   "op": "add",
+   "parent": "GetCalculatorData/SQL1",
+   "type": "ISQLInputParameter",
+   "name": "AutomatedStatusId",
+   "properties": {
+    "DataType": "ExerciseStatus Identifier",
+    "Description": "Session status that marks an analysis created by the automation (SBX-002)"
+   }
+  },
+  {
+   "op": "setArgs",
+   "element": "GetCalculatorData/SQL1",
+   "args": {
+    "LeadGeneratedStatusId": "Entities.ExerciseStatus.LeadGenerated",
+    "AutomatedStatusId": "Entities.ExerciseStatus.Automated"
+   }
+  }
+ ]
+}

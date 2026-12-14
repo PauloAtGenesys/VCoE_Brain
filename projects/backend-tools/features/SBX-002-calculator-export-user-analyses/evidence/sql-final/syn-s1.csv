@@ -1,0 +1,16 @@
+Id,Name,Expected,Counted,Result
+1,1 no linked session,1,1,OK
+2,2 one session In Progress,1,1,OK
+3,3 one session NULL status,1,1,OK
+4,4 one session Lead-generated,0,0,OK
+5,5 one session Automated,0,0,OK
+6,6 two sessions both Lead-generated,0,0,OK
+7,7 two sessions Lead-gen + Automated,0,0,OK
+8,8 mixed Lead-gen + In Progress,1,1,OK
+9,9 mixed Automated + NULL,1,1,OK
+10,"10 three sessions all Automated, one linked twice",0,0,OK
+11,11 two sessions both In Progress,1,1,OK
+12,12 only non-BenefitId label row (Lead-generated session),1,1,OK
+13,13 invalid JSON row only,1,1,OK
+14,14 Lead-generated session + invalid-JSON row on user session,0,0,OK
+15,15 status 4 Completed only,1,1,OK
