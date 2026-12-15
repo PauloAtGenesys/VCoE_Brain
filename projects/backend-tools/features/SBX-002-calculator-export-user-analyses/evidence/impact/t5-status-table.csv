@@ -1,0 +1,11 @@
+ID,LABEL,ORDER,IS_ACTIVE
+1,In Progress,2,True
+2,Internal Approval,3,True
+4,Completed,5,True
+5,Customer Approval,4,True
+6,Upgraded,6,True
+7,Archived,7,True
+8,Retired,8,True
+9,Abandoned,9,True
+10,Lead-generated,10,True
+11,Automated,11,True

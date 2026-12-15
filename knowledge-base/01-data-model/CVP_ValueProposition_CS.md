@@ -21,6 +21,8 @@ Purpose: persistence of **Value Proposition "exercises"** (sessions). An **Exerc
 | Is_Active | Boolean | Yes | |
 
 ### ExerciseSession
+Physical table in Dev: `OSUSR_25G_VALUEPROPOSITIONSESSION` (the entity was renamed after the table was created; relevant for read-only checks in the SQL Sandbox, which cannot resolve `{ExerciseSession}` in a module that has no full reference to it).
+
 | Attribute | Type | Mandatory | Notes |
 |---|---|---|---|
 | Id | Long Integer, auto | PK | |
@@ -63,7 +65,7 @@ Id, ExercisetypeId (mandatory, Protect), ContentId -> `CVP_Knowledge_CS/Knowledg
 ## Static entities (Id Integer, Label 50, Order, Is_Active)
 | Entity | Records (Identifier -> Label, Order) |
 |---|---|
-| ExerciseStatus | InProgress 2, InternalApproval 3, CustomerApproval 4, Completed 5, Upgraded 6, Archived 7, Retired 8, Abandoned 9, LeadGenerated "Lead-generated" 10, Automated 11 (order 1 not used) |
+| ExerciseStatus | Real ids in the Dev table (checked 2026-12-14, SBX-002): 1 InProgress, 2 InternalApproval, 4 Completed, 5 CustomerApproval, 6 Upgraded, 7 Archived, 8 Retired, 9 Abandoned, 10 LeadGenerated "Lead-generated", 11 Automated (id 3 not used). The number listed here before was the record `Order`, not the `Id` (the `Order` of InProgress is 2, of CustomerApproval 4, of Completed 5) |
 | ExerciseActivityStatus | NotStarted 1, Pending 2, Completed 3, Archived 4 |
 | ExerciseActivityType | Visit 1, Navigation 2, SessionCreate 3, SessionComplete 4, SessionOpen 5, DownloadAsset 6, ChangeData 7, ChangeSetting 8, Interaction 9, Other 10 |
 | ExerciseParameterType | Text 1, Number 2, Boolean 3, Image 4, Identifier 5 |

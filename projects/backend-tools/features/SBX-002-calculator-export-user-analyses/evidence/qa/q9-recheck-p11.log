@@ -1,0 +1,11 @@
+[FAIL] TC-B-p11-3 recheck #1 order Sale>Acti: both switches on = 46 / 790: {"calcs":50,"uses":2060,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #1 order Acti>Sale: both switches on = 46 / 790: {"calcs":50,"uses":13236,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #2 order Sale>Acti: both switches on = 46 / 790: {"calcs":50,"uses":2060,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #2 order Acti>Sale: both switches on = 46 / 790: {"calcs":50,"uses":13236,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #3 order Sale>Acti: both switches on = 46 / 790: {"calcs":50,"uses":2060,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #3 order Acti>Sale: both switches on = 46 / 790: {"calcs":50,"uses":13236,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #4 order Sale>Acti: both switches on = 46 / 790: {"calcs":50,"uses":2060,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #4 order Acti>Sale: both switches on = 46 / 790: {"calcs":50,"uses":13236,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #5 order Sale>Acti: both switches on = 46 / 790: {"calcs":50,"uses":2060,"range":"1 to 25 of 46 items"}
+[FAIL] TC-B-p11-3 recheck #5 order Acti>Sale: both switches on = 46 / 790: {"calcs":50,"uses":13236,"range":"1 to 25 of 46 items"}
+--- rerun

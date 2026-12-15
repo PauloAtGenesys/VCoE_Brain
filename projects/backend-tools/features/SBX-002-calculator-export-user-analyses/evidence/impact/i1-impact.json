@@ -1,0 +1,122 @@
+{
+  "err": [],
+  "header": [
+    "Scope",
+    "Variant",
+    "CalculatorsListed",
+    "TimesUsedSum",
+    "UsesExcluded",
+    "AnalysesCounted",
+    "AnalysesExcluded"
+  ],
+  "rows": [
+    [
+      "all",
+      "V0 baseline (today)",
+      "65",
+      "20899",
+      "0",
+      "2464",
+      "0"
+    ],
+    [
+      "all",
+      "V1 Lead-generated only, all sessions",
+      "65",
+      "11926",
+      "8973",
+      "1890",
+      "574"
+    ],
+    [
+      "all",
+      "V2 Automated only, all sessions",
+      "65",
+      "20372",
+      "527",
+      "2436",
+      "28"
+    ],
+    [
+      "all",
+      "V3 both, ALL sessions (spec BR1)",
+      "65",
+      "11399",
+      "9500",
+      "1862",
+      "602"
+    ],
+    [
+      "all",
+      "V4 both, ANY session (rejected)",
+      "65",
+      "11399",
+      "9500",
+      "1862",
+      "602"
+    ],
+    [
+      "all",
+      "V5 both, all SF-linked sessions only",
+      "65",
+      "20372",
+      "527",
+      "2436",
+      "28"
+    ],
+    [
+      "sf",
+      "V0 baseline (today)",
+      "54",
+      "2156",
+      "0",
+      "264",
+      "0"
+    ],
+    [
+      "sf",
+      "V1 Lead-generated only, all sessions",
+      "54",
+      "2156",
+      "0",
+      "264",
+      "0"
+    ],
+    [
+      "sf",
+      "V2 Automated only, all sessions",
+      "54",
+      "1629",
+      "527",
+      "236",
+      "28"
+    ],
+    [
+      "sf",
+      "V3 both, ALL sessions (spec BR1)",
+      "54",
+      "1629",
+      "527",
+      "236",
+      "28"
+    ],
+    [
+      "sf",
+      "V4 both, ANY session (rejected)",
+      "54",
+      "1629",
+      "527",
+      "236",
+      "28"
+    ],
+    [
+      "sf",
+      "V5 both, all SF-linked sessions only",
+      "54",
+      "1629",
+      "527",
+      "236",
+      "28"
+    ]
+  ]
+}
