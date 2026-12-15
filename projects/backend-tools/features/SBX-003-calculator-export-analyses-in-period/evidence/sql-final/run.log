@@ -1,0 +1,30 @@
+== n0-table-v27
+[rows] 24  [columns] Pname | Sf | Act | NCalc | SumUsed
+== n1-table-new
+[rows] 24  [columns] Pname | Sf | Act | NCalc | SumUsed | NMin | NMax
+== n3-independent
+[rows] 24  [columns] Pname | Sf | Act | NIndependent
+== n2-export-p01
+[rows] 1  [columns] NRows | SumUsed | NMin | NMax
+== n2-export-p02
+[rows] 1  [columns] NRows | SumUsed | NMin | NMax
+== n2-export-p03
+[rows] 1  [columns] NRows | SumUsed | NMin | NMax
+== n2-export-p05
+[rows] 1  [columns] NRows | SumUsed | NMin | NMax
+== n2-export-p06
+[rows] 1  [columns] NRows | SumUsed | NMin | NMax
+== n2-export-p11
+[rows] 1  [columns] NRows | SumUsed | NMin | NMax
+== n4-export-p01-v27
+[rows] 1  [columns] NRows | SumUsed
+== n4-export-p02-v27
+[rows] 1  [columns] NRows | SumUsed
+== n4-export-p03-v27
+[rows] 1  [columns] NRows | SumUsed
+== n4-export-p05-v27
+[rows] 1  [columns] NRows | SumUsed
+== n4-export-p06-v27
+[rows] 1  [columns] NRows | SumUsed
+== n4-export-p11-v27
+[rows] 1  [columns] NRows | SumUsed

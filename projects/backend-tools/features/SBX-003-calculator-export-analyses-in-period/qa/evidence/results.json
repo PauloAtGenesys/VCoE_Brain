@@ -1,0 +1,56 @@
+[
+ {
+  "at": "2026-12-15T12:59:29.211Z",
+  "id": "S1 default load: N 236, 54 rows, 1,629",
+  "ok": true,
+  "d": "N=236 rows=54 sum=1629 switches={\"sf\":true,\"act\":false}"
+ },
+ {
+  "at": "2026-12-15T12:59:34.329Z",
+  "id": "S2a both off, no period: N 1,862, 65 rows, 11,399",
+  "ok": true,
+  "d": "N=1862 rows=65 sum=11399"
+ },
+ {
+  "at": "2026-12-15T12:59:39.359Z",
+  "id": "S2b Only active on (SF off): N 1,251",
+  "ok": true,
+  "d": "N=1251 rows=57 sum=8813"
+ },
+ {
+  "at": "2026-12-15T12:59:45.705Z",
+  "id": "S3a Sep 2025, switches off: N 131 (29 rows, 1,282)",
+  "ok": true,
+  "d": "N=131 rows=29 sum=1282"
+ },
+ {
+  "at": "2026-12-15T12:59:47.018Z",
+  "id": "S3b Sep 2025 + SF on: N 0 and empty message",
+  "ok": true,
+  "d": "N=0 rows=0 msg=true"
+ },
+ {
+  "at": "2026-12-15T12:59:55.803Z",
+  "id": "S3c invalid range (From 09-02 > To 09-01): N and table unchanged vs last valid (09-02..09-30)",
+  "ok": true,
+  "d": "lastValid N=92 rows=29 sum=892; after invalid N=92 rows=29 sum=892; msgSnippet=From date must not be after To date."
+ },
+ {
+  "at": "2026-12-15T13:00:09.457Z",
+  "id": "S4 Excel To=2023-12-31: 43 rows, all AnalysesInPeriod 37, last header (Excel node prints it as Analyses In Period, like the other headers); screen SF on = 37",
+  "ok": true,
+  "d": "excel={\"rows\":43,\"lastHeader\":\"Analyses In Period\",\"headers\":[\"Calculator\",\"Calculator Name\",\"Calculator Status\",\"Calculator Is Vertical\",\"Calculator Is Essential\",\"Calculator Is Active\",\"Engagement Channel\",\"Engagement Channel Name\",\"Times Used\",\"Analyses In Period\"],\"distinct\":[\"37\"]} downloaded=true screenSFoff N=574 rows=51; screenSFon N=37 rows=43"
+ },
+ {
+  "at": "2026-12-15T13:00:14.925Z",
+  "id": "S4-layout 1280px: line present, gap number to colon > 0, no inline style, no console errors",
+  "ok": true,
+  "d": "{\"text\":\"Analyses in period: 236\",\"note\":{\"x\":40,\"y\":318,\"w\":1200,\"h\":21,\"b\":339},\"line\":{\"x\":40,\"y\":339,\"w\":1200,\"h\":21,\"b\":360},\"tbl\":{\"x\":40,\"y\":376,\"w\":1200,\"h\":1450,\"b\":1826},\"gapNumberToColon\":0,\"lineCls\":\"font-size-s text-neutral-7 margin-bottom-base\",\"lineAttrs\":{\"role\":\"status\",\"live\":\"polite\"},\"noteStyle\":{\"mb\":\"0px\",\"fs\":\"14px\",\"color\":\"rgb(106, 113, 120)\",\"ff\":\"-apple-system, BlinkMacSystemF\",\"fw\":\"700\"},\"lineStyle\":{\"mb\":\"16px\",\"fs\":\"14px\",\"color\":\"rgb(106, 113, 120)\",\"ff\":\"-apple-system, BlinkMacSystemF\",\"fw\":\"700\"},\"noteInline\":null,\"lineInline\":null,\"hScroll\":false,\"consoleErrors\":[]}"
+ },
+ {
+  "at": "2026-12-15T13:00:17.812Z",
+  "id": "S4-layout 375px: line present, gap number to colon > 0, no inline style, no console errors",
+  "ok": true,
+  "d": "{\"text\":\"Analyses in period: 236\",\"note\":{\"x\":16,\"y\":543,\"w\":343,\"h\":42,\"b\":585},\"line\":{\"x\":16,\"y\":585,\"w\":343,\"h\":21,\"b\":606},\"tbl\":{\"x\":16,\"y\":622,\"w\":343,\"h\":3222,\"b\":3844},\"gapNumberToColon\":0,\"lineCls\":\"font-size-s text-neutral-7 margin-bottom-base\",\"lineAttrs\":{\"role\":\"status\",\"live\":\"polite\"},\"noteStyle\":{\"mb\":\"0px\",\"fs\":\"14px\",\"color\":\"rgb(106, 113, 120)\",\"ff\":\"-apple-system, BlinkMacSystemF\",\"fw\":\"700\"},\"lineStyle\":{\"mb\":\"16px\",\"fs\":\"14px\",\"color\":\"rgb(106, 113, 120)\",\"ff\":\"-apple-system, BlinkMacSystemF\",\"fw\":\"700\"},\"noteInline\":null,\"lineInline\":null,\"hScroll\":false,\"consoleErrors\":[]}"
+ }
+]

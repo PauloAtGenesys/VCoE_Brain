@@ -74,3 +74,12 @@ Read with `oml studio versions` (2026-12-11). A producer published **after** its
 3. Post-deploy checks (Pre-prod, then Prod, read only): the 5 screens open; `CalculatorExport` filter and Excel export; header and menu look as the other Backend Tools screens.
 4. Security (section 3, finding 4) goes to the target environment as it is.
 5. Rollback: redeploy tag 1.44 of Backend Tools (no data change in the application).
+
+## 7. Second deployment: SBX-002 and SBX-003 (prepared 2026-12-15, os-developer)
+**What goes:** `CalculatorExport` v28 (SBX-002 v27: Times Used excludes automation; SBX-003 v28: "Analyses in period"). The other five modules are unchanged since tag 1.47. Pre-prod and Prod have Backend Tools 1.47 (executed 2026-12-14).
+**Pre-flight (`deploy-preflight.js`):** no outdated-dependency prediction; same other applications as before; the stale references to `CVP_VF_ExperienceJourney_CS` and `CVP_VF_Vertical_CS` are still listed but LifeTime did not report them on 2026-12-14.
+**Tag created in Dev:** **1.48** (`lifetime.js tag 186 --version 1.48`, after `sync` showed LifeTime equal to Dev: CalculatorExport v28, 12:55).
+**Deployment plan #1749:** Dev to non-production (`gcsi-tst`), Backend Tools **1.48**, saved, validated: **CONTINUE, 1 application, 0 warning triangles, no application added**, **not executed**: https://gcsi-lt.outsystemsenterprise.com/lifetime/Staging_Edit.aspx?StagingId=1749
+**For the deployer:** Continue, review and execute #1749 (Pre-prod), then the Pre-prod to Prod plan for 1.48 (the tag must exist in Pre-prod first). Anything published in Dev after this point makes 1.48 stale. Rollback: redeploy 1.47.
+**Open items:** post-deploy checks in Pre-prod then Prod (read only, when the developer asks): the screen shows "Analyses in period: N", Times Used without automation analyses, the Excel has 10 columns.
+**Notes:** unsaved draft plans #1747 and #1748 (and maybe #1746) were created while looking for the right source environment (the `Staging_Create` link parameter `SourceEnvironmentId` is 1 for Dev, not 3); they were never saved or executed and can be ignored. `tools/browser/lifetime.js` was fixed locally (the Tag page shows a lone "+" line for a module with untagged changes, which made `sync` and `tag` read the module name wrong); that change is **uncommitted** and goes in a separate pull request to Paulo (`tools/` is a governed path). The tool does not create plans: the plan was created with the `Staging_Create.aspx` link and then handled by `lifetime.js plan`.

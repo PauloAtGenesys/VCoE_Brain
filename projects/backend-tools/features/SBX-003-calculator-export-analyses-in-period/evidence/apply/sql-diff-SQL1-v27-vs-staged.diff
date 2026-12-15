@@ -1,0 +1,24 @@
+1a2,3
+> -- AnalysesInPeriod (SBX-003): number of DISTINCT Salesforce-linked, user-created analyses in the period behind the whole Excel (same value on every row), not the sum of TimesUsed.
+> --   Each analysis has AnalysisSeq = 1 on exactly one link row (ROW_NUMBER per analysis, after all filters), so SUM(FirstUses) OVER () counts it once. Same logic in GetCalculatorUsageList.
+15c17,18
+<     Usage.TimesUsed                  AS TimesUsed
+---
+>     Usage.TimesUsed                  AS TimesUsed,
+>     SUM(Usage.FirstUses) OVER ()     AS AnalysesInPeriod
+19a23,26
+>     SELECT Links.CalculatorId AS CalculatorId,
+>            COUNT(DISTINCT Links.BenefitAnalysisId) AS TimesUsed,
+>            SUM(CASE WHEN Links.AnalysisSeq = 1 THEN 1 ELSE 0 END) AS FirstUses
+>     FROM (
+21c28,30
+<            COUNT(DISTINCT {BenefitAnalysisCalculator}.[BenefitAnalysiId]) AS TimesUsed
+---
+>            {BenefitAnalysisCalculator}.[BenefitAnalysiId] AS BenefitAnalysisId,
+>            ROW_NUMBER() OVER (PARTITION BY {BenefitAnalysisCalculator}.[BenefitAnalysiId]
+>                               ORDER BY {BenefitAnalysisCalculator}.[CalculatorId]) AS AnalysisSeq
+60c69,70
+<     GROUP BY {BenefitAnalysisCalculator}.[CalculatorId]
+---
+>     ) Links
+>     GROUP BY Links.CalculatorId
