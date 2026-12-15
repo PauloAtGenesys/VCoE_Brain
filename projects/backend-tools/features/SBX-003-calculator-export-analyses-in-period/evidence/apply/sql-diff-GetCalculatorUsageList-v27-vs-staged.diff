@@ -1,0 +1,27 @@
+14c14,16
+< -- Columns map by position to CalculatorUsageRow: CalculatorId, CalculatorName, TimesUsed, TotalCount.
+---
+> -- Columns map by position to CalculatorUsageRow: CalculatorId, CalculatorName, TimesUsed, TotalCount, AnalysesInPeriod.
+> -- AnalysesInPeriod (SBX-003): number of DISTINCT analyses behind the whole table (all pages), not the sum of TimesUsed. Each analysis has AnalysisSeq = 1 on exactly one of its
+> --   link rows (ROW_NUMBER per analysis, after all filters), so SUM(FirstUses) OVER () counts it once. Same rows as the table: switches, period and user-created rule apply. Same logic in GetCalculatorData.SQL1.
+20c22,23
+<        COUNT(*) OVER () AS TotalCount
+---
+>        COUNT(*) OVER () AS TotalCount,
+>        SUM(Usage.FirstUses) OVER () AS AnalysesInPeriod
+21a25,28
+>     SELECT Links.CalculatorId AS CalculatorId,
+>            COUNT(DISTINCT Links.BenefitAnalysisId) AS TimesUsed,
+>            SUM(CASE WHEN Links.AnalysisSeq = 1 THEN 1 ELSE 0 END) AS FirstUses
+>     FROM (
+23c30,32
+<            COUNT(DISTINCT {BenefitAnalysisCalculator}.[BenefitAnalysiId]) AS TimesUsed
+---
+>            {BenefitAnalysisCalculator}.[BenefitAnalysiId] AS BenefitAnalysisId,
+>            ROW_NUMBER() OVER (PARTITION BY {BenefitAnalysisCalculator}.[BenefitAnalysiId]
+>                               ORDER BY {BenefitAnalysisCalculator}.[CalculatorId]) AS AnalysisSeq
+63c72,73
+<     GROUP BY {BenefitAnalysisCalculator}.[CalculatorId]
+---
+>     ) Links
+>     GROUP BY Links.CalculatorId
