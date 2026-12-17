@@ -1,0 +1,822 @@
+[
+ {
+  "name": "--font-size-display",
+  "selector": ":root",
+  "value": "36px"
+ },
+ {
+  "name": "--font-size-h1",
+  "selector": ":root",
+  "value": "32px"
+ },
+ {
+  "name": "--font-size-h2",
+  "selector": ":root",
+  "value": "28px"
+ },
+ {
+  "name": "--font-size-h3",
+  "selector": ":root",
+  "value": "26px"
+ },
+ {
+  "name": "--font-size-h4",
+  "selector": ":root",
+  "value": "22px"
+ },
+ {
+  "name": "--font-size-h5",
+  "selector": ":root",
+  "value": "20px"
+ },
+ {
+  "name": "--font-size-h6",
+  "selector": ":root",
+  "value": "18px"
+ },
+ {
+  "name": "--font-size-base",
+  "selector": ":root",
+  "value": "16px"
+ },
+ {
+  "name": "--font-size-s",
+  "selector": ":root",
+  "value": "14px"
+ },
+ {
+  "name": "--font-size-xs",
+  "selector": ":root",
+  "value": "12px"
+ },
+ {
+  "name": "--font-light",
+  "selector": ":root",
+  "value": "300"
+ },
+ {
+  "name": "--font-regular",
+  "selector": ":root",
+  "value": "400"
+ },
+ {
+  "name": "--font-semi-bold",
+  "selector": ":root",
+  "value": "600"
+ },
+ {
+  "name": "--font-bold",
+  "selector": ":root",
+  "value": "700"
+ },
+ {
+  "name": "--color-primary",
+  "selector": ":root",
+  "value": "#1068eb"
+ },
+ {
+  "name": "--color-secondary",
+  "selector": ":root",
+  "value": "#303d60"
+ },
+ {
+  "name": "--color-primary-hover",
+  "selector": ":root",
+  "value": "#295fd6"
+ },
+ {
+  "name": "--color-primary-selected",
+  "selector": ":root",
+  "value": "rgba(20, 110, 245, .12)"
+ },
+ {
+  "name": "--color-primary-lightest",
+  "selector": ":root",
+  "value": "linear-gradient(rgba(255, 255, 255, .9), rgba(255, 255, 255, .9))"
+ },
+ {
+  "name": "--color-focus-outer",
+  "selector": ":root",
+  "value": "#FFD337"
+ },
+ {
+  "name": "--color-focus-inner",
+  "selector": ":root",
+  "value": "var(--color-neutral-10)"
+ },
+ {
+  "name": "--color-red-lightest",
+  "selector": ":root",
+  "value": "#faeaea"
+ },
+ {
+  "name": "--color-red-lighter",
+  "selector": ":root",
+  "value": "#e9aaaa"
+ },
+ {
+  "name": "--color-red-light",
+  "selector": ":root",
+  "value": "#d96a6a"
+ },
+ {
+  "name": "--color-red",
+  "selector": ":root",
+  "value": "#c92a2a"
+ },
+ {
+  "name": "--color-red-dark",
+  "selector": ":root",
+  "value": "#ab2424"
+ },
+ {
+  "name": "--color-red-darker",
+  "selector": ":root",
+  "value": "#8d1d1d"
+ },
+ {
+  "name": "--color-red-darkest",
+  "selector": ":root",
+  "value": "#6f1717"
+ },
+ {
+  "name": "--color-pink-lightest",
+  "selector": ":root",
+  "value": "#fbebf0"
+ },
+ {
+  "name": "--color-pink-lighter",
+  "selector": ":root",
+  "value": "#efadc4"
+ },
+ {
+  "name": "--color-pink-light",
+  "selector": ":root",
+  "value": "#e27098"
+ },
+ {
+  "name": "--color-pink",
+  "selector": ":root",
+  "value": "#d6336c"
+ },
+ {
+  "name": "--color-pink-dark",
+  "selector": ":root",
+  "value": "#b62b5c"
+ },
+ {
+  "name": "--color-pink-darker",
+  "selector": ":root",
+  "value": "#96244c"
+ },
+ {
+  "name": "--color-pink-darkest",
+  "selector": ":root",
+  "value": "#761c3b"
+ },
+ {
+  "name": "--color-grape-lightest",
+  "selector": ":root",
+  "value": "#f7ecfa"
+ },
+ {
+  "name": "--color-grape-lighter",
+  "selector": ":root",
+  "value": "#dfb2e9"
+ },
+ {
+  "name": "--color-grape-light",
+  "selector": ":root",
+  "value": "#c678d9"
+ },
+ {
+  "name": "--color-grape",
+  "selector": ":root",
+  "value": "#ae3ec9"
+ },
+ {
+  "name": "--color-grape-dark",
+  "selector": ":root",
+  "value": "#9435ab"
+ },
+ {
+  "name": "--color-grape-darker",
+  "selector": ":root",
+  "value": "#7a2b8d"
+ },
+ {
+  "name": "--color-grape-darkest",
+  "selector": ":root",
+  "value": "#60226f"
+ },
+ {
+  "name": "--color-violet-lightest",
+  "selector": ":root",
+  "value": "#f1edfd"
+ },
+ {
+  "name": "--color-violet-lighter",
+  "selector": ":root",
+  "value": "#c6b6f6"
+ },
+ {
+  "name": "--color-violet-light",
+  "selector": ":root",
+  "value": "#9b7fef"
+ },
+ {
+  "name": "--color-violet",
+  "selector": ":root",
+  "value": "#7048e8"
+ },
+ {
+  "name": "--color-violet-dark",
+  "selector": ":root",
+  "value": "#5f3dc5"
+ },
+ {
+  "name": "--color-violet-darker",
+  "selector": ":root",
+  "value": "#4e32a2"
+ },
+ {
+  "name": "--color-violet-darkest",
+  "selector": ":root",
+  "value": "#3e2880"
+ },
+ {
+  "name": "--color-indigo-lightest",
+  "selector": ":root",
+  "value": "#eceffd"
+ },
+ {
+  "name": "--color-indigo-lighter",
+  "selector": ":root",
+  "value": "#b3c1f7"
+ },
+ {
+  "name": "--color-indigo-light",
+  "selector": ":root",
+  "value": "#7b92f1"
+ },
+ {
+  "name": "--color-indigo",
+  "selector": ":root",
+  "value": "#4263eb"
+ },
+ {
+  "name": "--color-indigo-dark",
+  "selector": ":root",
+  "value": "#3854c8"
+ },
+ {
+  "name": "--color-indigo-darker",
+  "selector": ":root",
+  "value": "#2e45a5"
+ },
+ {
+  "name": "--color-indigo-darkest",
+  "selector": ":root",
+  "value": "#243681"
+ },
+ {
+  "name": "--color-blue-lightest",
+  "selector": ":root",
+  "value": "#e8f2fa"
+ },
+ {
+  "name": "--color-blue-lighter",
+  "selector": ":root",
+  "value": "#a3c9ea"
+ },
+ {
+  "name": "--color-blue-light",
+  "selector": ":root",
+  "value": "#5fa1db"
+ },
+ {
+  "name": "--color-blue",
+  "selector": ":root",
+  "value": "#1a79cb"
+ },
+ {
+  "name": "--color-blue-dark",
+  "selector": ":root",
+  "value": "#1667ad"
+ },
+ {
+  "name": "--color-blue-darker",
+  "selector": ":root",
+  "value": "#12558e"
+ },
+ {
+  "name": "--color-blue-darkest",
+  "selector": ":root",
+  "value": "#0e4370"
+ },
+ {
+  "name": "--color-cyan-lightest",
+  "selector": ":root",
+  "value": "#e7f2f4"
+ },
+ {
+  "name": "--color-cyan-lighter",
+  "selector": ":root",
+  "value": "#9eccd3"
+ },
+ {
+  "name": "--color-cyan-light",
+  "selector": ":root",
+  "value": "#56a6b2"
+ },
+ {
+  "name": "--color-cyan",
+  "selector": ":root",
+  "value": "#0d8091"
+ },
+ {
+  "name": "--color-cyan-dark",
+  "selector": ":root",
+  "value": "#0b6d7b"
+ },
+ {
+  "name": "--color-cyan-darker",
+  "selector": ":root",
+  "value": "#095a66"
+ },
+ {
+  "name": "--color-cyan-darkest",
+  "selector": ":root",
+  "value": "#074650"
+ },
+ {
+  "name": "--color-teal-lightest",
+  "selector": ":root",
+  "value": "#e6f2ef"
+ },
+ {
+  "name": "--color-teal-lighter",
+  "selector": ":root",
+  "value": "#9cccbd"
+ },
+ {
+  "name": "--color-teal-light",
+  "selector": ":root",
+  "value": "#52a58c"
+ },
+ {
+  "name": "--color-teal",
+  "selector": ":root",
+  "value": "#087f5b"
+ },
+ {
+  "name": "--color-teal-dark",
+  "selector": ":root",
+  "value": "#076c4d"
+ },
+ {
+  "name": "--color-teal-darker",
+  "selector": ":root",
+  "value": "#065940"
+ },
+ {
+  "name": "--color-teal-darkest",
+  "selector": ":root",
+  "value": "#044632"
+ },
+ {
+  "name": "--color-green-lightest",
+  "selector": ":root",
+  "value": "#ebf7ed"
+ },
+ {
+  "name": "--color-green-lighter",
+  "selector": ":root",
+  "value": "#afe0b8"
+ },
+ {
+  "name": "--color-green-light",
+  "selector": ":root",
+  "value": "#73c982"
+ },
+ {
+  "name": "--color-green",
+  "selector": ":root",
+  "value": "#37b24d"
+ },
+ {
+  "name": "--color-green-dark",
+  "selector": ":root",
+  "value": "#2f9741"
+ },
+ {
+  "name": "--color-green-darker",
+  "selector": ":root",
+  "value": "#267d36"
+ },
+ {
+  "name": "--color-green-darkest",
+  "selector": ":root",
+  "value": "#1e622a"
+ },
+ {
+  "name": "--color-lime-lightest",
+  "selector": ":root",
+  "value": "#f1f8e8"
+ },
+ {
+  "name": "--color-lime-lighter",
+  "selector": ":root",
+  "value": "#c7e3a2"
+ },
+ {
+  "name": "--color-lime-light",
+  "selector": ":root",
+  "value": "#9ecd5c"
+ },
+ {
+  "name": "--color-lime",
+  "selector": ":root",
+  "value": "#74b816"
+ },
+ {
+  "name": "--color-lime-dark",
+  "selector": ":root",
+  "value": "#639c13"
+ },
+ {
+  "name": "--color-lime-darker",
+  "selector": ":root",
+  "value": "#51810f"
+ },
+ {
+  "name": "--color-lime-darkest",
+  "selector": ":root",
+  "value": "#40650c"
+ },
+ {
+  "name": "--color-orange-lightest",
+  "selector": ":root",
+  "value": "#fef0e6"
+ },
+ {
+  "name": "--color-orange-lighter",
+  "selector": ":root",
+  "value": "#fcc29c"
+ },
+ {
+  "name": "--color-orange-light",
+  "selector": ":root",
+  "value": "#f99551"
+ },
+ {
+  "name": "--color-orange",
+  "selector": ":root",
+  "value": "#f76707"
+ },
+ {
+  "name": "--color-orange-dark",
+  "selector": ":root",
+  "value": "#d25806"
+ },
+ {
+  "name": "--color-orange-darker",
+  "selector": ":root",
+  "value": "#ad4805"
+ },
+ {
+  "name": "--color-orange-darkest",
+  "selector": ":root",
+  "value": "#883904"
+ },
+ {
+  "name": "--color-yellow-lightest",
+  "selector": ":root",
+  "value": "#fef5e5"
+ },
+ {
+  "name": "--color-yellow-lighter",
+  "selector": ":root",
+  "value": "#fbd999"
+ },
+ {
+  "name": "--color-yellow-light",
+  "selector": ":root",
+  "value": "#f8bc4c"
+ },
+ {
+  "name": "--color-yellow",
+  "selector": ":root",
+  "value": "#f59f00"
+ },
+ {
+  "name": "--color-yellow-dark",
+  "selector": ":root",
+  "value": "#d08700"
+ },
+ {
+  "name": "--color-yellow-darker",
+  "selector": ":root",
+  "value": "#ac6f00"
+ },
+ {
+  "name": "--color-yellow-darkest",
+  "selector": ":root",
+  "value": "#875700"
+ },
+ {
+  "name": "--color-neutral-0",
+  "selector": ":root",
+  "value": "#ffffff"
+ },
+ {
+  "name": "--color-neutral-1",
+  "selector": ":root",
+  "value": "#f8f9fa"
+ },
+ {
+  "name": "--color-neutral-2",
+  "selector": ":root",
+  "value": "#f1f3f5"
+ },
+ {
+  "name": "--color-neutral-3",
+  "selector": ":root",
+  "value": "#e9ecef"
+ },
+ {
+  "name": "--color-neutral-4",
+  "selector": ":root",
+  "value": "#dee2e6"
+ },
+ {
+  "name": "--color-neutral-5",
+  "selector": ":root",
+  "value": "#ced4da"
+ },
+ {
+  "name": "--color-neutral-6",
+  "selector": ":root",
+  "value": "#adb5bd"
+ },
+ {
+  "name": "--color-neutral-7",
+  "selector": ":root",
+  "value": "#6a7178"
+ },
+ {
+  "name": "--color-neutral-8",
+  "selector": ":root",
+  "value": "#4f575e"
+ },
+ {
+  "name": "--color-neutral-9",
+  "selector": ":root",
+  "value": "#272b30"
+ },
+ {
+  "name": "--color-neutral-10",
+  "selector": ":root",
+  "value": "#101213"
+ },
+ {
+  "name": "--color-error-light",
+  "selector": ":root",
+  "value": "#fceaea"
+ },
+ {
+  "name": "--color-error",
+  "selector": ":root",
+  "value": "#dc2020"
+ },
+ {
+  "name": "--color-warning-light",
+  "selector": ":root",
+  "value": "#fdf6e5"
+ },
+ {
+  "name": "--color-warning",
+  "selector": ":root",
+  "value": "#e9a100"
+ },
+ {
+  "name": "--color-success-light",
+  "selector": ":root",
+  "value": "#eaf3eb"
+ },
+ {
+  "name": "--color-success",
+  "selector": ":root",
+  "value": "#29823b"
+ },
+ {
+  "name": "--color-info-light",
+  "selector": ":root",
+  "value": "#e5f5fc"
+ },
+ {
+  "name": "--color-info",
+  "selector": ":root",
+  "value": "#017aad"
+ },
+ {
+  "name": "--space-none",
+  "selector": ":root",
+  "value": "0"
+ },
+ {
+  "name": "--space-xs",
+  "selector": ":root",
+  "value": "4px"
+ },
+ {
+  "name": "--space-s",
+  "selector": ":root",
+  "value": "8px"
+ },
+ {
+  "name": "--space-base",
+  "selector": ":root",
+  "value": "16px"
+ },
+ {
+  "name": "--space-m",
+  "selector": ":root",
+  "value": "24px"
+ },
+ {
+  "name": "--space-l",
+  "selector": ":root",
+  "value": "32px"
+ },
+ {
+  "name": "--space-xl",
+  "selector": ":root",
+  "value": "40px"
+ },
+ {
+  "name": "--space-xxl",
+  "selector": ":root",
+  "value": "48px"
+ },
+ {
+  "name": "--border-radius-none",
+  "selector": ":root",
+  "value": "0"
+ },
+ {
+  "name": "--border-radius-soft",
+  "selector": ":root",
+  "value": "4px"
+ },
+ {
+  "name": "--border-radius-rounded",
+  "selector": ":root",
+  "value": "100px"
+ },
+ {
+  "name": "--border-radius-circle",
+  "selector": ":root",
+  "value": "100%"
+ },
+ {
+  "name": "--border-size-none",
+  "selector": ":root",
+  "value": "0"
+ },
+ {
+  "name": "--border-size-s",
+  "selector": ":root",
+  "value": "1px"
+ },
+ {
+  "name": "--border-size-m",
+  "selector": ":root",
+  "value": "2px"
+ },
+ {
+  "name": "--border-size-l",
+  "selector": ":root",
+  "value": "3px"
+ },
+ {
+  "name": "--shadow-none",
+  "selector": ":root",
+  "value": "none"
+ },
+ {
+  "name": "--shadow-xs",
+  "selector": ":root",
+  "value": "0 1px 2px rgba(0, 0, 0, .1)"
+ },
+ {
+  "name": "--shadow-s",
+  "selector": ":root",
+  "value": "0 2px 4px rgba(0, 0, 0, .1)"
+ },
+ {
+  "name": "--shadow-m",
+  "selector": ":root",
+  "value": "0 4px 6px rgba(0, 0, 0, .1)"
+ },
+ {
+  "name": "--shadow-l",
+  "selector": ":root",
+  "value": "0 6px 8px rgba(0, 0, 0, .1)"
+ },
+ {
+  "name": "--shadow-xl",
+  "selector": ":root",
+  "value": "0 8px 10px rgba(0, 0, 0, .1)"
+ },
+ {
+  "name": "--header-color",
+  "selector": ":root",
+  "value": "#ffffff"
+ },
+ {
+  "name": "--color-background-body",
+  "selector": ":root",
+  "value": "#f3f6f8"
+ },
+ {
+  "name": "--color-background-login",
+  "selector": ":root",
+  "value": "#ffffff"
+ },
+ {
+  "name": "--header-size",
+  "selector": ":root",
+  "value": "56px"
+ },
+ {
+  "name": "--header-size-content",
+  "selector": ":root",
+  "value": "48px"
+ },
+ {
+  "name": "--side-menu-size",
+  "selector": ":root",
+  "value": "300px"
+ },
+ {
+  "name": "--side-menu-size",
+  "selector": ".desktop .layout-native.aside-visible, .tablet .layout-native.aside-visible, .desktop .layout-native.aside-expandable, .tablet .layout-native.aside-expandable",
+  "value": "264px"
+ },
+ {
+  "name": "--bottom-bar-size",
+  "selector": ":root",
+  "value": "56px"
+ },
+ {
+  "name": "--footer-height",
+  "selector": ":root",
+  "value": "0px"
+ },
+ {
+  "name": "--os-safe-area-top",
+  "selector": ":root",
+  "value": "env(safe-area-inset-top)"
+ },
+ {
+  "name": "--os-safe-area-right",
+  "selector": ":root",
+  "value": "env(safe-area-inset-right)"
+ },
+ {
+  "name": "--os-safe-area-bottom",
+  "selector": ":root",
+  "value": "env(safe-area-inset-bottom)"
+ },
+ {
+  "name": "--os-safe-area-left",
+  "selector": ":root",
+  "value": "env(safe-area-inset-left)"
+ },
+ {
+  "name": "--scrollable-area-height",
+  "selector": "[data-block=\"Interaction.ScrollableArea\"] .ScrollableAreaContent",
+  "value": "auto"
+ },
+ {
+  "name": "--scrollable-area-width",
+  "selector": "[data-block=\"Interaction.ScrollableArea\"] .ScrollableAreaContent",
+  "value": "100%"
+ },
+ {
+  "name": "--rating-size",
+  "selector": ".rating",
+  "value": "16px"
+ },
+ {
+  "name": "--rating-size",
+  "selector": ".rating.rating-small",
+  "value": "8px"
+ },
+ {
+  "name": "--rating-size",
+  "selector": ".rating.rating-medium",
+  "value": "24px"
+ }
+]

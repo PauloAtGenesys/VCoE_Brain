@@ -1,0 +1,785 @@
+{
+ "references": [
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SetColourMode"
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Forms",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Forms",
+   "title": "\"Choice controls and forms\"",
+   "styleSheet": ".flare-comp-page { padding: var(--gse-semantic-container-lg-padding); }\n.flare-comp-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-comp-section { font-family: var(--gse-semantic-heading-sm-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); font-weight: var(--gse-semantic-heading-sm-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin: var(--gse-semantic-container-xl-gap) 0 var(--gse-semantic-container-md-gap); }\n.flare-comp-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gse-semantic-container-md-gap); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-comp-field { width: 320px; max-width: 100%; margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-comp-surface { padding: var(--gse-semantic-container-lg-padding); background-color: var(--gse-semantic-background-container-elevated-default); border-radius: var(--gse-semantic-radius-container-md); color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-comp-choice { display: flex; align-items: center; gap: var(--gse-semantic-container-sm-gap); color: var(--gse-semantic-foreground-container-highEmphasis); font-size: var(--gse-semantic-body-md-regular-fontSize); }",
+   "locals": [
+    {
+     "name": "On",
+     "type": "Boolean",
+     "default": "True"
+    },
+    {
+     "name": "Off",
+     "type": "Boolean",
+     "default": "False"
+    },
+    {
+     "name": "Name",
+     "type": "Text"
+    },
+    {
+     "name": "FileData",
+     "type": "Binary Data"
+    },
+    {
+     "name": "FileName",
+     "type": "Text"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Noop",
+     "flow": []
+    },
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ],
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "Page",
+     "style": "\"flare-comp-page\"",
+     "children": [
+      {
+       "type": "Expression",
+       "name": "Title",
+       "value": "\"Choice controls and forms (S5, round 2)\"",
+       "style": "\"flare-comp-title\""
+      },
+      {
+       "type": "Container",
+       "name": "ModeBar",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Button",
+         "name": "LightBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseLight",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Light"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DarkBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseDark",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Dark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "Surface",
+       "style": "\"flare-comp-surface\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "SecCheck",
+         "value": "\"Checkbox\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "ChCbOff",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "Checkbox",
+           "name": "CbOff",
+           "variable": "Off",
+           "attributes": {
+            "aria-label": "\"Unchecked\""
+           }
+          },
+          {
+           "type": "Expression",
+           "name": "TxCbOff",
+           "value": "\"Unchecked\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "ChCbOn",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "Checkbox",
+           "name": "CbOn",
+           "variable": "On",
+           "attributes": {
+            "aria-label": "\"Checked\""
+           }
+          },
+          {
+           "type": "Expression",
+           "name": "TxCbOn",
+           "value": "\"Checked\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "ChCbDis",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "Checkbox",
+           "name": "CbDis",
+           "variable": "Off",
+           "enabled": "False",
+           "attributes": {
+            "aria-label": "\"Disabled\""
+           }
+          },
+          {
+           "type": "Expression",
+           "name": "TxCbDis",
+           "value": "\"Disabled\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "ChCbDisOn",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "Checkbox",
+           "name": "CbDisOn",
+           "variable": "On",
+           "enabled": "False",
+           "attributes": {
+            "aria-label": "\"Disabled, checked\""
+           }
+          },
+          {
+           "type": "Expression",
+           "name": "TxCbDisOn",
+           "value": "\"Disabled, checked\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "ChCbErr",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "Checkbox",
+           "name": "CbErr",
+           "variable": "Off",
+           "style": "\"not-valid\"",
+           "attributes": {
+            "aria-label": "\"Error\""
+           }
+          },
+          {
+           "type": "Expression",
+           "name": "TxCbErr",
+           "value": "\"Error\""
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecRadio",
+         "value": "\"Radio\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "ChRaOff",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "RaOff",
+           "tag": "input",
+           "attributes": {
+            "type": "\"radio\"",
+            "name": "\"g1\"",
+            "class": "\"radio-button\"",
+            "aria-label": "\"Unselected\""
+           },
+           "children": []
+          },
+          {
+           "type": "Expression",
+           "name": "TxRaOff",
+           "value": "\"Unselected\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "ChRaOn",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "RaOn",
+           "tag": "input",
+           "attributes": {
+            "type": "\"radio\"",
+            "name": "\"g1\"",
+            "class": "\"radio-button\"",
+            "checked": "\"checked\"",
+            "aria-label": "\"Selected\""
+           },
+           "children": []
+          },
+          {
+           "type": "Expression",
+           "name": "TxRaOn",
+           "value": "\"Selected\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "ChRaDis",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "RaDis",
+           "tag": "input",
+           "attributes": {
+            "type": "\"radio\"",
+            "name": "\"g2\"",
+            "class": "\"radio-button\"",
+            "disabled": "\"disabled\"",
+            "aria-label": "\"Disabled\""
+           },
+           "children": []
+          },
+          {
+           "type": "Expression",
+           "name": "TxRaDis",
+           "value": "\"Disabled\""
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecSwitch",
+         "value": "\"Switch\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "ChSwOff",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "Switch",
+           "name": "SwOff",
+           "variable": "Off",
+           "attributes": {
+            "aria-label": "\"Off\""
+           }
+          },
+          {
+           "type": "Expression",
+           "name": "TxSwOff",
+           "value": "\"Off\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "ChSwOn",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "Switch",
+           "name": "SwOn",
+           "variable": "On",
+           "attributes": {
+            "aria-label": "\"On\""
+           }
+          },
+          {
+           "type": "Expression",
+           "name": "TxSwOn",
+           "value": "\"On\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "ChSwDis",
+         "style": "\"flare-comp-choice\"",
+         "children": [
+          {
+           "type": "Switch",
+           "name": "SwDis",
+           "variable": "Off",
+           "enabled": "False",
+           "attributes": {
+            "aria-label": "\"Disabled\""
+           }
+          },
+          {
+           "type": "Expression",
+           "name": "TxSwDis",
+           "value": "\"Disabled\""
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecDrop",
+         "value": "\"Dropdown (native select)\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "FieldDrop",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "SelDefaultWrap",
+           "tag": "div",
+           "attributes": {
+            "data-dropdown": "\"\"",
+            "class": "\"dropdown-container\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "SelDefault",
+             "tag": "select",
+             "attributes": {
+              "class": "\"dropdown-display\"",
+              "aria-label": "\"Dropdown, enabled\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "SelDefaultOpt0",
+               "tag": "option",
+               "attributes": {
+                "value": "\"Option one\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Option one"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "SelDefaultOpt1",
+               "tag": "option",
+               "attributes": {
+                "value": "\"Option two\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Option two"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "SelDefaultOpt2",
+               "tag": "option",
+               "attributes": {
+                "value": "\"Option three\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Option three"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldDropDis",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "SelDisabledWrap",
+           "tag": "div",
+           "attributes": {
+            "data-dropdown": "\"\"",
+            "class": "\"dropdown-container\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "SelDisabled",
+             "tag": "select",
+             "attributes": {
+              "class": "\"dropdown-display dropdown-disabled\"",
+              "disabled": "\"disabled\"",
+              "aria-label": "\"Dropdown, disabled\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "SelDisabledOpt0",
+               "tag": "option",
+               "attributes": {
+                "value": "\"Option one\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Option one"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "SelDisabledOpt1",
+               "tag": "option",
+               "attributes": {
+                "value": "\"Option two\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Option two"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "SelDisabledOpt2",
+               "tag": "option",
+               "attributes": {
+                "value": "\"Option three\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Option three"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecSeg",
+         "value": "\"Segmented control\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "RowSeg",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "SegOne",
+           "tag": "div",
+           "attributes": {
+            "class": "\"button-group\"",
+            "role": "\"radiogroup\"",
+            "aria-label": "\"Segmented control SegOne\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "SegOne0",
+             "tag": "div",
+             "attributes": {
+              "class": "\"button-group-item button-group-selected-item\"",
+              "tabindex": "\"0\"",
+              "role": "\"radio\"",
+              "aria-checked": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "One"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "SegOne1",
+             "tag": "div",
+             "attributes": {
+              "class": "\"button-group-item\"",
+              "tabindex": "\"0\"",
+              "role": "\"radio\"",
+              "aria-checked": "\"false\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Two"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "SegOne2",
+             "tag": "div",
+             "attributes": {
+              "class": "\"button-group-item\"",
+              "tabindex": "\"0\"",
+              "role": "\"radio\"",
+              "aria-checked": "\"false\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Three"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "SegTwo",
+           "tag": "div",
+           "attributes": {
+            "class": "\"button-group\"",
+            "role": "\"radiogroup\"",
+            "aria-label": "\"Segmented control SegTwo\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "SegTwo0",
+             "tag": "div",
+             "attributes": {
+              "class": "\"button-group-item\"",
+              "tabindex": "\"0\"",
+              "role": "\"radio\"",
+              "aria-checked": "\"false\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "One"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "SegTwo1",
+             "tag": "div",
+             "attributes": {
+              "class": "\"button-group-item\"",
+              "tabindex": "\"0\"",
+              "role": "\"radio\"",
+              "aria-checked": "\"false\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Two"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "SegTwo2",
+             "tag": "div",
+             "attributes": {
+              "class": "\"button-group-item button-group-selected-item\"",
+              "tabindex": "\"0\"",
+              "role": "\"radio\"",
+              "aria-checked": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Three"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecUp",
+         "value": "\"File upload\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "FieldUp",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Upload",
+           "name": "UpFile",
+           "fileContent": "FileData",
+           "fileName": "FileName",
+           "onChange": "Noop"
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecFrm",
+         "value": "\"Form with validation message and footer\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Form",
+         "name": "DemoForm",
+         "children": [
+          {
+           "type": "Container",
+           "name": "FieldName",
+           "style": "\"flare-comp-field\"",
+           "children": [
+            {
+             "type": "Label",
+             "name": "LblName",
+             "targetWidget": "InName",
+             "children": [
+              {
+               "type": "Text",
+               "text": "Name"
+              }
+             ]
+            },
+            {
+             "type": "Input",
+             "name": "InName",
+             "variable": "Name",
+             "mandatory": "True"
+            },
+            {
+             "type": "Expression",
+             "name": "MsgName",
+             "value": "\"Name is required\"",
+             "style": "\"validation-message\""
+            }
+           ]
+          },
+          {
+           "type": "Container",
+           "name": "Footer",
+           "style": "\"flare-form-footer\"",
+           "children": [
+            {
+             "type": "Button",
+             "name": "FtPrimary",
+             "style": "\"btn btn-primary\"",
+             "onClick": "Noop",
+             "children": [
+              {
+               "type": "Text",
+               "text": "Save"
+              }
+             ]
+            },
+            {
+             "type": "Button",
+             "name": "FtSecondary",
+             "style": "\"btn\"",
+             "onClick": "Noop",
+             "children": [
+              {
+               "type": "Text",
+               "text": "Save draft"
+              }
+             ]
+            },
+            {
+             "type": "Button",
+             "name": "FtDismiss",
+             "style": "\"btn btn-cancel\"",
+             "onClick": "Noop",
+             "children": [
+              {
+               "type": "Text",
+               "text": "Cancel"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "resources": [
+    { "name": "FlareIcons.woff2", "file": "assets/fonts/woff2/FlareIcons.woff2", "public": false }
+  ],
+  "edits": [
+    { "op": "set", "element": "FlareIcons.woff2", "properties": { "deployAction": "CopyToApplicationDir" } }
+  ]
+}

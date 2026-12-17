@@ -1,0 +1,1510 @@
+{
+ "references": [
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SetColourMode"
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Navigation",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Navigation",
+   "title": "\"Navigation and data display\"",
+   "styleSheet": ".flare-comp-page { padding: var(--gse-semantic-container-lg-padding); }\n.flare-comp-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-comp-section { font-family: var(--gse-semantic-heading-sm-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); font-weight: var(--gse-semantic-heading-sm-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin: var(--gse-semantic-container-lg-padding) 0 var(--gse-semantic-container-md-gap); }\n.flare-comp-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gse-semantic-container-md-gap); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-comp-surface { padding: var(--gse-semantic-container-lg-padding); background-color: var(--gse-semantic-background-container-page-tonalSubtle); border-radius: var(--gse-semantic-radius-container-md); color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-comp-menu-demo { position: relative; min-height: 160px; }\n.flare-comp-menu-demo .submenu-items { position: absolute; top: 100%; left: 0; opacity: 1; transform: none; min-width: 200px; display: flex; flex-direction: column; }\n.flare-comp-panel-demo .sidebar { position: static; transform: none; height: auto; max-width: 100%; }",
+   "actions": [
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ],
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "Page",
+     "style": "\"flare-comp-page\"",
+     "children": [
+      {
+       "type": "Expression",
+       "name": "Title",
+       "value": "\"Navigation and data display (S6)\"",
+       "style": "\"flare-comp-title\""
+      },
+      {
+       "type": "Container",
+       "name": "ModeBar",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Button",
+         "name": "LightBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseLight",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Light"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DarkBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseDark",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Dark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "Surface",
+       "style": "\"flare-comp-surface\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "SecTabs",
+         "value": "\"Tabs (horizontal and vertical)\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "TabsH",
+         "tag": "div",
+         "attributes": {
+          "class": "\"tabs\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "TabsHHead",
+           "tag": "div",
+           "attributes": {
+            "class": "\"tabs-header\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TabsHList",
+             "tag": "div",
+             "attributes": {
+              "class": "\"list\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsHT1",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab active\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Overview"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsHT2",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Details"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsHT3",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "History"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TabsHContent",
+           "tag": "div",
+           "attributes": {
+            "class": "\"tabs-content\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TabsHPane",
+             "tag": "div",
+             "attributes": {
+              "class": "\"tabs-content-tab open\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Content of the active tab"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "TabsV",
+         "tag": "div",
+         "attributes": {
+          "class": "\"tabs tabs-vertical\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "TabsVHead",
+           "tag": "div",
+           "attributes": {
+            "class": "\"tabs-header\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TabsVList",
+             "tag": "div",
+             "attributes": {
+              "class": "\"list\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsVT1",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab active\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Overview"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsVT2",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Details"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsVT3",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "History"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TabsVContent",
+           "tag": "div",
+           "attributes": {
+            "class": "\"tabs-content\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TabsVPane",
+             "tag": "div",
+             "attributes": {
+              "class": "\"tabs-content-tab open\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Content of the active tab"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "TabsR",
+         "tag": "div",
+         "attributes": {
+          "class": "\"tabs tabs-vertical tabs-header-right\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "TabsRHead",
+           "tag": "div",
+           "attributes": {
+            "class": "\"tabs-header\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TabsRList",
+             "tag": "div",
+             "attributes": {
+              "class": "\"list\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsRT1",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab active\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Overview"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsRT2",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Details"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TabsRT3",
+               "tag": "a",
+               "attributes": {
+                "class": "\"tabs-header-tab\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "History"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TabsRContent",
+           "tag": "div",
+           "attributes": {
+            "class": "\"tabs-content\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TabsRPane",
+             "tag": "div",
+             "attributes": {
+              "class": "\"tabs-content-tab open\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Content of the active tab"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecBc",
+         "value": "\"Breadcrumbs\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "Bc",
+         "tag": "nav",
+         "attributes": {
+          "class": "\"breadcrumbs-content\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "BcI1",
+           "tag": "div",
+           "attributes": {
+            "class": "\"breadcrumbs-item\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "BcL1",
+             "tag": "a",
+             "attributes": {
+              "href": "\"#\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Home"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "BcSep1",
+             "tag": "span",
+             "attributes": {
+              "class": "\"icon\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "/"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "BcI2",
+           "tag": "div",
+           "attributes": {
+            "class": "\"breadcrumbs-item\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "BcL2",
+             "tag": "a",
+             "attributes": {
+              "href": "\"#\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Reports"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "BcSep2",
+             "tag": "span",
+             "attributes": {
+              "class": "\"icon\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "/"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "BcI3",
+           "tag": "div",
+           "attributes": {
+            "class": "\"breadcrumbs-item\""
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Current page"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecMenu",
+         "value": "\"Menu with submenu open\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "MenuDemo",
+         "tag": "div",
+         "attributes": {
+          "class": "\"flare-comp-menu-demo\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "Sub",
+           "tag": "div",
+           "attributes": {
+            "class": "\"submenu open active\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "SubHead",
+             "tag": "div",
+             "attributes": {
+              "class": "\"submenu-header\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "SubItem",
+               "tag": "span",
+               "attributes": {
+                "class": "\"submenu-item\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Reports"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "SubItems",
+             "tag": "div",
+             "attributes": {
+              "class": "\"submenu-items\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "SubA1",
+               "tag": "a",
+               "attributes": {
+                "class": "\"active\"",
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Monthly"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "SubA2",
+               "tag": "a",
+               "attributes": {
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Quarterly"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "SubA3",
+               "tag": "a",
+               "attributes": {
+                "href": "\"#\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Yearly"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecPag",
+         "value": "\"Pagination\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "Pag",
+         "tag": "nav",
+         "attributes": {
+          "class": "\"pagination\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "PagCount",
+           "tag": "div",
+           "attributes": {
+            "class": "\"pagination-counter\""
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "1-10 of 42"
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "PagBox",
+           "tag": "div",
+           "attributes": {
+            "class": "\"pagination-container\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "PagPrev",
+             "tag": "button",
+             "attributes": {
+              "class": "\"pagination-button\"",
+              "disabled": "\"disabled\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "<"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "Pag1",
+             "tag": "button",
+             "attributes": {
+              "class": "\"pagination-button is--active\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "1"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "Pag2",
+             "tag": "button",
+             "attributes": {
+              "class": "\"pagination-button\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "2"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "Pag3",
+             "tag": "button",
+             "attributes": {
+              "class": "\"pagination-button\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "3"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "PagNext",
+             "tag": "button",
+             "attributes": {
+              "class": "\"pagination-button\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": ">"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecTable",
+         "value": "\"Table (header, rows, selected row)\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "Tbl",
+         "tag": "table",
+         "attributes": {
+          "class": "\"table\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "TblHead",
+           "tag": "thead",
+           "attributes": {
+            "class": "\"table-header\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TblHR",
+             "tag": "tr",
+             "attributes": {},
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "TblH1",
+               "tag": "th",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Name"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TblH2",
+               "tag": "th",
+               "attributes": {
+                "class": "\"sortable sorted\""
+               },
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Status"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TblH3",
+               "tag": "th",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Owner"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TblBody",
+           "tag": "tbody",
+           "attributes": {},
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TblR1",
+             "tag": "tr",
+             "attributes": {
+              "class": "\"table-row\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR1C0",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Report"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR1C1",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Active"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR1C2",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Ana"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "TblR2",
+             "tag": "tr",
+             "attributes": {
+              "class": "\"table-row table-row-selected\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR2C0",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Export"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR2C1",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Pending"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR2C2",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Rui"
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "TblR3",
+             "tag": "tr",
+             "attributes": {
+              "class": "\"table-row\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR3C0",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Import"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR3C1",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Done"
+                }
+               ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "TblR3C2",
+               "tag": "td",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Eva"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecCard",
+         "value": "\"Card\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "Card",
+         "tag": "div",
+         "attributes": {
+          "class": "\"card\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "CardT",
+           "tag": "div",
+           "attributes": {
+            "class": "\"card-title\""
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Card title"
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "CardP",
+           "tag": "p",
+           "attributes": {},
+           "children": [
+            {
+             "type": "Text",
+             "text": "Card content with a border and radius 8."
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecChips",
+         "value": "\"Tag, badge and avatar\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "RowChips",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "TagS",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag tag-small background-primary\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagSS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Small"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagD",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-primary\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagDS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Default"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagM",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag tag-medium background-primary\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagMS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Medium"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "BdgS",
+           "tag": "span",
+           "attributes": {
+            "class": "\"badge badge-small background-primary\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "BdgSS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "3"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "BdgM",
+           "tag": "span",
+           "attributes": {
+            "class": "\"badge badge-medium background-primary\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "BdgMS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "12"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagE",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-red\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagES",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Error"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagN",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-neutral-3\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagNS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Neutral 3"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagN1",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-neutral-1\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagN1S",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Neutral 1"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagN5",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-neutral-5\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagN5S",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Neutral 5"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagN9",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-neutral-9\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagN9S",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Neutral 9"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagI",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-info\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagIS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Info"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagX",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-warning\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagXS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Warning"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagS2",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-success\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagS2S",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Success"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "TagT",
+           "tag": "span",
+           "attributes": {
+            "class": "\"tag background-transparent\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "TagTS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "Transparent"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "AvS",
+           "tag": "span",
+           "attributes": {
+            "class": "\"avatar avatar-small background-primary\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AvSS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "AB"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "AvD",
+           "tag": "span",
+           "attributes": {
+            "class": "\"avatar background-primary\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AvDS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "CD"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "AvM",
+           "tag": "span",
+           "attributes": {
+            "class": "\"avatar avatar-medium background-primary\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AvMS",
+             "tag": "span",
+             "attributes": {},
+             "children": [
+              {
+               "type": "Text",
+               "text": "EF"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecAcc",
+         "value": "\"Accordion\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "Acc1",
+         "tag": "div",
+         "attributes": {},
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "AccA",
+           "tag": "div",
+           "attributes": {
+            "class": "\"section-expandable is--open\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AccAT",
+             "tag": "div",
+             "attributes": {
+              "class": "\"section-expandable-title\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "AccATx",
+               "tag": "span",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Open item"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "AccB",
+           "tag": "div",
+           "attributes": {
+            "class": "\"section-expandable\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AccBT",
+             "tag": "div",
+             "attributes": {
+              "class": "\"section-expandable-title\""
+             },
+             "children": [
+              {
+               "type": "AdvancedHtml",
+               "name": "AccBTx",
+               "tag": "span",
+               "attributes": {},
+               "children": [
+                {
+                 "type": "Text",
+                 "text": "Closed item"
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecPanel",
+         "value": "\"Side panel (demo, static)\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "PanelDemo",
+         "tag": "div",
+         "attributes": {
+          "class": "\"flare-comp-panel-demo\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "Panel",
+           "tag": "div",
+           "attributes": {
+            "class": "\"sidebar sidebar-open\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "PanelH",
+             "tag": "div",
+             "attributes": {
+              "class": "\"sidebar-header\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Panel title"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "PanelC",
+             "tag": "div",
+             "attributes": {
+              "class": "\"sidebar-content\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Panel content, 400px wide"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

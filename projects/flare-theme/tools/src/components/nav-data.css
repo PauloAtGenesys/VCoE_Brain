@@ -1,0 +1,93 @@
+/* Components, groups Navigation and Data display (S6): tabs, breadcrumbs, menus, pagination, table, card, tag, badge, avatar, accordion, side panel, on the OutSystems UI classes. Spark publishes no pixel values for these components, only the tokens used here (2px tab indicator, 1px focus offset, row/container sizes, radii, side panel widths, elevation); everything else is derived and marked. Surfaces use elevated/default so they follow dark mode (OutSystems UI paints them neutral-0, white in both modes). */
+
+/* Tabs */
+.tabs-header-tab { box-sizing: border-box; min-height: var(--gse-semantic-size-container-lg); padding: 0 var(--gse-semantic-container-md-padding); margin-left: 0; border-bottom: var(--gse-semantic-size-divider-tabIndicatorWidth) solid transparent; color: var(--gse-semantic-foreground-container-midEmphasis); font-family: var(--gse-semantic-body-md-semiBold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-semiBold-fontSize); line-height: var(--gse-semantic-body-md-semiBold-lineHeight); font-weight: var(--gse-semantic-body-md-semiBold-fontWeight); text-decoration: none; } /* derived: tab height 40, padding, label style body/md/semiBold */
+.desktop .tabs-header-tab:hover { border-bottom: var(--gse-semantic-size-divider-tabIndicatorWidth) solid var(--gse-semantic-border-container-edges-midEmphasis); color: var(--gse-semantic-foreground-container-highEmphasis); text-decoration: none; } /* derived: hover bar is neutral so it differs from the active bar */
+.tabs-header-tab.active, .desktop .tabs-header-tab.active:hover { border-bottom: var(--gse-semantic-size-divider-tabIndicatorWidth) solid var(--gse-semantic-foreground-interactive-indicator-default); color: var(--gse-semantic-foreground-container-highEmphasis); font-weight: var(--gse-semantic-body-md-semiBold-fontWeight); }
+.tabs .tabs-content { border-top: var(--gse-semantic-size-divider-width) solid var(--gse-semantic-border-container-edges-default); padding: var(--gse-semantic-container-lg-padding) 0; }
+.tabs.tabs-vertical .tabs-header-tab { border-bottom: 0; border-right: var(--gse-semantic-size-divider-tabIndicatorWidth) solid transparent; }
+.desktop .tabs.tabs-vertical .tabs-header-tab:hover { border-bottom: 0; border-right: var(--gse-semantic-size-divider-tabIndicatorWidth) solid var(--gse-semantic-border-container-edges-midEmphasis); }
+.tabs.tabs-vertical .tabs-header-tab.active, .desktop .tabs.tabs-vertical .tabs-header-tab.active:hover { border-bottom: 0; border-right: var(--gse-semantic-size-divider-tabIndicatorWidth) solid var(--gse-semantic-foreground-interactive-indicator-default); }
+.tabs.tabs-vertical .tabs-content { border-top: 0; border-left: var(--gse-semantic-size-divider-width) solid var(--gse-semantic-border-container-edges-default); padding: 0 var(--gse-semantic-container-lg-padding); }
+
+.tabs.tabs-vertical.tabs-header-right .tabs-header .tabs-header-tab { border-right: 0; border-left: var(--gse-semantic-size-divider-tabIndicatorWidth) solid transparent; }
+.desktop .tabs.tabs-vertical.tabs-header-right .tabs-header-tab:hover { border-right: 0; border-left: var(--gse-semantic-size-divider-tabIndicatorWidth) solid var(--gse-semantic-border-container-edges-midEmphasis); }
+.tabs.tabs-vertical.tabs-header-right .tabs-header .tabs-header-tab.active, .desktop .tabs.tabs-vertical.tabs-header-right .tabs-header-tab.active:hover { border-right: 0; border-left: var(--gse-semantic-size-divider-tabIndicatorWidth) solid var(--gse-semantic-foreground-interactive-indicator-default); }
+.tabs.tabs-vertical.tabs-header-right .tabs-content { border-left: 0; border-right: var(--gse-semantic-size-divider-width) solid var(--gse-semantic-border-container-edges-default); }
+
+/* Breadcrumbs */
+.breadcrumbs-item { color: var(--gse-semantic-foreground-container-midEmphasis); font-size: var(--gse-semantic-body-md-regular-fontSize); line-height: var(--gse-semantic-body-md-regular-lineHeight); }
+.breadcrumbs-item .icon { color: var(--gse-semantic-foreground-container-lowEmphasis); }
+.breadcrumbs-item:last-child { color: var(--gse-semantic-foreground-container-highEmphasis); font-weight: var(--gse-semantic-body-md-semiBold-fontWeight); } /* derived: current page emphasised */
+
+/* Menus (application menu and submenus) */
+.app-menu-links a { color: var(--gse-semantic-foreground-container-midEmphasis); text-decoration: none; }
+.desktop .app-menu-links a:hover, .desktop .submenu-items a:hover { background-color: var(--gse-semantic-background-container-elevated-hover); color: var(--gse-semantic-foreground-container-highEmphasis); text-decoration: none; }
+.app-menu-links a.active, .submenu.active .submenu-item, .submenu.active .submenu-item a, .submenu-items a.active, .desktop .submenu-items a.active:hover { color: var(--gse-semantic-foreground-container-highEmphasis); }
+.layout:not(.layout-side) .app-menu-links a.active, .desktop .submenu-header:hover, .submenu.active .submenu-header { border-bottom-color: var(--gse-semantic-foreground-interactive-indicator-default); }
+.layout-side .app-menu-links a.active, .layout-side .submenu.active .submenu-header, .tablet .submenu.active .submenu-header, .phone .submenu.active .submenu-header { border-left-color: var(--gse-semantic-foreground-interactive-indicator-default); }
+.submenu-items { background-color: var(--gse-semantic-background-container-elevated-default); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-md); z-index: var(--gse-semantic-elevation-7Menu); } /* derived: menu surface and border */
+.submenu.active .submenu-icon:before { border-color: var(--gse-semantic-foreground-container-highEmphasis); }
+.layout-side .app-menu-content, .aside-overlay .app-menu-content, .tablet .app-menu-content, .phone .app-menu-content { background-color: var(--gse-semantic-background-container-elevated-default); }
+
+.submenu.active.open .submenu-item, .desktop .submenu.active .submenu-header:hover .submenu-item, .desktop .submenu:hover .submenu-item, .desktop .submenu-item a:hover { color: var(--gse-semantic-foreground-container-highEmphasis); }
+.desktop .submenu-header:hover, .submenu.active .submenu-header { border-bottom-color: var(--gse-semantic-foreground-interactive-indicator-default); }
+.submenu-items, .sidebar { box-shadow: none; } /* derived: OutSystems UI shadows are black 10%; Spark publishes no shadow tokens */
+
+/* Pagination */
+.pagination-counter { color: var(--gse-semantic-foreground-container-midEmphasis); }
+.pagination-button { box-sizing: border-box; min-width: var(--gse-semantic-size-interactive-md); height: var(--gse-semantic-size-interactive-md); background-color: var(--gse-semantic-background-container-elevated-default); border: var(--gse-semantic-borderWidth-interactive-edges) solid var(--gse-semantic-border-interactive-tertiary-divider); border-radius: var(--gse-semantic-radius-interactive-sm); color: var(--gse-semantic-foreground-interactive-ghost-default); }
+.desktop .pagination-button:not(.is--ellipsis):hover { background-color: var(--gse-semantic-background-interactive-ghost-hover); border-color: var(--gse-semantic-border-interactive-tertiary-divider); color: var(--gse-semantic-foreground-interactive-ghost-hover); }
+.pagination-button.is--active { background-color: var(--gse-semantic-background-interactive-primary-default); border-color: var(--gse-semantic-background-interactive-primary-default); color: var(--gse-semantic-foreground-interactive-primary-default); } /* derived: current page = primary */
+.pagination-button.is--ellipsis { background-color: transparent; }
+
+/* Table and list */
+.table-header th { height: var(--gse-semantic-size-container-lg); padding: 0 var(--gse-semantic-container-sm-padding); background-color: var(--gse-semantic-background-container-elevated-header); border-bottom: var(--gse-semantic-borderWidth-container-divider) solid var(--gse-semantic-border-container-edges-dataTable-divider); color: var(--gse-semantic-foreground-container-highEmphasis); font-family: var(--gse-semantic-body-md-semiBold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-semiBold-fontSize); line-height: var(--gse-semantic-body-md-semiBold-lineHeight); font-weight: var(--gse-semantic-body-md-semiBold-fontWeight); } /* derived: row height 40 (design), padding container/sm, header label body/md/semiBold */
+.desktop .table-header th.sortable:hover, .table-header th.sorted { color: var(--gse-semantic-foreground-container-highEmphasis); }
+.desktop .table-header th.sortable:hover .sortable-icon:before, .table-header th.sorted .sortable-icon:before { border-bottom-color: var(--gse-semantic-foreground-interactive-link-default); }
+.desktop .table-header th.sortable:hover .sortable-icon:after, .table-header th.sorted .sortable-icon:after { border-top-color: var(--gse-semantic-foreground-interactive-link-default); }
+.table-row td { height: var(--gse-semantic-size-container-lg); padding: 0 var(--gse-semantic-container-sm-padding); background: var(--gse-semantic-background-container-elevated-default); border-bottom: var(--gse-semantic-borderWidth-container-divider) solid var(--gse-semantic-border-container-edges-dataTable-divider); color: var(--gse-semantic-foreground-container-highEmphasis); font-size: var(--gse-semantic-body-md-regular-fontSize); line-height: var(--gse-semantic-body-md-regular-lineHeight); }
+.table-row-small td { height: var(--gse-semantic-size-container-md); } /* derived: compact rows 32 */
+.table-row-medium td { height: var(--gse-semantic-size-container-xl); } /* derived: tall rows 48 */
+.table-row-stripping:nth-child(even) td { background: var(--gse-semantic-background-container-page-tonalSubtle); }
+.table-row:hover td { background: var(--gse-semantic-background-container-elevated-hover); }
+.table-row.table-row-selected td { background: var(--gse-semantic-background-container-elevated-activeSubtle); }
+.table { border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-dataTable-default); border-radius: var(--gse-semantic-radius-container-md); } /* derived: table outline */
+
+/* Card */
+.card { background-color: var(--gse-semantic-background-container-elevated-default); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-md); padding: var(--gse-semantic-container-md-padding); color: var(--gse-semantic-foreground-container-highEmphasis); } /* derived: card padding container/md */
+.card-background { border-radius: var(--gse-semantic-radius-container-md); padding: var(--gse-semantic-container-md-padding); }
+
+/* Tag, badge, avatar: coloured by the OutSystems UI background-* classes, which the bridge maps to Spark colours */
+.tag { border-radius: var(--gse-semantic-radius-interactive-lg); font-family: var(--gse-semantic-body-sm-semiBold-fontFamily), system-ui, sans-serif; font-weight: var(--gse-semantic-body-sm-semiBold-fontWeight); }
+.tag.tag-small { height: var(--gse-semantic-size-interactive-xs); font-size: var(--gse-semantic-body-sm-semiBold-fontSize); padding: 0 var(--gse-semantic-container-sm-padding); } /* derived: 20px */
+.tag { height: var(--gse-semantic-size-interactive-sm); font-size: var(--gse-semantic-body-sm-semiBold-fontSize); padding: 0 var(--gse-semantic-container-sm-padding); } /* derived: default 24px */
+.tag.tag-medium { height: var(--gse-semantic-size-interactive-md); font-size: var(--gse-semantic-body-md-semiBold-fontSize); padding: 0 var(--gse-semantic-container-md-padding); } /* derived: 32px */
+.badge { border-radius: var(--gse-semantic-radius-interactive-xl); font-family: var(--gse-semantic-body-sm-semiBold-fontFamily), system-ui, sans-serif; font-weight: var(--gse-semantic-body-sm-semiBold-fontWeight); }
+.avatar { border-radius: var(--gse-semantic-radius-container-full); font-family: var(--gse-semantic-body-md-semiBold-fontFamily), system-ui, sans-serif; font-weight: var(--gse-semantic-body-md-semiBold-fontWeight); }
+
+/* Dark mode: OutSystems UI keeps white text while some fills turn light; only those fills take the page colour (measured, Review 17). Error stays white (3.90:1, Spark's own value, BR1); transparent fills use the link colour. */
+[flare-mode="dark"] :is(.tag, .badge, .avatar):is(.background-secondary, .background-success, .background-warning, .background-neutral-0, .background-neutral-7, .background-neutral-9, .background-neutral-10) { color: var(--gse-semantic-background-container-page-default); } /* derived */
+[flare-mode="dark"] :is(.tag, .badge, .avatar).background-transparent { color: var(--gse-semantic-foreground-interactive-link-default); } /* derived */
+
+/* Menu links after a tap on tablet and phone keep the hover state: repeat the readable colour */
+.tablet .app-menu-links a:hover, .phone .app-menu-links a:hover { color: var(--gse-semantic-foreground-container-highEmphasis); }
+
+/* Accordion */
+.section-expandable { background-color: var(--gse-semantic-background-container-elevated-default); border-color: var(--gse-semantic-border-container-edges-default); color: var(--gse-semantic-foreground-container-highEmphasis); }
+.section-expandable.is--open { border-top: var(--gse-semantic-size-divider-tabIndicatorWidth) solid var(--gse-semantic-foreground-interactive-indicator-default); } /* derived: open item uses the tab indicator */
+[data-block*="AccordionItem"]:first-child .section-expandable { border-radius: var(--gse-semantic-radius-container-md) var(--gse-semantic-radius-container-md) 0 0; }
+[data-block*="AccordionItem"]:last-child .section-expandable { border-radius: 0 0 var(--gse-semantic-radius-container-md) var(--gse-semantic-radius-container-md); }
+.section-expandable .section-expandable-title { font-family: var(--gse-semantic-body-md-semiBold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-semiBold-fontSize); line-height: var(--gse-semantic-body-md-semiBold-lineHeight); padding: var(--gse-semantic-container-md-padding); }
+.tablet .section-expandable .section-expandable-title, .phone .section-expandable .section-expandable-title { font-size: var(--gse-semantic-body-md-semiBold-fontSize); }
+.section-expandable .section-expandable-icon { color: var(--gse-semantic-foreground-container-midEmphasis); }
+
+/* Side panel: widths 400 / 560 / 960 (Spark layout tokens), surface and elevation 100 */
+.sidebar { width: var(--gse-semantic-layout-sidePanel-widthSm); background-color: var(--gse-semantic-background-container-elevated-default); border-left: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); color: var(--gse-semantic-foreground-container-highEmphasis); top: var(--gse-semantic-layout-appBar-height); height: calc(100% - var(--gse-semantic-layout-appBar-height)); z-index: var(--gse-semantic-elevation-2SidePanel); } /* derived: default width = small (400); sits under the 64px app bar (elevation 100 < 200), as in Spark */
+.sidebar.flare-sidepanel-md { width: var(--gse-semantic-layout-sidePanel-widthMd); }
+.sidebar.flare-sidepanel-lg { width: var(--gse-semantic-layout-sidePanel-widthLg); }
+.sidebar-header, .sidebar-content { padding: var(--gse-semantic-container-md-padding) var(--gse-semantic-container-lg-padding); }
+.phone .sidebar, .tablet .sidebar { width: 100%; max-width: var(--gse-semantic-layout-sidePanel-widthLg); } /* derived: full width on small screens */
+
+/* Tags on the mid-grey fills (neutral-5, neutral-6): white text fails in light mode (QA S6), use the high-emphasis text colour */
+:is(.tag, .badge, .avatar):is(.background-neutral-5, .background-neutral-6) { color: var(--gse-semantic-foreground-container-highEmphasis); } /* derived */

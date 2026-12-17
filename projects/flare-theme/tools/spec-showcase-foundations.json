@@ -1,0 +1,2160 @@
+{
+ "staticEntities": [
+  {
+   "name": "TextStyle",
+   "description": "Spark text styles shown on the Typography screen, generated from tools/tokens/scales.json. Record ids are positional.",
+   "attributes": [
+    {
+     "name": "Style",
+     "length": 60
+    },
+    {
+     "name": "Family",
+     "length": 40
+    },
+    {
+     "name": "Weight",
+     "length": 10
+    },
+    {
+     "name": "Size",
+     "length": 10
+    },
+    {
+     "name": "LineHeight",
+     "length": 10
+    },
+    {
+     "name": "ClassName",
+     "length": 80
+    }
+   ],
+   "records": [
+    {
+     "identifier": "S001",
+     "label": "S001",
+     "order": 1,
+     "values": {
+      "Style": "\"heading-xl-bold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"700\"",
+      "Size": "\"36px\"",
+      "LineHeight": "\"44px\"",
+      "ClassName": "\"flare-text-heading-xl-bold\""
+     }
+    },
+    {
+     "identifier": "S002",
+     "label": "S002",
+     "order": 2,
+     "values": {
+      "Style": "\"heading-xl-semiBold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"600\"",
+      "Size": "\"36px\"",
+      "LineHeight": "\"44px\"",
+      "ClassName": "\"flare-text-heading-xl-semiBold\""
+     }
+    },
+    {
+     "identifier": "S003",
+     "label": "S003",
+     "order": 3,
+     "values": {
+      "Style": "\"heading-lg-bold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"700\"",
+      "Size": "\"24px\"",
+      "LineHeight": "\"32px\"",
+      "ClassName": "\"flare-text-heading-lg-bold\""
+     }
+    },
+    {
+     "identifier": "S004",
+     "label": "S004",
+     "order": 4,
+     "values": {
+      "Style": "\"heading-lg-semiBold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"600\"",
+      "Size": "\"24px\"",
+      "LineHeight": "\"32px\"",
+      "ClassName": "\"flare-text-heading-lg-semiBold\""
+     }
+    },
+    {
+     "identifier": "S005",
+     "label": "S005",
+     "order": 5,
+     "values": {
+      "Style": "\"heading-md-bold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"700\"",
+      "Size": "\"18px\"",
+      "LineHeight": "\"27px\"",
+      "ClassName": "\"flare-text-heading-md-bold\""
+     }
+    },
+    {
+     "identifier": "S006",
+     "label": "S006",
+     "order": 6,
+     "values": {
+      "Style": "\"heading-md-semiBold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"600\"",
+      "Size": "\"18px\"",
+      "LineHeight": "\"27px\"",
+      "ClassName": "\"flare-text-heading-md-semiBold\""
+     }
+    },
+    {
+     "identifier": "S007",
+     "label": "S007",
+     "order": 7,
+     "values": {
+      "Style": "\"heading-sm-bold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"700\"",
+      "Size": "\"16px\"",
+      "LineHeight": "\"24px\"",
+      "ClassName": "\"flare-text-heading-sm-bold\""
+     }
+    },
+    {
+     "identifier": "S008",
+     "label": "S008",
+     "order": 8,
+     "values": {
+      "Style": "\"heading-sm-semiBold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"600\"",
+      "Size": "\"16px\"",
+      "LineHeight": "\"24px\"",
+      "ClassName": "\"flare-text-heading-sm-semiBold\""
+     }
+    },
+    {
+     "identifier": "S009",
+     "label": "S009",
+     "order": 9,
+     "values": {
+      "Style": "\"heading-xs-bold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"700\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"24px\"",
+      "ClassName": "\"flare-text-heading-xs-bold\""
+     }
+    },
+    {
+     "identifier": "S010",
+     "label": "S010",
+     "order": 10,
+     "values": {
+      "Style": "\"heading-xs-semiBold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"600\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"24px\"",
+      "ClassName": "\"flare-text-heading-xs-semiBold\""
+     }
+    },
+    {
+     "identifier": "S011",
+     "label": "S011",
+     "order": 11,
+     "values": {
+      "Style": "\"heading-overline\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"600\"",
+      "Size": "\"12px\"",
+      "LineHeight": "\"16px\"",
+      "ClassName": "\"flare-text-heading-overline\""
+     }
+    },
+    {
+     "identifier": "S012",
+     "label": "S012",
+     "order": 12,
+     "values": {
+      "Style": "\"subheading-bold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"700\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"20px\"",
+      "ClassName": "\"flare-text-subheading-bold\""
+     }
+    },
+    {
+     "identifier": "S013",
+     "label": "S013",
+     "order": 13,
+     "values": {
+      "Style": "\"subheading-semiBold\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"600\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"20px\"",
+      "ClassName": "\"flare-text-subheading-semiBold\""
+     }
+    },
+    {
+     "identifier": "S014",
+     "label": "S014",
+     "order": 14,
+     "values": {
+      "Style": "\"subheading-regular\"",
+      "Family": "\"Urbanist\"",
+      "Weight": "\"400\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"20px\"",
+      "ClassName": "\"flare-text-subheading-regular\""
+     }
+    },
+    {
+     "identifier": "S015",
+     "label": "S015",
+     "order": 15,
+     "values": {
+      "Style": "\"body-lg-regular\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"400\"",
+      "Size": "\"16px\"",
+      "LineHeight": "\"24px\"",
+      "ClassName": "\"flare-text-body-lg-regular\""
+     }
+    },
+    {
+     "identifier": "S016",
+     "label": "S016",
+     "order": 16,
+     "values": {
+      "Style": "\"body-lg-link\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"600\"",
+      "Size": "\"16px\"",
+      "LineHeight": "\"24px\"",
+      "ClassName": "\"flare-text-body-lg-link\""
+     }
+    },
+    {
+     "identifier": "S017",
+     "label": "S017",
+     "order": 17,
+     "values": {
+      "Style": "\"body-lg-bold\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"700\"",
+      "Size": "\"16px\"",
+      "LineHeight": "\"24px\"",
+      "ClassName": "\"flare-text-body-lg-bold\""
+     }
+    },
+    {
+     "identifier": "S018",
+     "label": "S018",
+     "order": 18,
+     "values": {
+      "Style": "\"body-lg-semiBold\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"600\"",
+      "Size": "\"16px\"",
+      "LineHeight": "\"24px\"",
+      "ClassName": "\"flare-text-body-lg-semiBold\""
+     }
+    },
+    {
+     "identifier": "S019",
+     "label": "S019",
+     "order": 19,
+     "values": {
+      "Style": "\"body-md-regular\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"400\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"20px\"",
+      "ClassName": "\"flare-text-body-md-regular\""
+     }
+    },
+    {
+     "identifier": "S020",
+     "label": "S020",
+     "order": 20,
+     "values": {
+      "Style": "\"body-md-link\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"600\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"20px\"",
+      "ClassName": "\"flare-text-body-md-link\""
+     }
+    },
+    {
+     "identifier": "S021",
+     "label": "S021",
+     "order": 21,
+     "values": {
+      "Style": "\"body-md-bold\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"700\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"20px\"",
+      "ClassName": "\"flare-text-body-md-bold\""
+     }
+    },
+    {
+     "identifier": "S022",
+     "label": "S022",
+     "order": 22,
+     "values": {
+      "Style": "\"body-md-semiBold\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"600\"",
+      "Size": "\"14px\"",
+      "LineHeight": "\"20px\"",
+      "ClassName": "\"flare-text-body-md-semiBold\""
+     }
+    },
+    {
+     "identifier": "S023",
+     "label": "S023",
+     "order": 23,
+     "values": {
+      "Style": "\"body-sm-regular\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"400\"",
+      "Size": "\"12px\"",
+      "LineHeight": "\"18px\"",
+      "ClassName": "\"flare-text-body-sm-regular\""
+     }
+    },
+    {
+     "identifier": "S024",
+     "label": "S024",
+     "order": 24,
+     "values": {
+      "Style": "\"body-sm-link\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"600\"",
+      "Size": "\"12px\"",
+      "LineHeight": "\"18px\"",
+      "ClassName": "\"flare-text-body-sm-link\""
+     }
+    },
+    {
+     "identifier": "S025",
+     "label": "S025",
+     "order": 25,
+     "values": {
+      "Style": "\"body-sm-bold\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"700\"",
+      "Size": "\"12px\"",
+      "LineHeight": "\"18px\"",
+      "ClassName": "\"flare-text-body-sm-bold\""
+     }
+    },
+    {
+     "identifier": "S026",
+     "label": "S026",
+     "order": 26,
+     "values": {
+      "Style": "\"body-sm-semiBold\"",
+      "Family": "\"'Noto Sans'\"",
+      "Weight": "\"600\"",
+      "Size": "\"12px\"",
+      "LineHeight": "\"18px\"",
+      "ClassName": "\"flare-text-body-sm-semiBold\""
+     }
+    },
+    {
+     "identifier": "S027",
+     "label": "S027",
+     "order": 27,
+     "values": {
+      "Style": "\"code-sm-regular\"",
+      "Family": "\"'Noto Sans Mono'\"",
+      "Weight": "\"400\"",
+      "Size": "\"12px\"",
+      "LineHeight": "\"16px\"",
+      "ClassName": "\"flare-text-code-sm-regular\""
+     }
+    }
+   ]
+  },
+  {
+   "name": "ScaleToken",
+   "description": "Spacing, size, radius, border, layout and elevation tokens shown on the Foundations screen, generated from tools/tokens/scales.json. Record ids are positional.",
+   "attributes": [
+    {
+     "name": "Group",
+     "length": 20
+    },
+    {
+     "name": "Token",
+     "length": 160
+    },
+    {
+     "name": "Value",
+     "length": 20
+    },
+    {
+     "name": "VisualClass",
+     "length": 40
+    },
+    {
+     "name": "Documented",
+     "length": 20
+    }
+   ],
+   "records": [
+    {
+     "identifier": "K001",
+     "label": "K001",
+     "order": 1,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-xl-gap\"",
+      "Value": "\"24px\"",
+      "VisualClass": "\"flare-bar-001\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K002",
+     "label": "K002",
+     "order": 2,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-xl-padding\"",
+      "Value": "\"32px\"",
+      "VisualClass": "\"flare-bar-002\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K003",
+     "label": "K003",
+     "order": 3,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-lg-gap\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-bar-003\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K004",
+     "label": "K004",
+     "order": 4,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-lg-padding\"",
+      "Value": "\"24px\"",
+      "VisualClass": "\"flare-bar-004\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K005",
+     "label": "K005",
+     "order": 5,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-md-gap\"",
+      "Value": "\"12px\"",
+      "VisualClass": "\"flare-bar-005\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K006",
+     "label": "K006",
+     "order": 6,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-md-padding\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-bar-006\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K007",
+     "label": "K007",
+     "order": 7,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-sm-gap\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-007\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K008",
+     "label": "K008",
+     "order": 8,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-sm-padding\"",
+      "Value": "\"12px\"",
+      "VisualClass": "\"flare-bar-008\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K009",
+     "label": "K009",
+     "order": 9,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-xs-gap\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-009\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K010",
+     "label": "K010",
+     "order": 10,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-xs-padding\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-010\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K011",
+     "label": "K011",
+     "order": 11,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-2xs-gap\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bar-011\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K012",
+     "label": "K012",
+     "order": 12,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-container-2xs-padding\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bar-012\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K013",
+     "label": "K013",
+     "order": 13,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-xl-gap\"",
+      "Value": "\"12px\"",
+      "VisualClass": "\"flare-bar-013\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K014",
+     "label": "K014",
+     "order": 14,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-xl-padding\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-bar-014\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K015",
+     "label": "K015",
+     "order": 15,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-lg-gap\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-015\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K016",
+     "label": "K016",
+     "order": 16,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-lg-padding\"",
+      "Value": "\"12px\"",
+      "VisualClass": "\"flare-bar-016\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K017",
+     "label": "K017",
+     "order": 17,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-md-gap\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-017\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K018",
+     "label": "K018",
+     "order": 18,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-md-padding\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-018\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K019",
+     "label": "K019",
+     "order": 19,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-sm-gap\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bar-019\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K020",
+     "label": "K020",
+     "order": 20,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-sm-padding\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-020\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K021",
+     "label": "K021",
+     "order": 21,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-interactive-xs-padding\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bar-021\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K022",
+     "label": "K022",
+     "order": 22,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-formField-gap\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-022\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K023",
+     "label": "K023",
+     "order": 23,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-formField-padding\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-023\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K024",
+     "label": "K024",
+     "order": 24,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-formControl-textInput-md-padding\"",
+      "Value": "\"12px\"",
+      "VisualClass": "\"flare-bar-024\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K025",
+     "label": "K025",
+     "order": 25,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-formControl-textInput-sm-padding\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-025\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K026",
+     "label": "K026",
+     "order": 26,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-formControl-clickInput-gap\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-026\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K027",
+     "label": "K027",
+     "order": 27,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-formControl-clickInput-padding\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-027\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K028",
+     "label": "K028",
+     "order": 28,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-formControl-groupedInput-gap\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-028\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K029",
+     "label": "K029",
+     "order": 29,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-divider-md-padding\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-029\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K030",
+     "label": "K030",
+     "order": 30,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-divider-lg-margin\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-030\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K031",
+     "label": "K031",
+     "order": 31,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-divider-md-margin\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-031\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K032",
+     "label": "K032",
+     "order": 32,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-divider-sm-margin\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bar-032\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K033",
+     "label": "K033",
+     "order": 33,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-divider-xs-margin\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bar-033\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K034",
+     "label": "K034",
+     "order": 34,
+     "values": {
+      "Group": "\"spacing\"",
+      "Token": "\"--gse-semantic-focusOutline-offset\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bar-034\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K035",
+     "label": "K035",
+     "order": 35,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-xl\"",
+      "Value": "\"48px\"",
+      "VisualClass": "\"flare-bar-035\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K036",
+     "label": "K036",
+     "order": 36,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-lg\"",
+      "Value": "\"40px\"",
+      "VisualClass": "\"flare-bar-036\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K037",
+     "label": "K037",
+     "order": 37,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-md\"",
+      "Value": "\"32px\"",
+      "VisualClass": "\"flare-bar-037\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K038",
+     "label": "K038",
+     "order": 38,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-sm-height\"",
+      "Value": "\"32px\"",
+      "VisualClass": "\"flare-bar-038\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K039",
+     "label": "K039",
+     "order": 39,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-sm-minHeight\"",
+      "Value": "\"20px\"",
+      "VisualClass": "\"flare-bar-039\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K040",
+     "label": "K040",
+     "order": 40,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-xs-height\"",
+      "Value": "\"20px\"",
+      "VisualClass": "\"flare-bar-040\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K041",
+     "label": "K041",
+     "order": 41,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-xs-minHeight\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-bar-041\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K042",
+     "label": "K042",
+     "order": 42,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-2xs\"",
+      "Value": "\"12px\"",
+      "VisualClass": "\"flare-bar-042\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K043",
+     "label": "K043",
+     "order": 43,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-3xs\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-043\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K044",
+     "label": "K044",
+     "order": 44,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-container-4xs\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-044\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K045",
+     "label": "K045",
+     "order": 45,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-interactive-xl\"",
+      "Value": "\"40px\"",
+      "VisualClass": "\"flare-bar-045\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K046",
+     "label": "K046",
+     "order": 46,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-interactive-md\"",
+      "Value": "\"32px\"",
+      "VisualClass": "\"flare-bar-046\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K047",
+     "label": "K047",
+     "order": 47,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-interactive-sm\"",
+      "Value": "\"24px\"",
+      "VisualClass": "\"flare-bar-047\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K048",
+     "label": "K048",
+     "order": 48,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-interactive-xs\"",
+      "Value": "\"20px\"",
+      "VisualClass": "\"flare-bar-048\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K049",
+     "label": "K049",
+     "order": 49,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-formControl-textInput-lg-height\"",
+      "Value": "\"98px\"",
+      "VisualClass": "\"flare-bar-049\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K050",
+     "label": "K050",
+     "order": 50,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-formControl-textInput-md-height\"",
+      "Value": "\"32px\"",
+      "VisualClass": "\"flare-bar-050\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K051",
+     "label": "K051",
+     "order": 51,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-formControl-clickInput-md\"",
+      "Value": "\"32px\"",
+      "VisualClass": "\"flare-bar-051\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K052",
+     "label": "K052",
+     "order": 52,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-formControl-clickInput-sm\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-bar-052\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K053",
+     "label": "K053",
+     "order": 53,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-divider-width\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bar-053\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K054",
+     "label": "K054",
+     "order": 54,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-divider-trackHeight\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-bar-054\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K055",
+     "label": "K055",
+     "order": 55,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-divider-tabIndicatorWidth\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bar-055\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K056",
+     "label": "K056",
+     "order": 56,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-assets-xs\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-bar-056\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K057",
+     "label": "K057",
+     "order": 57,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-assets-sm\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-bar-057\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K058",
+     "label": "K058",
+     "order": 58,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-assets-md\"",
+      "Value": "\"24px\"",
+      "VisualClass": "\"flare-bar-058\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K059",
+     "label": "K059",
+     "order": 59,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-assets-lg\"",
+      "Value": "\"32px\"",
+      "VisualClass": "\"flare-bar-059\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K060",
+     "label": "K060",
+     "order": 60,
+     "values": {
+      "Group": "\"size\"",
+      "Token": "\"--gse-semantic-size-assets-xl\"",
+      "Value": "\"48px\"",
+      "VisualClass": "\"flare-bar-060\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K061",
+     "label": "K061",
+     "order": 61,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-container-sm\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-rad-061\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K062",
+     "label": "K062",
+     "order": 62,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-container-md\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-rad-062\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K063",
+     "label": "K063",
+     "order": 63,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-container-lg\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-rad-063\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K064",
+     "label": "K064",
+     "order": 64,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-container-full\"",
+      "Value": "\"100%\"",
+      "VisualClass": "\"flare-rad-064\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K065",
+     "label": "K065",
+     "order": 65,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-interactive-sm\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-rad-065\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K066",
+     "label": "K066",
+     "order": 66,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-interactive-lg\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-rad-066\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K067",
+     "label": "K067",
+     "order": 67,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-interactive-xl\"",
+      "Value": "\"100%\"",
+      "VisualClass": "\"flare-rad-067\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K068",
+     "label": "K068",
+     "order": 68,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-formControl-textInput-sm\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-rad-068\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K069",
+     "label": "K069",
+     "order": 69,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-formControl-textInput-md\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-rad-069\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K070",
+     "label": "K070",
+     "order": 70,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-formControl-textInput-lg\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-rad-070\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K071",
+     "label": "K071",
+     "order": 71,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-focusOutline-xs\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-rad-071\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K072",
+     "label": "K072",
+     "order": 72,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-focusOutline-sm\"",
+      "Value": "\"4px\"",
+      "VisualClass": "\"flare-rad-072\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K073",
+     "label": "K073",
+     "order": 73,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-focusOutline-md\"",
+      "Value": "\"8px\"",
+      "VisualClass": "\"flare-rad-073\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K074",
+     "label": "K074",
+     "order": 74,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-focusOutline-lg\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"flare-rad-074\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K075",
+     "label": "K075",
+     "order": 75,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-focusOutline-xl\"",
+      "Value": "\"20px\"",
+      "VisualClass": "\"flare-rad-075\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K076",
+     "label": "K076",
+     "order": 76,
+     "values": {
+      "Group": "\"radius\"",
+      "Token": "\"--gse-semantic-radius-focusOutline-full\"",
+      "Value": "\"100%\"",
+      "VisualClass": "\"flare-rad-076\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K077",
+     "label": "K077",
+     "order": 77,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-container-edges\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bw-077\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K078",
+     "label": "K078",
+     "order": 78,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-container-divider\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bw-078\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K079",
+     "label": "K079",
+     "order": 79,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-focusOutline-sm\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bw-079\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K080",
+     "label": "K080",
+     "order": 80,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-focusOutline-md\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bw-080\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K081",
+     "label": "K081",
+     "order": 81,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-formControl-textInput-edges\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bw-081\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K082",
+     "label": "K082",
+     "order": 82,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-formControl-textInput-divider\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bw-082\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K083",
+     "label": "K083",
+     "order": 83,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-formControl-clickInput-handle\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bw-083\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K084",
+     "label": "K084",
+     "order": 84,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-interactive-divider-lg\"",
+      "Value": "\"2px\"",
+      "VisualClass": "\"flare-bw-084\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K085",
+     "label": "K085",
+     "order": 85,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-interactive-divider-sm\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bw-085\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K086",
+     "label": "K086",
+     "order": 86,
+     "values": {
+      "Group": "\"border\"",
+      "Token": "\"--gse-semantic-borderWidth-interactive-edges\"",
+      "Value": "\"1px\"",
+      "VisualClass": "\"flare-bw-086\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K087",
+     "label": "K087",
+     "order": 87,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-0Page\"",
+      "Value": "\"0\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K088",
+     "label": "K088",
+     "order": 88,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-1Card\"",
+      "Value": "\"1\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K089",
+     "label": "K089",
+     "order": 89,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-2SidePanel\"",
+      "Value": "\"100\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K090",
+     "label": "K090",
+     "order": 90,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-3GlobalNavigation\"",
+      "Value": "\"200\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K091",
+     "label": "K091",
+     "order": 91,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-4Copilot\"",
+      "Value": "\"300\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K092",
+     "label": "K092",
+     "order": 92,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-5Shroud\"",
+      "Value": "\"400\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K093",
+     "label": "K093",
+     "order": 93,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-6Modal\"",
+      "Value": "\"401\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K094",
+     "label": "K094",
+     "order": 94,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-7Menu\"",
+      "Value": "\"500\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K095",
+     "label": "K095",
+     "order": 95,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-8DraggedItem\"",
+      "Value": "\"600\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K096",
+     "label": "K096",
+     "order": 96,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-9Toast\"",
+      "Value": "\"700\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K097",
+     "label": "K097",
+     "order": 97,
+     "values": {
+      "Group": "\"elevation\"",
+      "Token": "\"--gse-semantic-elevation-10Tooltip\"",
+      "Value": "\"800\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name documented\""
+     }
+    },
+    {
+     "identifier": "K098",
+     "label": "K098",
+     "order": 98,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-grid-desktop-columns\"",
+      "Value": "\"12\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K099",
+     "label": "K099",
+     "order": 99,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-grid-desktop-margin\"",
+      "Value": "\"24px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K100",
+     "label": "K100",
+     "order": 100,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-grid-desktop-gutter\"",
+      "Value": "\"16px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K101",
+     "label": "K101",
+     "order": 101,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-grid-dashboard-gutter\"",
+      "Value": "\"24px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K102",
+     "label": "K102",
+     "order": 102,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-grid-mobile-columns\"",
+      "Value": "\"4\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K103",
+     "label": "K103",
+     "order": 103,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-grid-mobile-margin\"",
+      "Value": "\"24px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K104",
+     "label": "K104",
+     "order": 104,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-grid-mobile-gutter\"",
+      "Value": "\"12px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K105",
+     "label": "K105",
+     "order": 105,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-layout-appBar-height\"",
+      "Value": "\"64px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K106",
+     "label": "K106",
+     "order": 106,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-layout-sideNav-width\"",
+      "Value": "\"280px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K107",
+     "label": "K107",
+     "order": 107,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-layout-sideNav-widthTwoLevels\"",
+      "Value": "\"580px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K108",
+     "label": "K108",
+     "order": 108,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-layout-sidePanel-widthSm\"",
+      "Value": "\"400px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K109",
+     "label": "K109",
+     "order": 109,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-layout-sidePanel-widthMd\"",
+      "Value": "\"560px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K110",
+     "label": "K110",
+     "order": 110,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-layout-sidePanel-widthLg\"",
+      "Value": "\"960px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    },
+    {
+     "identifier": "K111",
+     "label": "K111",
+     "order": 111,
+     "values": {
+      "Group": "\"layout\"",
+      "Token": "\"--gse-semantic-layout-form-maxWidth\"",
+      "Value": "\"960px\"",
+      "VisualClass": "\"\"",
+      "Documented": "\"name derived\""
+     }
+    }
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Typography",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Foundations",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Typography",
+   "title": "\"Typography\"",
+   "styleSheet": ".flare-showcase { padding: var(--gse-semantic-container-lg-padding); max-width: 1200px; }\n.flare-showcase-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-showcase-bar { display: flex; gap: var(--gse-semantic-container-sm-gap); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-row-cell { font-size: var(--gse-semantic-body-sm-regular-fontSize); line-height: var(--gse-semantic-body-sm-regular-lineHeight); color: var(--gse-semantic-foreground-container-midEmphasis); }",
+   "aggregates": [
+    {
+     "name": "GetStyles",
+     "sources": [
+      "TextStyle"
+     ],
+     "sorts": [
+      {
+       "attribute": "TextStyle.Order"
+      }
+     ],
+     "maxRecords": 500
+    }
+   ],
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "Page",
+     "style": "\"flare-showcase\"",
+     "children": [
+      {
+       "type": "Expression",
+       "name": "Title",
+       "value": "\"Typography (Spark: Flare 4.0)\"",
+       "style": "\"flare-showcase-title\""
+      },
+      {
+       "type": "Container",
+       "name": "BarT",
+       "style": "\"flare-showcase-bar\"",
+       "children": [
+        {
+         "type": "Link",
+         "name": "LinkColours",
+         "onClick": {
+          "destination": "Colours"
+         },
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Colours\""
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "LinkTypography",
+         "onClick": {
+          "destination": "Typography"
+         },
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Typography\""
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "LinkFoundations",
+         "onClick": {
+          "destination": "Foundations"
+         },
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Scales\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "TableRecords",
+       "name": "StyleTable",
+       "source": "GetStyles.List",
+       "headerRow": [
+        {
+         "type": "HeaderCell",
+         "name": "Head0",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Style\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head1",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Sample\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head2",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Family\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head3",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Weight\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head4",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Size / line height\""
+          }
+         ]
+        }
+       ],
+       "row": [
+        {
+         "type": "RowCell",
+         "name": "CellStyleName",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetStyles.List.Current.TextStyle.Style",
+           "name": "StyleName",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellSample",
+         "children": [
+          {
+           "type": "Expression",
+           "name": "Sample",
+           "value": "\"The quick brown fox jumps over the lazy dog\"",
+           "style": "GetStyles.List.Current.TextStyle.ClassName"
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellFamilyText",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetStyles.List.Current.TextStyle.Family",
+           "name": "FamilyText",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellWeightText",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetStyles.List.Current.TextStyle.Weight",
+           "name": "WeightText",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellSizeText",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetStyles.List.Current.TextStyle.Size + \" / \" + GetStyles.List.Current.TextStyle.LineHeight",
+           "name": "SizeText",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Foundations",
+   "title": "\"Scales\"",
+   "styleSheet": ".flare-showcase { padding: var(--gse-semantic-container-lg-padding); max-width: 1200px; }\n.flare-showcase-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-showcase-bar { display: flex; gap: var(--gse-semantic-container-sm-gap); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-row-cell { font-size: var(--gse-semantic-body-sm-regular-fontSize); line-height: var(--gse-semantic-body-sm-regular-lineHeight); color: var(--gse-semantic-foreground-container-midEmphasis); }\n.flare-bar { height: 12px; background-color: var(--gse-semantic-background-interactive-primary-default); max-width: 100%; }\n.flare-box { width: 64px; height: 32px; border: 1px solid var(--gse-semantic-border-container-edges-default); background-color: var(--gse-semantic-background-container-elevated-default); }\n.flare-bar-001 { width: var(--gse-semantic-container-xl-gap); }\n.flare-bar-002 { width: var(--gse-semantic-container-xl-padding); }\n.flare-bar-003 { width: var(--gse-semantic-container-lg-gap); }\n.flare-bar-004 { width: var(--gse-semantic-container-lg-padding); }\n.flare-bar-005 { width: var(--gse-semantic-container-md-gap); }\n.flare-bar-006 { width: var(--gse-semantic-container-md-padding); }\n.flare-bar-007 { width: var(--gse-semantic-container-sm-gap); }\n.flare-bar-008 { width: var(--gse-semantic-container-sm-padding); }\n.flare-bar-009 { width: var(--gse-semantic-container-xs-gap); }\n.flare-bar-010 { width: var(--gse-semantic-container-xs-padding); }\n.flare-bar-011 { width: var(--gse-semantic-container-2xs-gap); }\n.flare-bar-012 { width: var(--gse-semantic-container-2xs-padding); }\n.flare-bar-013 { width: var(--gse-semantic-interactive-xl-gap); }\n.flare-bar-014 { width: var(--gse-semantic-interactive-xl-padding); }\n.flare-bar-015 { width: var(--gse-semantic-interactive-lg-gap); }\n.flare-bar-016 { width: var(--gse-semantic-interactive-lg-padding); }\n.flare-bar-017 { width: var(--gse-semantic-interactive-md-gap); }\n.flare-bar-018 { width: var(--gse-semantic-interactive-md-padding); }\n.flare-bar-019 { width: var(--gse-semantic-interactive-sm-gap); }\n.flare-bar-020 { width: var(--gse-semantic-interactive-sm-padding); }\n.flare-bar-021 { width: var(--gse-semantic-interactive-xs-padding); }\n.flare-bar-022 { width: var(--gse-semantic-formField-gap); }\n.flare-bar-023 { width: var(--gse-semantic-formField-padding); }\n.flare-bar-024 { width: var(--gse-semantic-formControl-textInput-md-padding); }\n.flare-bar-025 { width: var(--gse-semantic-formControl-textInput-sm-padding); }\n.flare-bar-026 { width: var(--gse-semantic-formControl-clickInput-gap); }\n.flare-bar-027 { width: var(--gse-semantic-formControl-clickInput-padding); }\n.flare-bar-028 { width: var(--gse-semantic-formControl-groupedInput-gap); }\n.flare-bar-029 { width: var(--gse-semantic-divider-md-padding); }\n.flare-bar-030 { width: var(--gse-semantic-divider-lg-margin); }\n.flare-bar-031 { width: var(--gse-semantic-divider-md-margin); }\n.flare-bar-032 { width: var(--gse-semantic-divider-sm-margin); }\n.flare-bar-033 { width: var(--gse-semantic-divider-xs-margin); }\n.flare-bar-034 { width: var(--gse-semantic-focusOutline-offset); }\n.flare-bar-035 { width: var(--gse-semantic-size-container-xl); }\n.flare-bar-036 { width: var(--gse-semantic-size-container-lg); }\n.flare-bar-037 { width: var(--gse-semantic-size-container-md); }\n.flare-bar-038 { width: var(--gse-semantic-size-container-sm-height); }\n.flare-bar-039 { width: var(--gse-semantic-size-container-sm-minHeight); }\n.flare-bar-040 { width: var(--gse-semantic-size-container-xs-height); }\n.flare-bar-041 { width: var(--gse-semantic-size-container-xs-minHeight); }\n.flare-bar-042 { width: var(--gse-semantic-size-container-2xs); }\n.flare-bar-043 { width: var(--gse-semantic-size-container-3xs); }\n.flare-bar-044 { width: var(--gse-semantic-size-container-4xs); }\n.flare-bar-045 { width: var(--gse-semantic-size-interactive-xl); }\n.flare-bar-046 { width: var(--gse-semantic-size-interactive-md); }\n.flare-bar-047 { width: var(--gse-semantic-size-interactive-sm); }\n.flare-bar-048 { width: var(--gse-semantic-size-interactive-xs); }\n.flare-bar-049 { width: var(--gse-semantic-size-formControl-textInput-lg-height); }\n.flare-bar-050 { width: var(--gse-semantic-size-formControl-textInput-md-height); }\n.flare-bar-051 { width: var(--gse-semantic-size-formControl-clickInput-md); }\n.flare-bar-052 { width: var(--gse-semantic-size-formControl-clickInput-sm); }\n.flare-bar-053 { width: var(--gse-semantic-size-divider-width); }\n.flare-bar-054 { width: var(--gse-semantic-size-divider-trackHeight); }\n.flare-bar-055 { width: var(--gse-semantic-size-divider-tabIndicatorWidth); }\n.flare-bar-056 { width: var(--gse-semantic-size-assets-xs); }\n.flare-bar-057 { width: var(--gse-semantic-size-assets-sm); }\n.flare-bar-058 { width: var(--gse-semantic-size-assets-md); }\n.flare-bar-059 { width: var(--gse-semantic-size-assets-lg); }\n.flare-bar-060 { width: var(--gse-semantic-size-assets-xl); }\n.flare-rad-061 { border-radius: var(--gse-semantic-radius-container-sm); }\n.flare-rad-062 { border-radius: var(--gse-semantic-radius-container-md); }\n.flare-rad-063 { border-radius: var(--gse-semantic-radius-container-lg); }\n.flare-rad-064 { border-radius: var(--gse-semantic-radius-container-full); }\n.flare-rad-065 { border-radius: var(--gse-semantic-radius-interactive-sm); }\n.flare-rad-066 { border-radius: var(--gse-semantic-radius-interactive-lg); }\n.flare-rad-067 { border-radius: var(--gse-semantic-radius-interactive-xl); }\n.flare-rad-068 { border-radius: var(--gse-semantic-radius-formControl-textInput-sm); }\n.flare-rad-069 { border-radius: var(--gse-semantic-radius-formControl-textInput-md); }\n.flare-rad-070 { border-radius: var(--gse-semantic-radius-formControl-textInput-lg); }\n.flare-rad-071 { border-radius: var(--gse-semantic-radius-focusOutline-xs); }\n.flare-rad-072 { border-radius: var(--gse-semantic-radius-focusOutline-sm); }\n.flare-rad-073 { border-radius: var(--gse-semantic-radius-focusOutline-md); }\n.flare-rad-074 { border-radius: var(--gse-semantic-radius-focusOutline-lg); }\n.flare-rad-075 { border-radius: var(--gse-semantic-radius-focusOutline-xl); }\n.flare-rad-076 { border-radius: var(--gse-semantic-radius-focusOutline-full); }\n.flare-bw-077 { border-width: var(--gse-semantic-borderWidth-container-edges); }\n.flare-bw-078 { border-width: var(--gse-semantic-borderWidth-container-divider); }\n.flare-bw-079 { border-width: var(--gse-semantic-borderWidth-focusOutline-sm); }\n.flare-bw-080 { border-width: var(--gse-semantic-borderWidth-focusOutline-md); }\n.flare-bw-081 { border-width: var(--gse-semantic-borderWidth-formControl-textInput-edges); }\n.flare-bw-082 { border-width: var(--gse-semantic-borderWidth-formControl-textInput-divider); }\n.flare-bw-083 { border-width: var(--gse-semantic-borderWidth-formControl-clickInput-handle); }\n.flare-bw-084 { border-width: var(--gse-semantic-borderWidth-interactive-divider-lg); }\n.flare-bw-085 { border-width: var(--gse-semantic-borderWidth-interactive-divider-sm); }\n.flare-bw-086 { border-width: var(--gse-semantic-borderWidth-interactive-edges); }",
+   "aggregates": [
+    {
+     "name": "GetScales",
+     "sources": [
+      "ScaleToken"
+     ],
+     "sorts": [
+      {
+       "attribute": "ScaleToken.Order"
+      }
+     ],
+     "maxRecords": 1000
+    }
+   ],
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "Page",
+     "style": "\"flare-showcase\"",
+     "children": [
+      {
+       "type": "Expression",
+       "name": "Title",
+       "value": "\"Spacing, size, radius, border, layout, elevation\"",
+       "style": "\"flare-showcase-title\""
+      },
+      {
+       "type": "Container",
+       "name": "BarF",
+       "style": "\"flare-showcase-bar\"",
+       "children": [
+        {
+         "type": "Link",
+         "name": "LinkColours",
+         "onClick": {
+          "destination": "Colours"
+         },
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Colours\""
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "LinkTypography",
+         "onClick": {
+          "destination": "Typography"
+         },
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Typography\""
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "LinkFoundations",
+         "onClick": {
+          "destination": "Foundations"
+         },
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Scales\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "TableRecords",
+       "name": "ScaleTable",
+       "source": "GetScales.List",
+       "headerRow": [
+        {
+         "type": "HeaderCell",
+         "name": "Head0",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Group\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head1",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Token\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head2",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Value\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head3",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Visual\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head4",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Name\""
+          }
+         ]
+        }
+       ],
+       "row": [
+        {
+         "type": "RowCell",
+         "name": "CellGroupText",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetScales.List.Current.ScaleToken.Group",
+           "name": "GroupText",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellTokenText",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetScales.List.Current.ScaleToken.Token",
+           "name": "TokenText",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellValueText",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetScales.List.Current.ScaleToken.Value",
+           "name": "ValueText",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellVisual",
+         "children": [
+          {
+           "type": "Container",
+           "name": "Visual",
+           "style": "If(GetScales.List.Current.ScaleToken.VisualClass = \"\", \"\", If(GetScales.List.Current.ScaleToken.Group = \"radius\" or GetScales.List.Current.ScaleToken.Group = \"border\", \"flare-box \", \"flare-bar \") + GetScales.List.Current.ScaleToken.VisualClass)"
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellDocText",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetScales.List.Current.ScaleToken.Documented",
+           "name": "DocText",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

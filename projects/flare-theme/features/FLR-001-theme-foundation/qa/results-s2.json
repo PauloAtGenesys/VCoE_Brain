@@ -1,0 +1,92 @@
+[
+ {
+  "id": "FONT-Urbanist-400",
+  "ok": true,
+  "note": "200 application/font-woff2 20144B"
+ },
+ {
+  "id": "FONT-Urbanist-600",
+  "ok": true,
+  "note": "200 application/font-woff2 20360B"
+ },
+ {
+  "id": "FONT-Urbanist-700",
+  "ok": true,
+  "note": "200 application/font-woff2 20304B"
+ },
+ {
+  "id": "FONT-NotoSans-400",
+  "ok": true,
+  "note": "200 application/font-woff2 228220B"
+ },
+ {
+  "id": "FONT-NotoSans-600",
+  "ok": true,
+  "note": "200 application/font-woff2 241312B"
+ },
+ {
+  "id": "FONT-NotoSans-700",
+  "ok": true,
+  "note": "200 application/font-woff2 237804B"
+ },
+ {
+  "id": "FONT-NotoSansMono-400",
+  "ok": true,
+  "note": "200 application/font-woff2 167036B"
+ },
+ {
+  "id": "CSS-build-equal",
+  "ok": false,
+  "note": "75920 vs 75807"
+ },
+ {
+  "id": "FONT-loaded",
+  "ok": true,
+  "note": "Urbanist 400; Urbanist 600; Urbanist 700; Noto Sans 400; Noto Sans 600; Noto Sans 700; Noto Sans Mono 400"
+ },
+ {
+  "id": "FONT-body",
+  "ok": true,
+  "note": "\"Noto Sans\", system-ui, sans-serif | h1 \"Noto Sans\", system-ui, sans-serif"
+ },
+ {
+  "id": "TEXT-classes",
+  "ok": true,
+  "note": "27 classes"
+ },
+ {
+  "id": "TEXT-heading-md-bold",
+  "ok": true,
+  "note": "[\".flare-text-heading-md-bold\",\"18px\",\"700\",\"27px\",\"Urbanist\"]"
+ },
+ {
+  "id": "BASE-headings",
+  "ok": false,
+  "note": "h1:none h2:none h3:none"
+ },
+ {
+  "id": "SCALES-rows",
+  "ok": true,
+  "note": "112 rows"
+ },
+ {
+  "id": "DARK-attr",
+  "ok": true,
+  "note": "dark"
+ },
+ {
+  "id": "DEF09-btn-Light",
+  "ok": true,
+  "note": "8.79 rgb(255, 255, 255) on rgb(33, 67, 162)"
+ },
+ {
+  "id": "DEF09-btn-Dark",
+  "ok": true,
+  "note": "8.79 rgb(33, 67, 162) on rgb(255, 255, 255)"
+ },
+ {
+  "id": "CONSOLE",
+  "ok": true,
+  "note": ""
+ }
+]

@@ -1,0 +1,47 @@
+# Review: FlareShowcase
+
+Before: FlareShowcase.oml. After: FlareShowcase.staged.oml.
+
+**5 added, 0 removed, 0 recreated, 0 renamed, 0 changed.** 1 risk, 0 to look at. 1 new check finding (1 resolved).
+
+> Logic bugs are not covered; 0 findings does not mean the code is correct.
+
+## Risks
+
+| Rule | Element | What |
+|---|---|---|
+| 7 (security stays) | MainFlow/Colours | screen 'Colours' allows Anonymous now: anyone can open it without logging in. |
+
+## Changes
+
+### Data model
+
+- **static entity ColourToken**: added
+  - 10 attributes: Id (Integer, mandatory), Label (Text, mandatory), Order (Integer, mandatory), Is\_Active (Boolean, mandatory), Group (Text), Token (Text), Name (Text), Light (Text), Dark (Text), SwatchClass (Text)
+  - 207 records: T001, T002, T003, T004, T005, T006, T007, T008, T009, T010, T011, T012, T013, T014, T015, T016, T017, T018, T019, T020, T021, T022, T023, T024, T025, T026, T027, T028, T029, T030, T031, T032, T033, T034, T035, T036, T037, T038, T039, T040, T041, T042, T043, T044, T045, T046, T047, T048, T049, T050, T051, T052, T053, T054, T055, T056, T057, T058, T059, T060, T061, T062, T063, T064, T065, T066, T067, T068, T069, T070, T071, T072, T073, T074, T075, T076, T077, T078, T079, T080, T081, T082, T083, T084, T085, T086, T087, T088, T089, T090, T091, T092, T093, T094, T095, T096, T097, T098, T099, T100, T101, T102, T103, T104, T105, T106, T107, T108, T109, T110, T111, T112, T113, T114, T115, T116, T117, T118, T119, T120, T121, T122, T123, T124, T125, T126, T127, T128, T129, T130, T131, T132, T133, T134, T135, T136, T137, T138, T139, T140, T141, T142, T143, T144, T145, T146, T147, T148, T149, T150, T151, T152, T153, T154, T155, T156, T157, T158, T159, T160, T161, T162, T163, T164, T165, T166, T167, T168, T169, T170, T171, T172, T173, T174, T175, T176, T177, T178, T179, T180, T181, T182, T183, T184, T185, T186, T187, T188, T189, T190, T191, T192, T193, T194, T195, T196, T197, T198, T199, T200, T201, T202, T203, T204, T205, T206, T207
+
+### Screens and UI
+
+- **screen Colours**: added
+  - 1 aggregate: GetTokens
+  - 2 screen actions: UseLight, UseDark
+  - 3 steps in its flows
+  - 31 widgets
+  - style sheet: 21113 characters
+
+### References
+
+- **reference Flare\_LIB**: added
+  - uses SetColourMode
+- **reference Flare\_TH**: added
+  - uses Flare
+- **reference OutSystemsUI**: added
+  - uses OutSystemsUI
+
+## New check findings
+
+| Severity | Rule | Element | Finding |
+|---|---|---|---|
+| high | anonymous-screen-server | MainFlow/Colours | Anonymous screen calls the server |
+
+Made by oml review 2.6.0.

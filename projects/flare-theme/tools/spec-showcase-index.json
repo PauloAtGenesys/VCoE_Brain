@@ -1,0 +1,351 @@
+{
+ "references": [
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SetColourMode"
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Index",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Index",
+   "title": "\"Flare Theme showcase\"",
+   "styleSheet": ".flare-comp-page { padding: var(--gse-semantic-container-lg-padding); }\n.flare-comp-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-comp-section { font-family: var(--gse-semantic-heading-sm-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); font-weight: var(--gse-semantic-heading-sm-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin: var(--gse-semantic-container-lg-padding) 0 var(--gse-semantic-container-md-gap); }\n.flare-comp-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gse-semantic-container-md-gap); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-comp-list { display: flex; flex-direction: column; gap: var(--gse-semantic-container-sm-gap); color: var(--gse-semantic-foreground-container-highEmphasis); }",
+   "actions": [
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ],
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "Page",
+     "style": "\"flare-comp-page\"",
+     "children": [
+      {
+       "type": "Expression",
+       "name": "Title",
+       "value": "\"Flare Theme showcase\"",
+       "style": "\"flare-comp-title\""
+      },
+      {
+       "type": "Container",
+       "name": "ModeBar",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Button",
+         "name": "LightBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseLight",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Light"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DarkBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseDark",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Dark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "List",
+       "style": "\"flare-comp-list\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "SecTokens",
+         "value": "\"Tokens\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "RowColours",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkColours",
+           "onClick": {
+            "destination": "Colours"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Colours"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescColours",
+           "value": "\"Colour tokens, light and dark\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "RowTypography",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkTypography",
+           "onClick": {
+            "destination": "Typography"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Typography"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescTypography",
+           "value": "\"Type styles and fonts\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "RowFoundations",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkFoundations",
+           "onClick": {
+            "destination": "Foundations"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Foundations"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescFoundations",
+           "value": "\"Spacing, size, radius, border, elevation, grid\""
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecLayoutandicons",
+         "value": "\"Layout and icons\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "RowShell",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkShell",
+           "onClick": {
+            "destination": "Shell"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Shell"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescShell",
+           "value": "\"App bar and side navigation\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "RowIcons",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkIcons",
+           "onClick": {
+            "destination": "Icons"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Icons"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescIcons",
+           "value": "\"Icon font, sizes and names\""
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecComponents",
+         "value": "\"Components\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "RowActions",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkActions",
+           "onClick": {
+            "destination": "Actions"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Actions"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescActions",
+           "value": "\"Buttons, links, text fields, text area\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "RowForms",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkForms",
+           "onClick": {
+            "destination": "Forms"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Forms"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescForms",
+           "value": "\"Checkbox, radio, switch, dropdown, segmented control, upload, form footer\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "RowNavigation",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkNavigation",
+           "onClick": {
+            "destination": "Navigation"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Navigation"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescNavigation",
+           "value": "\"Tabs, breadcrumbs, menu, pagination, table, card, tag, badge, avatar, accordion, side panel\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "RowFeedback",
+         "style": "\"flare-comp-row\"",
+         "children": [
+          {
+           "type": "Link",
+           "name": "LinkFeedback",
+           "onClick": {
+            "destination": "Feedback"
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Feedback"
+            }
+           ]
+          },
+          {
+           "type": "Expression",
+           "name": "DescFeedback",
+           "value": "\"Alerts, blank state, modal, popover, tooltip, toast, spinner\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

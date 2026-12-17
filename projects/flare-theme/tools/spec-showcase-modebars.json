@@ -1,0 +1,302 @@
+{
+ "references": [
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SetColourMode"
+   ]
+  }
+ ],
+ "screens": [
+  {
+   "name": "Typography",
+   "actions": [
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Foundations",
+   "actions": [
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Shell",
+   "actions": [
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Icons",
+   "actions": [
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "addWidgets",
+   "screen": "Typography",
+   "parent": "Page",
+   "index": 1,
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "ModeBar",
+     "style": "\"flare-comp-row\"",
+     "children": [
+      {
+       "type": "Button",
+       "name": "LightBtn",
+       "style": "\"btn btn-subtle\"",
+       "onClick": "UseLight",
+       "children": [
+        {
+         "type": "Text",
+         "text": "Light"
+        }
+       ]
+      },
+      {
+       "type": "Button",
+       "name": "DarkBtn",
+       "style": "\"btn btn-subtle\"",
+       "onClick": "UseDark",
+       "children": [
+        {
+         "type": "Text",
+         "text": "Dark"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "addWidgets",
+   "screen": "Foundations",
+   "parent": "Page",
+   "index": 1,
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "ModeBar",
+     "style": "\"flare-comp-row\"",
+     "children": [
+      {
+       "type": "Button",
+       "name": "LightBtn",
+       "style": "\"btn btn-subtle\"",
+       "onClick": "UseLight",
+       "children": [
+        {
+         "type": "Text",
+         "text": "Light"
+        }
+       ]
+      },
+      {
+       "type": "Button",
+       "name": "DarkBtn",
+       "style": "\"btn btn-subtle\"",
+       "onClick": "UseDark",
+       "children": [
+        {
+         "type": "Text",
+         "text": "Dark"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "addWidgets",
+   "screen": "Shell",
+   "parent": "WebBlockInstance[0]/MainContent",
+   "index": 0,
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "ModeBar",
+     "style": "\"flare-comp-row\"",
+     "children": [
+      {
+       "type": "Button",
+       "name": "LightBtn",
+       "style": "\"btn btn-subtle\"",
+       "onClick": "UseLight",
+       "children": [
+        {
+         "type": "Text",
+         "text": "Light"
+        }
+       ]
+      },
+      {
+       "type": "Button",
+       "name": "DarkBtn",
+       "style": "\"btn btn-subtle\"",
+       "onClick": "UseDark",
+       "children": [
+        {
+         "type": "Text",
+         "text": "Dark"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "addWidgets",
+   "screen": "Icons",
+   "parent": "Page",
+   "index": 1,
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "ModeBar",
+     "style": "\"flare-comp-row\"",
+     "children": [
+      {
+       "type": "Button",
+       "name": "LightBtn",
+       "style": "\"btn btn-subtle\"",
+       "onClick": "UseLight",
+       "children": [
+        {
+         "type": "Text",
+         "text": "Light"
+        }
+       ]
+      },
+      {
+       "type": "Button",
+       "name": "DarkBtn",
+       "style": "\"btn btn-subtle\"",
+       "onClick": "UseDark",
+       "children": [
+        {
+         "type": "Text",
+         "text": "Dark"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "FONT served",
+  "ok": true,
+  "note": "200 application/font-woff2 71896B"
+ },
+ {
+  "id": "FONT FlareIcons loaded",
+  "ok": true,
+  "note": "loaded"
+ },
+ {
+  "id": "CSS served = build",
+  "ok": true,
+  "note": "120954"
+ },
+ {
+  "id": "CS-60 IconSm 16px",
+  "ok": true,
+  "note": "16x16 fs 16px"
+ },
+ {
+  "id": "CS-60 IconMd 24px",
+  "ok": true,
+  "note": "24x24 fs 24px"
+ },
+ {
+  "id": "CS-60 IconLg 32px",
+  "ok": true,
+  "note": "32x32 fs 32px"
+ },
+ {
+  "id": "CS-61 inherits text colour",
+  "ok": true,
+  "note": "rgb(42, 42, 46) vs rgb(42, 42, 46)"
+ },
+ {
+  "id": "glyph rendered (::before content)",
+  "ok": true,
+  "note": "\"\""
+ },
+ {
+  "id": "CS-62 decorative aria-hidden",
+  "ok": true,
+  "note": "true||"
+ },
+ {
+  "id": "CS-63 semantic role img + label",
+  "ok": true,
+  "note": "|img|Search"
+ },
+ {
+  "id": "table shows 730 icons",
+  "ok": true,
+  "note": "730"
+ },
+ {
+  "id": "dark: icon inherits colour",
+  "ok": true,
+  "note": "rgb(178, 183, 196) vs rgb(178, 183, 196)"
+ },
+ {
+  "id": "no platform FontAwesome stylesheet link required",
+  "ok": true,
+  "note": "FlareIcons used by classes flare-icon-*"
+ },
+ {
+  "id": "CONSOLE",
+  "ok": true,
+  "note": ""
+ }
+]

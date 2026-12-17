@@ -1,0 +1,26 @@
+{
+  "blocks": [
+    {
+      "name": "FlareIcon",
+      "public": true,
+      "description": "Flare icon from the theme's own icon font (Font Awesome 4.6.3 glyphs, self-hosted by Flare_TH; no external file). Name is the icon name without prefix, for example sign-out. Size is sm (16px), md (24px, default) or lg (32px). The icon takes the text colour. Decorative icons are hidden from screen readers; a meaningful icon needs ScreenreaderText.",
+      "inputs": [
+        { "name": "Name", "type": "Text", "description": "Icon name without prefix, for example sign-out or search. An unknown name shows nothing." },
+        { "name": "Size", "type": "Text", "mandatory": false, "default": "\"md\"", "description": "sm (16px), md (24px) or lg (32px). Any other value gives md." },
+        { "name": "Decorative", "type": "Boolean", "mandatory": false, "default": "True", "description": "True hides the icon from screen readers. Set False for an icon that carries meaning." },
+        { "name": "ScreenreaderText", "type": "Text", "mandatory": false, "default": "\"\"", "description": "Accessible name read by screen readers when Decorative is False." }
+      ],
+      "widgets": [
+        {
+          "type": "AdvancedHtml", "tag": "i", "name": "Glyph",
+          "attributes": {
+            "class": "\"flare-icon flare-icon-\" + Name + \" flare-icon-size-\" + If(Size = \"sm\" or Size = \"lg\", Size, \"md\")",
+            "aria-hidden": "If(Decorative, \"true\", \"\")",
+            "role": "If(Decorative, \"\", \"img\")",
+            "aria-label": "If(Decorative, \"\", ScreenreaderText)"
+          }
+        }
+      ]
+    }
+  ]
+}

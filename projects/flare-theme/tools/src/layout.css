@@ -1,0 +1,70 @@
+/* Layout: grid, breakpoints and the page shell (S3). Values are Spark tokens (grid, layout, elevation); colours come from semantic tokens. */
+/* Grid. Desktop (744px and up): 12 columns, 24px margin, 16px gutter. Mobile (below 744px, Spark Extra-small): 4 columns, 12px gutter, 24px margin (Q4 decided by the developer). */
+.flare-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--gse-semantic-grid-desktop-columns), minmax(0, 1fr));
+  column-gap: var(--gse-semantic-grid-desktop-gutter);
+  row-gap: var(--gse-semantic-grid-desktop-gutter);
+  padding-inline: var(--gse-semantic-grid-desktop-margin);
+}
+.flare-grid-dashboard { column-gap: var(--gse-semantic-grid-dashboard-gutter); row-gap: var(--gse-semantic-grid-dashboard-gutter); }
+.flare-col-1 { grid-column: span 1; } .flare-col-2 { grid-column: span 2; } .flare-col-3 { grid-column: span 3; } .flare-col-4 { grid-column: span 4; }
+.flare-col-5 { grid-column: span 5; } .flare-col-6 { grid-column: span 6; } .flare-col-7 { grid-column: span 7; } .flare-col-8 { grid-column: span 8; }
+.flare-col-9 { grid-column: span 9; } .flare-col-10 { grid-column: span 10; } .flare-col-11 { grid-column: span 11; } .flare-col-12 { grid-column: span 12; }
+@media (max-width: 743px) {
+  .flare-grid {
+    grid-template-columns: repeat(var(--gse-semantic-grid-mobile-columns), minmax(0, 1fr));
+    column-gap: var(--gse-semantic-grid-mobile-gutter);
+    row-gap: var(--gse-semantic-grid-mobile-gutter);
+    padding-inline: var(--gse-semantic-grid-mobile-margin);
+  }
+  .flare-col-1, .flare-col-2, .flare-col-3, .flare-col-4 { grid-column: span 1; } /* derived: Spark does not publish how column spans collapse; narrow spans keep one of the 4 columns */
+  .flare-col-5, .flare-col-6, .flare-col-7, .flare-col-8, .flare-col-9, .flare-col-10, .flare-col-11, .flare-col-12 { grid-column: 1 / -1; } /* derived: wide spans take the full row on mobile */
+}
+.flare-form-width { max-width: var(--gse-semantic-layout-form-maxWidth); }
+
+/* Page shell: app bar on top, side navigation on the left, content on the page colour. */
+.flare-layout-app { display: flex; flex-direction: column; min-height: 100vh; background-color: var(--gse-semantic-background-container-page-tonalSubtle); }
+.flare-layout-body { display: flex; flex: 1 1 auto; align-items: flex-start; }
+.flare-layout-main { flex: 1 1 auto; min-width: 0; padding-block: var(--gse-semantic-container-lg-padding); } /* derived: vertical padding from container/lg */
+.flare-layout-blank { min-height: 100vh; background-color: var(--gse-semantic-background-container-page-tonalSubtle); }
+
+.flare-appbar {
+  position: sticky; top: 0; z-index: var(--gse-semantic-elevation-3GlobalNavigation);
+  display: flex; align-items: center; gap: var(--gse-semantic-container-lg-gap);
+  box-sizing: border-box; height: var(--gse-semantic-layout-appBar-height);
+  padding-inline: var(--gse-semantic-grid-desktop-margin);
+  background-color: var(--gse-semantic-background-container-elevated-default); /* derived: Spark does not publish the app bar surface */
+  border-bottom: var(--gse-semantic-size-divider-width) solid var(--gse-semantic-border-container-edges-default); /* derived */
+  color: var(--gse-semantic-foreground-container-highEmphasis);
+}
+.flare-appbar-title { margin: 0; font-family: var(--gse-semantic-heading-sm-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); font-weight: var(--gse-semantic-heading-sm-bold-fontWeight); }
+.flare-appbar-start { display: flex; align-items: center; gap: var(--gse-semantic-container-md-gap); flex: 1 1 auto; min-width: 0; }
+.flare-appbar-actions { display: flex; align-items: center; gap: var(--gse-semantic-container-sm-gap); }
+
+.flare-sidenav {
+  position: sticky; top: var(--gse-semantic-layout-appBar-height); align-self: flex-start;
+  box-sizing: border-box; flex: 0 0 auto; overflow-y: auto;
+  width: var(--gse-semantic-layout-sideNav-width); height: calc(100vh - var(--gse-semantic-layout-appBar-height));
+  padding: var(--gse-semantic-container-sm-padding);
+  background-color: var(--gse-semantic-background-container-elevated-default); /* derived */
+  border-right: var(--gse-semantic-size-divider-width) solid var(--gse-semantic-border-container-edges-default); /* derived */
+}
+.flare-sidenav-wide { width: var(--gse-semantic-layout-sideNav-widthTwoLevels); }
+.flare-sidenav-list { display: flex; flex-direction: column; gap: var(--gse-semantic-container-xs-gap); margin: 0; padding: 0; list-style: none; }
+.flare-sidenav-list .OSBlockWidget + .OSBlockWidget { margin-top: var(--gse-semantic-container-xs-gap); } /* the runtime wraps every block instance in a div, so the list gap cannot reach the entries */
+.flare-sidenav-item {
+  display: flex; align-items: center; box-sizing: border-box; width: 100%;
+  min-height: var(--gse-semantic-size-interactive-xl); padding-inline: var(--gse-semantic-interactive-xl-padding);
+  border-radius: var(--gse-semantic-radius-interactive-sm);
+  font-family: var(--gse-semantic-body-md-regular-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-regular-fontSize); line-height: var(--gse-semantic-body-md-regular-lineHeight);
+  color: var(--gse-semantic-foreground-container-highEmphasis); text-decoration: none; cursor: pointer;
+}
+.flare-sidenav-item:link, .flare-sidenav-item:visited, .flare-sidenav-item:active { color: var(--gse-semantic-foreground-container-highEmphasis); text-decoration: none; } /* the link states of base.css must not recolour the entry (QA: dark-mode contrast 1.61:1) */
+.flare-sidenav-item:hover { background-color: var(--gse-semantic-background-container-elevated-hover); color: var(--gse-semantic-foreground-container-highEmphasis); }
+.flare-sidenav-item-active, .flare-sidenav-item-active:hover { background-color: var(--gse-semantic-background-container-elevated-activeSubtle); font-weight: var(--gse-semantic-body-md-bold-fontWeight); }
+@media (max-width: 743px) {
+  .flare-appbar { padding-inline: var(--gse-semantic-grid-mobile-margin); }
+  .flare-sidenav { position: fixed; left: 0; bottom: 0; z-index: var(--gse-semantic-elevation-3GlobalNavigation); width: min(var(--gse-semantic-layout-sideNav-width), 100vw); height: auto; } /* derived: on mobile the open menu overlays the content */
+  .flare-sidenav-wide { width: 100vw; }
+}

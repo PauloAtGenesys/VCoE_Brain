@@ -1,0 +1,774 @@
+[
+  {
+    "ref": "120d",
+    "values": [
+      "#117fa7"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "1000",
+    "values": [
+      "#02241a",
+      "#052a38",
+      "#131315",
+      "#193b33",
+      "#1a2e41",
+      "#2d070e",
+      "#303b19",
+      "#451c3e",
+      "#4d1c24",
+      "#4d3b18"
+    ],
+    "consistent": false
+  },
+  {
+    "ref": "azure_blue 100",
+    "values": [
+      "#d5def7"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 200",
+    "values": [
+      "#adbff0"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 300",
+    "values": [
+      "#829ce5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 400",
+    "values": [
+      "#5476d5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 500",
+    "values": [
+      "#2954cb"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 600",
+    "values": [
+      "#2143a2"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 700",
+    "values": [
+      "#19327a"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 800",
+    "values": [
+      "#102251"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 900",
+    "values": [
+      "#0c193d"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "azure_blue 950",
+    "values": [
+      "#081129"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "brand 10",
+    "values": [
+      "#ff451a"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "chat_bubble 10",
+    "values": [
+      "#f5f6fa"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "chat_bubble 20",
+    "values": [
+      "#e6f4fa"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "chat_bubble 30",
+    "values": [
+      "#ffece8"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "chat_bubble 40",
+    "values": [
+      "#fff4dc"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "chat_bubble 50",
+    "values": [
+      "#eee3ff"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "coral 400",
+    "values": [
+      "#ff9dad"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "coral 500",
+    "values": [
+      "#ff7d92"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "coral 600",
+    "values": [
+      "#ff5c77"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "coral 800",
+    "values": [
+      "#993747"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "emerald 100",
+    "values": [
+      "#cef0e6"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "emerald 200",
+    "values": [
+      "#9de1cd"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "emerald 500",
+    "values": [
+      "#09b581"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "emerald 700",
+    "values": [
+      "#056d4d"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "emerald 800",
+    "values": [
+      "#044834"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 50",
+    "values": [
+      "#f0f1f5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 100",
+    "values": [
+      "#dfe3ec"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 200",
+    "values": [
+      "#bfc6d9"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 300",
+    "values": [
+      "#9faac6"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 400",
+    "values": [
+      "#808db2"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 500",
+    "values": [
+      "#596ea6"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 600",
+    "values": [
+      "#3d538f"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 700",
+    "values": [
+      "#263b73"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 800",
+    "values": [
+      "#152550"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_navy 900",
+    "values": [
+      "#141c34"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_orange 200",
+    "values": [
+      "#ffb5a3"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_orange 500",
+    "values": [
+      "#ff451a"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_orange 600",
+    "values": [
+      "#cc3715"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_orange 700",
+    "values": [
+      "#992910"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "genesys_orange 800",
+    "values": [
+      "#661c0a"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 50",
+    "values": [
+      "#f5f6fa"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 100",
+    "values": [
+      "#ebedf5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 150",
+    "values": [
+      "#dce1ed"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 200",
+    "values": [
+      "#cad1e1"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 300",
+    "values": [
+      "#c1c6d4"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 400",
+    "values": [
+      "#b2b7c4"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 500",
+    "values": [
+      "#a3a8b5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 600",
+    "values": [
+      "#848891"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 700",
+    "values": [
+      "#6a6d75"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 800",
+    "values": [
+      "#4f5157"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 850",
+    "values": [
+      "#3e4044"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 900",
+    "values": [
+      "#2a2a2e"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "haze 950",
+    "values": [
+      "#1e1e21"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "honey 100",
+    "values": [
+      "#fef4d8"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "honey 200",
+    "values": [
+      "#fce9b2"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "honey 500",
+    "values": [
+      "#f8c73e"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "honey 700",
+    "values": [
+      "#9a7b25"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "honey 800",
+    "values": [
+      "#6c5619"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "honey 900",
+    "values": [
+      "#3d300c"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 50",
+    "values": [
+      "#e6f4fa"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 100",
+    "values": [
+      "#cdeaf5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 200",
+    "values": [
+      "#9fd6ea"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 300",
+    "values": [
+      "#81cbe5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 400",
+    "values": [
+      "#53bee5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 500",
+    "values": [
+      "#28afe0"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 600",
+    "values": [
+      "#1589b2"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 700",
+    "values": [
+      "#056385"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 800",
+    "values": [
+      "#04445c"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 900",
+    "values": [
+      "#003447"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "island 950",
+    "values": [
+      "#002533"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "jade 200",
+    "values": [
+      "#cceee6"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "jade 600",
+    "values": [
+      "#54c6ab"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "jade 800",
+    "values": [
+      "#327767"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "mango 400",
+    "values": [
+      "#ffdd96"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "mango 600",
+    "values": [
+      "#ffc650"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "mango 900",
+    "values": [
+      "#664f20"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "mineral 400",
+    "values": [
+      "#9ac1e8"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "mineral 600",
+    "values": [
+      "#5798d9"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "mineral 700",
+    "values": [
+      "#467aae"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "mineral 800",
+    "values": [
+      "#345b82"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "mineral 900",
+    "values": [
+      "#233d57"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pear 400",
+    "values": [
+      "#c6dd98"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pear 600",
+    "values": [
+      "#a0c654"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pear 800",
+    "values": [
+      "#607732"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pepper 100",
+    "values": [
+      "#f9d3da"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pepper 200",
+    "values": [
+      "#f3a7b5"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pepper 400",
+    "values": [
+      "#e84e6a"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pepper 500",
+    "values": [
+      "#e22245"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pepper 600",
+    "values": [
+      "#b51b37"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pepper 700",
+    "values": [
+      "#881429"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pepper 800",
+    "values": [
+      "#5a0e1c"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "pepper 900",
+    "values": [
+      "#440a15"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "plum 400",
+    "values": [
+      "#cdacff"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "plum 600",
+    "values": [
+      "#ac75ff"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "plum 700",
+    "values": [
+      "#8a5ecc"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "plum 800",
+    "values": [
+      "#674699"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "plum 950",
+    "values": [
+      "#34234d"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "primary 40",
+    "values": [
+      "#e7e9f9"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "primary 40d",
+    "values": [
+      "#465066"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "primary 50d",
+    "values": [
+      "#485675"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "primary 60d",
+    "values": [
+      "#364a72"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "raspberry 400",
+    "values": [
+      "#ef9ee1"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "raspberry 600",
+    "values": [
+      "#e55ecd"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "raspberry 700",
+    "values": [
+      "#b74ba4"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "raspberry 800",
+    "values": [
+      "#89387b"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "transparent",
+    "values": [
+      "rgba(0,0,0,0%)"
+    ],
+    "consistent": true
+  },
+  {
+    "ref": "white",
+    "values": [
+      "#ffffff"
+    ],
+    "consistent": true
+  }
+]
