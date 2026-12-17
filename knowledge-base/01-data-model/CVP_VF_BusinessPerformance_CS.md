@@ -46,3 +46,6 @@ All FK delete rules Protect.
 ## Logic
 Template CRUD per entity (see [CVP_VF_AIPillar_CS.md](CVP_VF_AIPillar_CS.md)): `PerformanceMetric_CreateOrUpdate/_Delete/_ToggleActive`, `PerformanceMetricCategory_CreateOrUpdate/_Delete/_ToggleActive`. Not referenced inside the module. Roles: system `Anonymous`/`Registered` only.
 Producers: CVP_VF_IndustryTaxonomy_CS, CVP_VF_ValueDimension_CS, CVP_VF_Channel_CS.
+
+## AIPI-5 verification (published v37, 2026-12-15)
+`PerformanceMetric` also has `NumberFormatId` (-> `CVP_System_CS.NumberFormat`) and `NumberPrecisionId` (-> `NumberPrecision`), both optional, plus `Importance`, `Tracking`, `TypicalChallenges`, `StrategiesToImprove`, `UnitOfExpression`, `MedianAverage`. `Name` is optional (Text 128), `Is_Active` mandatory. The Calculators API calls a PerformanceMetric linked through `CalculatorPerformanceMetric` a **KPI** (fields id, name only).

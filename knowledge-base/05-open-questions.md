@@ -42,3 +42,16 @@ Answer in the "Answer" column (who, date). Answers feed the app files, the gloss
 ## Answered by feature AHA-TBD-ibd-import-survey-takers (2026-12-10, from QA runs and the published model; no numbered question existed)
 - How does the built-in Excel node match headers? By the attribute names of its record type, case-sensitive and written like the attribute (`Name`, `Email`, `Title`); unmatched extra columns are ignored; a matched non-text column (`Business Unit`, `Access Expiration Date`) holding a value of the wrong type makes the node throw and the file is refused as a whole; wrong headers, a line above the headers or an empty first row give `None of the column headers match with the record attributes.`; the node does not trim and does not truncate (QA TC-02 to TC-10f, TC-12). Observed behaviour, not documented platform behaviour.
 - Does the Excel import validate, de-duplicate and report? Yes since v529/v532 (see [02-apps/cvp-app-value-discovery.md](02-apps/cvp-app-value-discovery.md) 5.4).
+
+## From feature AIPI-5 (Calculators API), 2026-12-17
+| # | Question | Why it matters | Source | Ask | Answer |
+|---|---|---|---|---|---|
+| 34 | **BR5:** 90 of the 179 active `TransformationBenchmark` rows (50 %) belong to a calculator x transformation pair that is not an active calculator-transformation link, so the Calculators API never returns them. Is that the intended meaning? | Consumers may expect those benchmarks | QA S4 (observation 2) | PO (Desiree) | |
+| 35 | A15: transformations without a trailing number sort after the numbered ones of the same prefix (and `TR` before `TR.1`). Is that the wanted rule? Today all active tags are `TR.<n>`. | Ordering contract | spec v0.5 (assumption) | PO | |
+| 36 | R15: `ListSort` text comparer (ordinal or culture) was never proven at runtime with two transformations on one calculator (manual script M-S3-ORDER waived by Paulo 2026-12-17). | Tag order correctness | QA | Developer | |
+| 37 | ADR-01, ADR-02 and ADR-03 of AIPI-5 (open endpoint without authentication, hybrid placement, typed output with `OnResponse` null rewrite) are `Accepted - pending team review`. | Team decision | AIPI-5 design | Paulo / team | |
+| 38 | The environment returns `Access-Control-Allow-Origin: *` although the model says Restrict (DEF-01). Is it an environment-level setting? | CORS cannot be relied on | QA S1 | Platform admin / Paulo | |
+
+### Answered by AIPI-5 (2026-12-17)
+- Is the Core cycle `Benchmark_BL -> ... -> BenefitAnalysis_CS` real? **Broken in Dev since 2026-12-08** (`CVP_VF_Relationships_CS` v265 does not reference `CVP_BenefitAnalysis_CS`); PROD not verified.
+- Are percentages stored as 0.15 or 15 (AIPI-5 Q13)? **Whole percent** (5 means 5 %), 155 active percentage rows, values 0.5 to 100.

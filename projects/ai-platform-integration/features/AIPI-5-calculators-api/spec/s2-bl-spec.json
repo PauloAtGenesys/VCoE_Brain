@@ -1,0 +1,142 @@
+{
+  "references": [
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_VF_Capability_CS.oml",
+      "elements": ["Capability"]
+    },
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_VF_BusinessPerformance_CS.oml",
+      "elements": ["PerformanceMetric"]
+    },
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_VF_Relationships_CS.oml",
+      "elements": ["CapabilityCalculator", "CalculatorPerformanceMetric"]
+    }
+  ],
+  "edits": [
+    {
+      "op": "addVariables",
+      "action": "GetCalculatorCatalog",
+      "locals": [
+        { "name": "CapabilityItem", "type": "CalculatorCapabilitySTRUCT" },
+        { "name": "KpiItem", "type": "CalculatorKPISTRUCT" },
+        { "name": "CapabilityItems", "type": "List of CalculatorCapabilitySTRUCT" },
+        { "name": "KpiItems", "type": "List of CalculatorKPISTRUCT" }
+      ]
+    },
+    {
+      "op": "insertNodes",
+      "action": "GetCalculatorCatalog",
+      "after": "GetCalculators",
+      "flow": [
+        {
+          "kind": "aggregate",
+          "name": "GetCalculatorCapabilities",
+          "sources": ["CapabilityCalculator", "Capability"],
+          "joins": [
+            { "type": "only with", "left": "CapabilityCalculator", "right": "Capability", "condition": "CapabilityCalculator.CapabilityId = Capability.Id" }
+          ],
+          "filters": ["CapabilityCalculator.Is_Active = True and Capability.Is_Active = True"],
+          "groupBy": [
+            "CapabilityCalculator.CalculatorId",
+            { "attribute": "Capability.Id", "as": "CapabilityId" },
+            { "attribute": "Capability.Name", "as": "CapabilityName" }
+          ],
+          "groupSorts": [
+            { "attribute": "CalculatorId" },
+            { "attribute": "CapabilityName" },
+            { "attribute": "CapabilityId" }
+          ],
+          "maxRecords": "Site.CalculatorCatalog_MaxRecords"
+        },
+        {
+          "kind": "aggregate",
+          "name": "GetCalculatorKPIs",
+          "sources": ["CalculatorPerformanceMetric", "PerformanceMetric"],
+          "joins": [
+            { "type": "only with", "left": "CalculatorPerformanceMetric", "right": "PerformanceMetric", "condition": "CalculatorPerformanceMetric.PerformanceMetricId = PerformanceMetric.Id" }
+          ],
+          "filters": ["CalculatorPerformanceMetric.Is_Active = True and PerformanceMetric.Is_Active = True"],
+          "groupBy": [
+            "CalculatorPerformanceMetric.CalculatorId",
+            { "attribute": "PerformanceMetric.Id", "as": "KpiId" },
+            { "attribute": "PerformanceMetric.Name", "as": "KpiName" }
+          ],
+          "groupSorts": [
+            { "attribute": "CalculatorId" },
+            { "attribute": "KpiName" },
+            { "attribute": "KpiId" }
+          ],
+          "maxRecords": "Site.CalculatorCatalog_MaxRecords"
+        }
+      ]
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/TruncationTripwire",
+      "node": {
+        "kind": "if",
+        "name": "TruncationTripwire",
+        "condition": "GetCalculators.List.Length = Site.CalculatorCatalog_MaxRecords or GetCalculatorCapabilities.List.Length = Site.CalculatorCatalog_MaxRecords or GetCalculatorKPIs.List.Length = Site.CalculatorCatalog_MaxRecords",
+        "true": "LogTruncation",
+        "false": "ForEachCalculator"
+      }
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/LogTruncation",
+      "node": {
+        "kind": "execute",
+        "name": "LogTruncation",
+        "action": "LogMessage",
+        "args": {
+          "Message": "\"Catalogue level \" + If(GetCalculators.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q1 (calculators)\", If(GetCalculatorCapabilities.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q2 (capabilities)\", \"Q3 (KPIs)\")) + \" reached CalculatorCatalog_MaxRecords; response refused to avoid a truncated catalogue\"",
+          "ModuleName": "\"CalculatorCatalog\""
+        }
+      }
+    },
+    {
+      "op": "insertNodes",
+      "action": "GetCalculatorCatalog",
+      "after": "BuildItem",
+      "flow": [
+        { "kind": "execute", "name": "ClearCapabilityItems", "action": "ListClear", "args": { "List": "CapabilityItems" } },
+        { "kind": "forEach", "name": "ForEachCapability", "recordList": "GetCalculatorCapabilities.List", "cycle": "IfCapabilityOfCalculator", "next": "ClearKpiItems" },
+        { "kind": "if", "name": "IfCapabilityOfCalculator", "condition": "GetCalculatorCapabilities.List.Current.CalculatorId = GetCalculators.List.Current.Calculator.Id", "true": "BuildCapabilityItem", "false": "ForEachCapability" },
+        { "kind": "assign", "name": "BuildCapabilityItem", "assign": {
+            "CapabilityItem.Id": "GetCalculatorCapabilities.List.Current.CapabilityId",
+            "CapabilityItem.Name": "GetCalculatorCapabilities.List.Current.CapabilityName"
+        } },
+        { "kind": "execute", "name": "AppendCapabilityItem", "action": "ListAppend", "args": { "List": "CapabilityItems", "Element": "CapabilityItem" }, "next": "ForEachCapability" },
+        { "kind": "execute", "name": "ClearKpiItems", "action": "ListClear", "args": { "List": "KpiItems" } },
+        { "kind": "forEach", "name": "ForEachKpi", "recordList": "GetCalculatorKPIs.List", "cycle": "IfKpiOfCalculator", "next": "DuplicateCapabilityItems" },
+        { "kind": "if", "name": "IfKpiOfCalculator", "condition": "GetCalculatorKPIs.List.Current.CalculatorId = GetCalculators.List.Current.Calculator.Id", "true": "BuildKpiItem", "false": "ForEachKpi" },
+        { "kind": "assign", "name": "BuildKpiItem", "assign": {
+            "KpiItem.Id": "GetCalculatorKPIs.List.Current.KpiId",
+            "KpiItem.Name": "GetCalculatorKPIs.List.Current.KpiName"
+        } },
+        { "kind": "execute", "name": "AppendKpiItem", "action": "ListAppend", "args": { "List": "KpiItems", "Element": "KpiItem" }, "next": "ForEachKpi" },
+        { "kind": "execute", "name": "DuplicateCapabilityItems", "action": "ListDuplicate", "args": { "SourceList": "CapabilityItems" } },
+        { "kind": "execute", "name": "DuplicateKpiItems", "action": "ListDuplicate", "args": { "SourceList": "KpiItems" } },
+        { "kind": "assign", "name": "AssignChildLists", "assign": {
+            "CalculatorItem.Capabilities": "DuplicateCapabilityItems.DuplicatedList",
+            "CalculatorItem.Kpis": "DuplicateKpiItems.DuplicatedList"
+        } }
+      ]
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/LogBuilt",
+      "node": {
+        "kind": "execute",
+        "name": "LogBuilt",
+        "action": "LogMessage",
+        "args": {
+          "Message": "\"Catalogue built: \" + GetCalculators.List.Length + \" calculators, \" + GetCalculatorCapabilities.List.Length + \" capability links, \" + GetCalculatorKPIs.List.Length + \" KPI links, 0 transformations, 0 benchmarks in \" + DiffSeconds(StartTime, CurrDateTime()) + \" s\"",
+          "ModuleName": "\"CalculatorCatalog\""
+        },
+        "next": "End"
+      }
+    }
+  ]
+}

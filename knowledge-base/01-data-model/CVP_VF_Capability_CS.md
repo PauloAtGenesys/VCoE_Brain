@@ -22,3 +22,6 @@ Note: a 1:1 key means a capability holds a single statement of one type: the "ty
 
 ## Logic (Public)
 `Capability_CreateOrUpdate`, `Capability_ToggleActive`, `CapabilityArea_CreateOrUpdate`, `CapabilityArea_ToggleActive`. **No `_Delete` wrappers** (unlike most VF modules) and no wrapper for `CapabilityStatement` (private entity; probably written inside `Capability_CreateOrUpdate` *(unverified)*). None referenced inside the module. Roles: system only.
+
+## AIPI-5 verification (2026-12-15)
+`Capability.Name` is **optional** (not mandatory), so a null or empty name can exist; the Calculators API returns it as `null` (read through `CVP_CalculatorCatalog_BL`). `Is_Active` mandatory, default True.

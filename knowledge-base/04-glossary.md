@@ -300,3 +300,12 @@
 | ROI, Payback, Break-even | `(NPV - NPC) / NPC`, months to recover the investment, months to cover the professional-services year-1 cost | Summary |
 | Cost of Delay | Value lost when the project starts later | `CostOfDelayDuration` |
 | Data form | Customer-facing page `AnalysisInputs` to confirm the measure values | `DataFormStatus` |
+
+## Terms from AIPI-5 (Calculators API), 2026-12-17
+| Term | Meaning | Evidence |
+|---|---|---|
+| Calculators API | Public read-only REST API `Calculators` v1 in `CVP_ExternalInterface` returning the full calculator catalogue (capabilities, KPIs, transformations, benchmarks); no authentication | cvp-core-rest.md section 10 |
+| KPI (in the API) | A `PerformanceMetric` linked to a calculator through `CalculatorPerformanceMetric`; returned as id and name | AIPI-5 BR2 |
+| Natural tag order | Transformation order in the API: empty tag first, text prefix case-insensitive, trailing number numerically (`TR.2` before `TR.10`), then Id | `BuildTransformationSortKey` |
+| Tripwire (catalogue) | The BL refuses to return a catalogue when any level reaches `CalculatorCatalog_MaxRecords` (10000), instead of truncating | `GetCalculatorCatalog` |
+| Whole-percent scale | Percentage benchmark values are stored as whole percent (5 means 5 %); the API returns them as stored | Dev data, AIPI-5 Q13 |

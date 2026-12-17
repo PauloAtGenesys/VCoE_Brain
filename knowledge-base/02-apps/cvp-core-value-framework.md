@@ -117,3 +117,8 @@ About 80 entities across 22 `_CS` modules; static entities with all records are 
 | Links | Many-to-many links centralised in one `_CS`, behaviour in a `_BL` with Attach/DetachFrom/UpdateLink | Relationships_CS/BL | 1/1 | New |
 | Soft delete | `Is_Active` flag instead of delete; links reactivated on re-attach | Relationships_BL AttachX | 1/1 read | New |
 | Descriptions | Copy-pasted attribute descriptions between modules | XOLevel, ValueDriver, ValueDimension | 4 of 22 | New (inconsistency) |
+
+## Update from AIPI-5 (2026-12-17)
+- `CVP_VF_Relationships_CS` v265 has 33 entities and no longer references `CVP_BenefitAnalysis_CS` (moved 2026-12-08): the app-level and module-level cycle through it is broken in Dev (PROD not verified).
+- New read-only consumer: `CVP_CalculatorCatalog_BL` (app CVP Core REST) reads Calculator, CalculatorStatus, Capability, PerformanceMetric, Transformation and the three link entities (`CapabilityCalculator`, `CalculatorPerformanceMetric`, `CalculatorTransformation`, all with `Is_Active`). It feeds the public API `Calculators` (see cvp-core-rest.md section 10).
+- `Capability.Name` is optional (see 01-data-model/CVP_VF_Capability_CS.md).

@@ -1,0 +1,163 @@
+{
+  "references": [
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_Benchmark_CS.oml",
+      "elements": [
+        "TransformationBenchmark"
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "op": "addVariables",
+      "action": "GetCalculatorCatalog",
+      "locals": [
+        {
+          "name": "BenchmarkItem",
+          "type": "TransformationBenchmarkSTRUCT"
+        },
+        {
+          "name": "BenchmarkItems",
+          "type": "List of TransformationBenchmarkSTRUCT"
+        }
+      ]
+    },
+    {
+      "op": "insertNodes",
+      "action": "GetCalculatorCatalog",
+      "after": "GetCalculatorTransformations",
+      "flow": [
+        {
+          "kind": "aggregate",
+          "name": "GetTransformationBenchmarks",
+          "sources": [
+            "TransformationBenchmark"
+          ],
+          "filters": [
+            "TransformationBenchmark.Is_Active = True and TransformationBenchmark.CalculatorId <> NullIdentifier() and TransformationBenchmark.TransformationId <> NullIdentifier()"
+          ],
+          "sorts": [
+            {
+              "attribute": "TransformationBenchmark.CalculatorId"
+            },
+            {
+              "attribute": "TransformationBenchmark.TransformationId"
+            },
+            {
+              "attribute": "TransformationBenchmark.Id"
+            }
+          ],
+          "maxRecords": "Site.CalculatorCatalog_MaxRecords"
+        }
+      ]
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/TruncationTripwire",
+      "node": {
+        "kind": "if",
+        "name": "TruncationTripwire",
+        "condition": "GetCalculators.List.Length = Site.CalculatorCatalog_MaxRecords or GetCalculatorCapabilities.List.Length = Site.CalculatorCatalog_MaxRecords or GetCalculatorKPIs.List.Length = Site.CalculatorCatalog_MaxRecords or GetCalculatorTransformations.List.Length = Site.CalculatorCatalog_MaxRecords or GetTransformationBenchmarks.List.Length = Site.CalculatorCatalog_MaxRecords",
+        "true": "LogTruncation",
+        "false": "SortTransformations"
+      }
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/LogTruncation",
+      "node": {
+        "kind": "execute",
+        "name": "LogTruncation",
+        "action": "LogMessage",
+        "args": {
+          "Message": "\"Catalogue level \" + If(GetCalculators.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q1 (calculators)\", If(GetCalculatorCapabilities.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q2 (capabilities)\", If(GetCalculatorKPIs.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q3 (KPIs)\", If(GetCalculatorTransformations.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q4 (transformations)\", \"Q5 (benchmarks)\")))) + \" reached CalculatorCatalog_MaxRecords; response refused to avoid a truncated catalogue\"",
+          "ModuleName": "\"CalculatorCatalog\""
+        }
+      }
+    },
+    {
+      "op": "insertNodes",
+      "action": "GetCalculatorCatalog",
+      "after": "BuildTransformationItem",
+      "flow": [
+        {
+          "kind": "execute",
+          "name": "ClearBenchmarkItems",
+          "action": "ListClear",
+          "args": {
+            "List": "BenchmarkItems"
+          }
+        },
+        {
+          "kind": "forEach",
+          "name": "ForEachBenchmark",
+          "recordList": "GetTransformationBenchmarks.List",
+          "cycle": "IfBenchmarkOfPair",
+          "next": "DuplicateBenchmarkItems"
+        },
+        {
+          "kind": "if",
+          "name": "IfBenchmarkOfPair",
+          "condition": "GetTransformationBenchmarks.List.Current.TransformationBenchmark.CalculatorId = GetCalculators.List.Current.Calculator.Id and GetTransformationBenchmarks.List.Current.TransformationBenchmark.TransformationId = GetCalculatorTransformations.List.Current.TransformationId",
+          "true": "BuildBenchmarkItem",
+          "false": "ForEachBenchmark"
+        },
+        {
+          "kind": "assign",
+          "name": "BuildBenchmarkItem",
+          "assign": {
+            "BenchmarkItem.Conservative": "GetTransformationBenchmarks.List.Current.TransformationBenchmark.Conservative",
+            "BenchmarkItem.Likely": "GetTransformationBenchmarks.List.Current.TransformationBenchmark.Likely",
+            "BenchmarkItem.Optimistic": "GetTransformationBenchmarks.List.Current.TransformationBenchmark.Optimistic"
+          }
+        },
+        {
+          "kind": "execute",
+          "name": "AppendBenchmarkItem",
+          "action": "ListAppend",
+          "args": {
+            "List": "BenchmarkItems",
+            "Element": "BenchmarkItem"
+          },
+          "next": "ForEachBenchmark"
+        },
+        {
+          "kind": "execute",
+          "name": "DuplicateBenchmarkItems",
+          "action": "ListDuplicate",
+          "args": {
+            "SourceList": "BenchmarkItems"
+          }
+        },
+        {
+          "kind": "assign",
+          "name": "AssignBenchmarks",
+          "assign": {
+            "TransformationItem.Benchmarks": "DuplicateBenchmarkItems.DuplicatedList"
+          }
+        }
+      ]
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/LogBuilt",
+      "node": {
+        "kind": "execute",
+        "name": "LogBuilt",
+        "action": "LogMessage",
+        "args": {
+          "Message": "\"Catalogue built: \" + GetCalculators.List.Length + \" calculators, \" + GetCalculatorCapabilities.List.Length + \" capability links, \" + GetCalculatorKPIs.List.Length + \" KPI links, \" + GetCalculatorTransformations.List.Length + \" transformations, \" + GetTransformationBenchmarks.List.Length + \" benchmarks in \" + DiffSeconds(StartTime, CurrDateTime()) + \" s\"",
+          "ModuleName": "\"CalculatorCatalog\""
+        }
+      }
+    },
+    {
+      "op": "set",
+      "element": "GetCalculatorCatalog",
+      "properties": {
+        "Description": "Builds the full calculator catalogue (AIPI-5, v1 contract): calculators with their active capabilities, KPIs, transformations (natural tag order) and active benchmarks. Read only. Result cached for 5 minutes. Raises CatalogUnavailable when a level reaches CalculatorCatalog_MaxRecords.",
+        "CacheInMinutes": 5
+      }
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "references": [
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_CalculatorCatalog_BL.pub1217b.oml",
+      "elements": [
+        "GetCalculatorCatalog",
+        "CalculatorCatalogSTRUCT",
+        "CalculatorSTRUCT",
+        "CalculatorCapabilitySTRUCT",
+        "CalculatorKPISTRUCT",
+        "CalculatorTransformationSTRUCT",
+        "TransformationBenchmarkSTRUCT"
+      ]
+    }
+  ],
+  "siteProperties": [
+    {
+      "name": "Calculators_IsEnabled",
+      "type": "Boolean",
+      "default": "True",
+      "description": "Kill switch of the Calculators REST API (AIPI-5). Set to False in Service Center to make GET /v1/calculators answer 500 (calculator catalogue temporarily unavailable) without a publish, for example during an incident or abuse. Default True."
+    }
+  ],
+  "restServices": [
+    {
+      "name": "Calculators",
+      "authentication": "none",
+      "internalAccessOnly": false,
+      "actions": [
+        {
+          "name": "CalculatorsGetList",
+          "method": "GET",
+          "url": "/v1/calculators",
+          "outputs": [
+            {
+              "name": "Response",
+              "type": "CalculatorCatalogSTRUCT",
+              "location": "body"
+            }
+          ],
+          "flow": [
+            {
+              "kind": "if",
+              "name": "IsEnabled",
+              "condition": "Site.Calculators_IsEnabled",
+              "true": "GetCatalog",
+              "false": "RaiseDisabled"
+            },
+            {
+              "kind": "raiseException",
+              "name": "RaiseDisabled",
+              "exception": "CalculatorCatalogUnavailable",
+              "message": "\"The calculator catalogue is temporarily unavailable. Try again later.\""
+            },
+            {
+              "kind": "execute",
+              "name": "GetCatalog",
+              "action": "GetCalculatorCatalog",
+              "next": "SetResponse"
+            },
+            {
+              "kind": "assign",
+              "name": "SetResponse",
+              "assign": {
+                "Response": "GetCatalog.CalculatorCatalog"
+              },
+              "next": "End"
+            },
+            {
+              "kind": "exceptionHandler",
+              "name": "OnAnyError",
+              "exception": "AllExceptions",
+              "abortTransaction": true,
+              "logError": true,
+              "next": "RaiseGeneric"
+            },
+            {
+              "kind": "raiseException",
+              "name": "RaiseGeneric",
+              "exception": "CalculatorCatalogUnavailable",
+              "message": "\"The calculator catalogue is temporarily unavailable. Try again later.\""
+            }
+          ]
+        }
+      ],
+      "onResponse": {
+        "flow": [
+          {
+            "kind": "assign",
+            "name": "NullEmptyText",
+            "assign": {
+              "CustomizedResponse": "Response",
+              "CustomizedResponse.ResponseText": "Replace(Response.ResponseText, \"\"\":\"\"\"\"\", \"\"\":null\")"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "edits": [
+    {
+      "op": "set",
+      "element": "Calculators",
+      "properties": {
+        "Description": "Calculator catalogue API v1 (AIPI-5). Read only, no authentication (decision BR4, ADR-01). GET /v1/calculators returns every calculator with its capabilities, KPIs and transformations with benchmarks, as typed JSON. Empty lists are always sent as []; text that is empty is sent as null. Any server failure answers HTTP 500 with a generic message, the detail stays in the Service Center error log. Freshness: the catalogue is cached for up to 5 minutes (from slice S4; until then it is not cached), so a change in the Backoffice can take up to 5 minutes to show. Consumer documentation: docs/calculators-api-v1.md (project ai-platform-integration).",
+        "CrossSiteRequests": "Restrict",
+        "ShowDocumentation": "Yes",
+        "DefaultValueBehavior": "Send",
+        "HttpSecurity": "SSL"
+      }
+    },
+    {
+      "op": "delete",
+      "element": "ValueFramework"
+    },
+    {
+      "op": "set",
+      "element": "Calculators/CalculatorsGetList",
+      "properties": {
+        "Description": "Returns the full calculator catalogue: every calculator with its capabilities, KPIs and transformations with benchmarks, as typed JSON. Read only, GET, no inputs, no authentication. Any failure answers HTTP 500 with the fixed message 'The calculator catalogue is temporarily unavailable. Try again later.'"
+      }
+    },
+    {
+      "op": "set",
+      "element": "Calculators/CalculatorsGetList/Response",
+      "properties": {
+        "Description": "The catalogue: calculators (array, empty when there are none). Empty lists are sent as [], empty text as null."
+      }
+    }
+  ],
+  "exceptions": [
+    "CalculatorCatalogUnavailable"
+  ]
+}
