@@ -89,3 +89,8 @@ No roles, no authorisation anywhere. `TransformationBenchmarkDeleteAll` is calla
 | Intent | A reason customers contact a company | Intent |
 | Containment | Resolving the intent without a live agent (deflection, fulfilment, proactive) | ContainmentStrategy |
 | Fully loaded salary | Salary x (1 + overhead rate) | Workforce_GetAverageSalary |
+
+## Update from AIPI-5 (2026-12-17)
+- **The cycle in section 3 is broken in Dev since 2026-12-08:** the published `CVP_VF_Relationships_CS` (v265, 2026-12-10) no longer references `CVP_BenefitAnalysis_CS` (the two KPI reconciliation entities moved there). The chain `Benchmark_BL -> Benchmark_CS -> VF_Relationships_CS -> BenefitAnalysis_CS -> Benchmark_BL` therefore does not exist in Dev. PROD not verified (re-run `oml architecture`, see 06-prod-crosscheck.md).
+- New consumer: `CVP_CalculatorCatalog_BL` (CVP Core REST) reads `TransformationBenchmark` with a weak entity reference (only active rows, both FKs set).
+- `GetBusinessImpactLevelsForTransformation` has **no `Is_Active` filter and no sort** and uses the first row (confirmed in the published model).

@@ -79,3 +79,6 @@ erDiagram
 | CalculatorVersionLog_CreateOrUpdate/_Delete/_ToggleActive | template |
 User exception: `CalculatorNotFound`. Roles: system only. None referenced inside the module.
 Producers: CVP_VF_Journey_CS, CVP_VF_Channel_CS, CVP_System_CS.
+
+## AIPI-5 verification (2026-12-15)
+Confirmed in the published model: `Calculator.Name` mandatory, `Order` mandatory (default 0), `CalculatorStatusId` optional; Dev data (QA, 2026-12-17): 222 calculators (147 active, 75 inactive), 4 without status, 5 with an empty name, 83 with an empty description. Has FKs to `CVP_VF_Channel_CS` (`EngagementChannelId`) and `CVP_VF_Journey_CS` (`JourneyEventId`): any module that imports `Calculator` gets those references automatically. Read by `CVP_CalculatorCatalog_BL`.

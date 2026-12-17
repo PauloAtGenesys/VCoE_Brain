@@ -1,0 +1,222 @@
+{
+  "references": [
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_VF_Transformation_CS.oml",
+      "elements": [
+        "Transformation"
+      ]
+    },
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_System_CS.oml",
+      "elements": [
+        "NumberFormat"
+      ]
+    },
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_VF_Relationships_CS.oml",
+      "elements": [
+        "CalculatorTransformation"
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "op": "addVariables",
+      "action": "GetCalculatorCatalog",
+      "locals": [
+        {
+          "name": "TransformationItem",
+          "type": "CalculatorTransformationSTRUCT"
+        },
+        {
+          "name": "TransformationItems",
+          "type": "List of CalculatorTransformationSTRUCT"
+        }
+      ]
+    },
+    {
+      "op": "insertNodes",
+      "action": "GetCalculatorCatalog",
+      "after": "GetCalculatorKPIs",
+      "flow": [
+        {
+          "kind": "aggregate",
+          "name": "GetCalculatorTransformations",
+          "sources": [
+            "CalculatorTransformation",
+            "Transformation",
+            "NumberFormat"
+          ],
+          "joins": [
+            {
+              "type": "only with",
+              "left": "CalculatorTransformation",
+              "right": "Transformation",
+              "condition": "CalculatorTransformation.TransformationId = Transformation.Id"
+            },
+            {
+              "type": "only with",
+              "left": "Transformation",
+              "right": "NumberFormat",
+              "condition": "Transformation.NumberFormatId = NumberFormat.Id"
+            }
+          ],
+          "filters": [
+            "CalculatorTransformation.Is_Active = True and Transformation.Is_Active = True"
+          ],
+          "groupBy": [
+            "CalculatorTransformation.CalculatorId",
+            {
+              "attribute": "Transformation.Id",
+              "as": "TransformationId"
+            },
+            {
+              "attribute": "Transformation.Tag",
+              "as": "TransformationTag"
+            },
+            {
+              "attribute": "Transformation.Name",
+              "as": "TransformationName"
+            },
+            {
+              "attribute": "Transformation.Description",
+              "as": "TransformationDescription"
+            },
+            {
+              "attribute": "NumberFormat.Label",
+              "as": "NumberFormatLabel"
+            }
+          ],
+          "groupSorts": [
+            {
+              "attribute": "CalculatorId"
+            },
+            {
+              "attribute": "TransformationTag"
+            },
+            {
+              "attribute": "TransformationId"
+            }
+          ],
+          "maxRecords": "Site.CalculatorCatalog_MaxRecords"
+        }
+      ]
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/TruncationTripwire",
+      "node": {
+        "kind": "if",
+        "name": "TruncationTripwire",
+        "condition": "GetCalculators.List.Length = Site.CalculatorCatalog_MaxRecords or GetCalculatorCapabilities.List.Length = Site.CalculatorCatalog_MaxRecords or GetCalculatorKPIs.List.Length = Site.CalculatorCatalog_MaxRecords or GetCalculatorTransformations.List.Length = Site.CalculatorCatalog_MaxRecords",
+        "true": "LogTruncation",
+        "false": "ForEachCalculator"
+      }
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/LogTruncation",
+      "node": {
+        "kind": "execute",
+        "name": "LogTruncation",
+        "action": "LogMessage",
+        "args": {
+          "Message": "\"Catalogue level \" + If(GetCalculators.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q1 (calculators)\", If(GetCalculatorCapabilities.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q2 (capabilities)\", If(GetCalculatorKPIs.List.Length = Site.CalculatorCatalog_MaxRecords, \"Q3 (KPIs)\", \"Q4 (transformations)\"))) + \" reached CalculatorCatalog_MaxRecords; response refused to avoid a truncated catalogue\"",
+          "ModuleName": "\"CalculatorCatalog\""
+        }
+      }
+    },
+    {
+      "op": "insertNodes",
+      "action": "GetCalculatorCatalog",
+      "after": "ForEachKpi",
+      "connector": "next",
+      "flow": [
+        {
+          "kind": "execute",
+          "name": "ClearTransformationItems",
+          "action": "ListClear",
+          "args": {
+            "List": "TransformationItems"
+          }
+        },
+        {
+          "kind": "forEach",
+          "name": "ForEachTransformation",
+          "recordList": "GetCalculatorTransformations.List",
+          "cycle": "IfTransformationOfCalculator",
+          "next": "DuplicateTransformationItems"
+        },
+        {
+          "kind": "if",
+          "name": "IfTransformationOfCalculator",
+          "condition": "GetCalculatorTransformations.List.Current.CalculatorId = GetCalculators.List.Current.Calculator.Id",
+          "true": "BuildTransformationItem",
+          "false": "ForEachTransformation"
+        },
+        {
+          "kind": "assign",
+          "name": "BuildTransformationItem",
+          "assign": {
+            "TransformationItem.Id": "GetCalculatorTransformations.List.Current.TransformationId",
+            "TransformationItem.Tag": "GetCalculatorTransformations.List.Current.TransformationTag",
+            "TransformationItem.Name": "GetCalculatorTransformations.List.Current.TransformationName",
+            "TransformationItem.Description": "GetCalculatorTransformations.List.Current.TransformationDescription",
+            "TransformationItem.NumberFormat": "GetCalculatorTransformations.List.Current.NumberFormatLabel"
+          }
+        },
+        {
+          "kind": "execute",
+          "name": "AppendTransformationItem",
+          "action": "ListAppend",
+          "args": {
+            "List": "TransformationItems",
+            "Element": "TransformationItem"
+          },
+          "next": "ForEachTransformation"
+        },
+        {
+          "kind": "execute",
+          "name": "DuplicateTransformationItems",
+          "action": "ListDuplicate",
+          "args": {
+            "SourceList": "TransformationItems"
+          }
+        }
+      ]
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/AssignChildLists",
+      "node": {
+        "kind": "assign",
+        "name": "AssignChildLists",
+        "assign": {
+          "CalculatorItem.Capabilities": "DuplicateCapabilityItems.DuplicatedList",
+          "CalculatorItem.Kpis": "DuplicateKpiItems.DuplicatedList",
+          "CalculatorItem.Transformations": "DuplicateTransformationItems.DuplicatedList"
+        }
+      }
+    },
+    {
+      "op": "replaceNode",
+      "element": "GetCalculatorCatalog/LogBuilt",
+      "node": {
+        "kind": "execute",
+        "name": "LogBuilt",
+        "action": "LogMessage",
+        "args": {
+          "Message": "\"Catalogue built: \" + GetCalculators.List.Length + \" calculators, \" + GetCalculatorCapabilities.List.Length + \" capability links, \" + GetCalculatorKPIs.List.Length + \" KPI links, \" + GetCalculatorTransformations.List.Length + \" transformations, 0 benchmarks in \" + DiffSeconds(StartTime, CurrDateTime()) + \" s\"",
+          "ModuleName": "\"CalculatorCatalog\""
+        }
+      }
+    },
+    {
+      "op": "set",
+      "element": "GetCalculatorCatalog",
+      "properties": {
+        "Description": "Builds the calculator catalogue (AIPI-5, v1 contract): calculators with their active capabilities, KPIs and transformations; benchmarks are filled from S4 (empty lists until then). Read only. Raises CatalogUnavailable when a level reaches CalculatorCatalog_MaxRecords."
+      }
+    }
+  ]
+}

@@ -105,3 +105,6 @@ Public server actions (folders `IndustryAPIs`, `VerticalAPIs`, TC-OTHER-01): `In
 - `Deployment` has no audit, no wrapper, no mandatory attribute.
 - Dev map: `Industry_Delete`, `_ToggleActive`, `Vertical_Delete`, `_ToggleActive`, `VerticalAddTranslation` have no caller.
 - Indexes: auto indexes only (FKs).
+
+## AIPI-5 verification (2026-12-15)
+`NumberFormat` (static): labels Currency, Decimal, Integer, Percentage; the Calculators API returns the label as `numberFormat` (never null: `Transformation.NumberFormatId` is mandatory). `NumberPrecision` labels are "Precision 0" to "Precision 8" (Value 0, 1, 2, 4, 6, 8); not returned by the API.

@@ -1,0 +1,347 @@
+{
+  "references": [
+    {
+      "producer": "C:/Users/presende/AppData/Local/Temp/claude/s/619766986843/scratchpad/oml/CVP_VF_Calculator_CS.pub1217.oml",
+      "elements": [
+        "CalculatorStatus",
+        "Calculator"
+      ]
+    }
+  ],
+  "siteProperties": [
+    {
+      "name": "CalculatorCatalog_MaxRecords",
+      "type": "Integer",
+      "default": "10000",
+      "description": "Maximum rows read by each level of the calculator catalogue (Max Records of the aggregates and the truncation tripwire). If a level reaches it, GetCalculatorCatalog logs the event and raises CatalogUnavailable instead of returning a truncated catalogue. Raise it only if a level legitimately grows near it."
+    }
+  ],
+  "exceptions": [
+    "CatalogUnavailable"
+  ],
+  "structures": [
+    {
+      "name": "CalculatorCatalogSTRUCT",
+      "public": true,
+      "description": "Response of the calculator catalogue (AIPI-5, API v1): every calculator with its capabilities, KPIs and transformations.",
+      "attributes": [
+        {
+          "name": "Calculators",
+          "type": "List of CalculatorSTRUCT",
+          "jsonName": "calculators",
+          "description": "All calculators, ordered by Order, then Name, then Id. Empty list when there are none."
+        }
+      ]
+    },
+    {
+      "name": "CalculatorSTRUCT",
+      "public": true,
+      "description": "One calculator in the catalogue, with its own fields and its active capabilities, KPIs and transformations.",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "Long Integer",
+          "jsonName": "id",
+          "description": "Calculator identifier."
+        },
+        {
+          "name": "Name",
+          "type": "Text",
+          "length": 500,
+          "jsonName": "name",
+          "description": "Calculator name."
+        },
+        {
+          "name": "Description",
+          "type": "Text",
+          "length": 1024,
+          "jsonName": "description",
+          "description": "Calculator description. null when empty."
+        },
+        {
+          "name": "Status",
+          "type": "Text",
+          "length": 50,
+          "jsonName": "status",
+          "description": "Label of the calculator status (for example Production, Draft, Deprecated). null when the calculator has no status. Inactive statuses are returned as they are."
+        },
+        {
+          "name": "IsActive",
+          "type": "Boolean",
+          "jsonName": "isActive",
+          "description": "True when the calculator is active. Inactive calculators are also returned, so the consumer can filter."
+        },
+        {
+          "name": "Capabilities",
+          "type": "List of CalculatorCapabilitySTRUCT",
+          "jsonName": "capabilities",
+          "description": "Active capabilities linked to the calculator. Empty list when none."
+        },
+        {
+          "name": "Kpis",
+          "type": "List of CalculatorKPISTRUCT",
+          "jsonName": "kpis",
+          "description": "Active KPIs (performance metrics) linked to the calculator. Empty list when none."
+        },
+        {
+          "name": "Transformations",
+          "type": "List of CalculatorTransformationSTRUCT",
+          "jsonName": "transformations",
+          "description": "Active transformations linked to the calculator. Empty list when none."
+        }
+      ]
+    },
+    {
+      "name": "CalculatorCapabilitySTRUCT",
+      "public": true,
+      "description": "A capability linked to a calculator.",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "Long Integer",
+          "jsonName": "id",
+          "description": "Capability identifier."
+        },
+        {
+          "name": "Name",
+          "type": "Text",
+          "length": 128,
+          "jsonName": "name",
+          "description": "Capability name. null when empty."
+        }
+      ]
+    },
+    {
+      "name": "CalculatorKPISTRUCT",
+      "public": true,
+      "description": "A KPI (performance metric) linked to a calculator.",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "Long Integer",
+          "jsonName": "id",
+          "description": "KPI identifier."
+        },
+        {
+          "name": "Name",
+          "type": "Text",
+          "length": 128,
+          "jsonName": "name",
+          "description": "KPI name. null when empty."
+        }
+      ]
+    },
+    {
+      "name": "CalculatorTransformationSTRUCT",
+      "public": true,
+      "description": "A transformation linked to a calculator, with its benchmark values.",
+      "attributes": [
+        {
+          "name": "Id",
+          "type": "Long Integer",
+          "jsonName": "id",
+          "description": "Transformation identifier."
+        },
+        {
+          "name": "Tag",
+          "type": "Text",
+          "length": 10,
+          "jsonName": "tag",
+          "description": "Transformation tag. null when empty."
+        },
+        {
+          "name": "Name",
+          "type": "Text",
+          "length": 256,
+          "jsonName": "name",
+          "description": "Transformation name."
+        },
+        {
+          "name": "Description",
+          "type": "Text",
+          "length": 1024,
+          "jsonName": "description",
+          "description": "Transformation description. null when empty."
+        },
+        {
+          "name": "NumberFormat",
+          "type": "Text",
+          "length": 50,
+          "jsonName": "numberFormat",
+          "description": "Label of the number format: Currency, Decimal, Integer or Percentage. Never null."
+        },
+        {
+          "name": "Benchmarks",
+          "type": "List of TransformationBenchmarkSTRUCT",
+          "jsonName": "benchmarks",
+          "description": "Active benchmark rows of this calculator and transformation, ordered by row Id. Empty list when none."
+        }
+      ]
+    },
+    {
+      "name": "TransformationBenchmarkSTRUCT",
+      "public": true,
+      "description": "One benchmark row (three scenarios) of a transformation for a calculator.",
+      "attributes": [
+        {
+          "name": "Conservative",
+          "type": "Decimal",
+          "length": 37,
+          "decimals": 8,
+          "jsonName": "conservative",
+          "description": "Conservative scenario value, as stored."
+        },
+        {
+          "name": "Likely",
+          "type": "Decimal",
+          "length": 37,
+          "decimals": 8,
+          "jsonName": "likely",
+          "description": "Likely scenario value, as stored."
+        },
+        {
+          "name": "Optimistic",
+          "type": "Decimal",
+          "length": 37,
+          "decimals": 8,
+          "jsonName": "optimistic",
+          "description": "Optimistic scenario value, as stored."
+        }
+      ]
+    }
+  ],
+  "serverActions": [
+    {
+      "name": "GetCalculatorCatalog",
+      "public": true,
+      "description": "Builds the full calculator catalogue (AIPI-5, v1 contract): active capabilities, KPIs, transformations and benchmarks per calculator. Read only. In S1 only the calculator fields are filled; the child lists are empty. Raises CatalogUnavailable when a level reaches CalculatorCatalog_MaxRecords.",
+      "outputs": [
+        {
+          "name": "CalculatorCatalog",
+          "type": "CalculatorCatalogSTRUCT",
+          "description": "The catalogue; Calculators is an empty list when there are no calculators."
+        }
+      ],
+      "locals": [
+        {
+          "name": "CalculatorItem",
+          "type": "CalculatorSTRUCT"
+        },
+        {
+          "name": "StartTime",
+          "type": "Date Time"
+        }
+      ],
+      "flow": [
+        {
+          "kind": "assign",
+          "name": "StartClock",
+          "assign": {
+            "StartTime": "CurrDateTime()"
+          }
+        },
+        {
+          "kind": "aggregate",
+          "name": "GetCalculators",
+          "sources": [
+            "Calculator",
+            "CalculatorStatus"
+          ],
+          "joins": [
+            {
+              "type": "with or without",
+              "left": "Calculator",
+              "right": "CalculatorStatus",
+              "condition": "Calculator.CalculatorStatusId = CalculatorStatus.Id"
+            }
+          ],
+          "sorts": [
+            {
+              "attribute": "Calculator.Order"
+            },
+            {
+              "attribute": "Calculator.Name"
+            },
+            {
+              "attribute": "Calculator.Id"
+            }
+          ],
+          "maxRecords": "Site.CalculatorCatalog_MaxRecords"
+        },
+        {
+          "kind": "if",
+          "name": "TruncationTripwire",
+          "condition": "GetCalculators.List.Length = Site.CalculatorCatalog_MaxRecords",
+          "true": "LogTruncation",
+          "false": "ForEachCalculator"
+        },
+        {
+          "kind": "execute",
+          "name": "LogTruncation",
+          "action": "LogMessage",
+          "args": {
+            "Message": "\"Catalogue level Q1 (calculators) reached CalculatorCatalog_MaxRecords; response refused to avoid a truncated catalogue\"",
+            "ModuleName": "\"CalculatorCatalog\""
+          },
+          "next": "RaiseTruncated"
+        },
+        {
+          "kind": "raiseException",
+          "name": "RaiseTruncated",
+          "exception": "CatalogUnavailable",
+          "message": "\"The calculator catalogue is temporarily unavailable. Try again later.\""
+        },
+        {
+          "kind": "forEach",
+          "name": "ForEachCalculator",
+          "recordList": "GetCalculators.List",
+          "cycle": "BuildItem",
+          "next": "LogBuilt"
+        },
+        {
+          "kind": "assign",
+          "name": "BuildItem",
+          "assign": {
+            "CalculatorItem.Id": "GetCalculators.List.Current.Calculator.Id",
+            "CalculatorItem.Name": "GetCalculators.List.Current.Calculator.Name",
+            "CalculatorItem.Description": "GetCalculators.List.Current.Calculator.Description",
+            "CalculatorItem.Status": "GetCalculators.List.Current.CalculatorStatus.Label",
+            "CalculatorItem.IsActive": "GetCalculators.List.Current.Calculator.Is_Active"
+          }
+        },
+        {
+          "kind": "execute",
+          "name": "AppendItem",
+          "action": "ListAppend",
+          "args": {
+            "List": "CalculatorCatalog.Calculators",
+            "Element": "CalculatorItem"
+          },
+          "next": "ForEachCalculator"
+        },
+        {
+          "kind": "execute",
+          "name": "LogBuilt",
+          "action": "LogMessage",
+          "args": {
+            "Message": "\"Catalogue built: \" + GetCalculators.List.Length + \" calculators, 0 capability links, 0 KPI links, 0 transformations, 0 benchmarks in \" + DiffSeconds(StartTime, CurrDateTime()) + \" s\"",
+            "ModuleName": "\"CalculatorCatalog\""
+          },
+          "next": "End"
+        }
+      ]
+    }
+  ],
+  "folders": [
+    {
+      "name": "CalculatorCatalogAPIs",
+      "area": "serverActions",
+      "elements": [
+        "GetCalculatorCatalog"
+      ]
+    }
+  ],
+  "module": {
+    "description": "Core read model of the calculator catalogue (AIPI-5): builds the full catalogue of calculators with capabilities, KPIs, transformations and benchmarks for the Calculators REST API in CVP_ExternalInterface. Read only, weak references to the Value Framework and Benchmark Core modules."
+  }
+}

@@ -40,3 +40,6 @@ Neither static entity is referenced by `Transformation` inside this module (no F
 
 ## Logic
 Server actions (all Public): `Transformation_CreateOrUpdate`, `Transformation_Delete` (its description says "change whether active": copy-paste of ToggleActive), `Transformation_ToggleActive`, and **`Transformation_CreateAllTags`** (no description; non-template, probably a one-off data-fix that generates Tags for existing rows *(inferred from name; body not read: getServerAction call failed with a session-token error)*). Template wrappers as described in [CVP_VF_AIPillar_CS.md](CVP_VF_AIPillar_CS.md). Roles: system only (not retrieved for this module).
+
+## AIPI-5 verification (2026-12-15)
+`Transformation`: `Tag` optional Text 10 (Dev tags are all `TR.<n>`), `Name` mandatory Text 256, `Description` Text 1024, `NumberFormatId` **mandatory**, `Is_Active` mandatory default True. Read by `CVP_CalculatorCatalog_BL`; the API orders transformations by natural tag order (text prefix, then number numerically, then Id).

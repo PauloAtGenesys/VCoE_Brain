@@ -1,0 +1,539 @@
+{
+  "capturedAt": "2026-12-17T11:29:49.456Z",
+  "env": "gcsi-dev",
+  "results": [
+    {
+      "name": "ci-valid-CustomerStoriesGetActiveList",
+      "url": "…/ConnectedInsights/CustomerStoriesGetActiveList",
+      "status": 200,
+      "ms": 16493,
+      "bytes": 40179,
+      "bodySha256": "ff0e51d2462e43ca408b7cfd422c1de355c7ebe8925ee029629087fde54dd81d",
+      "contentType": "text/plain; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-encoding",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "transfer-encoding",
+        "vary",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "array",
+        "count": 14,
+        "itemKeys": [
+          "AccountName",
+          "CalloutList",
+          "CapabilityList",
+          "ChallengeList",
+          "CommonAccountName",
+          "Country",
+          "CustomerStoryURL",
+          "Id",
+          "IndustrySector",
+          "IndustryVertical",
+          "IsGlobal",
+          "OperationSize",
+          "QuotesList",
+          "Region",
+          "ResourcesList",
+          "Status",
+          "StoryDescription",
+          "StoryTitle"
+        ]
+      },
+      "canonSha256": "522384d6ae75d841bf3d380178b8e7f47dbac33302b57ba00812c2dc2fa71e6a"
+    },
+    {
+      "name": "ci-valid-CompetitiveLandminesGetActiveList",
+      "url": "…/ConnectedInsights/CompetitiveLandminesGetActiveList",
+      "status": 200,
+      "ms": 1671,
+      "bytes": 20270,
+      "bodySha256": "d7e279654f7400c6f7c6630fff89645a13e672dae59d7a10f11d8c8dad749297",
+      "contentType": "text/plain; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-encoding",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "transfer-encoding",
+        "vary",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "array",
+        "count": 24,
+        "itemKeys": [
+          "ActionOne",
+          "ActionTwo",
+          "CompetitiveLandmineURL",
+          "Competitors",
+          "Id",
+          "IntelType",
+          "Name",
+          "Resources"
+        ]
+      },
+      "canonSha256": "c0a0eb4e22aedac92810b814ba03d5e659a2f5e4e34ceca312a60465bd5605fa"
+    },
+    {
+      "name": "ci-valid-BusinessUseCasesGetActiveList",
+      "url": "…/ConnectedInsights/BusinessUseCasesGetActiveList",
+      "status": 200,
+      "ms": 4488,
+      "bytes": 10719,
+      "bodySha256": "8a28eca3f9a2b78fd9419b2ff4813968bd6d5c713ea942437e32e34d5bf8f74e",
+      "contentType": "text/plain; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-encoding",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "transfer-encoding",
+        "vary",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "array",
+        "count": 12,
+        "itemKeys": [
+          "BusinessUseCaseType",
+          "BusinessUseCaseURL",
+          "Id",
+          "Name",
+          "Tag"
+        ]
+      },
+      "canonSha256": "0edc4b341375c06102d11e76fdb721872b321c58734efa854ad72125014d1b3c"
+    },
+    {
+      "name": "ci-nokey-CustomerStoriesGetActiveList",
+      "url": "…/ConnectedInsights/CustomerStoriesGetActiveList",
+      "status": 500,
+      "ms": 321,
+      "bytes": 105,
+      "bodySha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "Errors",
+          "StatusCode"
+        ],
+        "children": {
+          "Errors": {
+            "type": "array",
+            "count": 1
+          }
+        }
+      },
+      "canonSha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685"
+    },
+    {
+      "name": "ci-nokey-CompetitiveLandminesGetActiveList",
+      "url": "…/ConnectedInsights/CompetitiveLandminesGetActiveList",
+      "status": 500,
+      "ms": 541,
+      "bytes": 105,
+      "bodySha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "Errors",
+          "StatusCode"
+        ],
+        "children": {
+          "Errors": {
+            "type": "array",
+            "count": 1
+          }
+        }
+      },
+      "canonSha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685"
+    },
+    {
+      "name": "ci-nokey-BusinessUseCasesGetActiveList",
+      "url": "…/ConnectedInsights/BusinessUseCasesGetActiveList",
+      "status": 500,
+      "ms": 231,
+      "bytes": 105,
+      "bodySha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "Errors",
+          "StatusCode"
+        ],
+        "children": {
+          "Errors": {
+            "type": "array",
+            "count": 1
+          }
+        }
+      },
+      "canonSha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685"
+    },
+    {
+      "name": "ci-wrongkey-CustomerStoriesGetActiveList",
+      "url": "…/ConnectedInsights/CustomerStoriesGetActiveList",
+      "status": 500,
+      "ms": 252,
+      "bytes": 105,
+      "bodySha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "Errors",
+          "StatusCode"
+        ],
+        "children": {
+          "Errors": {
+            "type": "array",
+            "count": 1
+          }
+        }
+      },
+      "canonSha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685"
+    },
+    {
+      "name": "ci-wrongkey-CompetitiveLandminesGetActiveList",
+      "url": "…/ConnectedInsights/CompetitiveLandminesGetActiveList",
+      "status": 500,
+      "ms": 272,
+      "bytes": 105,
+      "bodySha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "Errors",
+          "StatusCode"
+        ],
+        "children": {
+          "Errors": {
+            "type": "array",
+            "count": 1
+          }
+        }
+      },
+      "canonSha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685"
+    },
+    {
+      "name": "ci-wrongkey-BusinessUseCasesGetActiveList",
+      "url": "…/ConnectedInsights/BusinessUseCasesGetActiveList",
+      "status": 500,
+      "ms": 226,
+      "bytes": 105,
+      "bodySha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "Errors",
+          "StatusCode"
+        ],
+        "children": {
+          "Errors": {
+            "type": "array",
+            "count": 1
+          }
+        }
+      },
+      "canonSha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685"
+    },
+    {
+      "name": "vf-nokey",
+      "url": "…/ValueFramework/BusinessValueCalculatorsGetActiveList",
+      "status": 500,
+      "ms": 235,
+      "bytes": 105,
+      "bodySha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "Errors",
+          "StatusCode"
+        ],
+        "children": {
+          "Errors": {
+            "type": "array",
+            "count": 1
+          }
+        }
+      },
+      "canonSha256": "0ef91c9707ee18d6d99711479ca34066fb413ccfbaef3935cc93b9359a63b685"
+    },
+    {
+      "name": "vf-valid",
+      "url": "…/ValueFramework/BusinessValueCalculatorsGetActiveList",
+      "status": 500,
+      "ms": 230,
+      "bytes": 71,
+      "bodySha256": "58e833fa80428a40fbdfc7bea4e86721dd186696a3f381ec806f96dfa03d5206",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "Errors",
+          "StatusCode"
+        ],
+        "children": {
+          "Errors": {
+            "type": "array",
+            "count": 1
+          }
+        }
+      },
+      "canonSha256": "58e833fa80428a40fbdfc7bea4e86721dd186696a3f381ec806f96dfa03d5206"
+    },
+    {
+      "name": "vf-swagger",
+      "url": "…/ValueFramework/swagger.json",
+      "status": 200,
+      "ms": 225,
+      "bytes": 473,
+      "bodySha256": "fe0508b67ffd257edef47bc01ae2275298324bbca5dcfca8fece0691b4e44525",
+      "contentType": "application/json; charset=utf-8",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-encoding",
+        "content-type",
+        "date",
+        "expires",
+        "pragma",
+        "strict-transport-security",
+        "transfer-encoding",
+        "vary",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": true,
+      "jsonInString": false,
+      "shape": {
+        "type": "object",
+        "keys": [
+          "basePath",
+          "definitions",
+          "info",
+          "paths",
+          "schemes",
+          "swagger",
+          "tags"
+        ],
+        "children": {
+          "definitions": {
+            "type": "object",
+            "keys": []
+          },
+          "info": {
+            "type": "object",
+            "keys": [
+              "description",
+              "title",
+              "version"
+            ]
+          },
+          "paths": {
+            "type": "object",
+            "keys": [
+              "/BusinessValueCalculatorsGetActiveList"
+            ]
+          },
+          "schemes": {
+            "type": "array",
+            "count": 1
+          },
+          "tags": {
+            "type": "array",
+            "count": 1,
+            "itemKeys": [
+              "name"
+            ]
+          }
+        }
+      },
+      "canonSha256": "7c4f6aa481b4a6b6e0a78734084391602aa2876111f7e3cdc1222c13df2ab807"
+    },
+    {
+      "name": "calc-v1-calculators",
+      "url": "…/Calculators/v1/calculators",
+      "status": 404,
+      "ms": 217,
+      "bytes": 1245,
+      "bodySha256": "dc1d54dab6ec8c00f70137927504e4f222c8395f10760b6beecfcfa94e08249f",
+      "contentType": "text/html",
+      "headerNames": [
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": false,
+      "bodyHead": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <hea"
+    },
+    {
+      "name": "calc-swagger",
+      "url": "…/Calculators/swagger.json",
+      "status": 500,
+      "ms": 262,
+      "bytes": 1208,
+      "bodySha256": "e1b0a10649c4b92f828523efc2ebe135ea9488179a2816888d1e84f786202dbf",
+      "contentType": "text/html",
+      "headerNames": [
+        "cache-control",
+        "connection",
+        "content-length",
+        "content-type",
+        "date",
+        "strict-transport-security",
+        "x-content-type-options"
+      ],
+      "cors": null,
+      "json": false,
+      "bodyHead": "<!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\"> <html xmlns=\"http://www.w3.org/1999/xhtml\"> <hea"
+    }
+  ]
+}
