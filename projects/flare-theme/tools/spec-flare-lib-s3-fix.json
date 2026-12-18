@@ -1,0 +1,16 @@
+{
+  "edits": [
+    { "op": "replaceWidgets", "at": "SideNav/Nav", "widgets": [
+      { "type": "AdvancedHtml", "tag": "div", "name": "NavList", "attributes": { "class": "\"flare-sidenav-list\"", "role": "\"list\"" },
+        "children": [ { "type": "Placeholder", "name": "Items" } ] }
+    ] },
+    { "op": "replaceWidgets", "at": "SideNavItem", "widgets": [
+      { "type": "AdvancedHtml", "tag": "div", "name": "Item", "attributes": { "role": "\"listitem\"" },
+        "children": [
+          { "type": "Link", "name": "ItemLink", "onClick": "Select",
+            "style": "If(IsActive, \"flare-sidenav-item flare-sidenav-item-active\", \"flare-sidenav-item\")",
+            "attributes": { "aria-current": "If(IsActive, \"page\", \"\")" },
+            "children": [ { "type": "Expression", "name": "ItemLabel", "value": "Label" } ] } ] }
+    ] }
+  ]
+}

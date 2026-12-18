@@ -309,3 +309,5 @@
 | Natural tag order | Transformation order in the API: empty tag first, text prefix case-insensitive, trailing number numerically (`TR.2` before `TR.10`), then Id | `BuildTransformationSortKey` |
 | Tripwire (catalogue) | The BL refuses to return a catalogue when any level reaches `CalculatorCatalog_MaxRecords` (10000), instead of truncating | `GetCalculatorCatalog` |
 | Whole-percent scale | Percentage benchmark values are stored as whole percent (5 means 5 %); the API returns them as stored | Dev data, AIPI-5 Q13 |
+| Flare Theme | Business-agnostic OutSystems theme with the Spark: Flare 4.0 values (modules `Flare_TH`, `Flare_LIB`); token prefix `--gse-`, dark mode attribute `flare-mode="dark"` | FLR-001 |
+| Derived value | A theme value Spark does not publish, computed from published tokens and registered in `projects/flare-theme/docs/derived-values.md` | FLR-001 BR14 |

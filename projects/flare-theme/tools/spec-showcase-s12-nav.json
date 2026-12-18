@@ -1,0 +1,1056 @@
+{
+ "edits": [
+  {
+   "op": "addParts",
+   "screen": "Navigation",
+   "locals": [
+    {
+     "name": "TabH",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "TabV",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "TabR",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "SubSel",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "CurrentPage",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "OpenA",
+     "type": "Boolean",
+     "default": "True"
+    },
+    {
+     "name": "OpenB",
+     "type": "Boolean",
+     "default": "False"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Noop",
+     "flow": []
+    },
+    {
+     "name": "SelectTabH",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabH",
+       "assign": {
+        "TabH": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectTabV",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabV",
+       "assign": {
+        "TabV": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectTabR",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabR",
+       "assign": {
+        "TabR": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectSub",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSubSel",
+       "assign": {
+        "SubSel": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "GoPage",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetPage",
+       "assign": {
+        "CurrentPage": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "PrevPage",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetPrev",
+       "assign": {
+        "CurrentPage": "If(CurrentPage > 1, CurrentPage - 1, 1)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NextPage",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetNext",
+       "assign": {
+        "CurrentPage": "If(CurrentPage < 3, CurrentPage + 1, 3)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleAccA",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetAccA",
+       "assign": {
+        "OpenA": "not OpenA"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleAccB",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetAccB",
+       "assign": {
+        "OpenB": "not OpenB"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/TabsH",
+   "widgets": [
+    {
+     "type": "AdvancedHtml",
+     "name": "TabsHHead",
+     "tag": "div",
+     "attributes": {
+      "class": "\"tabs-header\""
+     },
+     "children": [
+      {
+       "type": "AdvancedHtml",
+       "name": "TabsHList",
+       "tag": "div",
+       "attributes": {
+        "class": "\"list ListRecords\"",
+        "role": "\"tablist\""
+       },
+       "children": [
+        {
+         "type": "Link",
+         "name": "TabsHT1",
+         "style": "\"tabs-header-tab\" + If(TabH = 1, \" active\", \"\")",
+         "onClick": "SelectTabH",
+         "args": {
+          "Index": "1"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabH = 1, \"true\", \"false\")",
+          "aria-controls": "TabsHPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "Overview"
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "TabsHT2",
+         "style": "\"tabs-header-tab\" + If(TabH = 2, \" active\", \"\")",
+         "onClick": "SelectTabH",
+         "args": {
+          "Index": "2"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabH = 2, \"true\", \"false\")",
+          "aria-controls": "TabsHPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "Details"
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "TabsHT3",
+         "style": "\"tabs-header-tab\" + If(TabH = 3, \" active\", \"\")",
+         "onClick": "SelectTabH",
+         "args": {
+          "Index": "3"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabH = 3, \"true\", \"false\")",
+          "aria-controls": "TabsHPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "History"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "AdvancedHtml",
+     "name": "TabsHContent",
+     "tag": "div",
+     "attributes": {
+      "class": "\"tabs-content\""
+     },
+     "children": [
+      {
+       "type": "AdvancedHtml",
+       "name": "TabsHPane",
+       "tag": "div",
+       "attributes": {
+        "class": "\"tabs-content-tab open\"",
+        "role": "\"tabpanel\"",
+        "aria-labelledby": "If(TabH = 1, TabsHT1.Id, If(TabH = 2, TabsHT2.Id, TabsHT3.Id))"
+       },
+       "children": [
+        {
+         "type": "Expression",
+         "name": "TabsHText",
+         "value": "If(TabH = 1, \"Overview content\", If(TabH = 2, \"Details content\", \"History content\"))"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/TabsV",
+   "widgets": [
+    {
+     "type": "AdvancedHtml",
+     "name": "TabsVHead",
+     "tag": "div",
+     "attributes": {
+      "class": "\"tabs-header\""
+     },
+     "children": [
+      {
+       "type": "AdvancedHtml",
+       "name": "TabsVList",
+       "tag": "div",
+       "attributes": {
+        "class": "\"list ListRecords\"",
+        "role": "\"tablist\""
+       },
+       "children": [
+        {
+         "type": "Link",
+         "name": "TabsVT1",
+         "style": "\"tabs-header-tab\" + If(TabV = 1, \" active\", \"\")",
+         "onClick": "SelectTabV",
+         "args": {
+          "Index": "1"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabV = 1, \"true\", \"false\")",
+          "aria-controls": "TabsVPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "Overview"
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "TabsVT2",
+         "style": "\"tabs-header-tab\" + If(TabV = 2, \" active\", \"\")",
+         "onClick": "SelectTabV",
+         "args": {
+          "Index": "2"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabV = 2, \"true\", \"false\")",
+          "aria-controls": "TabsVPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "Details"
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "TabsVT3",
+         "style": "\"tabs-header-tab\" + If(TabV = 3, \" active\", \"\")",
+         "onClick": "SelectTabV",
+         "args": {
+          "Index": "3"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabV = 3, \"true\", \"false\")",
+          "aria-controls": "TabsVPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "History"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "AdvancedHtml",
+     "name": "TabsVContent",
+     "tag": "div",
+     "attributes": {
+      "class": "\"tabs-content\""
+     },
+     "children": [
+      {
+       "type": "AdvancedHtml",
+       "name": "TabsVPane",
+       "tag": "div",
+       "attributes": {
+        "class": "\"tabs-content-tab open\"",
+        "role": "\"tabpanel\"",
+        "aria-labelledby": "If(TabV = 1, TabsVT1.Id, If(TabV = 2, TabsVT2.Id, TabsVT3.Id))"
+       },
+       "children": [
+        {
+         "type": "Expression",
+         "name": "TabsVText",
+         "value": "If(TabV = 1, \"Overview content\", If(TabV = 2, \"Details content\", \"History content\"))"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/TabsR",
+   "widgets": [
+    {
+     "type": "AdvancedHtml",
+     "name": "TabsRHead",
+     "tag": "div",
+     "attributes": {
+      "class": "\"tabs-header\""
+     },
+     "children": [
+      {
+       "type": "AdvancedHtml",
+       "name": "TabsRList",
+       "tag": "div",
+       "attributes": {
+        "class": "\"list ListRecords\"",
+        "role": "\"tablist\""
+       },
+       "children": [
+        {
+         "type": "Link",
+         "name": "TabsRT1",
+         "style": "\"tabs-header-tab\" + If(TabR = 1, \" active\", \"\")",
+         "onClick": "SelectTabR",
+         "args": {
+          "Index": "1"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabR = 1, \"true\", \"false\")",
+          "aria-controls": "TabsRPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "Overview"
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "TabsRT2",
+         "style": "\"tabs-header-tab\" + If(TabR = 2, \" active\", \"\")",
+         "onClick": "SelectTabR",
+         "args": {
+          "Index": "2"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabR = 2, \"true\", \"false\")",
+          "aria-controls": "TabsRPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "Details"
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "TabsRT3",
+         "style": "\"tabs-header-tab\" + If(TabR = 3, \" active\", \"\")",
+         "onClick": "SelectTabR",
+         "args": {
+          "Index": "3"
+         },
+         "attributes": {
+          "role": "\"tab\"",
+          "aria-selected": "If(TabR = 3, \"true\", \"false\")",
+          "aria-controls": "TabsRPane.Id"
+         },
+         "children": [
+          {
+           "type": "Text",
+           "text": "History"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "AdvancedHtml",
+     "name": "TabsRContent",
+     "tag": "div",
+     "attributes": {
+      "class": "\"tabs-content\""
+     },
+     "children": [
+      {
+       "type": "AdvancedHtml",
+       "name": "TabsRPane",
+       "tag": "div",
+       "attributes": {
+        "class": "\"tabs-content-tab open\"",
+        "role": "\"tabpanel\"",
+        "aria-labelledby": "If(TabR = 1, TabsRT1.Id, If(TabR = 2, TabsRT2.Id, TabsRT3.Id))"
+       },
+       "children": [
+        {
+         "type": "Expression",
+         "name": "TabsRText",
+         "value": "If(TabR = 1, \"Overview content\", If(TabR = 2, \"Details content\", \"History content\"))"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/BcI1",
+   "widgets": [
+    {
+     "type": "Link",
+     "name": "BcL1",
+     "onClick": "Noop",
+     "children": [
+      {
+       "type": "Text",
+       "text": "Home"
+      }
+     ]
+    },
+    {
+     "type": "AdvancedHtml",
+     "name": "BcSep1",
+     "tag": "span",
+     "attributes": {
+      "class": "\"icon\""
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/BcI2",
+   "widgets": [
+    {
+     "type": "Link",
+     "name": "BcL2",
+     "onClick": "Noop",
+     "children": [
+      {
+       "type": "Text",
+       "text": "Reports"
+      }
+     ]
+    },
+    {
+     "type": "AdvancedHtml",
+     "name": "BcSep2",
+     "tag": "span",
+     "attributes": {
+      "class": "\"icon\""
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "/"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/SubItems",
+   "widgets": [
+    {
+     "type": "Link",
+     "name": "SubA1",
+     "style": "If(SubSel = 1, \"active\", \"\")",
+     "onClick": "SelectSub",
+     "args": {
+      "Index": "1"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "Monthly"
+      }
+     ]
+    },
+    {
+     "type": "Link",
+     "name": "SubA2",
+     "style": "If(SubSel = 2, \"active\", \"\")",
+     "onClick": "SelectSub",
+     "args": {
+      "Index": "2"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "Quarterly"
+      }
+     ]
+    },
+    {
+     "type": "Link",
+     "name": "SubA3",
+     "style": "If(SubSel = 3, \"active\", \"\")",
+     "onClick": "SelectSub",
+     "args": {
+      "Index": "3"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "Yearly"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/PagCount",
+   "widgets": [
+    {
+     "type": "Expression",
+     "name": "PagCountText",
+     "value": "IntegerToText((CurrentPage - 1) * 10 + 1) + \"-\" + IntegerToText(CurrentPage * 10) + \" of 42\""
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/PagBox",
+   "widgets": [
+    {
+     "type": "Button",
+     "name": "PagPrev",
+     "style": "\"pagination-button\"",
+     "onClick": "PrevPage",
+     "enabled": "CurrentPage > 1",
+     "attributes": {
+      "aria-label": "\"Previous page\""
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "<"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "name": "Pag1",
+     "style": "\"pagination-button\" + If(CurrentPage = 1, \" is--active\", \"\")",
+     "onClick": "GoPage",
+     "args": {
+      "Index": "1"
+     },
+     "attributes": {
+      "aria-label": "\"Page 1\""
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "1"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "name": "Pag2",
+     "style": "\"pagination-button\" + If(CurrentPage = 2, \" is--active\", \"\")",
+     "onClick": "GoPage",
+     "args": {
+      "Index": "2"
+     },
+     "attributes": {
+      "aria-label": "\"Page 2\""
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "2"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "name": "Pag3",
+     "style": "\"pagination-button\" + If(CurrentPage = 3, \" is--active\", \"\")",
+     "onClick": "GoPage",
+     "args": {
+      "Index": "3"
+     },
+     "attributes": {
+      "aria-label": "\"Page 3\""
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "3"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "name": "PagNext",
+     "style": "\"pagination-button\"",
+     "onClick": "NextPage",
+     "enabled": "CurrentPage < 3",
+     "attributes": {
+      "aria-label": "\"Next page\""
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": ">"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/Acc1",
+   "widgets": [
+    {
+     "type": "AdvancedHtml",
+     "name": "AccA",
+     "tag": "div",
+     "attributes": {
+      "class": "\"section-expandable\" + If(OpenA, \" is--open\", \"\")"
+     },
+     "children": [
+      {
+       "type": "Link",
+       "name": "AccAT",
+       "style": "\"section-expandable-title\"",
+       "onClick": "ToggleAccA",
+       "attributes": {
+        "role": "\"button\"",
+        "aria-expanded": "If(OpenA, \"true\", \"false\")"
+       },
+       "children": [
+        {
+         "type": "AdvancedHtml",
+         "name": "AccATx",
+         "tag": "span",
+         "attributes": {},
+         "children": [
+          {
+           "type": "Text",
+           "text": "Open item"
+          }
+         ]
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "AccAI",
+         "tag": "span",
+         "attributes": {
+          "class": "\"section-expandable-icon\"",
+          "aria-hidden": "\"true\""
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "type": "AdvancedHtml",
+       "name": "AccAC",
+       "tag": "div",
+       "attributes": {
+        "class": "\"section-expandable-content\" + If(OpenA, \" is--expanded\", \" is--collapsed\")"
+       },
+       "children": [
+        {
+         "type": "Text",
+         "text": "Open item content"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "AdvancedHtml",
+     "name": "AccB",
+     "tag": "div",
+     "attributes": {
+      "class": "\"section-expandable\" + If(OpenB, \" is--open\", \"\")"
+     },
+     "children": [
+      {
+       "type": "Link",
+       "name": "AccBT",
+       "style": "\"section-expandable-title\"",
+       "onClick": "ToggleAccB",
+       "attributes": {
+        "role": "\"button\"",
+        "aria-expanded": "If(OpenB, \"true\", \"false\")"
+       },
+       "children": [
+        {
+         "type": "AdvancedHtml",
+         "name": "AccBTx",
+         "tag": "span",
+         "attributes": {},
+         "children": [
+          {
+           "type": "Text",
+           "text": "Closed item"
+          }
+         ]
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "AccBI",
+         "tag": "span",
+         "attributes": {
+          "class": "\"section-expandable-icon\"",
+          "aria-hidden": "\"true\""
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "type": "AdvancedHtml",
+       "name": "AccBC",
+       "tag": "div",
+       "attributes": {
+        "class": "\"section-expandable-content\" + If(OpenB, \" is--expanded\", \" is--collapsed\")"
+       },
+       "children": [
+        {
+         "type": "Text",
+         "text": "Closed item content"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "addParts",
+   "screen": "Forms",
+   "locals": [
+    {
+     "name": "SegOneSel",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "SegTwoSel",
+     "type": "Integer",
+     "default": "3"
+    }
+   ],
+   "actions": [
+    {
+     "name": "SelectSegOne",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSegOne",
+       "assign": {
+        "SegOneSel": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectSegTwo",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSegTwo",
+       "assign": {
+        "SegTwoSel": "Index"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Forms/SegOne",
+   "widgets": [
+    {
+     "type": "Button",
+     "name": "SegOne0",
+     "style": "\"button-group-item\" + If(SegOneSel = 1, \" button-group-selected-item\", \"\")",
+     "onClick": "SelectSegOne",
+     "args": {
+      "Index": "1"
+     },
+     "attributes": {
+      "role": "\"radio\"",
+      "aria-checked": "If(SegOneSel = 1, \"true\", \"false\")"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "One"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "name": "SegOne1",
+     "style": "\"button-group-item\" + If(SegOneSel = 2, \" button-group-selected-item\", \"\")",
+     "onClick": "SelectSegOne",
+     "args": {
+      "Index": "2"
+     },
+     "attributes": {
+      "role": "\"radio\"",
+      "aria-checked": "If(SegOneSel = 2, \"true\", \"false\")"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "Two"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "name": "SegOne2",
+     "style": "\"button-group-item\" + If(SegOneSel = 3, \" button-group-selected-item\", \"\")",
+     "onClick": "SelectSegOne",
+     "args": {
+      "Index": "3"
+     },
+     "attributes": {
+      "role": "\"radio\"",
+      "aria-checked": "If(SegOneSel = 3, \"true\", \"false\")"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "Three"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "replaceWidgets",
+   "at": "Forms/SegTwo",
+   "widgets": [
+    {
+     "type": "Button",
+     "name": "SegTwo0",
+     "style": "\"button-group-item\" + If(SegTwoSel = 1, \" button-group-selected-item\", \"\")",
+     "onClick": "SelectSegTwo",
+     "args": {
+      "Index": "1"
+     },
+     "attributes": {
+      "role": "\"radio\"",
+      "aria-checked": "If(SegTwoSel = 1, \"true\", \"false\")"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "One"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "name": "SegTwo1",
+     "style": "\"button-group-item\" + If(SegTwoSel = 2, \" button-group-selected-item\", \"\")",
+     "onClick": "SelectSegTwo",
+     "args": {
+      "Index": "2"
+     },
+     "attributes": {
+      "role": "\"radio\"",
+      "aria-checked": "If(SegTwoSel = 2, \"true\", \"false\")"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "Two"
+      }
+     ]
+    },
+    {
+     "type": "Button",
+     "name": "SegTwo2",
+     "style": "\"button-group-item\" + If(SegTwoSel = 3, \" button-group-selected-item\", \"\")",
+     "onClick": "SelectSegTwo",
+     "args": {
+      "Index": "3"
+     },
+     "attributes": {
+      "role": "\"radio\"",
+      "aria-checked": "If(SegTwoSel = 3, \"true\", \"false\")"
+     },
+     "children": [
+      {
+       "type": "Text",
+       "text": "Three"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "Screen:Navigation",
+   "properties": {
+    "styleSheet": ".flare-comp-menu-demo { position: relative; min-height: 200px; }\n.flare-comp-menu-demo .submenu-items { position: absolute; top: 100%; left: 0; opacity: 1; transform: none; min-width: 200px; display: flex; flex-direction: column; }\n.flare-comp-panel-demo .sidebar { position: static; transform: none; height: auto; max-width: 100%; }\n/* Vertical tabs: the header (flex 0 1 auto) shrinks below its widest tab when the content takes the row, so the active tab text is clipped (right-aligned tabs: 88px text in 82.8px). Do not let it shrink. */\n.flare-sc-section .tabs-vertical > .tabs-header { flex: 0 0 auto; }\n/* OutSystems UI turns every table into stacked blocks on phone and hides the header; the demo keeps the table (the section scrolls sideways if needed) */\n.phone .flare-sc-section .table thead { display: table-header-group; }\n.phone .flare-sc-section .table tr { display: table-row; }\n.phone .flare-sc-section .table td, .phone .flare-sc-section .table th { display: table-cell; }\n/* OutSystems UI .card-title has its own 24px padding on top of the card padding: title and text did not line up */\n.flare-sc-section .card .card-title { padding: 0 0 var(--gse-semantic-container-xs-padding); }\n/* Accordion title is a Link (an anchor): keep the text colour, no underline, icon at the end of the title (spec v0.5.2) */\n.flare-sc-section a.section-expandable-title { color: inherit; text-decoration: none; }\n.flare-sc-section .section-expandable-title .section-expandable-icon { margin-left: auto; }"
+   }
+  }
+ ]
+}

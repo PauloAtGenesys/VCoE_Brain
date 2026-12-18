@@ -1,0 +1,28 @@
+{
+ "references": [
+  { "producer": "Flare_TH.published.oml", "elements": ["LayoutApp", "Flare"] },
+  { "producer": "Flare_LIB.published.oml", "elements": ["SetColourMode"] }
+ ],
+ "module": { "description": "Flare Theme reuse test (R9): a new app that only sets the Flare theme. Dev-only sandbox. Never deployed.", "defaultTheme": "Flare" },
+ "edits": [{ "op": "setAccess", "screen": "ReuseHome", "anonymous": true, "registered": false }],
+ "screens": [{
+  "name": "ReuseHome", "flow": "Pages", "title": "\"Reuse test\"", "layout": "LayoutApp", "isDefault": true,
+  "locals": [{ "name": "Name", "type": "Text" }],
+  "actions": [
+   { "name": "UseLight", "flow": [{ "kind": "execute", "name": "SetLight", "action": "SetColourMode", "args": { "Mode": "\"light\"", "TargetId": "\"\"" } }] },
+   { "name": "UseDark", "flow": [{ "kind": "execute", "name": "SetDark", "action": "SetColourMode", "args": { "Mode": "\"dark\"", "TargetId": "\"\"" } }] }
+  ],
+  "widgets": [{ "type": "Container", "name": "Page", "children": [
+   { "type": "AdvancedHtml", "name": "Heading", "tag": "h1", "children": [{ "type": "Text", "text": "Reuse test" }] },
+   { "type": "Button", "name": "PrimaryBtn", "style": "\"btn btn-primary\"", "onClick": "UseLight", "children": [{ "type": "Text", "text": "Light" }] },
+   { "type": "Button", "name": "DarkBtn", "style": "\"btn\"", "onClick": "UseDark", "children": [{ "type": "Text", "text": "Dark" }] },
+   { "type": "Label", "name": "LblName", "targetWidget": "InName", "children": [{ "type": "Text", "text": "Name" }] },
+   { "type": "Input", "name": "InName", "variable": "Name" },
+   { "type": "AdvancedHtml", "name": "Tbl", "tag": "table", "attributes": { "class": "\"table\"" }, "children": [
+    { "type": "AdvancedHtml", "name": "TblHead", "tag": "thead", "attributes": { "class": "\"table-header\"" }, "children": [{ "type": "AdvancedHtml", "name": "TblHR", "tag": "tr", "children": [{ "type": "AdvancedHtml", "name": "TblH1", "tag": "th", "children": [{ "type": "Text", "text": "Item" }] }] }] },
+    { "type": "AdvancedHtml", "name": "TblBody", "tag": "tbody", "children": [{ "type": "AdvancedHtml", "name": "TblR1", "tag": "tr", "attributes": { "class": "\"table-row\"" }, "children": [{ "type": "AdvancedHtml", "name": "TblC1", "tag": "td", "children": [{ "type": "Text", "text": "First row" }] }] }] }
+   ] },
+   { "type": "AdvancedHtml", "name": "Toast", "tag": "div", "attributes": { "class": "\"notification notification--visible\"", "role": "\"status\"" }, "children": [{ "type": "Text", "text": "Saved successfully" }] }
+  ] }]
+ }]
+}

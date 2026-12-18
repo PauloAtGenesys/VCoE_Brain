@@ -1,0 +1,181 @@
+{
+ "checked": 118,
+ "below": [
+  {
+   "mode": "dark",
+   "fg": "foreground-container-midEmphasis",
+   "bg": "background-container-page-tonalHigh",
+   "fgHex": "#b2b7c4",
+   "bgHex": "#485675",
+   "ratio": 3.65,
+   "min": 4.5,
+   "note": "text"
+  },
+  {
+   "mode": "light",
+   "fg": "foreground-container-lowEmphasis",
+   "bg": "background-container-page-tonalMedium",
+   "fgHex": "#6a6d75",
+   "bgHex": "#ebedf5",
+   "ratio": 4.43,
+   "min": 4.5,
+   "note": "text"
+  },
+  {
+   "mode": "light",
+   "fg": "foreground-container-lowEmphasis",
+   "bg": "background-container-page-tonalHigh",
+   "fgHex": "#6a6d75",
+   "bgHex": "#d5def7",
+   "ratio": 3.85,
+   "min": 4.5,
+   "note": "text"
+  },
+  {
+   "mode": "dark",
+   "fg": "foreground-container-lowEmphasis",
+   "bg": "background-container-page-tonalHigh",
+   "fgHex": "#c1c6d4",
+   "bgHex": "#485675",
+   "ratio": 4.29,
+   "min": 4.5,
+   "note": "text"
+  },
+  {
+   "mode": "dark",
+   "fg": "foreground-interactive-link-visited",
+   "bg": "background-container-page-default",
+   "fgHex": "#808db2",
+   "bgHex": "#2a2a2e",
+   "ratio": 4.34,
+   "min": 4.5,
+   "note": "link text"
+  },
+  {
+   "mode": "dark",
+   "fg": "foreground-formControl-label-requiredAccent",
+   "bg": "background-container-page-default",
+   "fgHex": "#e84e6a",
+   "bgHex": "#2a2a2e",
+   "ratio": 3.9,
+   "min": 4.5,
+   "note": "label"
+  },
+  {
+   "mode": "dark",
+   "fg": "foreground-formControl-helpText-error",
+   "bg": "background-container-page-default",
+   "fgHex": "#e84e6a",
+   "bgHex": "#2a2a2e",
+   "ratio": 3.9,
+   "min": 4.5,
+   "note": "error text"
+  },
+  {
+   "mode": "dark",
+   "fg": "foreground-system-info-accent",
+   "bg": "background-container-page-default",
+   "fgHex": "#596ea6",
+   "bgHex": "#2a2a2e",
+   "ratio": 2.86,
+   "min": 4.5,
+   "note": "status text"
+  },
+  {
+   "mode": "light",
+   "fg": "foreground-system-warning-accent",
+   "bg": "background-container-page-default",
+   "fgHex": "#9a7b25",
+   "bgHex": "#ffffff",
+   "ratio": 4.01,
+   "min": 4.5,
+   "note": "status text"
+  },
+  {
+   "mode": "dark",
+   "fg": "foreground-system-error-accent",
+   "bg": "background-container-page-default",
+   "fgHex": "#e84e6a",
+   "bgHex": "#2a2a2e",
+   "ratio": 3.9,
+   "min": 4.5,
+   "note": "status text"
+  },
+  {
+   "mode": "light",
+   "fg": "border-formControl-textInput-default",
+   "bg": "background-container-page-default",
+   "fgHex": "#a3a8b5",
+   "bgHex": "#ffffff",
+   "ratio": 2.38,
+   "min": 3,
+   "note": "non-text: input boundary"
+  },
+  {
+   "mode": "light",
+   "fg": "border-formControl-textInput-default",
+   "bg": "background-formControl-textInput-track",
+   "fgHex": "#a3a8b5",
+   "bgHex": "#ffffff",
+   "ratio": 2.38,
+   "min": 3,
+   "note": "non-text: input boundary on track"
+  },
+  {
+   "mode": "light",
+   "fg": "foreground-formControl-clickInput-enabled",
+   "bg": "background-container-page-default",
+   "fgHex": "#a3a8b5",
+   "bgHex": "#ffffff",
+   "ratio": 2.38,
+   "min": 3,
+   "note": "non-text: checkbox/radio"
+  },
+  {
+   "mode": "light",
+   "fg": "border-container-edges-default",
+   "bg": "background-container-page-default",
+   "fgHex": "#c1c6d4",
+   "bgHex": "#ffffff",
+   "ratio": 1.71,
+   "min": 3,
+   "note": "non-text: container edge (decorative separator, informative only)"
+  },
+  {
+   "mode": "dark",
+   "fg": "border-container-edges-default",
+   "bg": "background-container-page-default",
+   "fgHex": "#4f5157",
+   "bgHex": "#2a2a2e",
+   "ratio": 1.8,
+   "min": 3,
+   "note": "non-text: container edge (decorative separator, informative only)"
+  },
+  {
+   "mode": "dark",
+   "fg": "border-container-edges-enabled",
+   "bg": "background-container-page-default",
+   "fgHex": "#2143a2",
+   "bgHex": "#2a2a2e",
+   "ratio": 1.63,
+   "min": 3,
+   "note": "non-text"
+  },
+  {
+   "mode": "dark",
+   "fg": "border-container-edges-error",
+   "bg": "background-container-page-default",
+   "fgHex": "#881429",
+   "bgHex": "#2a2a2e",
+   "ratio": 1.48,
+   "min": 3,
+   "note": "non-text: error edge"
+  }
+ ],
+ "known": {
+  "highEmphasisOnPage": [
+   14.29,
+   14.29
+  ]
+ }
+}

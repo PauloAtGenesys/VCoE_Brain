@@ -1,0 +1,93 @@
+/* Components, group Forms (S5, round 2): checkbox, radio, switch, dropdown, range slider, segmented control (button group), calendar (Pikaday), file upload and form footer, on the OutSystems UI classes/attributes ([data-checkbox], .radio-button, [data-switch], [data-dropdown], .noUi-*, .button-group-item, .pika-*, [data-upload]). Click-input tokens: hit area 32px, control 16px, 2px handle border. */
+
+/* Checkbox */
+[data-checkbox] { position: relative; box-sizing: border-box; width: var(--gse-semantic-size-formControl-clickInput-md); height: var(--gse-semantic-size-formControl-clickInput-md); margin: 0; padding: 0; background: transparent; border: 0; cursor: pointer; vertical-align: middle; }
+[data-checkbox]:before { content: ""; position: absolute; top: 50%; left: 50%; box-sizing: border-box; width: var(--gse-semantic-size-formControl-clickInput-sm); height: var(--gse-semantic-size-formControl-clickInput-sm); opacity: 1; transform: translate(-50%, -50%); background: var(--gse-semantic-background-formControl-textInput-track); border: var(--gse-semantic-borderWidth-formControl-clickInput-handle) solid var(--gse-semantic-foreground-formControl-clickInput-enabled); border-radius: var(--gse-semantic-radius-formControl-textInput-sm); transition: none; }
+[data-checkbox]:hover:before { border-color: var(--gse-semantic-foreground-formControl-clickInput-hover); }
+[data-checkbox]:active:before { border-color: var(--gse-semantic-foreground-formControl-clickInput-active); }
+[data-checkbox]:checked:before { background: var(--gse-semantic-foreground-formControl-clickInput-selected); border-color: var(--gse-semantic-foreground-formControl-clickInput-selected); }
+[data-checkbox]:checked:hover:before { background: var(--gse-semantic-foreground-formControl-clickInput-hover); border-color: var(--gse-semantic-foreground-formControl-clickInput-hover); }
+[data-checkbox]:checked:active:before { background: var(--gse-semantic-foreground-formControl-clickInput-active); border-color: var(--gse-semantic-foreground-formControl-clickInput-active); }
+[data-checkbox]:checked:after { content: ""; position: absolute; top: 50%; left: 50%; box-sizing: border-box; width: 8px; height: 4px; transform: translate(-50%, -70%) rotate(-45deg); border: 2px solid var(--gse-semantic-foreground-interactive-primary-default); border-top: 0; border-right: 0; } /* derived: check mark geometry */
+[data-checkbox].not-valid:before { border-width: var(--gse-semantic-borderWidth-formControl-clickInput-handle); border-color: var(--gse-semantic-foreground-formControl-clickInput-error); }
+[data-checkbox][disabled]:before, [data-checkbox][disabled]:checked:before { background: var(--gse-semantic-background-container-page-tonalMedium); border-color: var(--gse-semantic-border-container-edges-lowEmphasis); } /* derived: Spark does not publish disabled colours */
+[data-checkbox][disabled]:checked:after { border-color: var(--gse-semantic-foreground-container-lowEmphasis); }
+
+/* Tablet and phone: OutSystems UI enlarges the box to 30px and offsets the mark; keep Spark's 16px box and the centred mark (derived: the 32px hit area is kept for touch) */
+.tablet [data-checkbox]:before, .phone [data-checkbox]:before { width: var(--gse-semantic-size-formControl-clickInput-sm); height: var(--gse-semantic-size-formControl-clickInput-sm); }
+.tablet [data-checkbox]:checked:after, .phone [data-checkbox]:checked:after { top: 50%; left: 50%; }
+
+/* Radio */
+.radio-button { position: relative; box-sizing: border-box; width: var(--gse-semantic-size-formControl-clickInput-md); height: var(--gse-semantic-size-formControl-clickInput-md); margin: 0; vertical-align: middle; transition: none; }
+.radio-button:before { position: absolute; top: 50%; left: 50%; box-sizing: border-box; width: var(--gse-semantic-size-formControl-clickInput-sm); height: var(--gse-semantic-size-formControl-clickInput-sm); transform: translate(-50%, -50%); background-color: var(--gse-semantic-background-formControl-textInput-track); background-image: none; border: var(--gse-semantic-borderWidth-formControl-clickInput-handle) solid var(--gse-semantic-foreground-formControl-clickInput-enabled); border-radius: 50%; }
+.radio-button:hover:before { border-color: var(--gse-semantic-foreground-formControl-clickInput-hover); }
+.radio-button:focus:before { box-shadow: none; }
+.radio-button:checked:before { background-color: var(--gse-semantic-background-formControl-textInput-track); background-image: radial-gradient(circle at center, var(--gse-semantic-foreground-formControl-clickInput-selected) 0 3px, transparent 3.5px); border: var(--gse-semantic-borderWidth-formControl-clickInput-handle) solid var(--gse-semantic-foreground-formControl-clickInput-selected); } /* derived: inner dot 6px */
+.radio-button:checked:hover:before { filter: none; border-color: var(--gse-semantic-foreground-formControl-clickInput-hover); background-image: radial-gradient(circle at center, var(--gse-semantic-foreground-formControl-clickInput-hover) 0 3px, transparent 3.5px); }
+[data-radio-group].not-valid [data-radio-button] .radio-button:before, [data-radio-group].not-valid [data-radio-button] .radio-button:checked:before { border-width: var(--gse-semantic-borderWidth-formControl-clickInput-handle); border-color: var(--gse-semantic-foreground-formControl-clickInput-error); }
+.radio-button:disabled:before, .radio-button:disabled:checked:before { border-width: var(--gse-semantic-borderWidth-formControl-clickInput-handle); background-color: var(--gse-semantic-background-container-page-tonalMedium); background-image: none; border-color: var(--gse-semantic-border-container-edges-lowEmphasis); } /* derived */
+
+/* Switch (toggle): geometry kept from OutSystems UI, colours from Spark tokens (derived: Spark does not publish the switch geometry) */
+[data-switch]:empty:before { background-color: var(--gse-semantic-background-formControl-clickInput-track); border-color: var(--gse-semantic-background-formControl-clickInput-track); }
+[data-switch]:hover:before { background-color: var(--gse-semantic-foreground-formControl-clickInput-enabled); border-color: var(--gse-semantic-foreground-formControl-clickInput-enabled); }
+[data-switch]:checked:before { background-color: var(--gse-semantic-foreground-formControl-clickInput-selected); border-color: var(--gse-semantic-foreground-formControl-clickInput-selected); }
+[data-switch]:checked:hover:before { background-color: var(--gse-semantic-foreground-formControl-clickInput-hover); border-color: var(--gse-semantic-foreground-formControl-clickInput-hover); }
+[data-switch]:empty:after { background-color: var(--gse-semantic-foreground-interactive-primary-default); }
+[data-switch][disabled]:empty:before { background-color: var(--gse-semantic-background-container-page-tonalMedium); border-color: var(--gse-semantic-border-container-edges-lowEmphasis); }
+[data-switch][disabled]:empty:after { background-color: var(--gse-semantic-foreground-container-lowEmphasis); }
+
+/* Dropdown (native select and the dropdown pattern) */
+[data-dropdown] > select.dropdown-display, [data-dropdown] > div.dropdown-display {
+  box-sizing: border-box; height: var(--gse-semantic-size-formControl-textInput-md-height); padding: 0 var(--gse-semantic-formControl-textInput-md-padding);
+  background-color: var(--gse-semantic-background-formControl-textInput-track); border: var(--gse-semantic-borderWidth-formControl-textInput-edges) solid var(--gse-semantic-border-formControl-textInput-default); border-radius: var(--gse-semantic-radius-formControl-textInput-md);
+  color: var(--gse-semantic-foreground-formControl-textInput-populated);
+  font-family: var(--gse-semantic-body-md-regular-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-regular-fontSize); line-height: var(--gse-semantic-body-md-regular-lineHeight);
+}
+/* Tablet and phone keep the 48px touch height of OutSystems UI text fields; its chevron is placed for 48px (derived) */
+.tablet [data-dropdown] > select.dropdown-display, .tablet [data-dropdown] > div.dropdown-display, .phone [data-dropdown] > select.dropdown-display, .phone [data-dropdown] > div.dropdown-display { height: 48px; }
+[data-dropdown] > select.dropdown-display:hover, [data-dropdown] > div.dropdown-display:hover { border-color: var(--gse-semantic-border-formControl-textInput-hover); }
+[data-dropdown] > select.dropdown-display:focus, [data-dropdown].dropdown-expanded > div.dropdown-display { border-color: var(--gse-semantic-border-formControl-textInput-active); }
+[data-dropdown].not-valid > select.dropdown-display, [data-dropdown].not-valid > div.dropdown-display, [data-dropdown].not-valid.dropdown-expanded > div.dropdown-display { border-color: var(--gse-semantic-border-formControl-textInput-error); }
+select.dropdown-display.dropdown-disabled, div.dropdown-display.dropdown-disabled, select.dropdown-display[disabled] { background-color: var(--gse-semantic-background-container-page-tonalMedium); border-color: var(--gse-semantic-border-container-edges-lowEmphasis); color: var(--gse-semantic-foreground-container-lowEmphasis); } /* derived */
+.dropdown-container:after { border-color: var(--gse-semantic-foreground-formControl-textInput-icon); }
+.dropdown-expanded.dropdown-container:after { border-color: var(--gse-semantic-foreground-formControl-clickInput-selected); }
+.not-valid.dropdown-expanded.dropdown-container:after { border-color: var(--gse-semantic-foreground-formControl-textInput-icon); }
+
+/* Range slider (noUiSlider): 4px track, 16px handle */
+.noUi-target { height: var(--gse-semantic-size-divider-trackHeight); background: var(--gse-semantic-background-formControl-clickInput-track); }
+.noUi-base { background-color: var(--gse-semantic-background-formControl-clickInput-track); }
+.noUi-origin.noUi-connect, .noUi-connect { background-color: var(--gse-semantic-foreground-formControl-clickInput-selected); }
+.noUi-horizontal .noUi-handle { width: var(--gse-semantic-size-assets-sm); height: var(--gse-semantic-size-assets-sm); top: -6px; left: -8px; right: auto; box-sizing: border-box; background-color: var(--gse-semantic-foreground-formControl-clickInput-selected); border: var(--gse-semantic-borderWidth-formControl-clickInput-handle) solid var(--gse-semantic-background-formControl-textInput-track); border-radius: 50%; box-shadow: none; } /* derived: handle geometry, the 2px ring in the surface colour separates it from the track */
+.noUi-horizontal .noUi-handle:before, .noUi-horizontal .noUi-handle:after { display: none; }
+.noUi-horizontal .noUi-handle:hover, .noUi-horizontal .noUi-handle.noUi-active { background-color: var(--gse-semantic-foreground-formControl-clickInput-hover); border-color: var(--gse-semantic-background-formControl-textInput-track); }
+
+/* Segmented control (OutSystems UI button group) */
+.button-group-item { box-sizing: border-box; height: var(--gse-semantic-size-interactive-md); padding: 0 var(--gse-semantic-interactive-lg-padding); background-color: var(--gse-semantic-background-interactive-ghost-default); border: var(--gse-semantic-borderWidth-interactive-edges) solid var(--gse-semantic-border-interactive-tertiary-divider); color: var(--gse-semantic-foreground-interactive-ghost-default); font-family: var(--gse-semantic-body-md-semiBold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-semiBold-fontSize); line-height: var(--gse-semantic-body-md-semiBold-lineHeight); font-weight: var(--gse-semantic-body-md-semiBold-fontWeight); } /* derived: label style, padding interactive/lg */
+.button-group-item:hover { background-color: var(--gse-semantic-background-interactive-ghost-hover); color: var(--gse-semantic-foreground-interactive-ghost-hover); }
+.button-group-item.button-group-selected-item, .button-group-item.button-group-selected-item:hover { background-color: var(--gse-semantic-background-interactive-primary-default); border-color: var(--gse-semantic-background-interactive-primary-default); color: var(--gse-semantic-foreground-interactive-primary-default); }
+.button-group-item:first-child { border-radius: var(--gse-semantic-radius-interactive-sm) 0 0 var(--gse-semantic-radius-interactive-sm); }
+.button-group-item:last-child { border-radius: 0 var(--gse-semantic-radius-interactive-sm) var(--gse-semantic-radius-interactive-sm) 0; }
+
+/* Calendar (Pikaday date picker) */
+.pika-single { box-sizing: border-box; padding: var(--gse-semantic-container-sm-padding); background-color: var(--gse-semantic-background-container-elevated-default); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-md); color: var(--gse-semantic-foreground-container-highEmphasis); } /* derived: Spark publishes no calendar anatomy */
+.pika-label, .pika-table th { color: var(--gse-semantic-foreground-container-highEmphasis); }
+.pika-table th abbr { color: var(--gse-semantic-foreground-container-midEmphasis); }
+.pika-button { background-color: transparent; color: var(--gse-semantic-foreground-container-highEmphasis); border-radius: var(--gse-semantic-radius-interactive-sm); }
+.pika-button:hover, .pika-row.pick-whole-week:hover .pika-button { background-color: var(--gse-semantic-background-interactive-ghost-hover); color: var(--gse-semantic-foreground-interactive-ghost-hover); }
+.is-today .pika-button { color: var(--gse-semantic-foreground-interactive-link-default); font-weight: var(--gse-semantic-body-md-bold-fontWeight); }
+.is-selected .pika-button, .is-selected .pika-button:hover { background-color: var(--gse-semantic-background-interactive-primary-default); color: var(--gse-semantic-foreground-interactive-primary-default); box-shadow: none; }
+.is-disabled .pika-button, .is-outside-current-month .pika-button { color: var(--gse-semantic-foreground-container-lowEmphasis); background-color: transparent; }
+
+/* File upload */
+[data-upload] { box-sizing: border-box; min-height: var(--gse-semantic-size-formControl-textInput-md-height); background: var(--gse-semantic-background-formControl-textInput-track); border: var(--gse-semantic-borderWidth-formControl-textInput-edges) solid var(--gse-semantic-border-formControl-textInput-default); border-radius: var(--gse-semantic-radius-formControl-textInput-md); color: var(--gse-semantic-foreground-formControl-textInput-populated); }
+[data-upload]:hover { border-color: var(--gse-semantic-border-formControl-textInput-hover); }
+[data-upload] [data-icon] { color: var(--gse-semantic-foreground-formControl-textInput-icon); }
+
+/* Form footer: the CTA group of Spark (primary, secondary, dismiss), aligned to the start; add .flare-form-footer-end to align to the end */
+.flare-form-footer { display: flex; align-items: center; gap: var(--gse-semantic-container-sm-gap); margin-top: var(--gse-semantic-container-lg-gap); padding-top: var(--gse-semantic-container-lg-padding); border-top: var(--gse-semantic-borderWidth-container-divider) solid var(--gse-semantic-border-container-edges-default); } /* derived: top divider and spacing */
+.flare-form-footer .btn + .btn { margin-left: 0; }
+.flare-form-footer-end { justify-content: flex-end; }
+
+/* Keyboard focus: OutSystems UI removes the outline of these inputs, so the ring goes on the visible box (checkbox, radio) or the track (switch), in the same style as every other control (QA S5b) */
+[data-checkbox]:focus-visible, .radio-button:focus-visible, [data-switch]:focus-visible { outline: none; }
+[data-checkbox]:focus-visible:before, .radio-button:focus-visible:before, [data-switch]:focus-visible:before { outline: var(--gse-semantic-borderWidth-focusOutline-md) solid var(--gse-semantic-foreground-interactive-link-default); outline-offset: var(--gse-semantic-focusOutline-offset); }

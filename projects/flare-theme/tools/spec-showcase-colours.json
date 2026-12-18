@@ -1,0 +1,2980 @@
+{
+ "module": {
+  "description": "Flare Theme showcase: Dev-only sandbox with the screens used to review and test the theme. Never deployed.",
+  "defaultTheme": "Flare"
+ },
+ "references": [
+  {
+   "producer": "Flare_TH.published.oml",
+   "elements": [
+    "Flare"
+   ]
+  },
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SetColourMode"
+   ]
+  }
+ ],
+ "staticEntities": [
+  {
+   "name": "ColourToken",
+   "description": "Colour tokens shown on the showcase colour page, generated from tools/tokens/colour.json. Record identifiers T001..T207 are positional (document order of the Spark pages); Name holds the token path.",
+   "attributes": [
+    {
+     "name": "Group",
+     "length": 80
+    },
+    {
+     "name": "Token",
+     "length": 160
+    },
+    {
+     "name": "Name",
+     "length": 160
+    },
+    {
+     "name": "Light",
+     "length": 40
+    },
+    {
+     "name": "Dark",
+     "length": 40
+    },
+    {
+     "name": "SwatchClass",
+     "length": 40
+    }
+   ],
+   "records": [
+    {
+     "identifier": "T001",
+     "label": "T001",
+     "order": 1,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-primary-default\"",
+      "Name": "\"background.interactive.primary.default\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#2143a2\"",
+      "SwatchClass": "\"flare-sw-001\""
+     }
+    },
+    {
+     "identifier": "T002",
+     "label": "T002",
+     "order": 2,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-primary-hover\"",
+      "Name": "\"background.interactive.primary.hover\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#19327a\"",
+      "SwatchClass": "\"flare-sw-002\""
+     }
+    },
+    {
+     "identifier": "T003",
+     "label": "T003",
+     "order": 3,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-primary-active\"",
+      "Name": "\"background.interactive.primary.active\"",
+      "Light": "\"#102251\"",
+      "Dark": "\"#102251\"",
+      "SwatchClass": "\"flare-sw-003\""
+     }
+    },
+    {
+     "identifier": "T004",
+     "label": "T004",
+     "order": 4,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-secondary-default\"",
+      "Name": "\"background.interactive.secondary.default\"",
+      "Light": "\"#e7e9f9\"",
+      "Dark": "\"#465066\"",
+      "SwatchClass": "\"flare-sw-004\""
+     }
+    },
+    {
+     "identifier": "T005",
+     "label": "T005",
+     "order": 5,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-secondary-hover\"",
+      "Name": "\"background.interactive.secondary.hover\"",
+      "Light": "\"#d5def7\"",
+      "Dark": "\"#485675\"",
+      "SwatchClass": "\"flare-sw-005\""
+     }
+    },
+    {
+     "identifier": "T006",
+     "label": "T006",
+     "order": 6,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-secondary-active\"",
+      "Name": "\"background.interactive.secondary.active\"",
+      "Light": "\"#adbff0\"",
+      "Dark": "\"#364a72\"",
+      "SwatchClass": "\"flare-sw-006\""
+     }
+    },
+    {
+     "identifier": "T007",
+     "label": "T007",
+     "order": 7,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-tertiary-default\"",
+      "Name": "\"background.interactive.tertiary.default\"",
+      "Light": "\"rgba(0,0,0,0%)\"",
+      "Dark": "\"rgba(0,0,0,0%)\"",
+      "SwatchClass": "\"flare-sw-007\""
+     }
+    },
+    {
+     "identifier": "T008",
+     "label": "T008",
+     "order": 8,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-tertiary-hover\"",
+      "Name": "\"background.interactive.tertiary.hover\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#19327a\"",
+      "SwatchClass": "\"flare-sw-008\""
+     }
+    },
+    {
+     "identifier": "T009",
+     "label": "T009",
+     "order": 9,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-tertiary-active\"",
+      "Name": "\"background.interactive.tertiary.active\"",
+      "Light": "\"#102251\"",
+      "Dark": "\"#102251\"",
+      "SwatchClass": "\"flare-sw-009\""
+     }
+    },
+    {
+     "identifier": "T010",
+     "label": "T010",
+     "order": 10,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-ghost-default\"",
+      "Name": "\"background.interactive.ghost.default\"",
+      "Light": "\"rgba(0,0,0,0%)\"",
+      "Dark": "\"rgba(0,0,0,0%)\"",
+      "SwatchClass": "\"flare-sw-010\""
+     }
+    },
+    {
+     "identifier": "T011",
+     "label": "T011",
+     "order": 11,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-ghost-hover\"",
+      "Name": "\"background.interactive.ghost.hover\"",
+      "Light": "\"#d5def7\"",
+      "Dark": "\"#485675\"",
+      "SwatchClass": "\"flare-sw-011\""
+     }
+    },
+    {
+     "identifier": "T012",
+     "label": "T012",
+     "order": 12,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-ghost-active\"",
+      "Name": "\"background.interactive.ghost.active\"",
+      "Light": "\"#adbff0\"",
+      "Dark": "\"#364a72\"",
+      "SwatchClass": "\"flare-sw-012\""
+     }
+    },
+    {
+     "identifier": "T013",
+     "label": "T013",
+     "order": 13,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-subtle-default\"",
+      "Name": "\"background.interactive.subtle.default\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#131315\"",
+      "SwatchClass": "\"flare-sw-013\""
+     }
+    },
+    {
+     "identifier": "T014",
+     "label": "T014",
+     "order": 14,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-subtle-hover\"",
+      "Name": "\"background.interactive.subtle.hover\"",
+      "Light": "\"#d5def7\"",
+      "Dark": "\"#485675\"",
+      "SwatchClass": "\"flare-sw-014\""
+     }
+    },
+    {
+     "identifier": "T015",
+     "label": "T015",
+     "order": 15,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-subtle-active\"",
+      "Name": "\"background.interactive.subtle.active\"",
+      "Light": "\"#adbff0\"",
+      "Dark": "\"#364a72\"",
+      "SwatchClass": "\"flare-sw-015\""
+     }
+    },
+    {
+     "identifier": "T016",
+     "label": "T016",
+     "order": 16,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-danger-default\"",
+      "Name": "\"background.interactive.danger.default\"",
+      "Light": "\"#e22245\"",
+      "Dark": "\"#881429\"",
+      "SwatchClass": "\"flare-sw-016\""
+     }
+    },
+    {
+     "identifier": "T017",
+     "label": "T017",
+     "order": 17,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-danger-hover\"",
+      "Name": "\"background.interactive.danger.hover\"",
+      "Light": "\"#881429\"",
+      "Dark": "\"#e22245\"",
+      "SwatchClass": "\"flare-sw-017\""
+     }
+    },
+    {
+     "identifier": "T018",
+     "label": "T018",
+     "order": 18,
+     "values": {
+      "Group": "\"background/interactive\"",
+      "Token": "\"--gse-semantic-background-interactive-danger-active\"",
+      "Name": "\"background.interactive.danger.active\"",
+      "Light": "\"#440a15\"",
+      "Dark": "\"#440a15\"",
+      "SwatchClass": "\"flare-sw-018\""
+     }
+    },
+    {
+     "identifier": "T019",
+     "label": "T019",
+     "order": 19,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-page-default\"",
+      "Name": "\"background.container.page.default\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#2a2a2e\"",
+      "SwatchClass": "\"flare-sw-019\""
+     }
+    },
+    {
+     "identifier": "T020",
+     "label": "T020",
+     "order": 20,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-page-tonalSubtle\"",
+      "Name": "\"background.container.page.tonal_subtle\"",
+      "Light": "\"#f5f6fa\"",
+      "Dark": "\"#1e1e21\"",
+      "SwatchClass": "\"flare-sw-020\""
+     }
+    },
+    {
+     "identifier": "T021",
+     "label": "T021",
+     "order": 21,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-page-tonalMedium\"",
+      "Name": "\"background.container.page.tonal_medium\"",
+      "Light": "\"#ebedf5\"",
+      "Dark": "\"#131315\"",
+      "SwatchClass": "\"flare-sw-021\""
+     }
+    },
+    {
+     "identifier": "T022",
+     "label": "T022",
+     "order": 22,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-page-tonalHigh\"",
+      "Name": "\"background.container.page.tonal_high\"",
+      "Light": "\"#d5def7\"",
+      "Dark": "\"#485675\"",
+      "SwatchClass": "\"flare-sw-022\""
+     }
+    },
+    {
+     "identifier": "T023",
+     "label": "T023",
+     "order": 23,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-elevated-default\"",
+      "Name": "\"background.container.elevated.default\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#2a2a2e\"",
+      "SwatchClass": "\"flare-sw-023\""
+     }
+    },
+    {
+     "identifier": "T024",
+     "label": "T024",
+     "order": 24,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-elevated-hover\"",
+      "Name": "\"background.container.elevated.hover\"",
+      "Light": "\"#e7e9f9\"",
+      "Dark": "\"#465066\"",
+      "SwatchClass": "\"flare-sw-024\""
+     }
+    },
+    {
+     "identifier": "T025",
+     "label": "T025",
+     "order": 25,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-elevated-active\"",
+      "Name": "\"background.container.elevated.active\"",
+      "Light": "\"#adbff0\"",
+      "Dark": "\"#485675\"",
+      "SwatchClass": "\"flare-sw-025\""
+     }
+    },
+    {
+     "identifier": "T026",
+     "label": "T026",
+     "order": 26,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-elevated-error\"",
+      "Name": "\"background.container.elevated.error\"",
+      "Light": "\"#f3a7b5\"",
+      "Dark": "\"#440a15\"",
+      "SwatchClass": "\"flare-sw-026\""
+     }
+    },
+    {
+     "identifier": "T027",
+     "label": "T027",
+     "order": 27,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-elevated-header\"",
+      "Name": "\"background.container.elevated.header\"",
+      "Light": "\"#f5f6fa\"",
+      "Dark": "\"#3e4044\"",
+      "SwatchClass": "\"flare-sw-027\""
+     }
+    },
+    {
+     "identifier": "T028",
+     "label": "T028",
+     "order": 28,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-elevated-activeSubtle\"",
+      "Name": "\"background.container.elevated.active_subtle\"",
+      "Light": "\"#d5def7\"",
+      "Dark": "\"#485675\"",
+      "SwatchClass": "\"flare-sw-028\""
+     }
+    },
+    {
+     "identifier": "T029",
+     "label": "T029",
+     "order": 29,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-highConstrast-default\"",
+      "Name": "\"background.container.high_constrast.default\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-029\""
+     }
+    },
+    {
+     "identifier": "T030",
+     "label": "T030",
+     "order": 30,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-highConstrast-hover\"",
+      "Name": "\"background.container.high_constrast.hover\"",
+      "Light": "\"#081129\"",
+      "Dark": "\"#d5def7\"",
+      "SwatchClass": "\"flare-sw-030\""
+     }
+    },
+    {
+     "identifier": "T031",
+     "label": "T031",
+     "order": 31,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-highConstrast-active\"",
+      "Name": "\"background.container.high_constrast.active\"",
+      "Light": "\"#0c193d\"",
+      "Dark": "\"#adbff0\"",
+      "SwatchClass": "\"flare-sw-031\""
+     }
+    },
+    {
+     "identifier": "T032",
+     "label": "T032",
+     "order": 32,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-chatBubble-agent\"",
+      "Name": "\"background.container.chat_bubble.agent\"",
+      "Light": "\"#f5f6fa\"",
+      "Dark": "\"#f5f6fa\"",
+      "SwatchClass": "\"flare-sw-032\""
+     }
+    },
+    {
+     "identifier": "T033",
+     "label": "T033",
+     "order": 33,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-chatBubble-costumer\"",
+      "Name": "\"background.container.chat_bubble.costumer\"",
+      "Light": "\"#e6f4fa\"",
+      "Dark": "\"#e6f4fa\"",
+      "SwatchClass": "\"flare-sw-033\""
+     }
+    },
+    {
+     "identifier": "T034",
+     "label": "T034",
+     "order": 34,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-chatBubble-bot\"",
+      "Name": "\"background.container.chat_bubble.bot\"",
+      "Light": "\"#ffece8\"",
+      "Dark": "\"#ffece8\"",
+      "SwatchClass": "\"flare-sw-034\""
+     }
+    },
+    {
+     "identifier": "T035",
+     "label": "T035",
+     "order": 35,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-chatBubble-public\"",
+      "Name": "\"background.container.chat_bubble.public\"",
+      "Light": "\"#fff4dc\"",
+      "Dark": "\"#fff4dc\"",
+      "SwatchClass": "\"flare-sw-035\""
+     }
+    },
+    {
+     "identifier": "T036",
+     "label": "T036",
+     "order": 36,
+     "values": {
+      "Group": "\"background/container\"",
+      "Token": "\"--gse-semantic-background-container-chatBubble-digitalConsultation\"",
+      "Name": "\"background.container.chat_bubble.digital_consultation\"",
+      "Light": "\"#eee3ff\"",
+      "Dark": "\"#eee3ff\"",
+      "SwatchClass": "\"flare-sw-036\""
+     }
+    },
+    {
+     "identifier": "T037",
+     "label": "T037",
+     "order": 37,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-textInput-track\"",
+      "Name": "\"background.form_control.text_input.track\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#1e1e21\"",
+      "SwatchClass": "\"flare-sw-037\""
+     }
+    },
+    {
+     "identifier": "T038",
+     "label": "T038",
+     "order": 38,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-track\"",
+      "Name": "\"background.form_control.click_input.track\"",
+      "Light": "\"#c1c6d4\"",
+      "Dark": "\"#848891\"",
+      "SwatchClass": "\"flare-sw-038\""
+     }
+    },
+    {
+     "identifier": "T039",
+     "label": "T039",
+     "order": 39,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalMedium\"",
+      "Name": "\"background.form_control.click_input.tonal_medium\"",
+      "Light": "\"#f3a7b5\"",
+      "Dark": "\"#440a15\"",
+      "SwatchClass": "\"flare-sw-039\""
+     }
+    },
+    {
+     "identifier": "T040",
+     "label": "T040",
+     "order": 40,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalSubtle\"",
+      "Name": "\"background.form_control.click_input.tonal_subtle\"",
+      "Light": "\"#f9d3da\"",
+      "Dark": "\"#2d070e\"",
+      "SwatchClass": "\"flare-sw-040\""
+     }
+    },
+    {
+     "identifier": "T041",
+     "label": "T041",
+     "order": 41,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalMediumVariant2\"",
+      "Name": "\"background.form_control.click_input.tonal_medium (repeated name)\"",
+      "Light": "\"#fce9b2\"",
+      "Dark": "\"#6c5619\"",
+      "SwatchClass": "\"flare-sw-041\""
+     }
+    },
+    {
+     "identifier": "T042",
+     "label": "T042",
+     "order": 42,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalSubtleVariant2\"",
+      "Name": "\"background.form_control.click_input.tonal_subtle (repeated name)\"",
+      "Light": "\"#fef4d8\"",
+      "Dark": "\"#3d300c\"",
+      "SwatchClass": "\"flare-sw-042\""
+     }
+    },
+    {
+     "identifier": "T043",
+     "label": "T043",
+     "order": 43,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalMediumVariant3\"",
+      "Name": "\"background.form_control.click_input.tonal_medium (repeated name)\"",
+      "Light": "\"#9de1cd\"",
+      "Dark": "\"#044834\"",
+      "SwatchClass": "\"flare-sw-043\""
+     }
+    },
+    {
+     "identifier": "T044",
+     "label": "T044",
+     "order": 44,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalSubtleVariant3\"",
+      "Name": "\"background.form_control.click_input.tonal_subtle (repeated name)\"",
+      "Light": "\"#cef0e6\"",
+      "Dark": "\"#02241a\"",
+      "SwatchClass": "\"flare-sw-044\""
+     }
+    },
+    {
+     "identifier": "T045",
+     "label": "T045",
+     "order": 45,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalMediumVariant4\"",
+      "Name": "\"background.form_control.click_input.tonal_medium (repeated name)\"",
+      "Light": "\"#dfe3ec\"",
+      "Dark": "\"#263b73\"",
+      "SwatchClass": "\"flare-sw-045\""
+     }
+    },
+    {
+     "identifier": "T046",
+     "label": "T046",
+     "order": 46,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalSubtleVariant4\"",
+      "Name": "\"background.form_control.click_input.tonal_subtle (repeated name)\"",
+      "Light": "\"#f0f1f5\"",
+      "Dark": "\"#141c34\"",
+      "SwatchClass": "\"flare-sw-046\""
+     }
+    },
+    {
+     "identifier": "T047",
+     "label": "T047",
+     "order": 47,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalMediumVariant5\"",
+      "Name": "\"background.form_control.click_input.tonal_medium (repeated name)\"",
+      "Light": "\"#d5def7\"",
+      "Dark": "\"#102251\"",
+      "SwatchClass": "\"flare-sw-047\""
+     }
+    },
+    {
+     "identifier": "T048",
+     "label": "T048",
+     "order": 48,
+     "values": {
+      "Group": "\"background/form_control\"",
+      "Token": "\"--gse-semantic-background-formControl-clickInput-tonalSubtleVariant5\"",
+      "Name": "\"background.form_control.click_input.tonal_subtle (repeated name)\"",
+      "Light": "\"#d5def7\"",
+      "Dark": "\"#102251\"",
+      "SwatchClass": "\"flare-sw-048\""
+     }
+    },
+    {
+     "identifier": "T049",
+     "label": "T049",
+     "order": 49,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-available\"",
+      "Name": "\"background.system.status.available\"",
+      "Light": "\"#09b581\"",
+      "Dark": "\"#09b581\"",
+      "SwatchClass": "\"flare-sw-049\""
+     }
+    },
+    {
+     "identifier": "T050",
+     "label": "T050",
+     "order": 50,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-busy\"",
+      "Name": "\"background.system.status.busy\"",
+      "Light": "\"#e22245\"",
+      "Dark": "\"#e22245\"",
+      "SwatchClass": "\"flare-sw-050\""
+     }
+    },
+    {
+     "identifier": "T051",
+     "label": "T051",
+     "order": 51,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-away\"",
+      "Name": "\"background.system.status.away\"",
+      "Light": "\"#f8c73e\"",
+      "Dark": "\"#f8c73e\"",
+      "SwatchClass": "\"flare-sw-051\""
+     }
+    },
+    {
+     "identifier": "T052",
+     "label": "T052",
+     "order": 52,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-onQueue\"",
+      "Name": "\"background.system.status.on_queue\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#2954cb\"",
+      "SwatchClass": "\"flare-sw-052\""
+     }
+    },
+    {
+     "identifier": "T053",
+     "label": "T053",
+     "order": 53,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-offline\"",
+      "Name": "\"background.system.status.offline\"",
+      "Light": "\"#848891\"",
+      "Dark": "\"#848891\"",
+      "SwatchClass": "\"flare-sw-053\""
+     }
+    },
+    {
+     "identifier": "T054",
+     "label": "T054",
+     "order": 54,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-outOfOffice\"",
+      "Name": "\"background.system.status.out_of_office\"",
+      "Light": "\"#b74ba4\"",
+      "Dark": "\"#b74ba4\"",
+      "SwatchClass": "\"flare-sw-054\""
+     }
+    },
+    {
+     "identifier": "T055",
+     "label": "T055",
+     "order": 55,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-notification\"",
+      "Name": "\"background.system.status.notification\"",
+      "Light": "\"#ff451a\"",
+      "Dark": "\"#ff451a\"",
+      "SwatchClass": "\"flare-sw-055\""
+     }
+    },
+    {
+     "identifier": "T056",
+     "label": "T056",
+     "order": 56,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-availableReduced\"",
+      "Name": "\"background.system.status.available_reduced\"",
+      "Light": "\"#9de1cd\"",
+      "Dark": "\"#9de1cd\"",
+      "SwatchClass": "\"flare-sw-056\""
+     }
+    },
+    {
+     "identifier": "T057",
+     "label": "T057",
+     "order": 57,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-busyReduced\"",
+      "Name": "\"background.system.status.busy_reduced\"",
+      "Light": "\"#f4a7b5\"",
+      "Dark": "\"#f4a7b5\"",
+      "SwatchClass": "\"flare-sw-057\""
+     }
+    },
+    {
+     "identifier": "T058",
+     "label": "T058",
+     "order": 58,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-awayReduced\"",
+      "Name": "\"background.system.status.away_reduced\"",
+      "Light": "\"#fce9b2\"",
+      "Dark": "\"#fce9b2\"",
+      "SwatchClass": "\"flare-sw-058\""
+     }
+    },
+    {
+     "identifier": "T059",
+     "label": "T059",
+     "order": 59,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-onQueueReduced\"",
+      "Name": "\"background.system.status.on_queue_reduced\"",
+      "Light": "\"#a6b4da\"",
+      "Dark": "\"#a6b4da\"",
+      "SwatchClass": "\"flare-sw-059\""
+     }
+    },
+    {
+     "identifier": "T060",
+     "label": "T060",
+     "order": 60,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-offlineReduced\"",
+      "Name": "\"background.system.status.offline_reduced\"",
+      "Light": "\"#cecfd3\"",
+      "Dark": "\"#cecfd3\"",
+      "SwatchClass": "\"flare-sw-060\""
+     }
+    },
+    {
+     "identifier": "T061",
+     "label": "T061",
+     "order": 61,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-outOfOfficeReduced\"",
+      "Name": "\"background.system.status.out_of_office_reduced\"",
+      "Light": "\"#e2b7db\"",
+      "Dark": "\"#e2b7db\"",
+      "SwatchClass": "\"flare-sw-061\""
+     }
+    },
+    {
+     "identifier": "T062",
+     "label": "T062",
+     "order": 62,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-availableReducedVariant2\"",
+      "Name": "\"background.system.status.available_reduced (repeated name)\"",
+      "Light": "\"#9de1cd\"",
+      "Dark": "\"#1d624f\"",
+      "SwatchClass": "\"flare-sw-062\""
+     }
+    },
+    {
+     "identifier": "T063",
+     "label": "T063",
+     "order": 63,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-busyReducedVariant2\"",
+      "Name": "\"background.system.status.busy_reduced (repeated name)\"",
+      "Light": "\"#f4a7b5\"",
+      "Dark": "\"#742737\"",
+      "SwatchClass": "\"flare-sw-063\""
+     }
+    },
+    {
+     "identifier": "T064",
+     "label": "T064",
+     "order": 64,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-awayReducedVariant2\"",
+      "Name": "\"background.system.status.away_reduced (repeated name)\"",
+      "Light": "\"#fce9b2\"",
+      "Dark": "\"#7c6934\"",
+      "SwatchClass": "\"flare-sw-064\""
+     }
+    },
+    {
+     "identifier": "T065",
+     "label": "T065",
+     "order": 65,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-onQueueReducedVariant2\"",
+      "Name": "\"background.system.status.on_queue_reduced (repeated name)\"",
+      "Light": "\"#a6b4da\"",
+      "Dark": "\"#2a3b6d\"",
+      "SwatchClass": "\"flare-sw-065\""
+     }
+    },
+    {
+     "identifier": "T066",
+     "label": "T066",
+     "order": 66,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-offlineReducedVariant2\"",
+      "Name": "\"background.system.status.offline_reduced (repeated name)\"",
+      "Light": "\"#cecfd3\"",
+      "Dark": "\"#4e5056\"",
+      "SwatchClass": "\"flare-sw-066\""
+     }
+    },
+    {
+     "identifier": "T067",
+     "label": "T067",
+     "order": 67,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-status-outOfOfficeReducedVariant2\"",
+      "Name": "\"background.system.status.out_of_office_reduced (repeated name)\"",
+      "Light": "\"#e2b7db\"",
+      "Dark": "\"#62375d\"",
+      "SwatchClass": "\"flare-sw-067\""
+     }
+    },
+    {
+     "identifier": "T068",
+     "label": "T068",
+     "order": 68,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-progressAndLoading-default\"",
+      "Name": "\"background.system.progress_and_loading.default\"",
+      "Light": "\"#d5def7\"",
+      "Dark": "\"#465066\"",
+      "SwatchClass": "\"flare-sw-068\""
+     }
+    },
+    {
+     "identifier": "T069",
+     "label": "T069",
+     "order": 69,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-progressAndLoading-progressed\"",
+      "Name": "\"background.system.progress_and_loading.progressed\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#5476d5\"",
+      "SwatchClass": "\"flare-sw-069\""
+     }
+    },
+    {
+     "identifier": "T070",
+     "label": "T070",
+     "order": 70,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent1\"",
+      "Name": "\"background.system.custom_accents.bold.accent_1\"",
+      "Light": "\"#263b73\"",
+      "Dark": "\"#3d538f\"",
+      "SwatchClass": "\"flare-sw-070\""
+     }
+    },
+    {
+     "identifier": "T071",
+     "label": "T071",
+     "order": 71,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent2\"",
+      "Name": "\"background.system.custom_accents.bold.accent_2\"",
+      "Light": "\"#596ea6\"",
+      "Dark": "\"#6a6d75\"",
+      "SwatchClass": "\"flare-sw-071\""
+     }
+    },
+    {
+     "identifier": "T072",
+     "label": "T072",
+     "order": 72,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent3\"",
+      "Name": "\"background.system.custom_accents.bold.accent_3\"",
+      "Light": "\"#54c6ab\"",
+      "Dark": "\"#327767\"",
+      "SwatchClass": "\"flare-sw-072\""
+     }
+    },
+    {
+     "identifier": "T073",
+     "label": "T073",
+     "order": 73,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent4\"",
+      "Name": "\"background.system.custom_accents.bold.accent_4\"",
+      "Light": "\"#056385\"",
+      "Dark": "\"#056385\"",
+      "SwatchClass": "\"flare-sw-073\""
+     }
+    },
+    {
+     "identifier": "T074",
+     "label": "T074",
+     "order": 74,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent5\"",
+      "Name": "\"background.system.custom_accents.bold.accent_5\"",
+      "Light": "\"#607732\"",
+      "Dark": "\"#607732\"",
+      "SwatchClass": "\"flare-sw-074\""
+     }
+    },
+    {
+     "identifier": "T075",
+     "label": "T075",
+     "order": 75,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent6\"",
+      "Name": "\"background.system.custom_accents.bold.accent_6\"",
+      "Light": "\"#467aae\"",
+      "Dark": "\"#233d57\"",
+      "SwatchClass": "\"flare-sw-075\""
+     }
+    },
+    {
+     "identifier": "T076",
+     "label": "T076",
+     "order": 76,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent7\"",
+      "Name": "\"background.system.custom_accents.bold.accent_7\"",
+      "Light": "\"#8a5ecc\"",
+      "Dark": "\"#674699\"",
+      "SwatchClass": "\"flare-sw-076\""
+     }
+    },
+    {
+     "identifier": "T077",
+     "label": "T077",
+     "order": 77,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent8\"",
+      "Name": "\"background.system.custom_accents.bold.accent_8\"",
+      "Light": "\"#89387b\"",
+      "Dark": "\"#89387b\"",
+      "SwatchClass": "\"flare-sw-077\""
+     }
+    },
+    {
+     "identifier": "T078",
+     "label": "T078",
+     "order": 78,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent9\"",
+      "Name": "\"background.system.custom_accents.bold.accent_9\"",
+      "Light": "\"#ff5c77\"",
+      "Dark": "\"#993747\"",
+      "SwatchClass": "\"flare-sw-078\""
+     }
+    },
+    {
+     "identifier": "T079",
+     "label": "T079",
+     "order": 79,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent10\"",
+      "Name": "\"background.system.custom_accents.bold.accent_10\"",
+      "Light": "\"#992910\"",
+      "Dark": "\"#992910\"",
+      "SwatchClass": "\"flare-sw-079\""
+     }
+    },
+    {
+     "identifier": "T080",
+     "label": "T080",
+     "order": 80,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent11\"",
+      "Name": "\"background.system.custom_accents.bold.accent_11\"",
+      "Light": "\"#ffc650\"",
+      "Dark": "\"#664f20\"",
+      "SwatchClass": "\"flare-sw-080\""
+     }
+    },
+    {
+     "identifier": "T081",
+     "label": "T081",
+     "order": 81,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent12\"",
+      "Name": "\"background.system.custom_accents.bold.accent_12\"",
+      "Light": "\"#81cbe5\"",
+      "Dark": "\"#117fa7\"",
+      "SwatchClass": "\"flare-sw-081\""
+     }
+    },
+    {
+     "identifier": "T082",
+     "label": "T082",
+     "order": 82,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-bold-accent13\"",
+      "Name": "\"background.system.custom_accents.bold.accent_13\"",
+      "Light": "\"#5798d9\"",
+      "Dark": "\"#345b82\"",
+      "SwatchClass": "\"flare-sw-082\""
+     }
+    },
+    {
+     "identifier": "T083",
+     "label": "T083",
+     "order": 83,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent1\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_1\"",
+      "Light": "\"#9faac6\"",
+      "Dark": "\"#152550\"",
+      "SwatchClass": "\"flare-sw-083\""
+     }
+    },
+    {
+     "identifier": "T084",
+     "label": "T084",
+     "order": 84,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent2\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_2\"",
+      "Light": "\"#b2b7c4\"",
+      "Dark": "\"#3e4044\"",
+      "SwatchClass": "\"flare-sw-084\""
+     }
+    },
+    {
+     "identifier": "T085",
+     "label": "T085",
+     "order": 85,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent3\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_3\"",
+      "Light": "\"#cceee6\"",
+      "Dark": "\"#193b33\"",
+      "SwatchClass": "\"flare-sw-085\""
+     }
+    },
+    {
+     "identifier": "T086",
+     "label": "T086",
+     "order": 86,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent4\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_4\"",
+      "Light": "\"#81cbe5\"",
+      "Dark": "\"#003447\"",
+      "SwatchClass": "\"flare-sw-086\""
+     }
+    },
+    {
+     "identifier": "T087",
+     "label": "T087",
+     "order": 87,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent5\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_5\"",
+      "Light": "\"#c6dd98\"",
+      "Dark": "\"#303b19\"",
+      "SwatchClass": "\"flare-sw-087\""
+     }
+    },
+    {
+     "identifier": "T088",
+     "label": "T088",
+     "order": 88,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent6\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_6\"",
+      "Light": "\"#9ac1e8\"",
+      "Dark": "\"#1a2e41\"",
+      "SwatchClass": "\"flare-sw-088\""
+     }
+    },
+    {
+     "identifier": "T089",
+     "label": "T089",
+     "order": 89,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent7\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_7\"",
+      "Light": "\"#cdacff\"",
+      "Dark": "\"#34234d\"",
+      "SwatchClass": "\"flare-sw-089\""
+     }
+    },
+    {
+     "identifier": "T090",
+     "label": "T090",
+     "order": 90,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent8\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_8\"",
+      "Light": "\"#ef9ee1\"",
+      "Dark": "\"#451c3e\"",
+      "SwatchClass": "\"flare-sw-090\""
+     }
+    },
+    {
+     "identifier": "T091",
+     "label": "T091",
+     "order": 91,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent9\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_9\"",
+      "Light": "\"#ff9dad\"",
+      "Dark": "\"#4d1c24\"",
+      "SwatchClass": "\"flare-sw-091\""
+     }
+    },
+    {
+     "identifier": "T092",
+     "label": "T092",
+     "order": 92,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent10\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_10\"",
+      "Light": "\"#ffb5a3\"",
+      "Dark": "\"#661c0a\"",
+      "SwatchClass": "\"flare-sw-092\""
+     }
+    },
+    {
+     "identifier": "T093",
+     "label": "T093",
+     "order": 93,
+     "values": {
+      "Group": "\"background/system\"",
+      "Token": "\"--gse-semantic-background-system-customAccents-subtle-accent11\"",
+      "Name": "\"background.system.custom_accents.subtle.accent_11\"",
+      "Light": "\"#ffdd96\"",
+      "Dark": "\"#4d3b18\"",
+      "SwatchClass": "\"flare-sw-093\""
+     }
+    },
+    {
+     "identifier": "T094",
+     "label": "T094",
+     "order": 94,
+     "values": {
+      "Group": "\"foreground/container\"",
+      "Token": "\"--gse-semantic-foreground-container-highEmphasis\"",
+      "Name": "\"foreground.container.high_emphasis\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-094\""
+     }
+    },
+    {
+     "identifier": "T095",
+     "label": "T095",
+     "order": 95,
+     "values": {
+      "Group": "\"foreground/container\"",
+      "Token": "\"--gse-semantic-foreground-container-midEmphasis\"",
+      "Name": "\"foreground.container.mid_emphasis\"",
+      "Light": "\"#4f5157\"",
+      "Dark": "\"#b2b7c4\"",
+      "SwatchClass": "\"flare-sw-095\""
+     }
+    },
+    {
+     "identifier": "T096",
+     "label": "T096",
+     "order": 96,
+     "values": {
+      "Group": "\"foreground/container\"",
+      "Token": "\"--gse-semantic-foreground-container-lowEmphasis\"",
+      "Name": "\"foreground.container.low_emphasis\"",
+      "Light": "\"#6a6d75\"",
+      "Dark": "\"#c1c6d4\"",
+      "SwatchClass": "\"flare-sw-096\""
+     }
+    },
+    {
+     "identifier": "T097",
+     "label": "T097",
+     "order": 97,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-link-default\"",
+      "Name": "\"foreground.interactive.link.default\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#829ce5\"",
+      "SwatchClass": "\"flare-sw-097\""
+     }
+    },
+    {
+     "identifier": "T098",
+     "label": "T098",
+     "order": 98,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-link-active\"",
+      "Name": "\"foreground.interactive.link.active\"",
+      "Light": "\"#102251\"",
+      "Dark": "\"#d5def7\"",
+      "SwatchClass": "\"flare-sw-098\""
+     }
+    },
+    {
+     "identifier": "T099",
+     "label": "T099",
+     "order": 99,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-link-hover\"",
+      "Name": "\"foreground.interactive.link.hover\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#adbff0\"",
+      "SwatchClass": "\"flare-sw-099\""
+     }
+    },
+    {
+     "identifier": "T100",
+     "label": "T100",
+     "order": 100,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-link-visited\"",
+      "Name": "\"foreground.interactive.link.visited\"",
+      "Light": "\"#3d538f\"",
+      "Dark": "\"#808db2\"",
+      "SwatchClass": "\"flare-sw-100\""
+     }
+    },
+    {
+     "identifier": "T101",
+     "label": "T101",
+     "order": 101,
+     "values": {
+      "Group": "\"foreground/container\"",
+      "Token": "\"--gse-semantic-foreground-container-highContrast-highEmphasis\"",
+      "Name": "\"foreground.container.high_contrast.high_emphasis\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#1e1e21\"",
+      "SwatchClass": "\"flare-sw-101\""
+     }
+    },
+    {
+     "identifier": "T102",
+     "label": "T102",
+     "order": 102,
+     "values": {
+      "Group": "\"foreground/container\"",
+      "Token": "\"--gse-semantic-foreground-container-highContrast-midEmphasis\"",
+      "Name": "\"foreground.container.high_contrast.mid_emphasis\"",
+      "Light": "\"#dce1ed\"",
+      "Dark": "\"#3e4044\"",
+      "SwatchClass": "\"flare-sw-102\""
+     }
+    },
+    {
+     "identifier": "T103",
+     "label": "T103",
+     "order": 103,
+     "values": {
+      "Group": "\"foreground/container\"",
+      "Token": "\"--gse-semantic-foreground-container-highContrast-lowEmphasis\"",
+      "Name": "\"foreground.container.high_contrast.low_emphasis\"",
+      "Light": "\"#c1c6d4\"",
+      "Dark": "\"#4f5157\"",
+      "SwatchClass": "\"flare-sw-103\""
+     }
+    },
+    {
+     "identifier": "T104",
+     "label": "T104",
+     "order": 104,
+     "values": {
+      "Group": "\"foreground/container\"",
+      "Token": "\"--gse-semantic-foreground-container-highContrast-brand\"",
+      "Name": "\"foreground.container.high_contrast.brand\"",
+      "Light": "\"#ff451a\"",
+      "Dark": "\"#ff451a\"",
+      "SwatchClass": "\"flare-sw-104\""
+     }
+    },
+    {
+     "identifier": "T105",
+     "label": "T105",
+     "order": 105,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-primary-default\"",
+      "Name": "\"foreground.interactive.primary.default\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-105\""
+     }
+    },
+    {
+     "identifier": "T106",
+     "label": "T106",
+     "order": 106,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-primary-active\"",
+      "Name": "\"foreground.interactive.primary.active\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-106\""
+     }
+    },
+    {
+     "identifier": "T107",
+     "label": "T107",
+     "order": 107,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-primary-hover\"",
+      "Name": "\"foreground.interactive.primary.hover\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-107\""
+     }
+    },
+    {
+     "identifier": "T108",
+     "label": "T108",
+     "order": 108,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-secondary-default\"",
+      "Name": "\"foreground.interactive.secondary.default\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-108\""
+     }
+    },
+    {
+     "identifier": "T109",
+     "label": "T109",
+     "order": 109,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-secondary-active\"",
+      "Name": "\"foreground.interactive.secondary.active\"",
+      "Light": "\"#102251\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-109\""
+     }
+    },
+    {
+     "identifier": "T110",
+     "label": "T110",
+     "order": 110,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-secondary-hover\"",
+      "Name": "\"foreground.interactive.secondary.hover\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-110\""
+     }
+    },
+    {
+     "identifier": "T111",
+     "label": "T111",
+     "order": 111,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-tertiary-default\"",
+      "Name": "\"foreground.interactive.tertiary.default\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#adbff0\"",
+      "SwatchClass": "\"flare-sw-111\""
+     }
+    },
+    {
+     "identifier": "T112",
+     "label": "T112",
+     "order": 112,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-tertiary-active\"",
+      "Name": "\"foreground.interactive.tertiary.active\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-112\""
+     }
+    },
+    {
+     "identifier": "T113",
+     "label": "T113",
+     "order": 113,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-tertiary-hover\"",
+      "Name": "\"foreground.interactive.tertiary.hover\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#d5def7\"",
+      "SwatchClass": "\"flare-sw-113\""
+     }
+    },
+    {
+     "identifier": "T114",
+     "label": "T114",
+     "order": 114,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-ghost-default\"",
+      "Name": "\"foreground.interactive.ghost.default\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#adbff0\"",
+      "SwatchClass": "\"flare-sw-114\""
+     }
+    },
+    {
+     "identifier": "T115",
+     "label": "T115",
+     "order": 115,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-ghost-active\"",
+      "Name": "\"foreground.interactive.ghost.active\"",
+      "Light": "\"#102251\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-115\""
+     }
+    },
+    {
+     "identifier": "T116",
+     "label": "T116",
+     "order": 116,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-ghost-hover\"",
+      "Name": "\"foreground.interactive.ghost.hover\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#d5def7\"",
+      "SwatchClass": "\"flare-sw-116\""
+     }
+    },
+    {
+     "identifier": "T117",
+     "label": "T117",
+     "order": 117,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-subtle-default\"",
+      "Name": "\"foreground.interactive.subtle.default\"",
+      "Light": "\"#4f5157\"",
+      "Dark": "\"#b2b7c4\"",
+      "SwatchClass": "\"flare-sw-117\""
+     }
+    },
+    {
+     "identifier": "T118",
+     "label": "T118",
+     "order": 118,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-subtle-active\"",
+      "Name": "\"foreground.interactive.subtle.active\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-118\""
+     }
+    },
+    {
+     "identifier": "T119",
+     "label": "T119",
+     "order": 119,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-subtle-hover\"",
+      "Name": "\"foreground.interactive.subtle.hover\"",
+      "Light": "\"#3e4044\"",
+      "Dark": "\"#cad1e1\"",
+      "SwatchClass": "\"flare-sw-119\""
+     }
+    },
+    {
+     "identifier": "T120",
+     "label": "T120",
+     "order": 120,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-danger-default\"",
+      "Name": "\"foreground.interactive.danger.default\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-120\""
+     }
+    },
+    {
+     "identifier": "T121",
+     "label": "T121",
+     "order": 121,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-danger-active\"",
+      "Name": "\"foreground.interactive.danger.active\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-121\""
+     }
+    },
+    {
+     "identifier": "T122",
+     "label": "T122",
+     "order": 122,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-danger-hover\"",
+      "Name": "\"foreground.interactive.danger.hover\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-122\""
+     }
+    },
+    {
+     "identifier": "T123",
+     "label": "T123",
+     "order": 123,
+     "values": {
+      "Group": "\"foreground/interactive\"",
+      "Token": "\"--gse-semantic-foreground-interactive-indicator-default\"",
+      "Name": "\"foreground.interactive.indicator.default\"",
+      "Light": "\"#5476d5\"",
+      "Dark": "\"#5476d5\"",
+      "SwatchClass": "\"flare-sw-123\""
+     }
+    },
+    {
+     "identifier": "T124",
+     "label": "T124",
+     "order": 124,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-textInput-placeholder\"",
+      "Name": "\"foreground.form_control.text_input.placeholder\"",
+      "Light": "\"#6a6d75\"",
+      "Dark": "\"#c1c6d4\"",
+      "SwatchClass": "\"flare-sw-124\""
+     }
+    },
+    {
+     "identifier": "T125",
+     "label": "T125",
+     "order": 125,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-textInput-populated\"",
+      "Name": "\"foreground.form_control.text_input.populated\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-125\""
+     }
+    },
+    {
+     "identifier": "T126",
+     "label": "T126",
+     "order": 126,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-textInput-icon\"",
+      "Name": "\"foreground.form_control.text_input.icon\"",
+      "Light": "\"#6a6d75\"",
+      "Dark": "\"#c1c6d4\"",
+      "SwatchClass": "\"flare-sw-126\""
+     }
+    },
+    {
+     "identifier": "T127",
+     "label": "T127",
+     "order": 127,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-clickInput-enabled\"",
+      "Name": "\"foreground.form_control.click_input.enabled\"",
+      "Light": "\"#a3a8b5\"",
+      "Dark": "\"#848891\"",
+      "SwatchClass": "\"flare-sw-127\""
+     }
+    },
+    {
+     "identifier": "T128",
+     "label": "T128",
+     "order": 128,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-clickInput-selected\"",
+      "Name": "\"foreground.form_control.click_input.selected\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#5476d5\"",
+      "SwatchClass": "\"flare-sw-128\""
+     }
+    },
+    {
+     "identifier": "T129",
+     "label": "T129",
+     "order": 129,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-clickInput-hover\"",
+      "Name": "\"foreground.form_control.click_input.hover\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#829ce5\"",
+      "SwatchClass": "\"flare-sw-129\""
+     }
+    },
+    {
+     "identifier": "T130",
+     "label": "T130",
+     "order": 130,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-clickInput-active\"",
+      "Name": "\"foreground.form_control.click_input.active\"",
+      "Light": "\"#102251\"",
+      "Dark": "\"#adbff0\"",
+      "SwatchClass": "\"flare-sw-130\""
+     }
+    },
+    {
+     "identifier": "T131",
+     "label": "T131",
+     "order": 131,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-clickInput-error\"",
+      "Name": "\"foreground.form_control.click_input.error\"",
+      "Light": "\"#b51b37\"",
+      "Dark": "\"#e84e6a\"",
+      "SwatchClass": "\"flare-sw-131\""
+     }
+    },
+    {
+     "identifier": "T132",
+     "label": "T132",
+     "order": 132,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-label-default\"",
+      "Name": "\"foreground.form_control.label.default\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-132\""
+     }
+    },
+    {
+     "identifier": "T133",
+     "label": "T133",
+     "order": 133,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-label-requiredAccent\"",
+      "Name": "\"foreground.form_control.label.required_accent\"",
+      "Light": "\"#b51b37\"",
+      "Dark": "\"#e84e6a\"",
+      "SwatchClass": "\"flare-sw-133\""
+     }
+    },
+    {
+     "identifier": "T134",
+     "label": "T134",
+     "order": 134,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-label-optionalAccent\"",
+      "Name": "\"foreground.form_control.label.optional_accent\"",
+      "Light": "\"#4f5157\"",
+      "Dark": "\"#b2b7c4\"",
+      "SwatchClass": "\"flare-sw-134\""
+     }
+    },
+    {
+     "identifier": "T135",
+     "label": "T135",
+     "order": 135,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-label-tooltip\"",
+      "Name": "\"foreground.form_control.label.tooltip\"",
+      "Light": "\"#4f5157\"",
+      "Dark": "\"#b2b7c4\"",
+      "SwatchClass": "\"flare-sw-135\""
+     }
+    },
+    {
+     "identifier": "T136",
+     "label": "T136",
+     "order": 136,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-helpText-default\"",
+      "Name": "\"foreground.form_control.help_text.default\"",
+      "Light": "\"#6a6d75\"",
+      "Dark": "\"#c1c6d4\"",
+      "SwatchClass": "\"flare-sw-136\""
+     }
+    },
+    {
+     "identifier": "T137",
+     "label": "T137",
+     "order": 137,
+     "values": {
+      "Group": "\"foreground/form_control\"",
+      "Token": "\"--gse-semantic-foreground-formControl-helpText-error\"",
+      "Name": "\"foreground.form_control.help_text.error\"",
+      "Light": "\"#b51b37\"",
+      "Dark": "\"#e84e6a\"",
+      "SwatchClass": "\"flare-sw-137\""
+     }
+    },
+    {
+     "identifier": "T138",
+     "label": "T138",
+     "order": 138,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-info-highEmphasis\"",
+      "Name": "\"foreground.system.info.high_emphasis\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-138\""
+     }
+    },
+    {
+     "identifier": "T139",
+     "label": "T139",
+     "order": 139,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-info-accent\"",
+      "Name": "\"foreground.system.info.accent\"",
+      "Light": "\"#3d538f\"",
+      "Dark": "\"#596ea6\"",
+      "SwatchClass": "\"flare-sw-139\""
+     }
+    },
+    {
+     "identifier": "T140",
+     "label": "T140",
+     "order": 140,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-success-highEmphasis\"",
+      "Name": "\"foreground.system.success.high_emphasis\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-140\""
+     }
+    },
+    {
+     "identifier": "T141",
+     "label": "T141",
+     "order": 141,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-success-accent\"",
+      "Name": "\"foreground.system.success.accent\"",
+      "Light": "\"#056d4d\"",
+      "Dark": "\"#09b581\"",
+      "SwatchClass": "\"flare-sw-141\""
+     }
+    },
+    {
+     "identifier": "T142",
+     "label": "T142",
+     "order": 142,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-warning-highEmphasis\"",
+      "Name": "\"foreground.system.warning.high_emphasis\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-142\""
+     }
+    },
+    {
+     "identifier": "T143",
+     "label": "T143",
+     "order": 143,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-warning-accent\"",
+      "Name": "\"foreground.system.warning.accent\"",
+      "Light": "\"#9a7b25\"",
+      "Dark": "\"#f8c73e\"",
+      "SwatchClass": "\"flare-sw-143\""
+     }
+    },
+    {
+     "identifier": "T144",
+     "label": "T144",
+     "order": 144,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-error-highEmphasis\"",
+      "Name": "\"foreground.system.error.high_emphasis\"",
+      "Light": "\"#2a2a2e\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-144\""
+     }
+    },
+    {
+     "identifier": "T145",
+     "label": "T145",
+     "order": 145,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-error-accent\"",
+      "Name": "\"foreground.system.error.accent\"",
+      "Light": "\"#b51b37\"",
+      "Dark": "\"#e84e6a\"",
+      "SwatchClass": "\"flare-sw-145\""
+     }
+    },
+    {
+     "identifier": "T146",
+     "label": "T146",
+     "order": 146,
+     "values": {
+      "Group": "\"foreground/system\"",
+      "Token": "\"--gse-semantic-foreground-system-customAccents-light\"",
+      "Name": "\"foreground.system.custom_accents.light\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-146\""
+     }
+    },
+    {
+     "identifier": "T147",
+     "label": "T147",
+     "order": 147,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-highEmphasis\"",
+      "Name": "\"border.container.edges.high_emphasis\"",
+      "Light": "\"#3e4044\"",
+      "Dark": "\"#cad1e1\"",
+      "SwatchClass": "\"flare-sw-147\""
+     }
+    },
+    {
+     "identifier": "T148",
+     "label": "T148",
+     "order": 148,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-hover\"",
+      "Name": "\"border.container.edges.hover\"",
+      "Light": "\"#5476d5\"",
+      "Dark": "\"#2954cb\"",
+      "SwatchClass": "\"flare-sw-148\""
+     }
+    },
+    {
+     "identifier": "T149",
+     "label": "T149",
+     "order": 149,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-enabled\"",
+      "Name": "\"border.container.edges.enabled\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#2143a2\"",
+      "SwatchClass": "\"flare-sw-149\""
+     }
+    },
+    {
+     "identifier": "T150",
+     "label": "T150",
+     "order": 150,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-active\"",
+      "Name": "\"border.container.edges.active\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#5476d5\"",
+      "SwatchClass": "\"flare-sw-150\""
+     }
+    },
+    {
+     "identifier": "T151",
+     "label": "T151",
+     "order": 151,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-default\"",
+      "Name": "\"border.container.edges.default\"",
+      "Light": "\"#c1c6d4\"",
+      "Dark": "\"#4f5157\"",
+      "SwatchClass": "\"flare-sw-151\""
+     }
+    },
+    {
+     "identifier": "T152",
+     "label": "T152",
+     "order": 152,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-error\"",
+      "Name": "\"border.container.edges.error\"",
+      "Light": "\"#e22245\"",
+      "Dark": "\"#881429\"",
+      "SwatchClass": "\"flare-sw-152\""
+     }
+    },
+    {
+     "identifier": "T153",
+     "label": "T153",
+     "order": 153,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-defaultLight\"",
+      "Name": "\"border.container.edges.default_light\"",
+      "Light": "\"#bfc6d9\"",
+      "Dark": "\"#ffffff\"",
+      "SwatchClass": "\"flare-sw-153\""
+     }
+    },
+    {
+     "identifier": "T154",
+     "label": "T154",
+     "order": 154,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-lowEmphasis\"",
+      "Name": "\"border.container.edges.low_emphasis\"",
+      "Light": "\"#6a6d75\"",
+      "Dark": "\"#6a6d75\"",
+      "SwatchClass": "\"flare-sw-154\""
+     }
+    },
+    {
+     "identifier": "T155",
+     "label": "T155",
+     "order": 155,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-midEmphasis\"",
+      "Name": "\"border.container.edges.mid_emphasis\"",
+      "Light": "\"#829ce5\"",
+      "Dark": "\"#829ce5\"",
+      "SwatchClass": "\"flare-sw-155\""
+     }
+    },
+    {
+     "identifier": "T156",
+     "label": "T156",
+     "order": 156,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-dataTable-default\"",
+      "Name": "\"border.container.edges.data_table.default\"",
+      "Light": "\"#cad1e1\"",
+      "Dark": "\"#3e4044\"",
+      "SwatchClass": "\"flare-sw-156\""
+     }
+    },
+    {
+     "identifier": "T157",
+     "label": "T157",
+     "order": 157,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-edges-dataTable-divider\"",
+      "Name": "\"border.container.edges.data_table.divider\"",
+      "Light": "\"#dce1ed\"",
+      "Dark": "\"#4f5157\"",
+      "SwatchClass": "\"flare-sw-157\""
+     }
+    },
+    {
+     "identifier": "T158",
+     "label": "T158",
+     "order": 158,
+     "values": {
+      "Group": "\"border/interactive\"",
+      "Token": "\"--gse-semantic-border-interactive-primary-divider\"",
+      "Name": "\"border.interactive.primary.divider\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#1e1e21\"",
+      "SwatchClass": "\"flare-sw-158\""
+     }
+    },
+    {
+     "identifier": "T159",
+     "label": "T159",
+     "order": 159,
+     "values": {
+      "Group": "\"border/interactive\"",
+      "Token": "\"--gse-semantic-border-interactive-secondary-divider\"",
+      "Name": "\"border.interactive.secondary.divider\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#1e1e21\"",
+      "SwatchClass": "\"flare-sw-159\""
+     }
+    },
+    {
+     "identifier": "T160",
+     "label": "T160",
+     "order": 160,
+     "values": {
+      "Group": "\"border/interactive\"",
+      "Token": "\"--gse-semantic-border-interactive-tertiary-divider\"",
+      "Name": "\"border.interactive.tertiary.divider\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#adbff0\"",
+      "SwatchClass": "\"flare-sw-160\""
+     }
+    },
+    {
+     "identifier": "T161",
+     "label": "T161",
+     "order": 161,
+     "values": {
+      "Group": "\"border/interactive\"",
+      "Token": "\"--gse-semantic-border-interactive-danger-divider\"",
+      "Name": "\"border.interactive.danger.divider\"",
+      "Light": "\"#ffffff\"",
+      "Dark": "\"#1e1e21\"",
+      "SwatchClass": "\"flare-sw-161\""
+     }
+    },
+    {
+     "identifier": "T162",
+     "label": "T162",
+     "order": 162,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-highConstrast-default\"",
+      "Name": "\"border.container.high_constrast.default\"",
+      "Light": "\"#6a6d75\"",
+      "Dark": "\"#c1c6d4\"",
+      "SwatchClass": "\"flare-sw-162\""
+     }
+    },
+    {
+     "identifier": "T163",
+     "label": "T163",
+     "order": 163,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-highConstrast-enabled\"",
+      "Name": "\"border.container.high_constrast.enabled\"",
+      "Light": "\"#2143a2\"",
+      "Dark": "\"#2143a2\"",
+      "SwatchClass": "\"flare-sw-163\""
+     }
+    },
+    {
+     "identifier": "T164",
+     "label": "T164",
+     "order": 164,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-highConstrast-hover\"",
+      "Name": "\"border.container.high_constrast.hover\"",
+      "Light": "\"#102251\"",
+      "Dark": "\"#19327a\"",
+      "SwatchClass": "\"flare-sw-164\""
+     }
+    },
+    {
+     "identifier": "T165",
+     "label": "T165",
+     "order": 165,
+     "values": {
+      "Group": "\"border/container\"",
+      "Token": "\"--gse-semantic-border-container-highConstrast-active\"",
+      "Name": "\"border.container.high_constrast.active\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#5476d5\"",
+      "SwatchClass": "\"flare-sw-165\""
+     }
+    },
+    {
+     "identifier": "T166",
+     "label": "T166",
+     "order": 166,
+     "values": {
+      "Group": "\"border/form_control\"",
+      "Token": "\"--gse-semantic-border-formControl-textInput-default\"",
+      "Name": "\"border.form_control.text_input.default\"",
+      "Light": "\"#a3a8b5\"",
+      "Dark": "\"#848891\"",
+      "SwatchClass": "\"flare-sw-166\""
+     }
+    },
+    {
+     "identifier": "T167",
+     "label": "T167",
+     "order": 167,
+     "values": {
+      "Group": "\"border/form_control\"",
+      "Token": "\"--gse-semantic-border-formControl-textInput-hover\"",
+      "Name": "\"border.form_control.text_input.hover\"",
+      "Light": "\"#19327a\"",
+      "Dark": "\"#829ce5\"",
+      "SwatchClass": "\"flare-sw-167\""
+     }
+    },
+    {
+     "identifier": "T168",
+     "label": "T168",
+     "order": 168,
+     "values": {
+      "Group": "\"border/form_control\"",
+      "Token": "\"--gse-semantic-border-formControl-textInput-active\"",
+      "Name": "\"border.form_control.text_input.active\"",
+      "Light": "\"#102251\"",
+      "Dark": "\"#adbff0\"",
+      "SwatchClass": "\"flare-sw-168\""
+     }
+    },
+    {
+     "identifier": "T169",
+     "label": "T169",
+     "order": 169,
+     "values": {
+      "Group": "\"border/form_control\"",
+      "Token": "\"--gse-semantic-border-formControl-textInput-error\"",
+      "Name": "\"border.form_control.text_input.error\"",
+      "Light": "\"#e22245\"",
+      "Dark": "\"#e22245\"",
+      "SwatchClass": "\"flare-sw-169\""
+     }
+    },
+    {
+     "identifier": "T170",
+     "label": "T170",
+     "order": 170,
+     "values": {
+      "Group": "\"border/system\"",
+      "Token": "\"--gse-semantic-border-system-info\"",
+      "Name": "\"border.system.info\"",
+      "Light": "\"#bfc6d9\"",
+      "Dark": "\"#263b73\"",
+      "SwatchClass": "\"flare-sw-170\""
+     }
+    },
+    {
+     "identifier": "T171",
+     "label": "T171",
+     "order": 171,
+     "values": {
+      "Group": "\"border/system\"",
+      "Token": "\"--gse-semantic-border-system-warning\"",
+      "Name": "\"border.system.warning\"",
+      "Light": "\"#fce9b2\"",
+      "Dark": "\"#6c5619\"",
+      "SwatchClass": "\"flare-sw-171\""
+     }
+    },
+    {
+     "identifier": "T172",
+     "label": "T172",
+     "order": 172,
+     "values": {
+      "Group": "\"border/system\"",
+      "Token": "\"--gse-semantic-border-system-success\"",
+      "Name": "\"border.system.success\"",
+      "Light": "\"#9de1cd\"",
+      "Dark": "\"#044834\"",
+      "SwatchClass": "\"flare-sw-172\""
+     }
+    },
+    {
+     "identifier": "T173",
+     "label": "T173",
+     "order": 173,
+     "values": {
+      "Group": "\"border/system\"",
+      "Token": "\"--gse-semantic-border-system-error\"",
+      "Name": "\"border.system.error\"",
+      "Light": "\"#f3a7b5\"",
+      "Dark": "\"#5a0e1c\"",
+      "SwatchClass": "\"flare-sw-173\""
+     }
+    },
+    {
+     "identifier": "T174",
+     "label": "T174",
+     "order": 174,
+     "values": {
+      "Group": "\"border/system\"",
+      "Token": "\"--gse-semantic-border-system-primary\"",
+      "Name": "\"border.system.primary\"",
+      "Light": "\"#829ce5\"",
+      "Dark": "\"#102251\"",
+      "SwatchClass": "\"flare-sw-174\""
+     }
+    },
+    {
+     "identifier": "T175",
+     "label": "T175",
+     "order": 175,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-subtle-default\"",
+      "Name": "\"charts.categorical_data.subtle.default\"",
+      "Light": "\"#cad1e1\"",
+      "Dark": "\"#848891\"",
+      "SwatchClass": "\"flare-sw-175\""
+     }
+    },
+    {
+     "identifier": "T176",
+     "label": "T176",
+     "order": 176,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category2-default\"",
+      "Name": "\"charts.categorical_data.category2.default\"",
+      "Light": "\"#5798d9\"",
+      "Dark": "\"#467aae\"",
+      "SwatchClass": "\"flare-sw-176\""
+     }
+    },
+    {
+     "identifier": "T177",
+     "label": "T177",
+     "order": 177,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category2-shading\"",
+      "Name": "\"charts.categorical_data.category2.shading\"",
+      "Light": "\"#abcbec\"",
+      "Dark": "\"#3e6389\"",
+      "SwatchClass": "\"flare-sw-177\""
+     }
+    },
+    {
+     "identifier": "T178",
+     "label": "T178",
+     "order": 178,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category8-default\"",
+      "Name": "\"charts.categorical_data.category8.default\"",
+      "Light": "\"#c6dd98\"",
+      "Dark": "\"#a0c654\"",
+      "SwatchClass": "\"flare-sw-178\""
+     }
+    },
+    {
+     "identifier": "T179",
+     "label": "T179",
+     "order": 179,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category8-shading\"",
+      "Name": "\"charts.categorical_data.category8.shading\"",
+      "Light": "\"#e2eecb\"",
+      "Dark": "\"#7e9949\"",
+      "SwatchClass": "\"flare-sw-179\""
+     }
+    },
+    {
+     "identifier": "T180",
+     "label": "T180",
+     "order": 180,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category1-default\"",
+      "Name": "\"charts.categorical_data.category1.default\"",
+      "Light": "\"#056385\"",
+      "Dark": "\"#53bee5\"",
+      "SwatchClass": "\"flare-sw-180\""
+     }
+    },
+    {
+     "identifier": "T181",
+     "label": "T181",
+     "order": 181,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category1-shading\"",
+      "Name": "\"charts.categorical_data.category1.shading\"",
+      "Light": "\"#82b1c2\"",
+      "Dark": "\"#4793b0\"",
+      "SwatchClass": "\"flare-sw-181\""
+     }
+    },
+    {
+     "identifier": "T182",
+     "label": "T182",
+     "order": 182,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category10-default\"",
+      "Name": "\"charts.categorical_data.category10.default\"",
+      "Light": "\"#263b73\"",
+      "Dark": "\"#3d538f\"",
+      "SwatchClass": "\"flare-sw-182\""
+     }
+    },
+    {
+     "identifier": "T183",
+     "label": "T183",
+     "order": 183,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category10-shading\"",
+      "Name": "\"charts.categorical_data.category10.shading\"",
+      "Light": "\"#939db9\"",
+      "Dark": "\"#384773\"",
+      "SwatchClass": "\"flare-sw-183\""
+     }
+    },
+    {
+     "identifier": "T184",
+     "label": "T184",
+     "order": 184,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category9-default\"",
+      "Name": "\"charts.categorical_data.category9.default\"",
+      "Light": "\"#54c6ab\"",
+      "Dark": "\"#54c6ab\"",
+      "SwatchClass": "\"flare-sw-184\""
+     }
+    },
+    {
+     "identifier": "T185",
+     "label": "T185",
+     "order": 185,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category9-shading\"",
+      "Name": "\"charts.categorical_data.category9.shading\"",
+      "Light": "\"#aae2d5\"",
+      "Dark": "\"#489987\"",
+      "SwatchClass": "\"flare-sw-185\""
+     }
+    },
+    {
+     "identifier": "T186",
+     "label": "T186",
+     "order": 186,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category6-default\"",
+      "Name": "\"charts.categorical_data.category6.default\"",
+      "Light": "\"#ffb5a3\"",
+      "Dark": "\"#cc3715\"",
+      "SwatchClass": "\"flare-sw-186\""
+     }
+    },
+    {
+     "identifier": "T187",
+     "label": "T187",
+     "order": 187,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category6-shading\"",
+      "Name": "\"charts.categorical_data.category6.shading\"",
+      "Light": "\"#ffdad1\"",
+      "Dark": "\"#9d331c\"",
+      "SwatchClass": "\"flare-sw-187\""
+     }
+    },
+    {
+     "identifier": "T188",
+     "label": "T188",
+     "order": 188,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category4-default\"",
+      "Name": "\"charts.categorical_data.category4.default\"",
+      "Light": "\"#89387b\"",
+      "Dark": "\"#e55ecd\"",
+      "SwatchClass": "\"flare-sw-188\""
+     }
+    },
+    {
+     "identifier": "T189",
+     "label": "T189",
+     "order": 189,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category4-shading\"",
+      "Name": "\"charts.categorical_data.category4.shading\"",
+      "Light": "\"#c49cbd\"",
+      "Dark": "\"#af4f9f\"",
+      "SwatchClass": "\"flare-sw-189\""
+     }
+    },
+    {
+     "identifier": "T190",
+     "label": "T190",
+     "order": 190,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category5-default\"",
+      "Name": "\"charts.categorical_data.category5.default\"",
+      "Light": "\"#ff5c77\"",
+      "Dark": "\"#ff5c77\"",
+      "SwatchClass": "\"flare-sw-190\""
+     }
+    },
+    {
+     "identifier": "T191",
+     "label": "T191",
+     "order": 191,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category5-shading\"",
+      "Name": "\"charts.categorical_data.category5.shading\"",
+      "Light": "\"#ffadbb\"",
+      "Dark": "\"#c14e62\"",
+      "SwatchClass": "\"flare-sw-191\""
+     }
+    },
+    {
+     "identifier": "T192",
+     "label": "T192",
+     "order": 192,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category3-default\"",
+      "Name": "\"charts.categorical_data.category3.default\"",
+      "Light": "\"#ac75ff\"",
+      "Dark": "\"#ac75ff\"",
+      "SwatchClass": "\"flare-sw-192\""
+     }
+    },
+    {
+     "identifier": "T193",
+     "label": "T193",
+     "order": 193,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category3-shading\"",
+      "Name": "\"charts.categorical_data.category3.shading\"",
+      "Light": "\"#d5baff\"",
+      "Dark": "\"#865fc2\"",
+      "SwatchClass": "\"flare-sw-193\""
+     }
+    },
+    {
+     "identifier": "T194",
+     "label": "T194",
+     "order": 194,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category7-default\"",
+      "Name": "\"charts.categorical_data.category7.default\"",
+      "Light": "\"#ffc650\"",
+      "Dark": "\"#ffc650\"",
+      "SwatchClass": "\"flare-sw-194\""
+     }
+    },
+    {
+     "identifier": "T195",
+     "label": "T195",
+     "order": 195,
+     "values": {
+      "Group": "\"charts/categorical_data\"",
+      "Token": "\"--gse-semantic-charts-categoricalData-category7-shading\"",
+      "Name": "\"charts.categorical_data.category7.shading\"",
+      "Light": "\"#ffe2a8\"",
+      "Dark": "\"#c19946\"",
+      "SwatchClass": "\"flare-sw-195\""
+     }
+    },
+    {
+     "identifier": "T196",
+     "label": "T196",
+     "order": 196,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level1\"",
+      "Name": "\"charts.numerical_data.single_color.level1\"",
+      "Light": "\"#cdeaf5\"",
+      "Dark": "\"#e6f4fa\"",
+      "SwatchClass": "\"flare-sw-196\""
+     }
+    },
+    {
+     "identifier": "T197",
+     "label": "T197",
+     "order": 197,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level2\"",
+      "Name": "\"charts.numerical_data.single_color.level2\"",
+      "Light": "\"#9fd6ea\"",
+      "Dark": "\"#cdeaf5\"",
+      "SwatchClass": "\"flare-sw-197\""
+     }
+    },
+    {
+     "identifier": "T198",
+     "label": "T198",
+     "order": 198,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level3\"",
+      "Name": "\"charts.numerical_data.single_color.level3\"",
+      "Light": "\"#81cbe5\"",
+      "Dark": "\"#9fd6ea\"",
+      "SwatchClass": "\"flare-sw-198\""
+     }
+    },
+    {
+     "identifier": "T199",
+     "label": "T199",
+     "order": 199,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level4\"",
+      "Name": "\"charts.numerical_data.single_color.level4\"",
+      "Light": "\"#53bee5\"",
+      "Dark": "\"#81cbe5\"",
+      "SwatchClass": "\"flare-sw-199\""
+     }
+    },
+    {
+     "identifier": "T200",
+     "label": "T200",
+     "order": 200,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level5\"",
+      "Name": "\"charts.numerical_data.single_color.level5\"",
+      "Light": "\"#28afe0\"",
+      "Dark": "\"#53bee5\"",
+      "SwatchClass": "\"flare-sw-200\""
+     }
+    },
+    {
+     "identifier": "T201",
+     "label": "T201",
+     "order": 201,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level6\"",
+      "Name": "\"charts.numerical_data.single_color.level6\"",
+      "Light": "\"#1589b2\"",
+      "Dark": "\"#28afe0\"",
+      "SwatchClass": "\"flare-sw-201\""
+     }
+    },
+    {
+     "identifier": "T202",
+     "label": "T202",
+     "order": 202,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level7\"",
+      "Name": "\"charts.numerical_data.single_color.level7\"",
+      "Light": "\"#056385\"",
+      "Dark": "\"#1589b2\"",
+      "SwatchClass": "\"flare-sw-202\""
+     }
+    },
+    {
+     "identifier": "T203",
+     "label": "T203",
+     "order": 203,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level8\"",
+      "Name": "\"charts.numerical_data.single_color.level8\"",
+      "Light": "\"#04445c\"",
+      "Dark": "\"#056385\"",
+      "SwatchClass": "\"flare-sw-203\""
+     }
+    },
+    {
+     "identifier": "T204",
+     "label": "T204",
+     "order": 204,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level9\"",
+      "Name": "\"charts.numerical_data.single_color.level9\"",
+      "Light": "\"#002533\"",
+      "Dark": "\"#04445c\"",
+      "SwatchClass": "\"flare-sw-204\""
+     }
+    },
+    {
+     "identifier": "T205",
+     "label": "T205",
+     "order": 205,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-singleColor-level10\"",
+      "Name": "\"charts.numerical_data.single_color.level10\"",
+      "Light": "\"#052a38\"",
+      "Dark": "\"#003447\"",
+      "SwatchClass": "\"flare-sw-205\""
+     }
+    },
+    {
+     "identifier": "T206",
+     "label": "T206",
+     "order": 206,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-multiColor-green\"",
+      "Name": "\"charts.numerical_data.multi_color.green\"",
+      "Light": "\"#81cbe5\"",
+      "Dark": "\"#53bee5\"",
+      "SwatchClass": "\"flare-sw-206\""
+     }
+    },
+    {
+     "identifier": "T207",
+     "label": "T207",
+     "order": 207,
+     "values": {
+      "Group": "\"charts/numerical_data\"",
+      "Token": "\"--gse-semantic-charts-numericalData-multiColor-red\"",
+      "Name": "\"charts.numerical_data.multi_color.red\"",
+      "Light": "\"#ff9dad\"",
+      "Dark": "\"#ff7d92\"",
+      "SwatchClass": "\"flare-sw-207\""
+     }
+    }
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Colours",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Colours",
+   "title": "\"Colour tokens\"",
+   "isDefault": true,
+   "styleSheet": ".flare-showcase { padding: var(--gse-semantic-container-lg-padding); max-width: 1200px; }\n.flare-showcase-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-showcase-bar { display: flex; gap: var(--gse-semantic-container-sm-gap); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-row-cell { font-size: var(--gse-semantic-body-sm-regular-fontSize); line-height: var(--gse-semantic-body-sm-regular-lineHeight); color: var(--gse-semantic-foreground-container-midEmphasis); }\n.flare-sw { display: block; width: 56px; height: 24px; border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-sm); }\n.flare-sw-dark { display: block; }\n.flare-sw-001 { background-color: var(--gse-semantic-background-interactive-primary-default); }\n.flare-sw-002 { background-color: var(--gse-semantic-background-interactive-primary-hover); }\n.flare-sw-003 { background-color: var(--gse-semantic-background-interactive-primary-active); }\n.flare-sw-004 { background-color: var(--gse-semantic-background-interactive-secondary-default); }\n.flare-sw-005 { background-color: var(--gse-semantic-background-interactive-secondary-hover); }\n.flare-sw-006 { background-color: var(--gse-semantic-background-interactive-secondary-active); }\n.flare-sw-007 { background-color: var(--gse-semantic-background-interactive-tertiary-default); }\n.flare-sw-008 { background-color: var(--gse-semantic-background-interactive-tertiary-hover); }\n.flare-sw-009 { background-color: var(--gse-semantic-background-interactive-tertiary-active); }\n.flare-sw-010 { background-color: var(--gse-semantic-background-interactive-ghost-default); }\n.flare-sw-011 { background-color: var(--gse-semantic-background-interactive-ghost-hover); }\n.flare-sw-012 { background-color: var(--gse-semantic-background-interactive-ghost-active); }\n.flare-sw-013 { background-color: var(--gse-semantic-background-interactive-subtle-default); }\n.flare-sw-014 { background-color: var(--gse-semantic-background-interactive-subtle-hover); }\n.flare-sw-015 { background-color: var(--gse-semantic-background-interactive-subtle-active); }\n.flare-sw-016 { background-color: var(--gse-semantic-background-interactive-danger-default); }\n.flare-sw-017 { background-color: var(--gse-semantic-background-interactive-danger-hover); }\n.flare-sw-018 { background-color: var(--gse-semantic-background-interactive-danger-active); }\n.flare-sw-019 { background-color: var(--gse-semantic-background-container-page-default); }\n.flare-sw-020 { background-color: var(--gse-semantic-background-container-page-tonalSubtle); }\n.flare-sw-021 { background-color: var(--gse-semantic-background-container-page-tonalMedium); }\n.flare-sw-022 { background-color: var(--gse-semantic-background-container-page-tonalHigh); }\n.flare-sw-023 { background-color: var(--gse-semantic-background-container-elevated-default); }\n.flare-sw-024 { background-color: var(--gse-semantic-background-container-elevated-hover); }\n.flare-sw-025 { background-color: var(--gse-semantic-background-container-elevated-active); }\n.flare-sw-026 { background-color: var(--gse-semantic-background-container-elevated-error); }\n.flare-sw-027 { background-color: var(--gse-semantic-background-container-elevated-header); }\n.flare-sw-028 { background-color: var(--gse-semantic-background-container-elevated-activeSubtle); }\n.flare-sw-029 { background-color: var(--gse-semantic-background-container-highConstrast-default); }\n.flare-sw-030 { background-color: var(--gse-semantic-background-container-highConstrast-hover); }\n.flare-sw-031 { background-color: var(--gse-semantic-background-container-highConstrast-active); }\n.flare-sw-032 { background-color: var(--gse-semantic-background-container-chatBubble-agent); }\n.flare-sw-033 { background-color: var(--gse-semantic-background-container-chatBubble-costumer); }\n.flare-sw-034 { background-color: var(--gse-semantic-background-container-chatBubble-bot); }\n.flare-sw-035 { background-color: var(--gse-semantic-background-container-chatBubble-public); }\n.flare-sw-036 { background-color: var(--gse-semantic-background-container-chatBubble-digitalConsultation); }\n.flare-sw-037 { background-color: var(--gse-semantic-background-formControl-textInput-track); }\n.flare-sw-038 { background-color: var(--gse-semantic-background-formControl-clickInput-track); }\n.flare-sw-039 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMedium); }\n.flare-sw-040 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtle); }\n.flare-sw-041 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMediumVariant2); }\n.flare-sw-042 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant2); }\n.flare-sw-043 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMediumVariant3); }\n.flare-sw-044 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant3); }\n.flare-sw-045 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMediumVariant4); }\n.flare-sw-046 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant4); }\n.flare-sw-047 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMediumVariant5); }\n.flare-sw-048 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant5); }\n.flare-sw-049 { background-color: var(--gse-semantic-background-system-status-available); }\n.flare-sw-050 { background-color: var(--gse-semantic-background-system-status-busy); }\n.flare-sw-051 { background-color: var(--gse-semantic-background-system-status-away); }\n.flare-sw-052 { background-color: var(--gse-semantic-background-system-status-onQueue); }\n.flare-sw-053 { background-color: var(--gse-semantic-background-system-status-offline); }\n.flare-sw-054 { background-color: var(--gse-semantic-background-system-status-outOfOffice); }\n.flare-sw-055 { background-color: var(--gse-semantic-background-system-status-notification); }\n.flare-sw-056 { background-color: var(--gse-semantic-background-system-status-availableReduced); }\n.flare-sw-057 { background-color: var(--gse-semantic-background-system-status-busyReduced); }\n.flare-sw-058 { background-color: var(--gse-semantic-background-system-status-awayReduced); }\n.flare-sw-059 { background-color: var(--gse-semantic-background-system-status-onQueueReduced); }\n.flare-sw-060 { background-color: var(--gse-semantic-background-system-status-offlineReduced); }\n.flare-sw-061 { background-color: var(--gse-semantic-background-system-status-outOfOfficeReduced); }\n.flare-sw-062 { background-color: var(--gse-semantic-background-system-status-availableReducedVariant2); }\n.flare-sw-063 { background-color: var(--gse-semantic-background-system-status-busyReducedVariant2); }\n.flare-sw-064 { background-color: var(--gse-semantic-background-system-status-awayReducedVariant2); }\n.flare-sw-065 { background-color: var(--gse-semantic-background-system-status-onQueueReducedVariant2); }\n.flare-sw-066 { background-color: var(--gse-semantic-background-system-status-offlineReducedVariant2); }\n.flare-sw-067 { background-color: var(--gse-semantic-background-system-status-outOfOfficeReducedVariant2); }\n.flare-sw-068 { background-color: var(--gse-semantic-background-system-progressAndLoading-default); }\n.flare-sw-069 { background-color: var(--gse-semantic-background-system-progressAndLoading-progressed); }\n.flare-sw-070 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent1); }\n.flare-sw-071 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent2); }\n.flare-sw-072 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent3); }\n.flare-sw-073 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent4); }\n.flare-sw-074 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent5); }\n.flare-sw-075 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent6); }\n.flare-sw-076 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent7); }\n.flare-sw-077 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent8); }\n.flare-sw-078 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent9); }\n.flare-sw-079 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent10); }\n.flare-sw-080 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent11); }\n.flare-sw-081 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent12); }\n.flare-sw-082 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent13); }\n.flare-sw-083 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent1); }\n.flare-sw-084 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent2); }\n.flare-sw-085 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent3); }\n.flare-sw-086 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent4); }\n.flare-sw-087 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent5); }\n.flare-sw-088 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent6); }\n.flare-sw-089 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent7); }\n.flare-sw-090 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent8); }\n.flare-sw-091 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent9); }\n.flare-sw-092 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent10); }\n.flare-sw-093 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent11); }\n.flare-sw-094 { background-color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-sw-095 { background-color: var(--gse-semantic-foreground-container-midEmphasis); }\n.flare-sw-096 { background-color: var(--gse-semantic-foreground-container-lowEmphasis); }\n.flare-sw-097 { background-color: var(--gse-semantic-foreground-interactive-link-default); }\n.flare-sw-098 { background-color: var(--gse-semantic-foreground-interactive-link-active); }\n.flare-sw-099 { background-color: var(--gse-semantic-foreground-interactive-link-hover); }\n.flare-sw-100 { background-color: var(--gse-semantic-foreground-interactive-link-visited); }\n.flare-sw-101 { background-color: var(--gse-semantic-foreground-container-highContrast-highEmphasis); }\n.flare-sw-102 { background-color: var(--gse-semantic-foreground-container-highContrast-midEmphasis); }\n.flare-sw-103 { background-color: var(--gse-semantic-foreground-container-highContrast-lowEmphasis); }\n.flare-sw-104 { background-color: var(--gse-semantic-foreground-container-highContrast-brand); }\n.flare-sw-105 { background-color: var(--gse-semantic-foreground-interactive-primary-default); }\n.flare-sw-106 { background-color: var(--gse-semantic-foreground-interactive-primary-active); }\n.flare-sw-107 { background-color: var(--gse-semantic-foreground-interactive-primary-hover); }\n.flare-sw-108 { background-color: var(--gse-semantic-foreground-interactive-secondary-default); }\n.flare-sw-109 { background-color: var(--gse-semantic-foreground-interactive-secondary-active); }\n.flare-sw-110 { background-color: var(--gse-semantic-foreground-interactive-secondary-hover); }\n.flare-sw-111 { background-color: var(--gse-semantic-foreground-interactive-tertiary-default); }\n.flare-sw-112 { background-color: var(--gse-semantic-foreground-interactive-tertiary-active); }\n.flare-sw-113 { background-color: var(--gse-semantic-foreground-interactive-tertiary-hover); }\n.flare-sw-114 { background-color: var(--gse-semantic-foreground-interactive-ghost-default); }\n.flare-sw-115 { background-color: var(--gse-semantic-foreground-interactive-ghost-active); }\n.flare-sw-116 { background-color: var(--gse-semantic-foreground-interactive-ghost-hover); }\n.flare-sw-117 { background-color: var(--gse-semantic-foreground-interactive-subtle-default); }\n.flare-sw-118 { background-color: var(--gse-semantic-foreground-interactive-subtle-active); }\n.flare-sw-119 { background-color: var(--gse-semantic-foreground-interactive-subtle-hover); }\n.flare-sw-120 { background-color: var(--gse-semantic-foreground-interactive-danger-default); }\n.flare-sw-121 { background-color: var(--gse-semantic-foreground-interactive-danger-active); }\n.flare-sw-122 { background-color: var(--gse-semantic-foreground-interactive-danger-hover); }\n.flare-sw-123 { background-color: var(--gse-semantic-foreground-interactive-indicator-default); }\n.flare-sw-124 { background-color: var(--gse-semantic-foreground-formControl-textInput-placeholder); }\n.flare-sw-125 { background-color: var(--gse-semantic-foreground-formControl-textInput-populated); }\n.flare-sw-126 { background-color: var(--gse-semantic-foreground-formControl-textInput-icon); }\n.flare-sw-127 { background-color: var(--gse-semantic-foreground-formControl-clickInput-enabled); }\n.flare-sw-128 { background-color: var(--gse-semantic-foreground-formControl-clickInput-selected); }\n.flare-sw-129 { background-color: var(--gse-semantic-foreground-formControl-clickInput-hover); }\n.flare-sw-130 { background-color: var(--gse-semantic-foreground-formControl-clickInput-active); }\n.flare-sw-131 { background-color: var(--gse-semantic-foreground-formControl-clickInput-error); }\n.flare-sw-132 { background-color: var(--gse-semantic-foreground-formControl-label-default); }\n.flare-sw-133 { background-color: var(--gse-semantic-foreground-formControl-label-requiredAccent); }\n.flare-sw-134 { background-color: var(--gse-semantic-foreground-formControl-label-optionalAccent); }\n.flare-sw-135 { background-color: var(--gse-semantic-foreground-formControl-label-tooltip); }\n.flare-sw-136 { background-color: var(--gse-semantic-foreground-formControl-helpText-default); }\n.flare-sw-137 { background-color: var(--gse-semantic-foreground-formControl-helpText-error); }\n.flare-sw-138 { background-color: var(--gse-semantic-foreground-system-info-highEmphasis); }\n.flare-sw-139 { background-color: var(--gse-semantic-foreground-system-info-accent); }\n.flare-sw-140 { background-color: var(--gse-semantic-foreground-system-success-highEmphasis); }\n.flare-sw-141 { background-color: var(--gse-semantic-foreground-system-success-accent); }\n.flare-sw-142 { background-color: var(--gse-semantic-foreground-system-warning-highEmphasis); }\n.flare-sw-143 { background-color: var(--gse-semantic-foreground-system-warning-accent); }\n.flare-sw-144 { background-color: var(--gse-semantic-foreground-system-error-highEmphasis); }\n.flare-sw-145 { background-color: var(--gse-semantic-foreground-system-error-accent); }\n.flare-sw-146 { background-color: var(--gse-semantic-foreground-system-customAccents-light); }\n.flare-sw-147 { background-color: var(--gse-semantic-border-container-edges-highEmphasis); }\n.flare-sw-148 { background-color: var(--gse-semantic-border-container-edges-hover); }\n.flare-sw-149 { background-color: var(--gse-semantic-border-container-edges-enabled); }\n.flare-sw-150 { background-color: var(--gse-semantic-border-container-edges-active); }\n.flare-sw-151 { background-color: var(--gse-semantic-border-container-edges-default); }\n.flare-sw-152 { background-color: var(--gse-semantic-border-container-edges-error); }\n.flare-sw-153 { background-color: var(--gse-semantic-border-container-edges-defaultLight); }\n.flare-sw-154 { background-color: var(--gse-semantic-border-container-edges-lowEmphasis); }\n.flare-sw-155 { background-color: var(--gse-semantic-border-container-edges-midEmphasis); }\n.flare-sw-156 { background-color: var(--gse-semantic-border-container-edges-dataTable-default); }\n.flare-sw-157 { background-color: var(--gse-semantic-border-container-edges-dataTable-divider); }\n.flare-sw-158 { background-color: var(--gse-semantic-border-interactive-primary-divider); }\n.flare-sw-159 { background-color: var(--gse-semantic-border-interactive-secondary-divider); }\n.flare-sw-160 { background-color: var(--gse-semantic-border-interactive-tertiary-divider); }\n.flare-sw-161 { background-color: var(--gse-semantic-border-interactive-danger-divider); }\n.flare-sw-162 { background-color: var(--gse-semantic-border-container-highConstrast-default); }\n.flare-sw-163 { background-color: var(--gse-semantic-border-container-highConstrast-enabled); }\n.flare-sw-164 { background-color: var(--gse-semantic-border-container-highConstrast-hover); }\n.flare-sw-165 { background-color: var(--gse-semantic-border-container-highConstrast-active); }\n.flare-sw-166 { background-color: var(--gse-semantic-border-formControl-textInput-default); }\n.flare-sw-167 { background-color: var(--gse-semantic-border-formControl-textInput-hover); }\n.flare-sw-168 { background-color: var(--gse-semantic-border-formControl-textInput-active); }\n.flare-sw-169 { background-color: var(--gse-semantic-border-formControl-textInput-error); }\n.flare-sw-170 { background-color: var(--gse-semantic-border-system-info); }\n.flare-sw-171 { background-color: var(--gse-semantic-border-system-warning); }\n.flare-sw-172 { background-color: var(--gse-semantic-border-system-success); }\n.flare-sw-173 { background-color: var(--gse-semantic-border-system-error); }\n.flare-sw-174 { background-color: var(--gse-semantic-border-system-primary); }\n.flare-sw-175 { background-color: var(--gse-semantic-charts-categoricalData-subtle-default); }\n.flare-sw-176 { background-color: var(--gse-semantic-charts-categoricalData-category2-default); }\n.flare-sw-177 { background-color: var(--gse-semantic-charts-categoricalData-category2-shading); }\n.flare-sw-178 { background-color: var(--gse-semantic-charts-categoricalData-category8-default); }\n.flare-sw-179 { background-color: var(--gse-semantic-charts-categoricalData-category8-shading); }\n.flare-sw-180 { background-color: var(--gse-semantic-charts-categoricalData-category1-default); }\n.flare-sw-181 { background-color: var(--gse-semantic-charts-categoricalData-category1-shading); }\n.flare-sw-182 { background-color: var(--gse-semantic-charts-categoricalData-category10-default); }\n.flare-sw-183 { background-color: var(--gse-semantic-charts-categoricalData-category10-shading); }\n.flare-sw-184 { background-color: var(--gse-semantic-charts-categoricalData-category9-default); }\n.flare-sw-185 { background-color: var(--gse-semantic-charts-categoricalData-category9-shading); }\n.flare-sw-186 { background-color: var(--gse-semantic-charts-categoricalData-category6-default); }\n.flare-sw-187 { background-color: var(--gse-semantic-charts-categoricalData-category6-shading); }\n.flare-sw-188 { background-color: var(--gse-semantic-charts-categoricalData-category4-default); }\n.flare-sw-189 { background-color: var(--gse-semantic-charts-categoricalData-category4-shading); }\n.flare-sw-190 { background-color: var(--gse-semantic-charts-categoricalData-category5-default); }\n.flare-sw-191 { background-color: var(--gse-semantic-charts-categoricalData-category5-shading); }\n.flare-sw-192 { background-color: var(--gse-semantic-charts-categoricalData-category3-default); }\n.flare-sw-193 { background-color: var(--gse-semantic-charts-categoricalData-category3-shading); }\n.flare-sw-194 { background-color: var(--gse-semantic-charts-categoricalData-category7-default); }\n.flare-sw-195 { background-color: var(--gse-semantic-charts-categoricalData-category7-shading); }\n.flare-sw-196 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level1); }\n.flare-sw-197 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level2); }\n.flare-sw-198 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level3); }\n.flare-sw-199 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level4); }\n.flare-sw-200 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level5); }\n.flare-sw-201 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level6); }\n.flare-sw-202 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level7); }\n.flare-sw-203 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level8); }\n.flare-sw-204 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level9); }\n.flare-sw-205 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level10); }\n.flare-sw-206 { background-color: var(--gse-semantic-charts-numericalData-multiColor-green); }\n.flare-sw-207 { background-color: var(--gse-semantic-charts-numericalData-multiColor-red); }",
+   "aggregates": [
+    {
+     "name": "GetTokens",
+     "sources": [
+      "ColourToken"
+     ],
+     "sorts": [
+      {
+       "attribute": "ColourToken.Order"
+      }
+     ],
+     "maxRecords": 500
+    }
+   ],
+   "actions": [
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ],
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "Page",
+     "style": "\"flare-showcase\"",
+     "children": [
+      {
+       "type": "Expression",
+       "name": "Title",
+       "value": "\"Colour tokens (Spark: Flare 4.0)\"",
+       "style": "\"flare-showcase-title\""
+      },
+      {
+       "type": "Container",
+       "name": "Bar",
+       "style": "\"flare-showcase-bar\"",
+       "children": [
+        {
+         "type": "Button",
+         "name": "LightButton",
+         "onClick": "UseLight",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Light\""
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DarkButton",
+         "onClick": "UseDark",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Dark\""
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "TableRecords",
+       "name": "TokenTable",
+       "source": "GetTokens.List",
+       "headerRow": [
+        {
+         "type": "HeaderCell",
+         "name": "Head0",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Token\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head1",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Light\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head2",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Dark\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head3",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Light value\""
+          }
+         ]
+        },
+        {
+         "type": "HeaderCell",
+         "name": "Head4",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "\"Dark value\""
+          }
+         ]
+        }
+       ],
+       "row": [
+        {
+         "type": "RowCell",
+         "name": "CellToken",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetTokens.List.Current.ColourToken.Token",
+           "name": "TokenName",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellLight",
+         "children": [
+          {
+           "type": "Container",
+           "name": "LightSwatch",
+           "style": "\"flare-sw \" + GetTokens.List.Current.ColourToken.SwatchClass",
+           "attributes": {
+            "title": "\"Light: \" + GetTokens.List.Current.ColourToken.Light"
+           }
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellDark",
+         "children": [
+          {
+           "type": "Container",
+           "name": "DarkScope",
+           "style": "\"flare-sw-dark\"",
+           "attributes": {
+            "flare-mode": "\"dark\"",
+            "title": "\"Dark: \" + GetTokens.List.Current.ColourToken.Dark"
+           },
+           "children": [
+            {
+             "type": "Container",
+             "name": "DarkSwatch",
+             "style": "\"flare-sw \" + GetTokens.List.Current.ColourToken.SwatchClass"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellLightValue",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetTokens.List.Current.ColourToken.Light",
+           "name": "LightValue",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        },
+        {
+         "type": "RowCell",
+         "name": "CellDarkValue",
+         "children": [
+          {
+           "type": "Expression",
+           "value": "GetTokens.List.Current.ColourToken.Dark",
+           "name": "DarkValue",
+           "style": "\"flare-row-cell\""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

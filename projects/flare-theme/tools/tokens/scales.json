@@ -1,0 +1,1898 @@
+{
+ "fonts": [
+  {
+   "family": "Urbanist",
+   "use": "headings, subheadings, overline",
+   "weights": [
+    400,
+    600,
+    700
+   ]
+  },
+  {
+   "family": "Noto Sans",
+   "use": "body and labels",
+   "weights": [
+    400,
+    600,
+    700
+   ]
+  },
+  {
+   "family": "Noto Sans Mono",
+   "use": "code",
+   "weights": [
+    400
+   ]
+  }
+ ],
+ "textStyles": [
+  {
+   "id": "heading-xl-bold",
+   "family": "Urbanist",
+   "weight": 700,
+   "size": "36px",
+   "lineHeight": "44px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "heading-xl-semiBold",
+   "family": "Urbanist",
+   "weight": 600,
+   "size": "36px",
+   "lineHeight": "44px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "heading-lg-bold",
+   "family": "Urbanist",
+   "weight": 700,
+   "size": "24px",
+   "lineHeight": "32px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "heading-lg-semiBold",
+   "family": "Urbanist",
+   "weight": 600,
+   "size": "24px",
+   "lineHeight": "32px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "heading-md-bold",
+   "family": "Urbanist",
+   "weight": 700,
+   "size": "18px",
+   "lineHeight": "27px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": true
+  },
+  {
+   "id": "heading-md-semiBold",
+   "family": "Urbanist",
+   "weight": 600,
+   "size": "18px",
+   "lineHeight": "27px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "heading-sm-bold",
+   "family": "Urbanist",
+   "weight": 700,
+   "size": "16px",
+   "lineHeight": "24px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": true
+  },
+  {
+   "id": "heading-sm-semiBold",
+   "family": "Urbanist",
+   "weight": 600,
+   "size": "16px",
+   "lineHeight": "24px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "heading-xs-bold",
+   "family": "Urbanist",
+   "weight": 700,
+   "size": "14px",
+   "lineHeight": "24px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": true
+  },
+  {
+   "id": "heading-xs-semiBold",
+   "family": "Urbanist",
+   "weight": 600,
+   "size": "14px",
+   "lineHeight": "24px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "heading-overline",
+   "family": "Urbanist",
+   "weight": 600,
+   "size": "12px",
+   "lineHeight": "16px",
+   "underline": false,
+   "uppercase": true,
+   "nameDocumented": true
+  },
+  {
+   "id": "subheading-bold",
+   "family": "Urbanist",
+   "weight": 700,
+   "size": "14px",
+   "lineHeight": "20px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "subheading-semiBold",
+   "family": "Urbanist",
+   "weight": 600,
+   "size": "14px",
+   "lineHeight": "20px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "subheading-regular",
+   "family": "Urbanist",
+   "weight": 400,
+   "size": "14px",
+   "lineHeight": "20px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-lg-regular",
+   "family": "'Noto Sans'",
+   "weight": 400,
+   "size": "16px",
+   "lineHeight": "24px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-lg-link",
+   "family": "'Noto Sans'",
+   "weight": 600,
+   "size": "16px",
+   "lineHeight": "24px",
+   "underline": true,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-lg-bold",
+   "family": "'Noto Sans'",
+   "weight": 700,
+   "size": "16px",
+   "lineHeight": "24px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-lg-semiBold",
+   "family": "'Noto Sans'",
+   "weight": 600,
+   "size": "16px",
+   "lineHeight": "24px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-md-regular",
+   "family": "'Noto Sans'",
+   "weight": 400,
+   "size": "14px",
+   "lineHeight": "20px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-md-link",
+   "family": "'Noto Sans'",
+   "weight": 600,
+   "size": "14px",
+   "lineHeight": "20px",
+   "underline": true,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-md-bold",
+   "family": "'Noto Sans'",
+   "weight": 700,
+   "size": "14px",
+   "lineHeight": "20px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-md-semiBold",
+   "family": "'Noto Sans'",
+   "weight": 600,
+   "size": "14px",
+   "lineHeight": "20px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-sm-regular",
+   "family": "'Noto Sans'",
+   "weight": 400,
+   "size": "12px",
+   "lineHeight": "18px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-sm-link",
+   "family": "'Noto Sans'",
+   "weight": 600,
+   "size": "12px",
+   "lineHeight": "18px",
+   "underline": true,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-sm-bold",
+   "family": "'Noto Sans'",
+   "weight": 700,
+   "size": "12px",
+   "lineHeight": "18px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "body-sm-semiBold",
+   "family": "'Noto Sans'",
+   "weight": 600,
+   "size": "12px",
+   "lineHeight": "18px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  },
+  {
+   "id": "code-sm-regular",
+   "family": "'Noto Sans Mono'",
+   "weight": 400,
+   "size": "12px",
+   "lineHeight": "16px",
+   "underline": false,
+   "uppercase": false,
+   "nameDocumented": false
+  }
+ ],
+ "breakpoints": [
+  {
+   "name": "large",
+   "min": 1640,
+   "max": null,
+   "grid": "desktop"
+  },
+  {
+   "name": "medium",
+   "min": 1160,
+   "max": 1639,
+   "grid": "desktop"
+  },
+  {
+   "name": "small",
+   "min": 744,
+   "max": 1159,
+   "grid": "desktop"
+  },
+  {
+   "name": "extraSmall",
+   "min": 360,
+   "max": 743,
+   "grid": "mobile"
+  }
+ ],
+ "notPublished": [
+  "box-shadow values",
+  "letter-spacing",
+  "disabled state colours",
+  "motion durations and easing",
+  "per-component pixel anatomy",
+  "css names of spacing/size/radius/border tokens"
+ ],
+ "tokens": [
+  {
+   "css": "--gse-semantic-heading-xl-bold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xl-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xl-bold-fontSize",
+   "value": "36px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xl-bold-lineHeight",
+   "value": "44px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xl-semiBold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xl-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xl-semiBold-fontSize",
+   "value": "36px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xl-semiBold-lineHeight",
+   "value": "44px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-lg-bold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-lg-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-lg-bold-fontSize",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-lg-bold-lineHeight",
+   "value": "32px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-lg-semiBold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-lg-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-lg-semiBold-fontSize",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-lg-semiBold-lineHeight",
+   "value": "32px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-md-bold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-md-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-md-bold-fontSize",
+   "value": "18px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-md-bold-lineHeight",
+   "value": "27px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-md-semiBold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-md-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-md-semiBold-fontSize",
+   "value": "18px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-md-semiBold-lineHeight",
+   "value": "27px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-sm-bold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-sm-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-sm-bold-fontSize",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-sm-bold-lineHeight",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-sm-semiBold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-sm-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-sm-semiBold-fontSize",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-sm-semiBold-lineHeight",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xs-bold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xs-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xs-bold-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xs-bold-lineHeight",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xs-semiBold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xs-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xs-semiBold-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-xs-semiBold-lineHeight",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-overline-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-overline-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-overline-fontSize",
+   "value": "12px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-heading-overline-lineHeight",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-bold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-bold-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-bold-lineHeight",
+   "value": "20px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-semiBold-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-semiBold-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-semiBold-lineHeight",
+   "value": "20px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-regular-fontFamily",
+   "value": "Urbanist",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-regular-fontWeight",
+   "value": "400",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-regular-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-subheading-regular-lineHeight",
+   "value": "20px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-regular-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-regular-fontWeight",
+   "value": "400",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-regular-fontSize",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-regular-lineHeight",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-link-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-link-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-link-fontSize",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-link-lineHeight",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-bold-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-bold-fontSize",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-bold-lineHeight",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-semiBold-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-semiBold-fontSize",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-lg-semiBold-lineHeight",
+   "value": "24px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-regular-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-regular-fontWeight",
+   "value": "400",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-regular-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-regular-lineHeight",
+   "value": "20px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-link-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-link-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-link-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-link-lineHeight",
+   "value": "20px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-bold-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-bold-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-bold-lineHeight",
+   "value": "20px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-semiBold-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-semiBold-fontSize",
+   "value": "14px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-md-semiBold-lineHeight",
+   "value": "20px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-regular-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-regular-fontWeight",
+   "value": "400",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-regular-fontSize",
+   "value": "12px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-regular-lineHeight",
+   "value": "18px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-link-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-link-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-link-fontSize",
+   "value": "12px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-link-lineHeight",
+   "value": "18px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-bold-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-bold-fontWeight",
+   "value": "700",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-bold-fontSize",
+   "value": "12px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-bold-lineHeight",
+   "value": "18px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-semiBold-fontFamily",
+   "value": "'Noto Sans'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-semiBold-fontWeight",
+   "value": "600",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-semiBold-fontSize",
+   "value": "12px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-body-sm-semiBold-lineHeight",
+   "value": "18px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-code-sm-regular-fontFamily",
+   "value": "'Noto Sans Mono'",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-code-sm-regular-fontWeight",
+   "value": "400",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-code-sm-regular-fontSize",
+   "value": "12px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-code-sm-regular-lineHeight",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": false,
+   "source": "B-foundations \u00a72.2"
+  },
+  {
+   "css": "--gse-semantic-typography-heading1-marginBottom",
+   "value": "48px",
+   "group": "typography",
+   "nameDocumented": true,
+   "source": "B-foundations \u00a72.4"
+  },
+  {
+   "css": "--gse-semantic-typography-heading2-marginBottom",
+   "value": "20px",
+   "group": "typography",
+   "nameDocumented": true,
+   "source": "B-foundations \u00a72.4"
+  },
+  {
+   "css": "--gse-semantic-typography-heading3-marginBottom",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": true,
+   "source": "B-foundations \u00a72.4"
+  },
+  {
+   "css": "--gse-semantic-typography-heading4-marginBottom",
+   "value": "16px",
+   "group": "typography",
+   "nameDocumented": true,
+   "source": "B-foundations \u00a72.4"
+  },
+  {
+   "css": "--gse-semantic-container-xl-gap",
+   "value": "24px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-xl-padding",
+   "value": "32px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-lg-gap",
+   "value": "16px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-lg-padding",
+   "value": "24px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-md-gap",
+   "value": "12px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-md-padding",
+   "value": "16px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-sm-gap",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-sm-padding",
+   "value": "12px",
+   "group": "spacing",
+   "nameDocumented": true,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-xs-gap",
+   "value": "4px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-xs-padding",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-2xs-gap",
+   "value": "2px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-container-2xs-padding",
+   "value": "2px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-xl-gap",
+   "value": "12px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-xl-padding",
+   "value": "16px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-lg-gap",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-lg-padding",
+   "value": "12px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-md-gap",
+   "value": "4px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-md-padding",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-sm-gap",
+   "value": "2px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-sm-padding",
+   "value": "4px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-interactive-xs-padding",
+   "value": "2px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-formField-gap",
+   "value": "4px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-formField-padding",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-formControl-textInput-md-padding",
+   "value": "12px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-formControl-textInput-sm-padding",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-formControl-clickInput-gap",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-formControl-clickInput-padding",
+   "value": "4px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-formControl-groupedInput-gap",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-divider-md-padding",
+   "value": "4px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-divider-lg-margin",
+   "value": "8px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-divider-md-margin",
+   "value": "4px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-divider-sm-margin",
+   "value": "2px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-divider-xs-margin",
+   "value": "1px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-focusOutline-offset",
+   "value": "1px",
+   "group": "spacing",
+   "nameDocumented": false,
+   "source": "B \u00a73"
+  },
+  {
+   "css": "--gse-semantic-size-container-xl",
+   "value": "48px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-lg",
+   "value": "40px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-md",
+   "value": "32px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-sm-height",
+   "value": "32px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-sm-minHeight",
+   "value": "20px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-xs-height",
+   "value": "20px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-xs-minHeight",
+   "value": "16px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-2xs",
+   "value": "12px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-3xs",
+   "value": "8px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-container-4xs",
+   "value": "4px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-interactive-xl",
+   "value": "40px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-interactive-md",
+   "value": "32px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-interactive-sm",
+   "value": "24px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-interactive-xs",
+   "value": "20px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-formControl-textInput-lg-height",
+   "value": "98px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-formControl-textInput-md-height",
+   "value": "32px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-formControl-clickInput-md",
+   "value": "32px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-formControl-clickInput-sm",
+   "value": "16px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-divider-width",
+   "value": "1px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-divider-trackHeight",
+   "value": "4px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-divider-tabIndicatorWidth",
+   "value": "2px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-assets-xs",
+   "value": "8px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-assets-sm",
+   "value": "16px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-assets-md",
+   "value": "24px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-assets-lg",
+   "value": "32px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-size-assets-xl",
+   "value": "48px",
+   "group": "size",
+   "nameDocumented": false,
+   "source": "B \u00a74"
+  },
+  {
+   "css": "--gse-semantic-radius-container-sm",
+   "value": "4px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-container-md",
+   "value": "8px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-container-lg",
+   "value": "16px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-container-full",
+   "value": "100%",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-interactive-sm",
+   "value": "4px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-interactive-lg",
+   "value": "16px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-interactive-xl",
+   "value": "100%",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-formControl-textInput-sm",
+   "value": "2px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-formControl-textInput-md",
+   "value": "4px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-formControl-textInput-lg",
+   "value": "8px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-focusOutline-xs",
+   "value": "2px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-focusOutline-sm",
+   "value": "4px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-focusOutline-md",
+   "value": "8px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-focusOutline-lg",
+   "value": "16px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-focusOutline-xl",
+   "value": "20px",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-radius-focusOutline-full",
+   "value": "100%",
+   "group": "radius",
+   "nameDocumented": false,
+   "source": "B \u00a77.1"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-container-edges",
+   "value": "1px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-container-divider",
+   "value": "1px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-focusOutline-sm",
+   "value": "1px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-focusOutline-md",
+   "value": "2px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-formControl-textInput-edges",
+   "value": "1px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-formControl-textInput-divider",
+   "value": "1px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-formControl-clickInput-handle",
+   "value": "2px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-interactive-divider-lg",
+   "value": "2px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-interactive-divider-sm",
+   "value": "1px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-borderWidth-interactive-edges",
+   "value": "1px",
+   "group": "border",
+   "nameDocumented": false,
+   "source": "B \u00a77.2"
+  },
+  {
+   "css": "--gse-semantic-elevation-0Page",
+   "value": "0",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-1Card",
+   "value": "1",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-2SidePanel",
+   "value": "100",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-3GlobalNavigation",
+   "value": "200",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-4Copilot",
+   "value": "300",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-5Shroud",
+   "value": "400",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-6Modal",
+   "value": "401",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-7Menu",
+   "value": "500",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-8DraggedItem",
+   "value": "600",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-9Toast",
+   "value": "700",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-elevation-10Tooltip",
+   "value": "800",
+   "group": "elevation",
+   "nameDocumented": true,
+   "source": "B \u00a76"
+  },
+  {
+   "css": "--gse-semantic-grid-desktop-columns",
+   "value": "12",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-grid-desktop-margin",
+   "value": "24px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-grid-desktop-gutter",
+   "value": "16px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-grid-dashboard-gutter",
+   "value": "24px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-grid-mobile-columns",
+   "value": "4",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-grid-mobile-margin",
+   "value": "24px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-grid-mobile-gutter",
+   "value": "12px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-layout-appBar-height",
+   "value": "64px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-layout-sideNav-width",
+   "value": "280px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-layout-sideNav-widthTwoLevels",
+   "value": "580px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-layout-sidePanel-widthSm",
+   "value": "400px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-layout-sidePanel-widthMd",
+   "value": "560px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-layout-sidePanel-widthLg",
+   "value": "960px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  },
+  {
+   "css": "--gse-semantic-layout-form-maxWidth",
+   "value": "960px",
+   "group": "layout",
+   "nameDocumented": false,
+   "source": "B \u00a75 / E / G"
+  }
+ ]
+}

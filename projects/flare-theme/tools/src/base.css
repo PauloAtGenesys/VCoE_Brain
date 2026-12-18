@@ -1,0 +1,46 @@
+/* Base styles: colours (S1), typography and headings (S2). The page shell comes with S3. */
+body {
+  background-color: var(--gse-semantic-background-container-page-tonalSubtle);
+  color: var(--gse-semantic-foreground-container-midEmphasis);
+  font-family: var(--gse-semantic-body-md-regular-fontFamily), system-ui, sans-serif; /* derived: the system-ui fallback is ours, Spark names only the family */
+  font-size: var(--gse-semantic-body-md-regular-fontSize);
+  line-height: var(--gse-semantic-body-md-regular-lineHeight);
+  font-weight: var(--gse-semantic-body-md-regular-fontWeight);
+}
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--gse-semantic-heading-md-bold-fontFamily), system-ui, sans-serif; /* derived: fallback stack */
+  font-weight: var(--gse-semantic-heading-md-bold-fontWeight);
+  color: var(--gse-semantic-foreground-container-highEmphasis);
+}
+h1 { font-size: var(--gse-semantic-heading-md-bold-fontSize); line-height: var(--gse-semantic-heading-md-bold-lineHeight); margin-bottom: var(--gse-semantic-typography-heading1-marginBottom); } /* Spark: H1 = heading/md/bold, 48px below */
+h2 { font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); margin-bottom: var(--gse-semantic-typography-heading2-marginBottom); } /* Spark: H2 = heading/sm/bold, 20px below */
+h3 { font-size: var(--gse-semantic-heading-xs-bold-fontSize); line-height: var(--gse-semantic-heading-xs-bold-lineHeight); margin-bottom: var(--gse-semantic-typography-heading3-marginBottom); } /* Spark: H3 = heading/xs/bold, 16px below */
+h4, h5, h6 { font-size: var(--gse-semantic-heading-xs-bold-fontSize); line-height: var(--gse-semantic-heading-xs-bold-lineHeight); margin-bottom: var(--gse-semantic-typography-heading3-marginBottom); } /* derived: Spark documents three app heading levels; 4th to 6th reuse heading/xs and the H3 margin */
+b, strong { font-weight: var(--gse-semantic-body-md-bold-fontWeight); }
+code, kbd, samp, pre {
+  font-family: var(--gse-semantic-code-sm-regular-fontFamily), ui-monospace, monospace; /* derived: fallback stack */
+  font-size: var(--gse-semantic-code-sm-regular-fontSize);
+  line-height: var(--gse-semantic-code-sm-regular-lineHeight);
+}
+a {
+  color: var(--gse-semantic-foreground-interactive-link-default);
+}
+a:hover {
+  color: var(--gse-semantic-foreground-interactive-link-hover);
+}
+a:active {
+  color: var(--gse-semantic-foreground-interactive-link-active);
+}
+a:visited {
+  color: var(--gse-semantic-foreground-interactive-link-visited);
+}
+:focus-visible {
+  outline: var(--gse-semantic-borderWidth-focusOutline-md) solid var(--gse-semantic-foreground-interactive-link-default); /* derived: Spark publishes the 2px width and 1px offset but no focus colour; the link colour flips to a readable tint in dark mode */
+  outline-offset: var(--gse-semantic-focusOutline-offset);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; /* justified: WCAG 2.3.3 reduced motion must win over any pattern animation */
+    transition-duration: 0.01ms !important; /* justified: see above */
+  }
+}

@@ -1,0 +1,44 @@
+/* Components, group Actions (S5, round 1): buttons and links on the OutSystems UI classes. Mapping (task 5.0): .btn-primary = Spark primary; .btn (no modifier) = secondary; .btn-cancel = tertiary; .btn-error = danger; .btn-ghost and .btn-subtle are new classes for Spark ghost and subtle. .btn-small 24px, .btn 32px, .btn-large 40px. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  gap: var(--gse-semantic-interactive-md-gap);
+  height: var(--gse-semantic-size-interactive-md); min-width: var(--gse-semantic-size-interactive-md);
+  padding: 0 var(--gse-semantic-interactive-md-padding);
+  border: var(--gse-semantic-borderWidth-interactive-edges) solid transparent;
+  border-radius: var(--gse-semantic-radius-interactive-sm);
+  font-family: var(--gse-semantic-body-md-semiBold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-semiBold-fontSize); line-height: var(--gse-semantic-body-md-semiBold-lineHeight); font-weight: var(--gse-semantic-body-md-semiBold-fontWeight); /* derived: Spark does not publish the button label style; body/md/semiBold */
+  text-decoration: none; cursor: pointer;
+  background-color: var(--gse-semantic-background-interactive-secondary-default); color: var(--gse-semantic-foreground-interactive-secondary-default);
+}
+.btn:hover, .desktop .btn:hover { filter: none; } /* OutSystems UI darkens hovered buttons with brightness(0.9); Spark uses the hover tokens instead (Review 11) */
+.btn:hover { text-decoration: none; background-color: var(--gse-semantic-background-interactive-secondary-hover); color: var(--gse-semantic-foreground-interactive-secondary-hover); }
+.btn:active, .btn:hover:active { background-color: var(--gse-semantic-background-interactive-secondary-active); color: var(--gse-semantic-foreground-interactive-secondary-active); filter: none; }
+.btn-small { height: var(--gse-semantic-size-interactive-sm); min-width: var(--gse-semantic-size-interactive-sm); padding: 0 var(--gse-semantic-interactive-sm-padding); font-size: var(--gse-semantic-body-sm-semiBold-fontSize); line-height: var(--gse-semantic-body-sm-semiBold-lineHeight); } /* derived: small label uses body/sm/semiBold */
+.btn-large { height: var(--gse-semantic-size-interactive-xl); min-width: var(--gse-semantic-size-interactive-xl); padding: 0 var(--gse-semantic-interactive-xl-padding); font-size: var(--gse-semantic-body-md-semiBold-fontSize); line-height: var(--gse-semantic-body-md-semiBold-lineHeight); } /* derived: large padding from interactive/xl */
+.btn + .btn { margin-left: var(--gse-semantic-container-sm-gap); } /* derived: gap between adjacent buttons, container/sm */
+
+.btn.btn-primary { background-color: var(--gse-semantic-background-interactive-primary-default); border-color: transparent; color: var(--gse-semantic-foreground-interactive-primary-default); }
+.btn.btn-primary:hover { background-color: var(--gse-semantic-background-interactive-primary-hover); color: var(--gse-semantic-foreground-interactive-primary-hover); }
+.btn.btn-primary:active, .btn.btn-primary:hover:active { background-color: var(--gse-semantic-background-interactive-primary-active); color: var(--gse-semantic-foreground-interactive-primary-active); }
+
+.btn.btn-cancel { background-color: var(--gse-semantic-background-interactive-tertiary-default); border-color: var(--gse-semantic-border-interactive-tertiary-divider); color: var(--gse-semantic-foreground-interactive-tertiary-default); }
+.btn.btn-cancel:hover { background-color: var(--gse-semantic-background-interactive-tertiary-hover); color: var(--gse-semantic-foreground-interactive-tertiary-hover); }
+.btn.btn-cancel:active, .btn.btn-cancel:hover:active { background-color: var(--gse-semantic-background-interactive-tertiary-active); color: var(--gse-semantic-foreground-interactive-tertiary-active); }
+
+.btn.btn-error { background-color: var(--gse-semantic-background-interactive-danger-default); border-color: transparent; color: var(--gse-semantic-foreground-interactive-danger-default); }
+.btn.btn-error:hover { background-color: var(--gse-semantic-background-interactive-danger-hover); color: var(--gse-semantic-foreground-interactive-danger-hover); }
+.btn.btn-error:active, .btn.btn-error:hover:active { background-color: var(--gse-semantic-background-interactive-danger-active); color: var(--gse-semantic-foreground-interactive-danger-active); }
+
+.btn.btn-ghost { background-color: var(--gse-semantic-background-interactive-ghost-default); color: var(--gse-semantic-foreground-interactive-ghost-default); }
+.btn.btn-ghost:hover { background-color: var(--gse-semantic-background-interactive-ghost-hover); color: var(--gse-semantic-foreground-interactive-ghost-hover); }
+.btn.btn-ghost:active, .btn.btn-ghost:hover:active { background-color: var(--gse-semantic-background-interactive-ghost-active); color: var(--gse-semantic-foreground-interactive-ghost-active); }
+
+.btn.btn-subtle { background-color: var(--gse-semantic-background-interactive-subtle-default); color: var(--gse-semantic-foreground-interactive-subtle-default); }
+.btn.btn-subtle:hover { background-color: var(--gse-semantic-background-interactive-subtle-hover); color: var(--gse-semantic-foreground-interactive-subtle-hover); }
+.btn.btn-subtle:active, .btn.btn-subtle:hover:active { background-color: var(--gse-semantic-background-interactive-subtle-active); color: var(--gse-semantic-foreground-interactive-subtle-active); }
+
+/* Disabled: Spark does not publish disabled colours (derived). Text uses lowEmphasis on the tonal page surface; no hover or press change. */
+.btn[disabled], .btn[disabled]:hover, .btn[disabled]:active, .btn.btn-primary[disabled], .btn.btn-cancel[disabled], .btn.btn-error[disabled], .btn.btn-ghost[disabled], .btn.btn-subtle[disabled] {
+  background-color: var(--gse-semantic-background-container-page-tonalMedium); border-color: transparent; color: var(--gse-semantic-foreground-container-lowEmphasis); pointer-events: none; cursor: not-allowed; /* derived */
+}
+.btn:focus-visible { outline-offset: var(--gse-semantic-focusOutline-offset); }

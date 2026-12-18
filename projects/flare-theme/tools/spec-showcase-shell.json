@@ -1,0 +1,401 @@
+{
+ "references": [
+  {
+   "producer": "Flare_TH.published.oml",
+   "elements": [
+    "LayoutApp"
+   ]
+  },
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SideNavItem"
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Shell",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Shell",
+   "title": "\"Layout shell\"",
+   "layout": "LayoutApp",
+   "styleSheet": ".flare-demo-cell { min-height: var(--gse-semantic-size-container-xl); display: flex; align-items: center; justify-content: center; border: var(--gse-semantic-size-divider-width) solid var(--gse-semantic-border-container-edges-default); background-color: var(--gse-semantic-background-container-elevated-default); color: var(--gse-semantic-foreground-container-midEmphasis); border-radius: var(--gse-semantic-radius-container-sm); }\n.flare-demo-row { margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-demo-note { color: var(--gse-semantic-foreground-container-midEmphasis); padding-inline: var(--gse-semantic-grid-desktop-margin); margin-bottom: var(--gse-semantic-container-lg-gap); }",
+   "layoutArgs": {
+    "AppName": "\"Flare Showcase\"",
+    "MenuOpen": "MenuOpen",
+    "MenuWide": "MenuWide"
+   },
+   "locals": [
+    {
+     "name": "MenuOpen",
+     "type": "Boolean",
+     "default": "True"
+    },
+    {
+     "name": "MenuWide",
+     "type": "Boolean",
+     "default": "False"
+    },
+    {
+     "name": "Active",
+     "type": "Text",
+     "default": "\"Colours\""
+    }
+   ],
+   "actions": [
+    {
+     "name": "ToggleMenu",
+     "flow": [
+      {
+       "kind": "assign",
+       "assign": {
+        "MenuOpen": "not MenuOpen"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleWide",
+     "flow": [
+      {
+       "kind": "assign",
+       "assign": {
+        "MenuWide": "not MenuWide"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectColours",
+     "flow": [
+      {
+       "kind": "assign",
+       "assign": {
+        "Active": "\"Colours\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectTypography",
+     "flow": [
+      {
+       "kind": "assign",
+       "assign": {
+        "Active": "\"Typography\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectScales",
+     "flow": [
+      {
+       "kind": "assign",
+       "assign": {
+        "Active": "\"Scales\""
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": {
+    "AppBarStart": [
+     {
+      "type": "Button",
+      "name": "MenuButton",
+      "style": "\"btn\"",
+      "onClick": "ToggleMenu",
+      "children": [
+       {
+        "type": "Text",
+        "text": "Menu"
+       }
+      ]
+     }
+    ],
+    "AppBarActions": [
+     {
+      "type": "Button",
+      "name": "WideButton",
+      "style": "\"btn\"",
+      "onClick": "ToggleWide",
+      "children": [
+       {
+        "type": "Text",
+        "text": "Two levels"
+       }
+      ]
+     }
+    ],
+    "SideNavItems": [
+     {
+      "type": "BlockInstance",
+      "name": "NavColours",
+      "sourceBlock": "SideNavItem",
+      "args": {
+       "Label": "\"Colours\"",
+       "IsActive": "Active = \"Colours\""
+      },
+      "events": {
+       "OnClick": "SelectColours"
+      }
+     },
+     {
+      "type": "BlockInstance",
+      "name": "NavTypography",
+      "sourceBlock": "SideNavItem",
+      "args": {
+       "Label": "\"Typography\"",
+       "IsActive": "Active = \"Typography\""
+      },
+      "events": {
+       "OnClick": "SelectTypography"
+      }
+     },
+     {
+      "type": "BlockInstance",
+      "name": "NavScales",
+      "sourceBlock": "SideNavItem",
+      "args": {
+       "Label": "\"Scales\"",
+       "IsActive": "Active = \"Scales\""
+      },
+      "events": {
+       "OnClick": "SelectScales"
+      }
+     }
+    ]
+   },
+   "widgets": [
+    {
+     "type": "Expression",
+     "name": "Title",
+     "value": "\"Layout shell and grid\"",
+     "style": "\"flare-showcase-title flare-demo-note\""
+    },
+    {
+     "type": "Expression",
+     "name": "Note",
+     "value": "\"12 columns, 24px margin, 16px gutter (4 columns, 12px gutter below 744px).\"",
+     "style": "\"flare-demo-note\""
+    },
+    {
+     "type": "Container",
+     "name": "RowTwelve",
+     "style": "\"flare-grid flare-demo-row\"",
+     "children": [
+      {
+       "type": "Container",
+       "name": "flarecol1C1",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "1"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C2",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "2"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C3",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "3"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C4",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "4"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C5",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "5"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C6",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "6"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C7",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "7"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C8",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "8"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C9",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "9"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C10",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "10"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C11",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "11"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol1C12",
+       "style": "\"flare-demo-cell flare-col-1\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "12"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "Container",
+     "name": "RowThree",
+     "style": "\"flare-grid flare-demo-row\"",
+     "children": [
+      {
+       "type": "Container",
+       "name": "flarecol4C1",
+       "style": "\"flare-demo-cell flare-col-4\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "1"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol4C2",
+       "style": "\"flare-demo-cell flare-col-4\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "2"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol4C3",
+       "style": "\"flare-demo-cell flare-col-4\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "3"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "Container",
+     "name": "RowTwo",
+     "style": "\"flare-grid flare-demo-row\"",
+     "children": [
+      {
+       "type": "Container",
+       "name": "flarecol6C1",
+       "style": "\"flare-demo-cell flare-col-6\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "1"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "flarecol6C2",
+       "style": "\"flare-demo-cell flare-col-6\"",
+       "children": [
+        {
+         "type": "Text",
+         "text": "2"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

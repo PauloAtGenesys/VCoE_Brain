@@ -1,0 +1,3340 @@
+[
+  {
+    "path": "background/interactive/primary",
+    "state": "default",
+    "cssName": "--gse-semantic-background-interactive-primary-default",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "description": "The background color of primary actions in the default state.",
+    "section": "Primary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/primary",
+    "state": "hover",
+    "cssName": "--gse-semantic-background-interactive-primary-hover",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "description": "The background color of primary actions in the hover state.",
+    "section": "Primary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/primary",
+    "state": "active",
+    "cssName": "--gse-semantic-background-interactive-primary-active",
+    "light": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "dark": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "description": "The background color of primary actions in the active state.",
+    "section": "Primary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/secondary",
+    "state": "default",
+    "cssName": "--gse-semantic-background-interactive-secondary-default",
+    "light": {
+      "value": "#e7e9f9",
+      "ref": "primary 40"
+    },
+    "dark": {
+      "value": "#465066",
+      "ref": "primary 40d"
+    },
+    "description": "The background color of secondary actions in the default state.",
+    "section": "Secondary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/secondary",
+    "state": "hover",
+    "cssName": "--gse-semantic-background-interactive-secondary-hover",
+    "light": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "dark": {
+      "value": "#485675",
+      "ref": "primary 50d"
+    },
+    "description": "The background color of secondary actions in the hover state.",
+    "section": "Secondary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/secondary",
+    "state": "active",
+    "cssName": "--gse-semantic-background-interactive-secondary-active",
+    "light": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "dark": {
+      "value": "#364a72",
+      "ref": "primary 60d"
+    },
+    "description": "The background color of secondary actions in the active state.",
+    "section": "Secondary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/tertiary",
+    "state": "default",
+    "cssName": "--gse-semantic-background-interactive-tertiary-default",
+    "light": {
+      "value": "rgba(0,0,0,0%)",
+      "ref": "transparent"
+    },
+    "dark": {
+      "value": "rgba(0,0,0,0%)",
+      "ref": "transparent"
+    },
+    "description": "The background color of tertiary actions in the default state.",
+    "section": "Tertiary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/tertiary",
+    "state": "hover",
+    "cssName": "--gse-semantic-background-interactive-tertiary-hover",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "description": "The background color of tertiary actions in the hover state.",
+    "section": "Tertiary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/tertiary",
+    "state": "active",
+    "cssName": "--gse-semantic-background-interactive-tertiary-active",
+    "light": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "dark": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "description": "The background color of tertiary actions in the active state.",
+    "section": "Tertiary",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/ghost",
+    "state": "default",
+    "cssName": "--gse-semantic-background-interactive-ghost-default",
+    "light": {
+      "value": "rgba(0,0,0,0%)",
+      "ref": "transparent"
+    },
+    "dark": {
+      "value": "rgba(0,0,0,0%)",
+      "ref": "transparent"
+    },
+    "description": "The background color of dismissal actions in the default state.",
+    "section": "Ghost",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/ghost",
+    "state": "hover",
+    "cssName": "--gse-semantic-background-interactive-ghost-hover",
+    "light": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "dark": {
+      "value": "#485675",
+      "ref": "primary 50d"
+    },
+    "description": "The background color of dismissal actions in the hover state.",
+    "section": "Ghost",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/ghost",
+    "state": "active",
+    "cssName": "--gse-semantic-background-interactive-ghost-active",
+    "light": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "dark": {
+      "value": "#364a72",
+      "ref": "primary 60d"
+    },
+    "description": "The background color of dismissal actions in the active state.",
+    "section": "Ghost",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/subtle",
+    "state": "default",
+    "cssName": "--gse-semantic-background-interactive-subtle-default",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#131315",
+      "ref": "1000"
+    },
+    "description": "The background color of subtle dismissal actions, like close buttons on modals; in the default state.",
+    "section": "Subtle",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/subtle",
+    "state": "hover",
+    "cssName": "--gse-semantic-background-interactive-subtle-hover",
+    "light": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "dark": {
+      "value": "#485675",
+      "ref": "primary 50d"
+    },
+    "description": "The background color of subtle dismissal actions, like close buttons on modals; in the hover state.",
+    "section": "Subtle",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/subtle",
+    "state": "active",
+    "cssName": "--gse-semantic-background-interactive-subtle-active",
+    "light": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "dark": {
+      "value": "#364a72",
+      "ref": "primary 60d"
+    },
+    "description": "The background color of subtle dismissal actions, like close buttons on modals; in the active state.",
+    "section": "Subtle",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/danger",
+    "state": "default",
+    "cssName": "--gse-semantic-background-interactive-danger-default",
+    "light": {
+      "value": "#e22245",
+      "ref": "pepper 500"
+    },
+    "dark": {
+      "value": "#881429",
+      "ref": "pepper 700"
+    },
+    "description": "The background color of danger actions in the default state.",
+    "section": "Danger",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/danger",
+    "state": "hover",
+    "cssName": "--gse-semantic-background-interactive-danger-hover",
+    "light": {
+      "value": "#881429",
+      "ref": "pepper 700"
+    },
+    "dark": {
+      "value": "#e22245",
+      "ref": "pepper 500"
+    },
+    "description": "The background color of danger actions in the hover state.",
+    "section": "Danger",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/interactive/danger",
+    "state": "active",
+    "cssName": "--gse-semantic-background-interactive-danger-active",
+    "light": {
+      "value": "#440a15",
+      "ref": "pepper 900"
+    },
+    "dark": {
+      "value": "#440a15",
+      "ref": "pepper 900"
+    },
+    "description": "The background color of danger actions in the active state.",
+    "section": "Danger",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/page",
+    "state": "default",
+    "cssName": "--gse-semantic-background-container-page-default",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "description": "The default background color for a page.",
+    "section": "Page",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/page",
+    "state": "tonal_subtle",
+    "cssName": "--gse-semantic-background-container-page-tonalSubtle",
+    "light": {
+      "value": "#f5f6fa",
+      "ref": "haze 50"
+    },
+    "dark": {
+      "value": "#1e1e21",
+      "ref": "haze 950"
+    },
+    "description": "A more subtle background color for a page, ideal for highlight surfaces that are over the background, for example, a dashboard with different panels.",
+    "section": "Page",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/page",
+    "state": "tonal_medium",
+    "cssName": "--gse-semantic-background-container-page-tonalMedium",
+    "light": {
+      "value": "#ebedf5",
+      "ref": "haze 100"
+    },
+    "dark": {
+      "value": "#131315",
+      "ref": "1000"
+    },
+    "description": "The background color to highlight elements in the background, for example, the row of a table.",
+    "section": "Page",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/page",
+    "state": "tonal_high",
+    "cssName": "--gse-semantic-background-container-page-tonalHigh",
+    "light": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "dark": {
+      "value": "#485675",
+      "ref": "primary 50d"
+    },
+    "description": "The background color to highlight elements in the background, for example, the alternated row of a table.",
+    "section": "Page",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/elevated",
+    "state": "default",
+    "cssName": "--gse-semantic-background-container-elevated-default",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "description": "The background color for the default state of an elevated surface like modals, popovers, cards, etc.",
+    "section": "Elevated",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/elevated",
+    "state": "hover",
+    "cssName": "--gse-semantic-background-container-elevated-hover",
+    "light": {
+      "value": "#e7e9f9",
+      "ref": "primary 40"
+    },
+    "dark": {
+      "value": "#465066",
+      "ref": "primary 40d"
+    },
+    "description": "The background color for the hover state of an elevated surface like modals, popovers, cards, etc.",
+    "section": "Elevated",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/elevated",
+    "state": "active",
+    "cssName": "--gse-semantic-background-container-elevated-active",
+    "light": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "dark": {
+      "value": "#485675",
+      "ref": "primary 50d"
+    },
+    "description": "The background color for the active state of an elevated surface like modals, popovers, cards, etc.",
+    "section": "Elevated",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/elevated",
+    "state": "error",
+    "cssName": "--gse-semantic-background-container-elevated-error",
+    "light": {
+      "value": "#f3a7b5",
+      "ref": "pepper 200"
+    },
+    "dark": {
+      "value": "#440a15",
+      "ref": "pepper 900"
+    },
+    "description": "The color of surfaces that are in an error state.",
+    "section": "Elevated",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/elevated",
+    "state": "header",
+    "cssName": "--gse-semantic-background-container-elevated-header",
+    "light": {
+      "value": "#f5f6fa",
+      "ref": "haze 50"
+    },
+    "dark": {
+      "value": "#3e4044",
+      "ref": "haze 850"
+    },
+    "description": "",
+    "section": "Elevated",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/elevated",
+    "state": "active_subtle",
+    "cssName": "--gse-semantic-background-container-elevated-activeSubtle",
+    "light": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "dark": {
+      "value": "#485675",
+      "ref": "primary 50d"
+    },
+    "description": "",
+    "section": "Elevated",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/high_constrast",
+    "state": "default",
+    "cssName": "--gse-semantic-background-container-highConstrast-default",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The background color for the default state of a surface that needs to pop up in pages with a lot of content, like tooltips on dashboards.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/high_constrast",
+    "state": "hover",
+    "cssName": "--gse-semantic-background-container-highConstrast-hover",
+    "light": {
+      "value": "#081129",
+      "ref": "azure_blue 950"
+    },
+    "dark": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "description": "The background color for the hover state of a surface that needs to pop up in pages with a lot of content, like tooltips on dashboards.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/high_constrast",
+    "state": "active",
+    "cssName": "--gse-semantic-background-container-highConstrast-active",
+    "light": {
+      "value": "#0c193d",
+      "ref": "azure_blue 900"
+    },
+    "dark": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "description": "The background color for the active state of a surface that needs to pop up in pages with a lot of content, like tooltips on dashboards.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/chat_bubble",
+    "state": "agent",
+    "cssName": "--gse-semantic-background-container-chatBubble-agent",
+    "light": {
+      "value": "#f5f6fa",
+      "ref": "chat_bubble 10"
+    },
+    "dark": {
+      "value": "#f5f6fa",
+      "ref": "chat_bubble 10"
+    },
+    "description": "This color is used as the background color of chat bubbles that come from the agent.",
+    "section": "Chat bubbles",
+    "singleValue": true,
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/chat_bubble",
+    "state": "costumer",
+    "cssName": "--gse-semantic-background-container-chatBubble-costumer",
+    "light": {
+      "value": "#e6f4fa",
+      "ref": "chat_bubble 20"
+    },
+    "dark": {
+      "value": "#e6f4fa",
+      "ref": "chat_bubble 20"
+    },
+    "description": "This color is used as the background color of chat bubbles that come from a costumer.",
+    "section": "Chat bubbles",
+    "singleValue": true,
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/chat_bubble",
+    "state": "bot",
+    "cssName": "--gse-semantic-background-container-chatBubble-bot",
+    "light": {
+      "value": "#ffece8",
+      "ref": "chat_bubble 30"
+    },
+    "dark": {
+      "value": "#ffece8",
+      "ref": "chat_bubble 30"
+    },
+    "description": "This color is used as the background color of chat bubbles that come from a bot.",
+    "section": "Chat bubbles",
+    "singleValue": true,
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/chat_bubble",
+    "state": "public",
+    "cssName": "--gse-semantic-background-container-chatBubble-public",
+    "light": {
+      "value": "#fff4dc",
+      "ref": "chat_bubble 40"
+    },
+    "dark": {
+      "value": "#fff4dc",
+      "ref": "chat_bubble 40"
+    },
+    "description": "This color is used as the background color of chat bubbles that are sent to a public channel.",
+    "section": "Chat bubbles",
+    "singleValue": true,
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/container/chat_bubble",
+    "state": "digital_consultation",
+    "cssName": "--gse-semantic-background-container-chatBubble-digitalConsultation",
+    "light": {
+      "value": "#eee3ff",
+      "ref": "chat_bubble 50"
+    },
+    "dark": {
+      "value": "#eee3ff",
+      "ref": "chat_bubble 50"
+    },
+    "description": "This color is used as the background color of chat bubbles that come from a digital consultation.",
+    "section": "Chat bubbles",
+    "singleValue": true,
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/text_input",
+    "state": "track",
+    "cssName": "--gse-semantic-background-formControl-textInput-track",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#1e1e21",
+      "ref": "haze 950"
+    },
+    "description": "The default background color for inputs.",
+    "section": "Text-based inputs",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "track",
+    "cssName": "--gse-semantic-background-formControl-clickInput-track",
+    "light": {
+      "value": "#c1c6d4",
+      "ref": "haze 300"
+    },
+    "dark": {
+      "value": "#848891",
+      "ref": "haze 600"
+    },
+    "description": "The color used for the tracks of click-based components,like the container of the toggle or the track of the slider.",
+    "section": "Click-based inputs",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_medium",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalMedium",
+    "light": {
+      "value": "#f3a7b5",
+      "ref": "pepper 200"
+    },
+    "dark": {
+      "value": "#440a15",
+      "ref": "pepper 900"
+    },
+    "description": "The default background color for smaller error elements like badges that need a slightly more saturated color that tonal_subtle because of their size.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_subtle",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalSubtle",
+    "light": {
+      "value": "#f9d3da",
+      "ref": "pepper 100"
+    },
+    "dark": {
+      "value": "#2d070e",
+      "ref": "1000"
+    },
+    "description": "The default background color for error elements like alerts.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_medium",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalMediumVariant2",
+    "ambiguousName": true,
+    "light": {
+      "value": "#fce9b2",
+      "ref": "honey 200"
+    },
+    "dark": {
+      "value": "#6c5619",
+      "ref": "honey 800"
+    },
+    "description": "The default background color for smaller warning elements like badges that need a slightly more saturated color that tonal_subtle because of their size.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_subtle",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalSubtleVariant2",
+    "ambiguousName": true,
+    "light": {
+      "value": "#fef4d8",
+      "ref": "honey 100"
+    },
+    "dark": {
+      "value": "#3d300c",
+      "ref": "honey 900"
+    },
+    "description": "The default background color for warning elements like alerts.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_medium",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalMediumVariant3",
+    "ambiguousName": true,
+    "light": {
+      "value": "#9de1cd",
+      "ref": "emerald 200"
+    },
+    "dark": {
+      "value": "#044834",
+      "ref": "emerald 800"
+    },
+    "description": "The default background color for smaller success elements like badges that need a slightly more saturated color that tonal_subtle because of their size.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_subtle",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalSubtleVariant3",
+    "ambiguousName": true,
+    "light": {
+      "value": "#cef0e6",
+      "ref": "emerald 100"
+    },
+    "dark": {
+      "value": "#02241a",
+      "ref": "1000"
+    },
+    "description": "The default background color for success elements like alerts.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_medium",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalMediumVariant4",
+    "ambiguousName": true,
+    "light": {
+      "value": "#dfe3ec",
+      "ref": "genesys_navy 100"
+    },
+    "dark": {
+      "value": "#263b73",
+      "ref": "genesys_navy 700"
+    },
+    "description": "The default background color for smaller info elements like badges that need a slightly more saturated color that tonal_subtle because of their size.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_subtle",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalSubtleVariant4",
+    "ambiguousName": true,
+    "light": {
+      "value": "#f0f1f5",
+      "ref": "genesys_navy 50"
+    },
+    "dark": {
+      "value": "#141c34",
+      "ref": "genesys_navy 900"
+    },
+    "description": "The default background color for info elements like alerts.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_medium",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalMediumVariant5",
+    "ambiguousName": true,
+    "light": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "dark": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "description": "Although this tokens has the same value as tonal_subtle, it is needed to match the structure of the other statuses.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/form_control/click_input",
+    "state": "tonal_subtle",
+    "cssName": "--gse-semantic-background-formControl-clickInput-tonalSubtleVariant5",
+    "ambiguousName": true,
+    "light": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "dark": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "description": "The default background color for neutral feedback elements like alerts.",
+    "section": "Background/Border feedback color pairing",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "available",
+    "cssName": "--gse-semantic-background-system-status-available",
+    "light": {
+      "value": "#09b581",
+      "ref": "emerald 500"
+    },
+    "dark": {
+      "value": "#09b581",
+      "ref": "emerald 500"
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "busy",
+    "cssName": "--gse-semantic-background-system-status-busy",
+    "light": {
+      "value": "#e22245",
+      "ref": "pepper 500"
+    },
+    "dark": {
+      "value": "#e22245",
+      "ref": "pepper 500"
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "away",
+    "cssName": "--gse-semantic-background-system-status-away",
+    "light": {
+      "value": "#f8c73e",
+      "ref": "honey 500"
+    },
+    "dark": {
+      "value": "#f8c73e",
+      "ref": "honey 500"
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "on_queue",
+    "cssName": "--gse-semantic-background-system-status-onQueue",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#2954cb",
+      "ref": "azure_blue 500"
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "offline",
+    "cssName": "--gse-semantic-background-system-status-offline",
+    "light": {
+      "value": "#848891",
+      "ref": "haze 600"
+    },
+    "dark": {
+      "value": "#848891",
+      "ref": "haze 600"
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "out_of_office",
+    "cssName": "--gse-semantic-background-system-status-outOfOffice",
+    "light": {
+      "value": "#b74ba4",
+      "ref": "raspberry 700"
+    },
+    "dark": {
+      "value": "#b74ba4",
+      "ref": "raspberry 700"
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "notification",
+    "cssName": "--gse-semantic-background-system-status-notification",
+    "light": {
+      "value": "#ff451a",
+      "ref": "genesys_orange 500"
+    },
+    "dark": {
+      "value": "#ff451a",
+      "ref": "genesys_orange 500"
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "available_reduced",
+    "cssName": "--gse-semantic-background-system-status-availableReduced",
+    "light": {
+      "value": "#9de1cd",
+      "ref": null
+    },
+    "dark": {
+      "value": "#9de1cd",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "busy_reduced",
+    "cssName": "--gse-semantic-background-system-status-busyReduced",
+    "light": {
+      "value": "#f4a7b5",
+      "ref": null
+    },
+    "dark": {
+      "value": "#f4a7b5",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "away_reduced",
+    "cssName": "--gse-semantic-background-system-status-awayReduced",
+    "light": {
+      "value": "#fce9b2",
+      "ref": null
+    },
+    "dark": {
+      "value": "#fce9b2",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "on_queue_reduced",
+    "cssName": "--gse-semantic-background-system-status-onQueueReduced",
+    "light": {
+      "value": "#a6b4da",
+      "ref": null
+    },
+    "dark": {
+      "value": "#a6b4da",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "offline_reduced",
+    "cssName": "--gse-semantic-background-system-status-offlineReduced",
+    "light": {
+      "value": "#cecfd3",
+      "ref": null
+    },
+    "dark": {
+      "value": "#cecfd3",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "out_of_office_reduced",
+    "cssName": "--gse-semantic-background-system-status-outOfOfficeReduced",
+    "light": {
+      "value": "#e2b7db",
+      "ref": null
+    },
+    "dark": {
+      "value": "#e2b7db",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "available_reduced",
+    "cssName": "--gse-semantic-background-system-status-availableReducedVariant2",
+    "ambiguousName": true,
+    "light": {
+      "value": "#9de1cd",
+      "ref": null
+    },
+    "dark": {
+      "value": "#1d624f",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "busy_reduced",
+    "cssName": "--gse-semantic-background-system-status-busyReducedVariant2",
+    "ambiguousName": true,
+    "light": {
+      "value": "#f4a7b5",
+      "ref": null
+    },
+    "dark": {
+      "value": "#742737",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "away_reduced",
+    "cssName": "--gse-semantic-background-system-status-awayReducedVariant2",
+    "ambiguousName": true,
+    "light": {
+      "value": "#fce9b2",
+      "ref": null
+    },
+    "dark": {
+      "value": "#7c6934",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "on_queue_reduced",
+    "cssName": "--gse-semantic-background-system-status-onQueueReducedVariant2",
+    "ambiguousName": true,
+    "light": {
+      "value": "#a6b4da",
+      "ref": null
+    },
+    "dark": {
+      "value": "#2a3b6d",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "offline_reduced",
+    "cssName": "--gse-semantic-background-system-status-offlineReducedVariant2",
+    "ambiguousName": true,
+    "light": {
+      "value": "#cecfd3",
+      "ref": null
+    },
+    "dark": {
+      "value": "#4e5056",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/status",
+    "state": "out_of_office_reduced",
+    "cssName": "--gse-semantic-background-system-status-outOfOfficeReducedVariant2",
+    "ambiguousName": true,
+    "light": {
+      "value": "#e2b7db",
+      "ref": null
+    },
+    "dark": {
+      "value": "#62375d",
+      "ref": null
+    },
+    "description": "",
+    "section": "Agent Status",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/progress_and_loading",
+    "state": "default",
+    "cssName": "--gse-semantic-background-system-progressAndLoading-default",
+    "light": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "dark": {
+      "value": "#465066",
+      "ref": "primary 40d"
+    },
+    "description": "The color to indicate that this progress has not been achieved.",
+    "section": "Progress and loading",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/progress_and_loading",
+    "state": "progressed",
+    "cssName": "--gse-semantic-background-system-progressAndLoading-progressed",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#5476d5",
+      "ref": "azure_blue 400"
+    },
+    "description": "The color to indicate that this progress in a component.",
+    "section": "Progress and loading",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_1",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent1",
+    "light": {
+      "value": "#263b73",
+      "ref": "genesys_navy 700"
+    },
+    "dark": {
+      "value": "#3d538f",
+      "ref": "genesys_navy 600"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_2",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent2",
+    "light": {
+      "value": "#596ea6",
+      "ref": "genesys_navy 500"
+    },
+    "dark": {
+      "value": "#6a6d75",
+      "ref": "haze 700"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_3",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent3",
+    "light": {
+      "value": "#54c6ab",
+      "ref": "jade 600"
+    },
+    "dark": {
+      "value": "#327767",
+      "ref": "jade 800"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_4",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent4",
+    "light": {
+      "value": "#056385",
+      "ref": "island 700"
+    },
+    "dark": {
+      "value": "#056385",
+      "ref": "island 700"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_5",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent5",
+    "light": {
+      "value": "#607732",
+      "ref": "pear 800"
+    },
+    "dark": {
+      "value": "#607732",
+      "ref": "pear 800"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_6",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent6",
+    "light": {
+      "value": "#467aae",
+      "ref": "mineral 700"
+    },
+    "dark": {
+      "value": "#233d57",
+      "ref": "mineral 900"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_7",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent7",
+    "light": {
+      "value": "#8a5ecc",
+      "ref": "plum 700"
+    },
+    "dark": {
+      "value": "#674699",
+      "ref": "plum 800"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_8",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent8",
+    "light": {
+      "value": "#89387b",
+      "ref": "raspberry 800"
+    },
+    "dark": {
+      "value": "#89387b",
+      "ref": "raspberry 800"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_9",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent9",
+    "light": {
+      "value": "#ff5c77",
+      "ref": "coral 600"
+    },
+    "dark": {
+      "value": "#993747",
+      "ref": "coral 800"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_10",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent10",
+    "light": {
+      "value": "#992910",
+      "ref": "genesys_orange 700"
+    },
+    "dark": {
+      "value": "#992910",
+      "ref": "genesys_orange 700"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_11",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent11",
+    "light": {
+      "value": "#ffc650",
+      "ref": "mango 600"
+    },
+    "dark": {
+      "value": "#664f20",
+      "ref": "mango 900"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_12",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent12",
+    "light": {
+      "value": "#81cbe5",
+      "ref": "island 300"
+    },
+    "dark": {
+      "value": "#117fa7",
+      "ref": "120d"
+    },
+    "description": "A custom accent used in search component",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/bold",
+    "state": "accent_13",
+    "cssName": "--gse-semantic-background-system-customAccents-bold-accent13",
+    "light": {
+      "value": "#5798d9",
+      "ref": "mineral 600"
+    },
+    "dark": {
+      "value": "#345b82",
+      "ref": "mineral 800"
+    },
+    "description": "",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_1",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent1",
+    "light": {
+      "value": "#9faac6",
+      "ref": "genesys_navy 300"
+    },
+    "dark": {
+      "value": "#152550",
+      "ref": "genesys_navy 800"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_2",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent2",
+    "light": {
+      "value": "#b2b7c4",
+      "ref": "haze 400"
+    },
+    "dark": {
+      "value": "#3e4044",
+      "ref": "haze 850"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_3",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent3",
+    "light": {
+      "value": "#cceee6",
+      "ref": "jade 200"
+    },
+    "dark": {
+      "value": "#193b33",
+      "ref": "1000"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_4",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent4",
+    "light": {
+      "value": "#81cbe5",
+      "ref": "island 300"
+    },
+    "dark": {
+      "value": "#003447",
+      "ref": "island 900"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_5",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent5",
+    "light": {
+      "value": "#c6dd98",
+      "ref": "pear 400"
+    },
+    "dark": {
+      "value": "#303b19",
+      "ref": "1000"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_6",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent6",
+    "light": {
+      "value": "#9ac1e8",
+      "ref": "mineral 400"
+    },
+    "dark": {
+      "value": "#1a2e41",
+      "ref": "1000"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_7",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent7",
+    "light": {
+      "value": "#cdacff",
+      "ref": "plum 400"
+    },
+    "dark": {
+      "value": "#34234d",
+      "ref": "plum 950"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_8",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent8",
+    "light": {
+      "value": "#ef9ee1",
+      "ref": "raspberry 400"
+    },
+    "dark": {
+      "value": "#451c3e",
+      "ref": "1000"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_9",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent9",
+    "light": {
+      "value": "#ff9dad",
+      "ref": "coral 400"
+    },
+    "dark": {
+      "value": "#4d1c24",
+      "ref": "1000"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_10",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent10",
+    "light": {
+      "value": "#ffb5a3",
+      "ref": "genesys_orange 200"
+    },
+    "dark": {
+      "value": "#661c0a",
+      "ref": "genesys_orange 800"
+    },
+    "description": "",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "background/system/custom_accents/subtle",
+    "state": "accent_11",
+    "cssName": "--gse-semantic-background-system-customAccents-subtle-accent11",
+    "light": {
+      "value": "#ffdd96",
+      "ref": "mango 400"
+    },
+    "dark": {
+      "value": "#4d3b18",
+      "ref": "1000"
+    },
+    "description": "A custom accent used mostly for tags.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__background-colors-xR2Bi8IT.html"
+  },
+  {
+    "path": "foreground/container",
+    "state": "high_emphasis",
+    "cssName": "--gse-semantic-foreground-container-highEmphasis",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The default color for high emphasis content on surfaces, like headings, subheadings, quotes or bold text.",
+    "section": "Low emphasis",
+    "note": "group header absent on the page; path from the Code page example",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/container",
+    "state": "mid_emphasis",
+    "cssName": "--gse-semantic-foreground-container-midEmphasis",
+    "light": {
+      "value": "#4f5157",
+      "ref": "haze 800"
+    },
+    "dark": {
+      "value": "#b2b7c4",
+      "ref": "haze 400"
+    },
+    "description": "The default color for medium emphasis content on surfaces, like normal paragraphs.",
+    "section": "Low emphasis",
+    "note": "group header absent on the page; path from the Code page example",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/container",
+    "state": "low_emphasis",
+    "cssName": "--gse-semantic-foreground-container-lowEmphasis",
+    "light": {
+      "value": "#6a6d75",
+      "ref": "haze 700"
+    },
+    "dark": {
+      "value": "#c1c6d4",
+      "ref": "haze 300"
+    },
+    "description": "The default color for low emphasis content on surfaces, like captions or fine print.",
+    "section": "Low emphasis",
+    "note": "group header absent on the page; path from the Code page example",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/link",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-interactive-link-default",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#829ce5",
+      "ref": "azure_blue 300"
+    },
+    "description": "The default color of links.",
+    "section": "Links",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/link",
+    "state": "active",
+    "cssName": "--gse-semantic-foreground-interactive-link-active",
+    "light": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "dark": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "description": "The active color of links.",
+    "section": "Links",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/link",
+    "state": "hover",
+    "cssName": "--gse-semantic-foreground-interactive-link-hover",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "description": "The hover color of links.",
+    "section": "Links",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/link",
+    "state": "visited",
+    "cssName": "--gse-semantic-foreground-interactive-link-visited",
+    "light": {
+      "value": "#3d538f",
+      "ref": "genesys_navy 600"
+    },
+    "dark": {
+      "value": "#808db2",
+      "ref": "genesys_navy 400"
+    },
+    "description": "The color of links when they were already visited.",
+    "section": "Links",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/container/high_contrast",
+    "state": "high_emphasis",
+    "cssName": "--gse-semantic-foreground-container-highContrast-highEmphasis",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#1e1e21",
+      "ref": "haze 950"
+    },
+    "description": "The default color for high emphasis content on high contrast surfaces, like headings, subheadings, quotes or bold text.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/container/high_contrast",
+    "state": "mid_emphasis",
+    "cssName": "--gse-semantic-foreground-container-highContrast-midEmphasis",
+    "light": {
+      "value": "#dce1ed",
+      "ref": "haze 150"
+    },
+    "dark": {
+      "value": "#3e4044",
+      "ref": "haze 850"
+    },
+    "description": "The default color for medium emphasis content on high contrast surfaces, like normal paragraphs.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/container/high_contrast",
+    "state": "low_emphasis",
+    "cssName": "--gse-semantic-foreground-container-highContrast-lowEmphasis",
+    "light": {
+      "value": "#c1c6d4",
+      "ref": "haze 300"
+    },
+    "dark": {
+      "value": "#4f5157",
+      "ref": "haze 800"
+    },
+    "description": "The default color for low emphasis content on high contrast surfaces, like captions or fine print.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/container/high_contrast",
+    "state": "brand",
+    "cssName": "--gse-semantic-foreground-container-highContrast-brand",
+    "light": {
+      "value": "#ff451a",
+      "ref": "brand 10"
+    },
+    "dark": {
+      "value": "#ff451a",
+      "ref": "brand 10"
+    },
+    "description": "The brand color, mostly used for logos on surfaces.",
+    "section": "Brand",
+    "singleValue": true,
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/primary",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-interactive-primary-default",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a primary/default background.",
+    "section": "Primary",
+    "singleValue": true,
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/primary",
+    "state": "active",
+    "cssName": "--gse-semantic-foreground-interactive-primary-active",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a primary/hover background.",
+    "section": "Primary",
+    "singleValue": true,
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/primary",
+    "state": "hover",
+    "cssName": "--gse-semantic-foreground-interactive-primary-hover",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a primary/active background.",
+    "section": "Primary",
+    "singleValue": true,
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/secondary",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-interactive-secondary-default",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a secondary/default background.",
+    "section": "Secondary",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/secondary",
+    "state": "active",
+    "cssName": "--gse-semantic-foreground-interactive-secondary-active",
+    "light": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a secondary/active background.",
+    "section": "Secondary",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/secondary",
+    "state": "hover",
+    "cssName": "--gse-semantic-foreground-interactive-secondary-hover",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a secondary/hover background.",
+    "section": "Secondary",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/tertiary",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-interactive-tertiary-default",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "description": "The color for foreground elements that are over a tertiary/default background.",
+    "section": "Tertiary",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/tertiary",
+    "state": "active",
+    "cssName": "--gse-semantic-foreground-interactive-tertiary-active",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a tertiary/active background.",
+    "section": "Tertiary",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/tertiary",
+    "state": "hover",
+    "cssName": "--gse-semantic-foreground-interactive-tertiary-hover",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "description": "The color for foreground elements that are over a tertiary/hover background.",
+    "section": "Tertiary",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/ghost",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-interactive-ghost-default",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "description": "The color for foreground elements that are over a ghost/default background.",
+    "section": "Ghost",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/ghost",
+    "state": "active",
+    "cssName": "--gse-semantic-foreground-interactive-ghost-active",
+    "light": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a ghost/active background.",
+    "section": "Ghost",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/ghost",
+    "state": "hover",
+    "cssName": "--gse-semantic-foreground-interactive-ghost-hover",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#d5def7",
+      "ref": "azure_blue 100"
+    },
+    "description": "The color for foreground elements that are over a ghost/hover background.",
+    "section": "Ghost",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/subtle",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-interactive-subtle-default",
+    "light": {
+      "value": "#4f5157",
+      "ref": "haze 800"
+    },
+    "dark": {
+      "value": "#b2b7c4",
+      "ref": "haze 400"
+    },
+    "description": "The color for foreground elements that are over a subtle/default background.",
+    "section": "Subtle",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/subtle",
+    "state": "active",
+    "cssName": "--gse-semantic-foreground-interactive-subtle-active",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a subtle/active background.",
+    "section": "Subtle",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/subtle",
+    "state": "hover",
+    "cssName": "--gse-semantic-foreground-interactive-subtle-hover",
+    "light": {
+      "value": "#3e4044",
+      "ref": "haze 850"
+    },
+    "dark": {
+      "value": "#cad1e1",
+      "ref": "haze 200"
+    },
+    "description": "The color for foreground elements that are over a subtle/hover background.",
+    "section": "Subtle",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/danger",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-interactive-danger-default",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a danger/default background.",
+    "section": "Danger",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/danger",
+    "state": "active",
+    "cssName": "--gse-semantic-foreground-interactive-danger-active",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a danger/active background.",
+    "section": "Danger",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/danger",
+    "state": "hover",
+    "cssName": "--gse-semantic-foreground-interactive-danger-hover",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for foreground elements that are over a danger/hover background.",
+    "section": "Danger",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/interactive/indicator",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-interactive-indicator-default",
+    "light": {
+      "value": "#5476d5",
+      "ref": "azure_blue 400"
+    },
+    "dark": {
+      "value": "#5476d5",
+      "ref": "azure_blue 400"
+    },
+    "description": "this is used to the selected indicator for the data table headers",
+    "section": "Indicator",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/text_input",
+    "state": "placeholder",
+    "cssName": "--gse-semantic-foreground-formControl-textInput-placeholder",
+    "light": {
+      "value": "#6a6d75",
+      "ref": "haze 700"
+    },
+    "dark": {
+      "value": "#c1c6d4",
+      "ref": "haze 300"
+    },
+    "description": "The default color of placeholder content on an input.",
+    "section": "Text-based inputs",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/text_input",
+    "state": "populated",
+    "cssName": "--gse-semantic-foreground-formControl-textInput-populated",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The default color of populated content on an input.",
+    "section": "Text-based inputs",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/text_input",
+    "state": "icon",
+    "cssName": "--gse-semantic-foreground-formControl-textInput-icon",
+    "light": {
+      "value": "#6a6d75",
+      "ref": "haze 700"
+    },
+    "dark": {
+      "value": "#c1c6d4",
+      "ref": "haze 300"
+    },
+    "description": "The default color of icons on an input.",
+    "section": "Text-based inputs",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/click_input",
+    "state": "enabled",
+    "cssName": "--gse-semantic-foreground-formControl-clickInput-enabled",
+    "light": {
+      "value": "#a3a8b5",
+      "ref": "haze 500"
+    },
+    "dark": {
+      "value": "#848891",
+      "ref": "haze 600"
+    },
+    "description": "The color we use for foreground elements on click-based inputs when they are enabled but not selected.",
+    "section": "Click-based inputs",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/click_input",
+    "state": "selected",
+    "cssName": "--gse-semantic-foreground-formControl-clickInput-selected",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#5476d5",
+      "ref": "azure_blue 400"
+    },
+    "description": "The color we use for foreground elements on click-based inputs when they are selected.",
+    "section": "Click-based inputs",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/click_input",
+    "state": "hover",
+    "cssName": "--gse-semantic-foreground-formControl-clickInput-hover",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#829ce5",
+      "ref": "azure_blue 300"
+    },
+    "description": "The color we use for foreground elements on click-based inputs when they are on the hover state.",
+    "section": "Click-based inputs",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/click_input",
+    "state": "active",
+    "cssName": "--gse-semantic-foreground-formControl-clickInput-active",
+    "light": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "dark": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "description": "The color we use for foreground elements on click-based inputs when they are on the active state.",
+    "section": "Click-based inputs",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/click_input",
+    "state": "error",
+    "cssName": "--gse-semantic-foreground-formControl-clickInput-error",
+    "light": {
+      "value": "#b51b37",
+      "ref": "pepper 600"
+    },
+    "dark": {
+      "value": "#e84e6a",
+      "ref": "pepper 400"
+    },
+    "description": "",
+    "section": "Click-based inputs",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/label",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-formControl-label-default",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The color for the content of input labels.",
+    "section": "Label",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/label",
+    "state": "required_accent",
+    "cssName": "--gse-semantic-foreground-formControl-label-requiredAccent",
+    "light": {
+      "value": "#b51b37",
+      "ref": "pepper 600"
+    },
+    "dark": {
+      "value": "#e84e6a",
+      "ref": "pepper 400"
+    },
+    "description": "The color we used for the required indicator.",
+    "section": "Label",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/label",
+    "state": "optional_accent",
+    "cssName": "--gse-semantic-foreground-formControl-label-optionalAccent",
+    "light": {
+      "value": "#4f5157",
+      "ref": "haze 800"
+    },
+    "dark": {
+      "value": "#b2b7c4",
+      "ref": "haze 400"
+    },
+    "description": "The color we used for optional indicator in labels",
+    "section": "Label",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/label",
+    "state": "tooltip",
+    "cssName": "--gse-semantic-foreground-formControl-label-tooltip",
+    "light": {
+      "value": "#4f5157",
+      "ref": "haze 800"
+    },
+    "dark": {
+      "value": "#b2b7c4",
+      "ref": "haze 400"
+    },
+    "description": "The color we used for tooltip in labels",
+    "section": "Label",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/help_text",
+    "state": "default",
+    "cssName": "--gse-semantic-foreground-formControl-helpText-default",
+    "light": {
+      "value": "#6a6d75",
+      "ref": "haze 700"
+    },
+    "dark": {
+      "value": "#c1c6d4",
+      "ref": "haze 300"
+    },
+    "description": "The color we used for the default helper text.",
+    "section": "Helper text",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/form_control/help_text",
+    "state": "error",
+    "cssName": "--gse-semantic-foreground-formControl-helpText-error",
+    "light": {
+      "value": "#b51b37",
+      "ref": "pepper 600"
+    },
+    "dark": {
+      "value": "#e84e6a",
+      "ref": "pepper 400"
+    },
+    "description": "The color we used for the error helper text.",
+    "section": "Helper text",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/info",
+    "state": "high_emphasis",
+    "cssName": "--gse-semantic-foreground-system-info-highEmphasis",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The default color for high emphasis content on info backgrounds, like headings, subheadings, quotes or bold text or links.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/info",
+    "state": "accent",
+    "cssName": "--gse-semantic-foreground-system-info-accent",
+    "light": {
+      "value": "#3d538f",
+      "ref": "genesys_navy 600"
+    },
+    "dark": {
+      "value": "#596ea6",
+      "ref": "genesys_navy 500"
+    },
+    "description": "The color for content on info backgrounds that we want to highlight, like the info icon on an alert.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/success",
+    "state": "high_emphasis",
+    "cssName": "--gse-semantic-foreground-system-success-highEmphasis",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The default color for high emphasis content on success backgrounds, like headings, subheadings, quotes or bold text or links.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/success",
+    "state": "accent",
+    "cssName": "--gse-semantic-foreground-system-success-accent",
+    "light": {
+      "value": "#056d4d",
+      "ref": "emerald 700"
+    },
+    "dark": {
+      "value": "#09b581",
+      "ref": "emerald 500"
+    },
+    "description": "The color for content on success backgrounds that we want to highlight, like the info icon on an alert.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/warning",
+    "state": "high_emphasis",
+    "cssName": "--gse-semantic-foreground-system-warning-highEmphasis",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The default color for high emphasis content on warning backgrounds, like headings, subheadings, quotes or bold text or links.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/warning",
+    "state": "accent",
+    "cssName": "--gse-semantic-foreground-system-warning-accent",
+    "light": {
+      "value": "#9a7b25",
+      "ref": "honey 700"
+    },
+    "dark": {
+      "value": "#f8c73e",
+      "ref": "honey 500"
+    },
+    "description": "The color for content on warning backgrounds that we want to highlight, like the info icon on an alert.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/error",
+    "state": "high_emphasis",
+    "cssName": "--gse-semantic-foreground-system-error-highEmphasis",
+    "light": {
+      "value": "#2a2a2e",
+      "ref": "haze 900"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The default color for high emphasis content on error backgrounds, like headings, subheadings, quotes or bold text or links.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/error",
+    "state": "accent",
+    "cssName": "--gse-semantic-foreground-system-error-accent",
+    "light": {
+      "value": "#b51b37",
+      "ref": "pepper 600"
+    },
+    "dark": {
+      "value": "#e84e6a",
+      "ref": "pepper 400"
+    },
+    "description": "The color for content on error backgrounds that we want to highlight, like the info icon on an alert.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "foreground/system/custom_accents",
+    "state": "light",
+    "cssName": "--gse-semantic-foreground-system-customAccents-light",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "description": "The recommended color for contetn that is on a custom accent background that doesn&#39;t pass the contrast check with the dark color.",
+    "section": "Custom accents",
+    "source": "foundations__color__palette__foreground-colors-DJNLLD3h.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "high_emphasis",
+    "cssName": "--gse-semantic-border-container-edges-highEmphasis",
+    "light": {
+      "value": "#3e4044",
+      "ref": "haze 850"
+    },
+    "dark": {
+      "value": "#cad1e1",
+      "ref": "haze 200"
+    },
+    "description": "The default color for the edge borders of high-emphasis surfaces e.g dark tooltip",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "hover",
+    "cssName": "--gse-semantic-border-container-edges-hover",
+    "light": {
+      "value": "#5476d5",
+      "ref": "azure_blue 400"
+    },
+    "dark": {
+      "value": "#2954cb",
+      "ref": "azure_blue 500"
+    },
+    "description": "The color for the edge borders of surfaces that are on the hover state, like the bottom border of a tab.",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "enabled",
+    "cssName": "--gse-semantic-border-container-edges-enabled",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "description": "The color for the edge borders of high contrast surfaces that are enabled, like the bottom border of a selected tab.",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "active",
+    "cssName": "--gse-semantic-border-container-edges-active",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#5476d5",
+      "ref": "azure_blue 400"
+    },
+    "description": "The color for the edge borders of surfaces that are on the active state, like the bottom border of a tab.",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "default",
+    "cssName": "--gse-semantic-border-container-edges-default",
+    "light": {
+      "value": "#c1c6d4",
+      "ref": "haze 300"
+    },
+    "dark": {
+      "value": "#4f5157",
+      "ref": "haze 800"
+    },
+    "description": "The default color for the edge borders of surfaces, we mostly use it to add some elevation for cards.",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "error",
+    "cssName": "--gse-semantic-border-container-edges-error",
+    "light": {
+      "value": "#e22245",
+      "ref": "pepper 500"
+    },
+    "dark": {
+      "value": "#881429",
+      "ref": "pepper 700"
+    },
+    "description": "The color for the edge borders of surfaces that are on the error state, like the border of a card in an error state.",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "default_light",
+    "cssName": "--gse-semantic-border-container-edges-defaultLight",
+    "light": {
+      "value": "#bfc6d9",
+      "ref": "genesys_navy 200"
+    },
+    "dark": {
+      "value": "#ffffff",
+      "ref": null
+    },
+    "description": "The default color for containers that also have elevation, for eg. filecard sub-component for file upload main component.",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "low_emphasis",
+    "cssName": "--gse-semantic-border-container-edges-lowEmphasis",
+    "light": {
+      "value": "#6a6d75",
+      "ref": "haze 700"
+    },
+    "dark": {
+      "value": "#6a6d75",
+      "ref": "haze 700"
+    },
+    "description": "",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges",
+    "state": "mid_emphasis",
+    "cssName": "--gse-semantic-border-container-edges-midEmphasis",
+    "light": {
+      "value": "#829ce5",
+      "ref": "azure_blue 300"
+    },
+    "dark": {
+      "value": "#829ce5",
+      "ref": "azure_blue 300"
+    },
+    "description": "",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges/data_table",
+    "state": "default",
+    "cssName": "--gse-semantic-border-container-edges-dataTable-default",
+    "light": {
+      "value": "#cad1e1",
+      "ref": "haze 200"
+    },
+    "dark": {
+      "value": "#3e4044",
+      "ref": "haze 850"
+    },
+    "description": "This is used for default border for datatables",
+    "section": "Surface/edge color pairing",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/edges/data_table",
+    "state": "divider",
+    "cssName": "--gse-semantic-border-container-edges-dataTable-divider",
+    "light": {
+      "value": "#dce1ed",
+      "ref": "haze 150"
+    },
+    "dark": {
+      "value": "#4f5157",
+      "ref": "haze 800"
+    },
+    "description": "The default color for dividers inside surfaces.",
+    "section": "Dividers",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/interactive/primary",
+    "state": "divider",
+    "cssName": "--gse-semantic-border-interactive-primary-divider",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#1e1e21",
+      "ref": "haze 950"
+    },
+    "description": "The color for dividers inside interactive/primary elements.",
+    "section": "Primary",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/interactive/secondary",
+    "state": "divider",
+    "cssName": "--gse-semantic-border-interactive-secondary-divider",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#1e1e21",
+      "ref": "haze 950"
+    },
+    "description": "The color for dividers inside interactive/secondary elements.",
+    "section": "Secondary",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/interactive/tertiary",
+    "state": "divider",
+    "cssName": "--gse-semantic-border-interactive-tertiary-divider",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "description": "The color for dividers inside interactive/tertiary elements.",
+    "section": "Tertiary",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/interactive/danger",
+    "state": "divider",
+    "cssName": "--gse-semantic-border-interactive-danger-divider",
+    "light": {
+      "value": "#ffffff",
+      "ref": "white"
+    },
+    "dark": {
+      "value": "#1e1e21",
+      "ref": "haze 950"
+    },
+    "description": "The color for dividers inside interactive/danger elements.",
+    "section": "Danger",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/high_constrast",
+    "state": "default",
+    "cssName": "--gse-semantic-border-container-highConstrast-default",
+    "light": {
+      "value": "#6a6d75",
+      "ref": "haze 700"
+    },
+    "dark": {
+      "value": "#c1c6d4",
+      "ref": "haze 300"
+    },
+    "description": "The default color for the edge borders of high contrast surfaces.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/high_constrast",
+    "state": "enabled",
+    "cssName": "--gse-semantic-border-container-highConstrast-enabled",
+    "light": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "dark": {
+      "value": "#2143a2",
+      "ref": "azure_blue 600"
+    },
+    "description": "The color for the edge borders of high contrast surfaces that are enabled.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/high_constrast",
+    "state": "hover",
+    "cssName": "--gse-semantic-border-container-highConstrast-hover",
+    "light": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "dark": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "description": "The color for the edge borders of high contrast surfaces that are on the hover state.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/container/high_constrast",
+    "state": "active",
+    "cssName": "--gse-semantic-border-container-highConstrast-active",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#5476d5",
+      "ref": "azure_blue 400"
+    },
+    "description": "The color for the edge borders of high contrast surfaces that are on the active state.",
+    "section": "High-contrast",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/form_control/text_input",
+    "state": "default",
+    "cssName": "--gse-semantic-border-formControl-textInput-default",
+    "light": {
+      "value": "#a3a8b5",
+      "ref": "haze 500"
+    },
+    "dark": {
+      "value": "#848891",
+      "ref": "haze 600"
+    },
+    "description": "The border for inputs edges in the default state.",
+    "section": "Text-based inputs",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/form_control/text_input",
+    "state": "hover",
+    "cssName": "--gse-semantic-border-formControl-textInput-hover",
+    "light": {
+      "value": "#19327a",
+      "ref": "azure_blue 700"
+    },
+    "dark": {
+      "value": "#829ce5",
+      "ref": "azure_blue 300"
+    },
+    "description": "The border for inputs edges in the hover state.",
+    "section": "Text-based inputs",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/form_control/text_input",
+    "state": "active",
+    "cssName": "--gse-semantic-border-formControl-textInput-active",
+    "light": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "dark": {
+      "value": "#adbff0",
+      "ref": "azure_blue 200"
+    },
+    "description": "The border for inputs edges in the active state.",
+    "section": "Text-based inputs",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/form_control/text_input",
+    "state": "error",
+    "cssName": "--gse-semantic-border-formControl-textInput-error",
+    "light": {
+      "value": "#e22245",
+      "ref": "pepper 500"
+    },
+    "dark": {
+      "value": "#e22245",
+      "ref": "pepper 500"
+    },
+    "description": "The border for inputs edges in the error state.",
+    "section": "Text-based inputs",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/system",
+    "state": "info",
+    "cssName": "--gse-semantic-border-system-info",
+    "light": {
+      "value": "#bfc6d9",
+      "ref": "genesys_navy 200"
+    },
+    "dark": {
+      "value": "#263b73",
+      "ref": "genesys_navy 700"
+    },
+    "description": "The default borders for elements that have a feedback/info background.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/system",
+    "state": "warning",
+    "cssName": "--gse-semantic-border-system-warning",
+    "light": {
+      "value": "#fce9b2",
+      "ref": "honey 200"
+    },
+    "dark": {
+      "value": "#6c5619",
+      "ref": "honey 800"
+    },
+    "description": "The default borders for elements that have a feedback/warning background.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/system",
+    "state": "success",
+    "cssName": "--gse-semantic-border-system-success",
+    "light": {
+      "value": "#9de1cd",
+      "ref": "emerald 200"
+    },
+    "dark": {
+      "value": "#044834",
+      "ref": "emerald 800"
+    },
+    "description": "The default borders for elements that have a feedback/success background.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/system",
+    "state": "error",
+    "cssName": "--gse-semantic-border-system-error",
+    "light": {
+      "value": "#f3a7b5",
+      "ref": "pepper 200"
+    },
+    "dark": {
+      "value": "#5a0e1c",
+      "ref": "pepper 800"
+    },
+    "description": "The default borders for elements that have a feedback/error background.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "border/system",
+    "state": "primary",
+    "cssName": "--gse-semantic-border-system-primary",
+    "light": {
+      "value": "#829ce5",
+      "ref": "azure_blue 300"
+    },
+    "dark": {
+      "value": "#102251",
+      "ref": "azure_blue 800"
+    },
+    "description": "The default borders for elements that have a feedback/primary background.",
+    "section": "Feedback",
+    "source": "foundations__color__palette__border-colors-3Lmue5sk.html"
+  },
+  {
+    "path": "charts/categorical_data/subtle",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-subtle-default",
+    "light": {
+      "value": "#cad1e1",
+      "ref": "haze 200"
+    },
+    "dark": {
+      "value": "#848891",
+      "ref": "haze 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category2",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category2-default",
+    "light": {
+      "value": "#5798d9",
+      "ref": "mineral 600"
+    },
+    "dark": {
+      "value": "#467aae",
+      "ref": "mineral 700"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category2",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category2-shading",
+    "light": {
+      "value": "#abcbec",
+      "ref": null
+    },
+    "dark": {
+      "value": "#3e6389",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category8",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category8-default",
+    "light": {
+      "value": "#c6dd98",
+      "ref": "pear 400"
+    },
+    "dark": {
+      "value": "#a0c654",
+      "ref": "pear 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category8",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category8-shading",
+    "light": {
+      "value": "#e2eecb",
+      "ref": null
+    },
+    "dark": {
+      "value": "#7e9949",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category1",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category1-default",
+    "light": {
+      "value": "#056385",
+      "ref": "island 700"
+    },
+    "dark": {
+      "value": "#53bee5",
+      "ref": "island 400"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category1",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category1-shading",
+    "light": {
+      "value": "#82b1c2",
+      "ref": null
+    },
+    "dark": {
+      "value": "#4793b0",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category10",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category10-default",
+    "light": {
+      "value": "#263b73",
+      "ref": "genesys_navy 700"
+    },
+    "dark": {
+      "value": "#3d538f",
+      "ref": "genesys_navy 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category10",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category10-shading",
+    "light": {
+      "value": "#939db9",
+      "ref": null
+    },
+    "dark": {
+      "value": "#384773",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category9",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category9-default",
+    "light": {
+      "value": "#54c6ab",
+      "ref": "jade 600"
+    },
+    "dark": {
+      "value": "#54c6ab",
+      "ref": "jade 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category9",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category9-shading",
+    "light": {
+      "value": "#aae2d5",
+      "ref": null
+    },
+    "dark": {
+      "value": "#489987",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category6",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category6-default",
+    "light": {
+      "value": "#ffb5a3",
+      "ref": "genesys_orange 200"
+    },
+    "dark": {
+      "value": "#cc3715",
+      "ref": "genesys_orange 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category6",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category6-shading",
+    "light": {
+      "value": "#ffdad1",
+      "ref": null
+    },
+    "dark": {
+      "value": "#9d331c",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category4",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category4-default",
+    "light": {
+      "value": "#89387b",
+      "ref": "raspberry 800"
+    },
+    "dark": {
+      "value": "#e55ecd",
+      "ref": "raspberry 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category4",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category4-shading",
+    "light": {
+      "value": "#c49cbd",
+      "ref": null
+    },
+    "dark": {
+      "value": "#af4f9f",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category5",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category5-default",
+    "light": {
+      "value": "#ff5c77",
+      "ref": "coral 600"
+    },
+    "dark": {
+      "value": "#ff5c77",
+      "ref": "coral 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category5",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category5-shading",
+    "light": {
+      "value": "#ffadbb",
+      "ref": null
+    },
+    "dark": {
+      "value": "#c14e62",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category3",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category3-default",
+    "light": {
+      "value": "#ac75ff",
+      "ref": "plum 600"
+    },
+    "dark": {
+      "value": "#ac75ff",
+      "ref": "plum 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category3",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category3-shading",
+    "light": {
+      "value": "#d5baff",
+      "ref": null
+    },
+    "dark": {
+      "value": "#865fc2",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category7",
+    "state": "default",
+    "cssName": "--gse-semantic-charts-categoricalData-category7-default",
+    "light": {
+      "value": "#ffc650",
+      "ref": "mango 600"
+    },
+    "dark": {
+      "value": "#ffc650",
+      "ref": "mango 600"
+    },
+    "description": "We use this color to identify a specific category in charts.",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/categorical_data/category7",
+    "state": "shading",
+    "cssName": "--gse-semantic-charts-categoricalData-category7-shading",
+    "light": {
+      "value": "#ffe2a8",
+      "ref": null
+    },
+    "dark": {
+      "value": "#c19946",
+      "ref": null
+    },
+    "description": "",
+    "section": "Categorical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level1",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level1",
+    "light": {
+      "value": "#cdeaf5",
+      "ref": "island 100"
+    },
+    "dark": {
+      "value": "#e6f4fa",
+      "ref": "island 50"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level2",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level2",
+    "light": {
+      "value": "#9fd6ea",
+      "ref": "island 200"
+    },
+    "dark": {
+      "value": "#cdeaf5",
+      "ref": "island 100"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level3",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level3",
+    "light": {
+      "value": "#81cbe5",
+      "ref": "island 300"
+    },
+    "dark": {
+      "value": "#9fd6ea",
+      "ref": "island 200"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level4",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level4",
+    "light": {
+      "value": "#53bee5",
+      "ref": "island 400"
+    },
+    "dark": {
+      "value": "#81cbe5",
+      "ref": "island 300"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level5",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level5",
+    "light": {
+      "value": "#28afe0",
+      "ref": "island 500"
+    },
+    "dark": {
+      "value": "#53bee5",
+      "ref": "island 400"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level6",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level6",
+    "light": {
+      "value": "#1589b2",
+      "ref": "island 600"
+    },
+    "dark": {
+      "value": "#28afe0",
+      "ref": "island 500"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level7",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level7",
+    "light": {
+      "value": "#056385",
+      "ref": "island 700"
+    },
+    "dark": {
+      "value": "#1589b2",
+      "ref": "island 600"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level8",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level8",
+    "light": {
+      "value": "#04445c",
+      "ref": "island 800"
+    },
+    "dark": {
+      "value": "#056385",
+      "ref": "island 700"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level9",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level9",
+    "light": {
+      "value": "#002533",
+      "ref": "island 950"
+    },
+    "dark": {
+      "value": "#04445c",
+      "ref": "island 800"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/single_color",
+    "state": "level10",
+    "cssName": "--gse-semantic-charts-numericalData-singleColor-level10",
+    "light": {
+      "value": "#052a38",
+      "ref": "1000"
+    },
+    "dark": {
+      "value": "#003447",
+      "ref": "island 900"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/multi_color",
+    "state": "green",
+    "cssName": "--gse-semantic-charts-numericalData-multiColor-green",
+    "light": {
+      "value": "#81cbe5",
+      "ref": "island 300"
+    },
+    "dark": {
+      "value": "#53bee5",
+      "ref": "island 400"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  },
+  {
+    "path": "charts/numerical_data/multi_color",
+    "state": "red",
+    "cssName": "--gse-semantic-charts-numericalData-multiColor-red",
+    "light": {
+      "value": "#ff9dad",
+      "ref": "coral 400"
+    },
+    "dark": {
+      "value": "#ff7d92",
+      "ref": "coral 500"
+    },
+    "description": "",
+    "section": "Numerical Data Colors",
+    "source": "spark-data__chart-colors__palette-qhRjvkSi.html"
+  }
+]

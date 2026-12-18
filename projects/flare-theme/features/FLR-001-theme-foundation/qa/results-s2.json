@@ -1,0 +1,102 @@
+[
+ {
+  "id": "FONT-Urbanist-400",
+  "ok": true,
+  "note": "200 application/font-woff2 20144B"
+ },
+ {
+  "id": "FONT-Urbanist-600",
+  "ok": true,
+  "note": "200 application/font-woff2 20360B"
+ },
+ {
+  "id": "FONT-Urbanist-700",
+  "ok": true,
+  "note": "200 application/font-woff2 20304B"
+ },
+ {
+  "id": "FONT-NotoSans-400",
+  "ok": true,
+  "note": "200 application/font-woff2 228220B"
+ },
+ {
+  "id": "FONT-NotoSans-600",
+  "ok": true,
+  "note": "200 application/font-woff2 241312B"
+ },
+ {
+  "id": "FONT-NotoSans-700",
+  "ok": true,
+  "note": "200 application/font-woff2 237804B"
+ },
+ {
+  "id": "FONT-NotoSansMono-400",
+  "ok": true,
+  "note": "200 application/font-woff2 167036B"
+ },
+ {
+  "id": "CSS-build-equal",
+  "ok": true,
+  "note": "166744 vs 166744"
+ },
+ {
+  "id": "FONT-loaded",
+  "ok": true,
+  "note": "Urbanist 400; Urbanist 600; Urbanist 700; Noto Sans 400; Noto Sans 600; Noto Sans 700; Noto Sans Mono 400"
+ },
+ {
+  "id": "FONT-body",
+  "ok": true,
+  "note": "\"Noto Sans\", system-ui, sans-serif | h1 \"Noto Sans\", system-ui, sans-serif"
+ },
+ {
+  "id": "TEXT-classes",
+  "ok": true,
+  "note": "27 classes"
+ },
+ {
+  "id": "TEXT-heading-md-bold",
+  "ok": true,
+  "note": "[\".flare-text-heading-md-bold\",\"18px\",\"700\",\"27px\",\"Urbanist\"]"
+ },
+ {
+  "id": "BASE-headings",
+  "ok": true,
+  "note": "h1:18px h2:16px h3:14px"
+ },
+ {
+  "id": "SCALES-rows",
+  "ok": true,
+  "note": "112 rows"
+ },
+ {
+  "id": "DARK-attr",
+  "ok": true,
+  "note": "dark"
+ },
+ {
+  "id": "DEF09-btn-Menu",
+  "ok": true,
+  "note": "9.25 rgb(178, 183, 196) on rgb(19, 19, 21)"
+ },
+ {
+  "id": "DEF09-btn-Light",
+  "ok": true,
+  "note": "9.25 rgb(178, 183, 196) on rgb(19, 19, 21)"
+ },
+ {
+  "id": "DEF09-btn-Dark",
+  "ok": true,
+  "note": "8.79 rgb(255, 255, 255) on rgb(33, 67, 162)"
+ },
+ {
+  "id": "DEF09-btn-Two levels",
+  "ok": true,
+  "note": "9.25 rgb(178, 183, 196) on rgb(19, 19, 21)"
+ },
+ {
+  "id": "CONSOLE",
+  "ok": true,
+  "note": ""
+ }
+]
