@@ -30,12 +30,13 @@
       "Bash(oml-studio-start)",
       "Bash(oml studio start:*)",
       "Bash(oml install:*)",
-      "Bash(oml references:*)"
+      "Bash(oml references:*)",
+      "Bash(oml studio open:*)",
+      "Bash(oml studio close:*)",
+      "Bash(powershell -NoProfile -Command \"1..3 | ForEach-Object { [console]::Beep(880,300); Start-Sleep -Milliseconds 150 }\")"
     ],
     "ask": [
       "Bash(oml publish:*)",
-      "Bash(oml studio open:*)",
-      "Bash(oml studio close:*)",
       "Bash(git push:*)",
       "mcp__servicestudio"
     ],
