@@ -20,7 +20,186 @@
    "name": "Navigation",
    "title": "\"Navigation and data display\"",
    "styleSheet": ".flare-comp-page { padding: var(--gse-semantic-container-lg-padding); }\n.flare-comp-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-comp-section { font-family: var(--gse-semantic-heading-sm-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); font-weight: var(--gse-semantic-heading-sm-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin: var(--gse-semantic-container-lg-padding) 0 var(--gse-semantic-container-md-gap); }\n.flare-comp-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gse-semantic-container-md-gap); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-comp-surface { padding: var(--gse-semantic-container-lg-padding); background-color: var(--gse-semantic-background-container-page-tonalSubtle); border-radius: var(--gse-semantic-radius-container-md); color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-comp-menu-demo { position: relative; min-height: 160px; }\n.flare-comp-menu-demo .submenu-items { position: absolute; top: 100%; left: 0; opacity: 1; transform: none; min-width: 200px; display: flex; flex-direction: column; }\n.flare-comp-panel-demo .sidebar { position: static; transform: none; height: auto; max-width: 100%; }",
+   "locals": [
+    {
+     "name": "TabH",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "TabV",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "TabR",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "SubSel",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "CurrentPage",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "OpenA",
+     "type": "Boolean",
+     "default": "True"
+    },
+    {
+     "name": "OpenB",
+     "type": "Boolean",
+     "default": "False"
+    }
+   ],
    "actions": [
+    {
+     "name": "Noop",
+     "flow": []
+    },
+    {
+     "name": "SelectTabH",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabH",
+       "assign": {
+        "TabH": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectTabV",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabV",
+       "assign": {
+        "TabV": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectTabR",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabR",
+       "assign": {
+        "TabR": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectSub",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSubSel",
+       "assign": {
+        "SubSel": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "GoPage",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetPage",
+       "assign": {
+        "CurrentPage": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "PrevPage",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetPrev",
+       "assign": {
+        "CurrentPage": "If(CurrentPage > 1, CurrentPage - 1, 1)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NextPage",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetNext",
+       "assign": {
+        "CurrentPage": "If(CurrentPage < 3, CurrentPage + 1, 3)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleAccA",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetAccA",
+       "assign": {
+        "OpenA": "not OpenA"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleAccB",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetAccB",
+       "assign": {
+        "OpenB": "not OpenB"
+       }
+      }
+     ]
+    },
     {
      "name": "UseLight",
      "flow": [
@@ -125,16 +304,22 @@
              "name": "TabsHList",
              "tag": "div",
              "attributes": {
-              "class": "\"list\""
+              "class": "\"list\"",
+              "role": "\"tablist\""
              },
              "children": [
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsHT1",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabH = 1, \" active\", \"\")",
+               "onClick": "SelectTabH",
+               "args": {
+                "Index": "1"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab active\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabH = 1, \"true\", \"false\")",
+                "aria-controls": "TabsHPane.Id"
                },
                "children": [
                 {
@@ -144,12 +329,17 @@
                ]
               },
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsHT2",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabH = 2, \" active\", \"\")",
+               "onClick": "SelectTabH",
+               "args": {
+                "Index": "2"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabH = 2, \"true\", \"false\")",
+                "aria-controls": "TabsHPane.Id"
                },
                "children": [
                 {
@@ -159,12 +349,17 @@
                ]
               },
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsHT3",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabH = 3, \" active\", \"\")",
+               "onClick": "SelectTabH",
+               "args": {
+                "Index": "3"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabH = 3, \"true\", \"false\")",
+                "aria-controls": "TabsHPane.Id"
                },
                "children": [
                 {
@@ -190,12 +385,15 @@
              "name": "TabsHPane",
              "tag": "div",
              "attributes": {
-              "class": "\"tabs-content-tab open\""
+              "class": "\"tabs-content-tab open\"",
+              "role": "\"tabpanel\"",
+              "aria-labelledby": "If(TabH = 1, TabsHT1.Id, If(TabH = 2, TabsHT2.Id, TabsHT3.Id))"
              },
              "children": [
               {
-               "type": "Text",
-               "text": "Content of the active tab"
+               "type": "Expression",
+               "name": "TabsHText",
+               "value": "If(TabH = 1, \"Overview content\", If(TabH = 2, \"Details content\", \"History content\"))"
               }
              ]
             }
@@ -224,16 +422,22 @@
              "name": "TabsVList",
              "tag": "div",
              "attributes": {
-              "class": "\"list\""
+              "class": "\"list\"",
+              "role": "\"tablist\""
              },
              "children": [
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsVT1",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabV = 1, \" active\", \"\")",
+               "onClick": "SelectTabV",
+               "args": {
+                "Index": "1"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab active\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabV = 1, \"true\", \"false\")",
+                "aria-controls": "TabsVPane.Id"
                },
                "children": [
                 {
@@ -243,12 +447,17 @@
                ]
               },
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsVT2",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabV = 2, \" active\", \"\")",
+               "onClick": "SelectTabV",
+               "args": {
+                "Index": "2"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabV = 2, \"true\", \"false\")",
+                "aria-controls": "TabsVPane.Id"
                },
                "children": [
                 {
@@ -258,12 +467,17 @@
                ]
               },
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsVT3",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabV = 3, \" active\", \"\")",
+               "onClick": "SelectTabV",
+               "args": {
+                "Index": "3"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabV = 3, \"true\", \"false\")",
+                "aria-controls": "TabsVPane.Id"
                },
                "children": [
                 {
@@ -289,12 +503,15 @@
              "name": "TabsVPane",
              "tag": "div",
              "attributes": {
-              "class": "\"tabs-content-tab open\""
+              "class": "\"tabs-content-tab open\"",
+              "role": "\"tabpanel\"",
+              "aria-labelledby": "If(TabV = 1, TabsVT1.Id, If(TabV = 2, TabsVT2.Id, TabsVT3.Id))"
              },
              "children": [
               {
-               "type": "Text",
-               "text": "Content of the active tab"
+               "type": "Expression",
+               "name": "TabsVText",
+               "value": "If(TabV = 1, \"Overview content\", If(TabV = 2, \"Details content\", \"History content\"))"
               }
              ]
             }
@@ -323,16 +540,22 @@
              "name": "TabsRList",
              "tag": "div",
              "attributes": {
-              "class": "\"list\""
+              "class": "\"list\"",
+              "role": "\"tablist\""
              },
              "children": [
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsRT1",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabR = 1, \" active\", \"\")",
+               "onClick": "SelectTabR",
+               "args": {
+                "Index": "1"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab active\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabR = 1, \"true\", \"false\")",
+                "aria-controls": "TabsRPane.Id"
                },
                "children": [
                 {
@@ -342,12 +565,17 @@
                ]
               },
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsRT2",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabR = 2, \" active\", \"\")",
+               "onClick": "SelectTabR",
+               "args": {
+                "Index": "2"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabR = 2, \"true\", \"false\")",
+                "aria-controls": "TabsRPane.Id"
                },
                "children": [
                 {
@@ -357,12 +585,17 @@
                ]
               },
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "TabsRT3",
-               "tag": "a",
+               "style": "\"tabs-header-tab\" + If(TabR = 3, \" active\", \"\")",
+               "onClick": "SelectTabR",
+               "args": {
+                "Index": "3"
+               },
                "attributes": {
-                "class": "\"tabs-header-tab\"",
-                "href": "\"#\""
+                "role": "\"tab\"",
+                "aria-selected": "If(TabR = 3, \"true\", \"false\")",
+                "aria-controls": "TabsRPane.Id"
                },
                "children": [
                 {
@@ -388,12 +621,15 @@
              "name": "TabsRPane",
              "tag": "div",
              "attributes": {
-              "class": "\"tabs-content-tab open\""
+              "class": "\"tabs-content-tab open\"",
+              "role": "\"tabpanel\"",
+              "aria-labelledby": "If(TabR = 1, TabsRT1.Id, If(TabR = 2, TabsRT2.Id, TabsRT3.Id))"
              },
              "children": [
               {
-               "type": "Text",
-               "text": "Content of the active tab"
+               "type": "Expression",
+               "name": "TabsRText",
+               "value": "If(TabR = 1, \"Overview content\", If(TabR = 2, \"Details content\", \"History content\"))"
               }
              ]
             }
@@ -424,12 +660,9 @@
            },
            "children": [
             {
-             "type": "AdvancedHtml",
+             "type": "Link",
              "name": "BcL1",
-             "tag": "a",
-             "attributes": {
-              "href": "\"#\""
-             },
+             "onClick": "Noop",
              "children": [
               {
                "type": "Text",
@@ -462,12 +695,9 @@
            },
            "children": [
             {
-             "type": "AdvancedHtml",
+             "type": "Link",
              "name": "BcL2",
-             "tag": "a",
-             "attributes": {
-              "href": "\"#\""
-             },
+             "onClick": "Noop",
              "children": [
               {
                "type": "Text",
@@ -562,12 +792,12 @@
              },
              "children": [
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "SubA1",
-               "tag": "a",
-               "attributes": {
-                "class": "\"active\"",
-                "href": "\"#\""
+               "style": "If(SubSel = 1, \"active\", \"\")",
+               "onClick": "SelectSub",
+               "args": {
+                "Index": "1"
                },
                "children": [
                 {
@@ -577,11 +807,12 @@
                ]
               },
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "SubA2",
-               "tag": "a",
-               "attributes": {
-                "href": "\"#\""
+               "style": "If(SubSel = 2, \"active\", \"\")",
+               "onClick": "SelectSub",
+               "args": {
+                "Index": "2"
                },
                "children": [
                 {
@@ -591,11 +822,12 @@
                ]
               },
               {
-               "type": "AdvancedHtml",
+               "type": "Link",
                "name": "SubA3",
-               "tag": "a",
-               "attributes": {
-                "href": "\"#\""
+               "style": "If(SubSel = 3, \"active\", \"\")",
+               "onClick": "SelectSub",
+               "args": {
+                "Index": "3"
                },
                "children": [
                 {
@@ -633,8 +865,9 @@
            },
            "children": [
             {
-             "type": "Text",
-             "text": "1-10 of 42"
+             "type": "Expression",
+             "name": "PagCountText",
+             "value": "IntegerToText((CurrentPage - 1) * 10 + 1) + \"-\" + IntegerToText(CurrentPage * 10) + \" of 42\""
             }
            ]
           },
@@ -647,12 +880,13 @@
            },
            "children": [
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "PagPrev",
-             "tag": "button",
+             "style": "\"pagination-button\"",
+             "onClick": "PrevPage",
+             "enabled": "CurrentPage > 1",
              "attributes": {
-              "class": "\"pagination-button\"",
-              "disabled": "\"disabled\""
+              "aria-label": "\"Previous page\""
              },
              "children": [
               {
@@ -662,11 +896,15 @@
              ]
             },
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "Pag1",
-             "tag": "button",
+             "style": "\"pagination-button\" + If(CurrentPage = 1, \" is--active\", \"\")",
+             "onClick": "GoPage",
+             "args": {
+              "Index": "1"
+             },
              "attributes": {
-              "class": "\"pagination-button is--active\""
+              "aria-label": "\"Page 1\""
              },
              "children": [
               {
@@ -676,11 +914,15 @@
              ]
             },
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "Pag2",
-             "tag": "button",
+             "style": "\"pagination-button\" + If(CurrentPage = 2, \" is--active\", \"\")",
+             "onClick": "GoPage",
+             "args": {
+              "Index": "2"
+             },
              "attributes": {
-              "class": "\"pagination-button\""
+              "aria-label": "\"Page 2\""
              },
              "children": [
               {
@@ -690,11 +932,15 @@
              ]
             },
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "Pag3",
-             "tag": "button",
+             "style": "\"pagination-button\" + If(CurrentPage = 3, \" is--active\", \"\")",
+             "onClick": "GoPage",
+             "args": {
+              "Index": "3"
+             },
              "attributes": {
-              "class": "\"pagination-button\""
+              "aria-label": "\"Page 3\""
              },
              "children": [
               {
@@ -704,11 +950,13 @@
              ]
             },
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "PagNext",
-             "tag": "button",
+             "style": "\"pagination-button\"",
+             "onClick": "NextPage",
+             "enabled": "CurrentPage < 3",
              "attributes": {
-              "class": "\"pagination-button\""
+              "aria-label": "\"Next page\""
              },
              "children": [
               {
@@ -1385,15 +1633,17 @@
            "name": "AccA",
            "tag": "div",
            "attributes": {
-            "class": "\"section-expandable is--open\""
+            "class": "\"section-expandable\" + If(OpenA, \" is--open\", \"\")"
            },
            "children": [
             {
-             "type": "AdvancedHtml",
+             "type": "Link",
              "name": "AccAT",
-             "tag": "div",
+             "style": "\"section-expandable-title\"",
+             "onClick": "ToggleAccA",
              "attributes": {
-              "class": "\"section-expandable-title\""
+              "role": "\"button\"",
+              "aria-expanded": "If(OpenA, \"true\", \"false\")"
              },
              "children": [
               {
@@ -1407,6 +1657,30 @@
                  "text": "Open item"
                 }
                ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "AccAI",
+               "tag": "span",
+               "attributes": {
+                "class": "\"section-expandable-icon\"",
+                "aria-hidden": "\"true\""
+               },
+               "children": []
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "AccAC",
+             "tag": "div",
+             "attributes": {
+              "class": "\"section-expandable-content\" + If(OpenA, \" is--expanded\", \" is--collapsed\")"
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Open item content"
               }
              ]
             }
@@ -1417,15 +1691,17 @@
            "name": "AccB",
            "tag": "div",
            "attributes": {
-            "class": "\"section-expandable\""
+            "class": "\"section-expandable\" + If(OpenB, \" is--open\", \"\")"
            },
            "children": [
             {
-             "type": "AdvancedHtml",
+             "type": "Link",
              "name": "AccBT",
-             "tag": "div",
+             "style": "\"section-expandable-title\"",
+             "onClick": "ToggleAccB",
              "attributes": {
-              "class": "\"section-expandable-title\""
+              "role": "\"button\"",
+              "aria-expanded": "If(OpenB, \"true\", \"false\")"
              },
              "children": [
               {
@@ -1439,6 +1715,30 @@
                  "text": "Closed item"
                 }
                ]
+              },
+              {
+               "type": "AdvancedHtml",
+               "name": "AccBI",
+               "tag": "span",
+               "attributes": {
+                "class": "\"section-expandable-icon\"",
+                "aria-hidden": "\"true\""
+               },
+               "children": []
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "AccBC",
+             "tag": "div",
+             "attributes": {
+              "class": "\"section-expandable-content\" + If(OpenB, \" is--expanded\", \" is--collapsed\")"
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Closed item content"
               }
              ]
             }

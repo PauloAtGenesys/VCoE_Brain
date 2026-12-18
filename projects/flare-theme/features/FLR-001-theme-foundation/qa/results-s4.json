@@ -12,7 +12,7 @@
  {
   "id": "CSS served = build",
   "ok": true,
-  "note": "120954"
+  "note": "169308"
  },
  {
   "id": "CS-60 IconSm 16px",
@@ -57,7 +57,7 @@
  {
   "id": "dark: icon inherits colour",
   "ok": true,
-  "note": "rgb(178, 183, 196) vs rgb(178, 183, 196)"
+  "note": "rgb(255, 255, 255) vs rgb(255, 255, 255)"
  },
  {
   "id": "no platform FontAwesome stylesheet link required",

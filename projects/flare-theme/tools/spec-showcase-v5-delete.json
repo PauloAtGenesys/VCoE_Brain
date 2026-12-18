@@ -1,0 +1,48 @@
+{
+ "edits": [
+  {
+   "op": "delete",
+   "element": "Index"
+  },
+  {
+   "op": "delete",
+   "element": "Colours"
+  },
+  {
+   "op": "delete",
+   "element": "Typography"
+  },
+  {
+   "op": "delete",
+   "element": "Foundations"
+  },
+  {
+   "op": "delete",
+   "element": "Shell"
+  },
+  {
+   "op": "delete",
+   "element": "Icons"
+  },
+  {
+   "op": "delete",
+   "element": "Actions"
+  },
+  {
+   "op": "delete",
+   "element": "Forms"
+  },
+  {
+   "op": "delete",
+   "element": "Navigation"
+  },
+  {
+   "op": "delete",
+   "element": "Feedback"
+  },
+  {
+   "op": "delete",
+   "element": "LayoutShowcase"
+  }
+ ]
+}

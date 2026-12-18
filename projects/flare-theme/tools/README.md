@@ -8,6 +8,7 @@ Build scripts for FLR-001 (design section 5, ADR 02). Node only, no network.
 | `tokens/scales.json` | Typography, spacing, size, radius, border, elevation, grid values, copied from `docs/spark-study/B-foundations.md`. |
 | `build-css.js` | Generates `build/flare-theme.css` (10 sections) and `build/derived-values-report.md`. Options: `--prefix`, `--class-prefix`, `--mode-attribute`, `--out`. |
 | `check-css.js` | Checks the generated CSS: no literal colour outside the token sections, no unknown token, no inline style, every data value present and exact. Exit 1 on problems. |
+| `make-showcase-v5.js` | Writes `spec-showcase-v5-delete.json` and `spec-showcase-v5.json` (layout block LayoutShowcase and the 10 showcase screens, FLR-001 spec v0.5). Reads the specs of the other `make-showcase-*.js` generators for the screen content, so run those first. |
 
 Hand-written CSS goes in `src/` (`bridge.css`, `base.css`, `layout.css`, `components/*.css`, `derived.css`). Mark every unpublished value with `/* derived: reason */`.
 

@@ -1,13 +1,17 @@
 # FLR-001 — Theme foundation (Spark values) — Spec
 
-Status: v0.3 approved by the developer and by the PO (Gio), 2026-12-17
-Version: 0.3
+Status: v0.5 (professional showcase) approved by the developer 2026-12-17, PO (Gio) confirmation pending; v0.3 approved by the developer and the PO (Gio), 2026-12-17; v0.4 (showcase menu) approved by the developer 2026-12-17, PO (Gio) informed, confirmation pending
+Version: 0.5
 Approved by: Paulo Resende (developer) — 2026-12-16 (v0.2) and 2026-12-17 (v0.3), in conversation; PO: Gio — 2026-12-17 (v0.3), reported by the developer in conversation
 Source card: none. Source of truth for values: [docs/spark-study](../../docs/spark-study/REPORT.md) (crawl of spark.genesys.com, 2026-12-15).
 
 ## Change history
 | Version | Date | Change | Approved by |
 |---|---|---|---|
+| 0.5 | 2026-12-17 | R10 Showcase rebuilt consistently: one layout `LayoutShowcase` (AppBar with the Light/Dark switch, the Flare SideNav as the only menu), one page header and section pattern on every screen, no slice labels, no redundant links, visual defects fixed (Feedback, Navigation, Forms, Shell). Replaces the docked `ShowcaseMenu` of v0.4. The existing showcase screens are deleted and recreated (developer yes, 2026-12-17). Index is the default screen. Showcase only; the theme changes only where a defect is in the theme | Paulo Resende (developer), 2026-12-17 (conversation); PO confirmation pending |
+| 0.5.1 | 2026-12-18 | Finishing round of the showcase (no change of scope, spec stays v0.5): app bar buttons with a quiet outlined look and the current colour mode shown as selected; right-aligned tabs not clipped; the validation message of the Forms demo stays inside its field; Index cards as wide as the text measure; phone table keeps its header. Demo composition only, theme unchanged | Paulo Resende (developer), 2026-12-17 (conversation) |
+| 0.5.2 | 2026-12-18 | Interactive demos on the Navigation screen and the segmented controls of the Forms screen (no change of scope, spec stays v0.5; developer yes for the Forms segmented controls 2026-12-18): tabs (three groups) switch the active tab and the pane text, submenu items select, pagination moves the page and the "x-y of 42" counter with disabled ends, accordion items open and close, breadcrumbs do nothing; Forms SegOne and SegTwo select the clicked item; tabs get `aria-controls`/`aria-labelledby` and only the active tab is tabbable. Real screen variables and screen actions, Link and Button widgets, no `href="#"`, no JavaScript. Same markup and CSS classes as before; default state looks the same except that the accordion now shows its icon and content. Demo composition only, theme unchanged | Paulo Resende (developer), 2026-12-18 (conversation, after testing the live page) |
+| 0.4 | 2026-12-17 | R10 Showcase: navigation menu between screens (block `ShowcaseMenu`, the Flare SideNav docked on the left of every screen except Shell; Shell gets a link to the Index). Showcase only, no change to the theme or library | Paulo Resende (developer), 2026-12-17 (conversation); PO confirmation pending |
 | 0.1 | 2026-12-15 | First draft | pending |
 | 0.3 | 2026-12-17 | R7 Icons: the same icons as the Genesys Web Theme (Font Awesome 4.6.3), but self-hosted in Flare_TH (no external or platform dependency; all 730 names / 634 glyphs imported); block `FlareIcon`; Q3 closed | Paulo Resende (developer), 2026-12-17 (conversation) |
 | 0.2.1 | 2026-12-16 | Data correction, no behaviour change: colour token count is 207 (BR4), pending developer OK | pending |

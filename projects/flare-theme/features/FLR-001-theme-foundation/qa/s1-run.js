@@ -1,4 +1,5 @@
 'use strict';
+// ADAPTED 2026-12-18 (round 8.7): CS-12 expects neutral-0 white in scope too (DEF-09), OM-09 normalises served vs build urls (as s8-run.js n()). Run 2026-12-18 against live v14: no FAIL.
 // FLR-001 S1 runtime checks in Dev. One browser, one page load per scenario group, anonymous (no login).
 // Usage: node s1-run.js   -> appends one JSON line per case to results-s1.jsonl, screenshots in ../evidence/s1/
 const fs = require('fs');
@@ -127,7 +128,7 @@ const ALL = colour.map((t) => t.cssName);
     same(sc.sibling.page, '#ffffff') && same(sc.body.page, '#ffffff') && same(sc.sibling.sub, '#f5f6fa');
   rec('CS-07 scoped dark', okScope ? 'PASS' : 'FAIL', sc);
   rec('CS-07b scope removed', same(sc.afterRemove.page, '#ffffff') ? 'PASS' : 'FAIL', sc.afterRemove);
-  rec('CS-12 bridge in scope (review finding 2)', same(sc.inScope.neutral0, '#2a2a2e') && same(sc.child.neutral0, '#2a2a2e') && same(sc.body.neutral0, '#ffffff') && same(sc.sibling.neutral0, '#ffffff') && same(sc.inScope.primary, '#2143a2') ? 'PASS' : 'FAIL', { inScopeNeutral0: sc.inScope.neutral0, childNeutral0: sc.child.neutral0, siblingNeutral0: sc.sibling.neutral0, bodyNeutral0: sc.body.neutral0, neutral9InScope: sc.inScope.neutral9, neutral9Body: sc.body.neutral9 });
+  rec('CS-12 bridge in scope (review finding 2)', same(sc.inScope.neutral0, '#ffffff') && same(sc.child.neutral0, '#ffffff') && same(sc.body.neutral0, '#ffffff') && same(sc.sibling.neutral0, '#ffffff') && same(sc.inScope.neutral9, '#ffffff') && same(sc.body.neutral9, '#2a2a2e') && same(sc.inScope.primary, '#2143a2') ? 'PASS' : 'FAIL', { inScopeNeutral0: sc.inScope.neutral0, childNeutral0: sc.child.neutral0, siblingNeutral0: sc.sibling.neutral0, bodyNeutral0: sc.body.neutral0, neutral9InScope: sc.inScope.neutral9, neutral9Body: sc.body.neutral9 });
 
   // CS-12 full bridge: parse section 6 from the build and compare resolved OutSystems variable vs mapped token, light/dark root
   const css = fs.readFileSync(path.join(ROOT, 'tools/build/flare-theme.css'), 'utf8');
@@ -195,7 +196,7 @@ const ALL = colour.map((t) => t.cssName);
   const cssFile = path.join(SCRATCH, 'Flare_TH.Flare.published.css');
   fs.writeFileSync(cssFile, cssText);
   const build = fs.readFileSync(path.join(ROOT, 'tools/build/flare-theme.css'), 'utf8');
-  const norm = (s) => s.replace(/\r/g, '').replace(/\s+$/, '');
+  const norm = (s) => s.replace(/\r/g, '').replace(/^\uFEFF/, '').replace(/\s+$/, '').replace(/url\("(?:\.\.\/|\/Flare_TH\/)([^"?]+)(\?[^"]*)?"\)/g, 'url("F/$1")'); // same normalisation as s8-run.js n(): the platform serves resource urls as /Flare_TH/<file>?<hash>, the build has ../<file>
   // the served file may carry a platform preamble: look for the theme text inside it
   const identical = norm(cssText) === norm(build); const contains = norm(cssText).includes(norm(build));
   let cc;

@@ -949,3 +949,328 @@ APPROVED WITH COMMENTS: `oml install` may proceed; findings 1 and 2 are best fix
 
 ## Observed conventions
 none new
+
+
+---
+
+# Review 22 (S8b task 8.4: showcase navigation menu, spec v0.4; light review, 2026-12-17)
+
+**Scope:** `FlareShowcase.s9.staged.oml` against published v12 (`FlareShowcase.oml`). Generator `tools/make-showcase-menu.js`.
+**Verdict:** APPROVED WITH COMMENTS
+
+## Summary
+The change matches spec v0.4 and nothing else changed: new block `ShowcaseMenu(Active)` (Flare SideNav, 10 entries, one `Go<Screen>` action each), instance `Menu` on the 9 screens other than Shell, link `LinkIndex` on Shell. The docking CSS is correct for specificity, stacking and the mobile rule. One MINOR comment on the menu height.
+
+## Checks
+- `oml review`: 1 block added, 10 screens changed, 0 risks; `oml check --diff`: 0 introduced, 4 unchanged (baseline). Only the `Menu` instance and the `Page` style changed on each screen; mode bars, actions, roles (Anonymous, Registered) and data untouched.
+- **Spec v0.4:** menu reaches all 10 screens (Index, Colours, Typography, Foundations, Shell, Icons, Actions, Forms, Navigation, Feedback), each entry a destination action; `IsActive = Active = "<Screen>"` and every screen passes its own name, so the current entry is highlighted (SideNavItem active class). Shell has `LinkIndex` ("All showcase screens") as first element of `MainContent`. Showcase only; no change to `Flare_TH` or `Flare_LIB`.
+- **Page styles:** original classes kept on all 9 (for example `flare-showcase flare-showcase-with-menu`, `flare-icons-page flare-showcase-with-menu`); the class is added, none dropped.
+- **No inline styling:** all styles are class names (`flare-showcase-menu`, `flare-showcase-with-menu`); no CustomStyle, no `!important`, no hex; values are `var(--gse-semantic-...)` tokens only. Token names exist in `tools/build/flare-theme.css`: `layout-sideNav-width` (280px, line 726) and `elevation-2SidePanel` (100, line 708).
+- **Override wins:** theme `.flare-sidenav` (0,1,0: sticky, top = app bar height, `calc(100vh - appBar)` height; and inside the `max-width: 743px` query `position: fixed`, `z-index` 200, `min(...)` width) is overridden by `.flare-showcase-menu .flare-sidenav` (0,2,0: static, width 100%, height 100%). Higher specificity wins regardless of the order the block and theme sheets load. On mobile `position: static` also neutralises the theme's fixed `left/bottom/z-index`. The mobile query uses the same 743px breakpoint as the theme.
+- **Stacking:** menu fixed at z-index 100. Theme popup backdrop 400, modal 401, menu/popover 500, toast 700, tooltip 800: all above it, so modals, popovers and toasts on Navigation and Feedback cover the menu. The Flare `.sidebar` (also 100, fixed on the right, 400px) does not overlap the menu horizontally from 744px up (280 + 400 < 744). The sticky app-bar demo (200) lives inside `Page`, right of the 280px margin.
+- **Margin:** `.flare-showcase-with-menu` margin-left does not clash with the screen classes (`flare-comp-page`, `flare-showcase`, `flare-icons-page` set padding / max-width only).
+- **Security:** screens keep their roles, no data, no actions beyond navigation; Dev-only sandbox; nothing sensitive. OK.
+- **a11y:** the SideNav renders a `nav` with `aria-label` "Showcase screens" and a list; entries are the library's own focusable items.
+
+## Findings
+| # | Severity | Area | Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MINOR | UI | `.flare-showcase-menu .flare-sidenav { height: 100% }` | The `nav` is not a direct child of the fixed `Menu` container: the runtime block wrapper (`OSBlockWidget`) and the SideNav `OpenWrapper` container sit in between, both with auto height. A percentage height inside an auto-height parent computes to `auto`, so the panel is likely only as tall as its 10 entries (not full height), the right border ends mid-screen, and on a very short window the entries beyond the viewport cannot scroll (the fixed container has no overflow). Function is unaffected. Not verified in a browser. | Give the intermediate wrappers the height (`.flare-showcase-menu > .OSBlockWidget, .flare-showcase-menu .flare-sidenav { height: 100% }` plus the OpenWrapper), or simpler: `height: 100vh; overflow-y: auto` on `.flare-showcase-menu .flare-sidenav`. QA checks the look at 1280x720 and 1280x400. |
+| 2 | INFO | UX | `ShowcaseMenu` entry `Shell` | The menu is not on Shell, so `Active = "Shell"` is never true there; the entry is never highlighted. Harmless: Shell has its own SideNav and the `LinkIndex` return link. | none |
+| 3 | INFO | Governance | spec v0.4 | PO (Gio) confirmation of v0.4 is still pending (header). Showcase is Dev only, no theme or library change. | Record the PO confirmation when received. |
+
+## Positive notes
+- Smallest workable approach: reuses the Flare SideNav (dogfoods the library), no screen rebuilt, no widget moved.
+- CSS is token-only, with the derived-rule reasons commented, and the specificity trick avoids `!important`.
+
+## Questions for the author
+- Was the dock seen in a browser (desktop, <744px)? Finding 1 depends on it.
+
+## What the developer must check in Service Studio at merge
+FlareShowcase: block `ShowcaseMenu` added; the 9 screens each gain one `Menu` instance and `flare-showcase-with-menu` in `Page`'s style; Shell gains `LinkIndex`; no other change. Reference to `Flare_LIB` adds `SideNav` and `SideNavItem` (the first is already used by Shell).
+
+## Next step
+APPROVED WITH COMMENTS: `oml install` may proceed. Finding 1 can follow in a small CSS-only re-stage if QA confirms the short panel.
+
+## Observed conventions
+none new
+
+
+---
+
+# Review 23 (S8c tasks 8.5 and 8.6: professional showcase, spec v0.5; 2026-12-17)
+
+**Scope:** `.oml/flare/FlareShowcase.s10.staged.oml` against published v13 (`FlareShowcase.oml`). Generator `tools/make-showcase-v5.js`, specs `spec-showcase-v5-delete.json` and `spec-showcase-v5.json`. Read with `oml export/describe/tree/validate/check`; the OutSystems UI copies under the scratchpad `osui/` were read for the CSS reasoning.
+**Verdict:** CHANGES REQUESTED (1 MAJOR: the Feedback-message fix is very likely ineffective; small CSS-only re-stage).
+
+## Summary
+Structure and content are right: one layout block `LayoutShowcase` (Flare_TH `LayoutApp`, Menu / Light / Dark / Two levels in the app bar, 10 side-nav entries with `IsActive = Active = "<Screen>"`), all 10 screens recreated in it with the same page pattern, plain titles, Index without a link list, Shell without a nested layout, no inline style, no hex, no `!important`, every token exists. Nothing was lost: I compared every named widget, aggregate, local variable, static-entity read, action and access of the 10 old screens with the new ones. The one real problem is defect 1 (feedback messages leaving the page): the `transform: none` reset cannot win against the OutSystems UI entry animation.
+
+## Checks
+1. **Spec v0.5 / design addendum:** covered. Layout block with description and input described; AppBarStart = Menu, AppBarActions = Light, Dark, Two levels (hidden below 744px); 10 `SideNavItem`s, each `OnClick -> Go<Screen>`; `MainContent` = pass-through `Content` placeholder. Every screen has `layout = LayoutShowcase`, `Active` = own name, `Page > Header (Title, Lead) > Section*`. Titles plain; Index has intro text only (no `Link`, no `List`); Shell shows `RowTwelve/RowThree/RowTwo` and says the shell around it is the real one; Feedback, Modal, Popover, Tooltip, Toast and Spinner demos sit in `flare-sc-frame`. No slice names left in any title.
+2. **Nothing lost (old vs new, `oml export` of all 10 screens):** same aggregates (GetTokens, GetStyles, GetScales, GetIcons), same locals (Actions 5, Forms 5), same widget names in the content, same props and attributes except the intended ones: titles, `Note` text on Shell, class renames to `flare-sc-*`, `ListRecords` on the 3 tab lists, frame class on `MenuDemo` and `PanelDemo`, `Surface` wrappers replaced by sections, `UseLight/UseDark` on demo buttons replaced by `Noop` (Feedback: BlankBtn, DlgOk, DlgCancel; `Noop` added). Removed on purpose: per-screen `Menu`, `ModeBar`, `LightBtn/DarkBtn` (now in the layout), Index link list, Shell's nested layout (`MenuButton`, `WideButton`, `Nav*`, `LinkIndex`), Typography/Foundations bar links, and the chips `TagW`, `TagWS`, `TagG`, `TagGS` (already gone from the generator, see check 7). Tabs, Pagination, Dropdown, Upload, Icons table, modal, toast and popover demos are all still there. Access is Anonymous + Registered on all 10, exactly as v13. Default screen is `Index`.
+3. **Defects (reasoned against OutSystems UI / Basic CSS):**
+   - Vertical and right tabs: `.tabs.tabs-vertical .tabs-header .ListRecords { flex-direction: column }` is in OSUI; the real block renders `ListRecords`, the demo did not. Adding it is correct (it is also added to the horizontal one, harmless).
+   - Forms segmented control: `.flare-sc-section .button-group { display:flex }` (0,2,0) is correct; the demo has no wrapper that gives the flex row.
+   - Spinner/blank state: OSUI `.blank-slate-icon { font-size: 70px }`, `.large .blank-slate-icon { 120px }` and `.spinner` is an animation on an element that must be block-level to rotate; replaced by `FlareIcon` (`inbox`, `spinner` both exist in the theme: `.flare-icon-inbox`, `.flare-icon-spinner`) and `inline-block`. OK. Note `.flare-sc-section .blank-slate-icon` (0,2,0) ties with `.large .blank-slate-icon`; the demo is not `large`, so fine.
+   - Navigation menu and side panel demos in frames, one gap token for spacing: OK.
+   - **Feedback messages (finding 1): not fixed by the CSS as written.**
+4. **No inline styling:** all widget `style` values are class names (one existing `If(...)` for `VisualClass` in Foundations); no CustomStyle or `style` attribute on any widget; no hex and no `!important` in the layout sheet or any screen sheet; 313 distinct `var(--gse-semantic-*)` tokens used, all defined in `tools/build/flare-theme.css`. Only literals: 1280px (page max width), 320px and 120px (demo field and label widths), 743px (breakpoint, matches the theme's mobile query). No exact tokens exist for them: INFO.
+5. **OnReady JavaScript:** `$parameters.IsNarrow = window.matchMedia('(max-width: 743px)').matches;` then `MenuOpen = not IsNarrow`. No user input, no DOM write, no network, no storage: no data or security issue. It works with `SideNav IsOpen = MenuOpen` (LayoutApp passes `MenuOpen` to `SideNav`). It runs again on every screen (the layout block is created per screen), so a nav entry click on a phone lands on a screen with the menu closed. See finding 3 (flash) and finding 5.
+6. **Index as default screen:** acceptable and sensible for a landing page. It is a change that spec v0.5 does not state (finding 6).
+7. **Palette chips TagW/TagG removal:** acceptable; they showed the known QA S6 failure (white text 2.13:1 and 2.75:1). The failing contrast is a property of the palette colours, not of the demo; record it so it is not forgotten (finding 7).
+8. **Removed generators:** `make-showcase-index.js`, `make-showcase-modebars.js` (and their specs) are deleted; `make-showcase-menu.js` is gone; `make-showcase-v5.js` replaces all three (layout, mode buttons, menu, index). It reads the existing specs `spec-showcase-{colours,foundations,shell,icons,actions,forms,nav,feedback}.json`, all present, and re-applies the `actions-fix` inline. README row added. The old/new comparison above shows the regeneration reproduces the published content.
+9. **os-standards, security, TrueChange:** `oml validate` 0 errors, 2 warnings (same as v13); `oml check --diff` 0 introduced, 0 fixed, 4 unchanged (the four `anonymous-screen-server` findings on Colours, Foundations, Typography, Icons, accepted earlier by the developer, Reviews 3 and 14: Dev-only sandbox, static design data). `oml review`: 1 block added, 1 removed, 10 screens recreated; the 21 "risks" are the approved delete and recreate (developer yes, 2026-12-17) and the unchanged Anonymous access. No new roles, no server action, no input from users, nothing escaped differently (Expressions show fixed literals). No consumers of the showcase exist, so recreated screen keys break nothing. Block and its input have descriptions; naming follows `LayoutApp` in Flare_TH.
+10. **QA scripts to adapt:** see the list at the end.
+
+## Findings
+| # | Severity | Area | Module / Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MAJOR | UI / Correctness | FlareShowcase > Feedback style sheet, `.flare-sc-frame .feedback-message` | Defect 1 (messages leave the page, shifted left) is not fixed. In the OutSystems UI/Basic CSS the desktop `.feedback-message` is `position:fixed; left:0/50%` **and** runs `animation-name: feedbackMessageSlideDown; animation-fill-mode: forwards`, whose keyframes end at `transform: translateY(24px) translateX(-50%)`. A running or filled CSS animation overrides every normal author declaration, so `transform: none` has no effect; the 50% shift (about 530px on a 1064px message, as in `evidence/explore/Feedback.png`, right edge at 860px) stays. `.phone .feedback-message` uses `feedbackMessageSlideDownPhone` with the same `translateX(-50%)`; `.feedback-message-autoclose` uses the ThenUp animations. The old reset failed for the same reason. The `.notification`, `.tooltip-wrapper` and popover resets work because those have no animation (QA S7 passed). Not verified live: the log says "not verifiable without publishing", but the CSS can be injected into the published Feedback page with Playwright first. | Add `animation: none;` to the rule (keeps `transform: none; position: static; left: auto`), and raise the specificity so it does not depend on sheet order against `.phone .feedback-message` and `.feedback-message.feedback-message-autoclose` (both 0,2,0 and 0,3,0): e.g. `.flare-sc-section .flare-sc-frame .feedback-message.feedback-message { ... }` or repeat the class. Check live by injecting the rule (desktop and 390px) before the next install, then confirm in QA s8c. |
+| 2 | MINOR | UI | `LayoutShowcase`: `.flare-sc-hide-narrow` on `WideButton` | `.flare-sc-hide-narrow { display:none }` (0,1,0) must beat `.btn { display: inline-flex }` of the theme (0,1,0): it works only if the block sheet loads after the theme sheet. Probable but order-dependent. | Use `.btn.flare-sc-hide-narrow` (0,2,0) in the media query. |
+| 3 | MINOR | Performance / UX | `LayoutShowcase.InitMenu` on **OnReady** | `MenuOpen` defaults to True and is closed after the first paint, so on a phone the open menu flashes over the page on every screen change. The JavaScript needs no DOM, so it can run earlier. | Run `InitMenu` in the block's OnInitialize (a client JS node with `matchMedia`, no server call) so the first render is already closed on phones; or default `MenuOpen` to False and open it on desktop. |
+| 4 | MINOR | Maintainability | Spec / design vs `make-showcase-v5.js` | Default screen changed from Colours to Index; neither spec v0.5 nor the design addendum says so. | Add one line to spec row 0.5 and to the design addendum ("Index is the default screen"). |
+| 5 | INFO | UX | `LayoutShowcase` locals `MenuOpen`, `MenuWide` | State lives in the layout instance, so "Two levels" and a manual menu toggle reset on every navigation; on a phone, clicking the entry of the screen already open keeps the menu open over the page (no navigation, no OnReady). Acceptable for a sandbox. | None; QA at 390px should confirm the menu is closed after navigating, and use Menu to close it. |
+| 6 | INFO | Accessibility | All screens, `Title` / `Heading` | Titles and section headings are Expressions styled as headings, not heading elements (the old screens were the same). The Light and Dark buttons carry no pressed state. | Optional: render the title as `h1` and the section headings as `h2` through a heading tag; add `aria-pressed` later. Not blocking for a Dev-only sandbox. |
+| 7 | INFO | Theme backlog | Palette chips removed | Removing `TagW`/`TagG` hides, but does not solve, the contrast of white text on the yellow and green palette fills (2.13:1, 2.75:1, QA S6). | Keep it in the theme backlog (follow-ups of `aha-card.md`). |
+| 8 | INFO | Design | Shell `RowTwelve/RowThree/RowTwo` | `.flare-sc-section .flare-grid { padding-inline: 0 }` removes the 24px grid margin the page text names; the section padding gives the same optical result but QA CS-50 (padding 24) will read 0. | None; adapt the QA assertion (list below). |
+| 9 | INFO | Governance | spec v0.5 header, 00-feature.md | PO (Gio) confirmation of v0.5 still pending. KB `02-apps/flare-theme.md` must list the new block and the 10 recreated screens after publish. | Record the PO confirmation; update the KB in the feature after publish (`os-developer`). |
+
+## Positive notes
+- Deleted and recreated 10 screens with an exact check: only intended differences. Same widget names kept, so most QA selectors survive.
+- One layout and one set of `flare-sc-*` classes replaces five different per-screen page classes: less duplication, tokens only, comments on derived rules.
+- Dogfoods `LayoutApp`, `SideNavItem`, `SetColourMode` and `FlareIcon` from the library; no theme change was needed.
+- Root-cause work on the tabs, segmented control and blank-state defects is correct and matches the OutSystems UI CSS.
+
+## Questions for the author
+- Finding 1: was the reset tested by injecting it into the published Feedback page? If yes with what result? If it was seen working, which animation state was the message in (autoclose class, reduced-motion)?
+- Is a re-stage (CSS only for finding 1, plus 2 to 4 if you agree) acceptable before `oml install`? They are small and all in one file.
+
+## QA scripts under `qa/` that depend on removed ids or structure
+Adapt before the S8c run:
+- `s8b-run.js`: **rewrite.** Uses `.flare-showcase-menu`, `.flare-showcase-with-menu` and the link text "All showcase screens" (all removed). The menu is now `.flare-layout-app .flare-sidenav`; there is no `.flare-showcase-with-menu` margin to measure; Shell no longer has `LinkIndex`; add: menu closed after load and after navigation at 390, active entry per screen, Two levels hidden below 744.
+- `s3-run.js` (Shell): the menu now has the 10 screen entries, not Colours/Typography/Scales. `KB nav items focusable` regex still matches "Colours"; `KB Enter activates item (aria-current)` looks for "Scales" and will fail (use "Shell" or "Colours"); `CS-50` expects grid `padL = 24px` (now 0, finding 8); the 375px pass assumes the menu state of the old Shell (now closed on load below 744); the Menu and Two levels buttons are found by role name and still work (the layout block provides them).
+- `s5-run.js` line 55: reads `.flare-comp-surface` (removed); use `.flare-sc-section`. `[id$=...]` selectors on Actions keep working (widget names unchanged).
+- `s6-run.js`: chips list and the "known low contrast" exceptions include `TagW`, `TagG` (removed; `cs()` returns null and the script throws). Drop them from `chips` and from the exception list (keep `TagE`, `TagX`, `TagN1`, `TagN5` as in the run). Add: vertical and right tabs side by side.
+- `s7-run.js`: add the position assertions the old script never had: feedback messages inside `.flare-sc-frame` (bounding box inside the frame) at 1440 and 390; spinner rotates; blank-state icon not overlapping text.
+- `s1-run.js`, `s2-run.js`, `s4-run.js`, `s5b-run.js`, `s8-run.js`: no change needed (they use `getByRole('button', {name:'Light'|'Dark'})`, one match in the app bar, and widget-name id suffixes). `s8-run.js` also checks that every screen has the Light/Dark switch: still true. Check the first-load menu state at 390 when any of them runs at phone width.
+- Probes `s3-dom.js`, `s3-extra.js`, `s3-gap.js`, `icons-probe.js`, `osui-fetch.js`: open `/Shell` and may read the nested layout DOM; re-check before reuse. `explore.js` is the defect probe and needs no change.
+
+## What the developer must check in Service Studio at merge
+FlareShowcase: block `ShowcaseMenu` removed, block `LayoutShowcase` added (24 widgets, 15 actions), 10 screens recreated (new keys, no consumers), default screen Index, access Anonymous + Registered unchanged. References: `Flare_TH.LayoutApp`; `Flare_LIB.SideNavItem`, `SetColourMode`, `FlareIcon`. 2 TrueChange warnings as in v13.
+
+## Next step
+CHANGES REQUESTED: fix finding 1 (and ideally 2 to 4) in a CSS-only re-stage, verify the Feedback rule live by injection, then request Review 24 (short). `oml install` waits for that.
+
+## Observed conventions
+| Area | Convention | Examples (module -> element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
+|---|---|---|---|---|
+| Layout | Layout blocks are named `Layout<Purpose>` and wrap a library layout block with placeholders passed through | Flare_TH -> LayoutApp, LayoutBlank; FlareShowcase -> LayoutShowcase | 3/3 (Flare project only) | none new (Flare project only) |
+| CSS | Demo-page classes `flare-sc-<part>` defined once in the layout block's sheet (supersedes `flare-comp-*`, `flare-icons-*`, `flare-showcase-*`) | FlareShowcase -> LayoutShowcase | 14 classes, 10/10 screens | none new (Flare project only) |
+
+
+---
+
+# Review 24 (re-review of Review 23, 2026-12-18)
+
+**Scope:** `.oml/flare/FlareShowcase.s10.staged.oml` (re-staged) against Review 23 findings 1 to 4. Compared with the Review 23 export with `oml export` of all 10 screens and the layout block.
+**Verdict:** APPROVED
+
+## Verification
+| Finding | Result |
+|---|---|
+| 1 MAJOR Feedback messages | Fixed. Feedback style sheet now: `.flare-sc-frame .feedback-message, .flare-sc-frame .feedback-message.feedback-message-autoclose, .phone .flare-sc-frame .feedback-message { position: static; left/right/top: auto; transform: none; animation: none; max-width: none; min-width: 0 }`. The `animation` shorthand also clears the fill-mode, so the keyframe `translateX(-50%)` no longer applies; the three selectors (0,2,0 / 0,3,0 / 0,3,0) beat `.phone .feedback-message` and the autoclose rule. Markup matches: the frame class `flare-sc-frame` is on `FrameFm`, the parent of `FmStack`, and the messages (`FmInfo`, `FmError`, ...) carry `feedback-message feedback-message-<kind>`, so the descendant selector hits all four. The developer's live injection (desktop and 390 wide, all four messages inside the frame) supports it. |
+| 2 MINOR hide-narrow | Fixed: `.btn.flare-sc-hide-narrow { display: none }` inside the 743px query. |
+| 3 MINOR OnReady flash | Fixed: layout block has `onInitialize = InitMenu`, no OnReady; the action is unchanged (`matchMedia`, then `MenuOpen = not IsNarrow`, no server call). |
+| 4 MINOR default screen | Fixed: spec row 0.5 and design addendum ("Index is the default screen of the showcase (it was Colours)") state it; staged default screen is still Index. |
+
+## Nothing else changed
+Index, Colours, Typography, Foundations, Shell, Icons, Actions, Forms and Navigation exports are byte-identical to Review 23. Feedback differs only in its style sheet; its widgets are identical. The layout block differs only in the two edits above. No inline style, no hex, no `!important`, no new token. `oml validate`: 0 errors, 2 warnings (same as v13). `oml check --diff`: 0 introduced, 0 fixed, 4 unchanged.
+
+## Findings
+| # | Severity | Area | Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | INFO | QA | `qa/s8b-run.js`, `s6`, `s5`, `s3`, `s7` | Adapted scripts have not run yet (they need the published page). | Run in QA s8c: menu closed at 390 on load and after navigation, active entry per screen, messages inside frames at 1440 and 390, vertical tabs, segmented controls in a row. |
+| 2 | INFO | Governance | spec v0.5 | Review 23 findings 5 to 9 (INFO) stand unchanged; PO (Gio) confirmation of v0.5 pending; KB update after publish. | As in Review 23. |
+
+## Next step
+APPROVED: `oml install` may proceed (backup path to be reported), then the developer merges and publishes; QA s8c after "published".
+
+## Observed conventions
+none new
+
+
+---
+
+# Review 25 (S8d, task 8.7, spec row 0.5.1: finishing round; 2026-12-18)
+
+**Scope:** `.oml/flare/FlareShowcase.s11.staged.oml` against published v14 (`FlareShowcase.oml`). Compared with `oml export` of the 10 screens and `LayoutShowcase`, `validate`, `check --diff`; QA script diffs with `git diff`.
+**Verdict:** APPROVED WITH COMMENTS
+
+## Summary
+Only what the round claims changed. Colours, Typography, Foundations, Shell, Icons, Actions and Feedback are byte-identical to v14; Index differs by one class on two sections; Forms and Navigation differ only in their style sheets; `LayoutShowcase` differs in CSS, two button class/attribute sets and the new action `SyncMode`. The delete and recreate of the 11 elements is the approved one. No inline style, no hex, no `!important`; every `var(--gse-semantic-*)` token used exists in `tools/build/flare-theme.css` (`border-interactive-tertiary-divider` included). `oml validate` 0 errors, 2 warnings (as v14); `oml check --diff` 0 introduced, 0 fixed, 4 unchanged.
+
+## Checks
+1. **App bar buttons:** `.flare-appbar .btn.btn-subtle { border-color: tertiary-divider }` (0,3,0) matches the `btn btn-subtle` buttons (Menu, Light, Dark, Two levels). Mode state: `LightBtn` gets `flare-sc-mode-btn flare-sc-mode-light`, `DarkBtn` `... flare-sc-mode-dark`; the primary fill rule uses `html:not([flare-mode="dark"])` for Light and `html[flare-mode="dark"]` for Dark, plus the same under `:hover`, so the highlight follows the real page attribute and survives screen changes with no model variable. Names and ids unchanged (`getByRole('button',{name:'Light'|'Dark'})` still one match).
+2. **SyncMode (safe and correct):** one JavaScript node, reads `document.documentElement.getAttribute('flare-mode')`, sets only `aria-pressed` on `.flare-sc-mode-light/-dark` elements. No data, storage, network, HTML building or user input. Called from OnReady (new instance per screen) and after `SetColourMode` in `UseLight` and `UseDark` (both still go through `Flare_LIB.SetColourMode`, which is the only writer of `flare-mode`). `OnInitialize = InitMenu` from Review 24 is unchanged. Initial static `aria-pressed` (Light true, Dark false) is corrected on ready if the page is already dark.
+3. **Accessibility of `aria-pressed`:** correct toggle-button pattern (button with a text label and a pressed state), now also exposed to assistive technology, which the old buttons did not do. The two buttons act as an exclusive pair without a group role (INFO 2).
+4. **Right and left tabs:** `.flare-sc-section .tabs-vertical > .tabs-header { flex: 0 0 auto }` matches the staged markup (`TabsV` and `TabsR` are `tabs tabs-vertical`, with direct children `TabsVHead` `tabs-header` and `TabsVContent`). Right: no shrinking of the header, so the first tab text fits.
+5. **Forms validation message:** `MsgName` is a `span.validation-message` inside `.form` (the `form card` container) inside `.flare-sc-field`; OutSystems UI has `.form span.validation-message { position:absolute; bottom:-32px; width:100%; white-space:nowrap }` (0,2,1); the new `.form .flare-sc-field span.validation-message` (0,3,1) beats it (static, width auto, wraps), and `.form-control { margin-bottom: 0 }` removes the reserved gap. The Actions screen messages (`MsgError`, `MsgArea`) are not inside a `.form`, so that OutSystems UI rule never applied to them: no regression.
+6. **Index cards:** `SectionAbout` and `SectionUse` get `flare-sc-section flare-sc-reading`; `.flare-sc-section.flare-sc-reading { max-width: calc(80ch + 2 * var(--...container-lg-padding)) }` matches `.flare-sc-text { max-width: 80ch }` (the `font-size` in that rule duplicates the text class: harmless).
+7. **Navigation extras:** the phone table rules `.phone .flare-sc-section .table thead/tr/td,th` (0,4,1 and up) beat OutSystems UI `.phone .table thead { display:none }`; `.flare-sc-section .card .card-title { padding: 0 0 xs }` matches `CardT` (`card-title` inside `card`) and beats `.card-title` (0,1,0) and `.phone .card-title`. Sections already scroll horizontally (`overflow-x: auto`), so a wide table cannot break the page on a phone.
+8. **Nothing else changed vs v14:** confirmed by the comparison above. Anonymous + Registered access, aggregates, locals, actions and widget names are unchanged; Feedback (with the Review 24 fix) identical to v14.
+9. **QA scripts (diff against the committed ones):**
+   - `s1-run.js` CS-12: expects neutral-0 `#ffffff` in the dark scope too. This follows the documented, reviewed decision DEF-09 (`docs/derived-values.md` lines 16 and 119: neutral-0 white in both modes), so the old expectation was stale; the added neutral-9 checks keep it testing real behaviour. OM-09 url normalisation matches `s8-run.js`: sound.
+   - `s2-run.js`: CSS-build-equal is now **stronger** (whole build contained, was head 4000 plus tail 4000, after normalising BOM, CR and resource urls). BASE-headings probes created `h1`-`h3` because the pages have none: acceptable, it still checks the base heading style.
+   - `s3-run.js`: "Scales" replaced by "Shell" (entry exists), phone check split into "closed on load" and "fixed once opened": sound. CS-50 and CS-52 **dropped the 24px grid margin assertion** (see finding 1).
+   - `s6-run.js`: panel selector `div.sidebar` (the old `[id$=Panel]` matched the 952px section): correct, still asserts 400px, elevated, no shadow. Tag list without TagW/TagG as in Review 23.
+   - `s7-run.js`: toast z=700 is checked on a probe `.notification` plus the theme rule (the demo toast is static in its frame); new frame-containment assertions at 1440 and 390 (4 feedback messages, none outside) test real behaviour.
+   - `s11-run.js` (new, not yet run): tests message under the input and inside the field, 1px edge on all visible app bar buttons, aria-pressed state before and after Dark, primary fill on the active mode button, tab text not clipped, table header and cells kept, card title and text same left edge, Index cards <= 720px, at 1440 and 390. Assertions are specific and would fail on the v14 defects. Note: the mode-fill check compares against the light primary token only in the default (light) state: fine. It needs "published" first.
+
+## Findings
+| # | Severity | Area | Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MINOR | QA | `s3-run.js` CS-50, CS-52 | The grid margin assertion was removed, so nothing now tests the 24px (desktop) and 24px (mobile) space around the Shell grid. The spec v0.5 reason is right (the section padding replaces the grid margin), but the replacement value is untested. | Assert the section padding instead: `.flare-sc-section` `padding-left` equals the token `container-lg-padding` (24px) at 1440 and 390, next to the existing gutter checks. |
+| 2 | INFO | Accessibility | `LightBtn`, `DarkBtn` | Two toggle buttons with `aria-pressed` stand for one exclusive choice; a radio group or a segmented control would announce it as one. The 1px edge colour (tertiary divider, about 1.9:1 on white) is below 3:1 for the boundary, but the visible label identifies the control, so it does not fail 1.4.11. | None for a Dev sandbox. The theme backlog item (app bar button variant) is the place to fix both. |
+| 3 | INFO | Theme backlog | Theme findings 1 to 4 of the S8d log | Four items for Flare_TH (app bar `btn-subtle` edge, vertical tabs header `flex-shrink: 0`, `.card-title` double padding, `.blank-slate-icon` 70px) are demo workarounds now, not theme fixes. | Keep them in the theme backlog; they affect real apps. |
+| 4 | INFO | Governance | spec v0.5 / 0.5.1 | PO (Gio) confirmation still pending; KB `02-apps/flare-theme.md` to be updated after publish. | As in Reviews 23 and 24. |
+
+## Positive notes
+- Each fix was proven live with CSS injection before staging, and the selectors match the staged markup, which I checked element by element.
+- The mode highlight reads the page attribute, so there is no extra state to keep in step with `SetColourMode`.
+- The QA scripts were adapted to the new structure without lowering what they prove, and CSS-build-equal got stronger.
+
+## Questions for the author
+- None blocking.
+
+## What the developer must check in Service Studio at merge
+FlareShowcase: `LayoutShowcase` and the 10 screens recreated (new keys, no consumers; approved delete and recreate); new client action `SyncMode`; OnReady = SyncMode, OnInitialize = InitMenu; default screen Index; access unchanged; 2 TrueChange warnings as v14.
+
+## Next step
+APPROVED WITH COMMENTS: `oml install` may proceed (report the backup path), then merge and publish by the developer; QA runs `s11-run.js` and the adapted scripts after "published". Finding 1 can follow with the QA run.
+
+## Observed conventions
+| Area | Convention | Examples (module -> element) | Evidence (n/total) | New / Matches TC-xx / Contradicts TC-xx |
+|---|---|---|---|---|
+| CSS | Showcase state classes `flare-sc-<part>-<variant>` driven by page attributes (`flare-mode`) instead of model variables | FlareShowcase -> LayoutShowcase (`flare-sc-mode-light/-dark`, `flare-sc-reading`) | 2/2 | none new (Flare project only) |
+
+
+---
+
+# Review 26 (S8e, task 8.8, spec row 0.5.2: interactive Navigation demos; 2026-12-18)
+
+**Scope:** `.oml/flare/FlareShowcase.s12.staged.oml` against published v15 (`FlareShowcase.oml`). Compared with `oml export` of the 10 screens and `LayoutShowcase` (byte comparison), `validate`, `check`, `check --diff`; OutSystems UI CSS in the scratchpad `osui/`; generators and `qa/s12-run.js` read.
+**Verdict:** APPROVED WITH COMMENTS
+
+## Summary
+Only the Navigation screen changed: Index, Colours, Typography, Foundations, Shell, Icons, Actions, Forms, Feedback and `LayoutShowcase` exports are byte-identical to v15. Nothing was deleted: 7 locals, 9 actions added, 9 container bodies replaced, the style sheet gained 2 lines (none removed). The demos are now real (tabs, submenu, pagination, accordion), the default look matches v15 except the intended accordion change, expressions and bounds are correct, and no inline style, hex or `!important` was added. Comments are accessibility completeness and one missing keyboard check in the QA script.
+
+## Checks
+- **Structure kept for the theme CSS:** tabs keep `.tabs`, `.tabs-vertical`, `.tabs-header-right`, `.tabs-header`, `.list ListRecords`, `.tabs-content`, `.tabs-content-tab open`; the header items are now `Link` widgets with class `tabs-header-tab` + `If(TabX = n, " active", "")` (the selectors `.tabs-header-tab`, `.tabs-header-tab.active` and the vertical and right variants match). Pagination keeps `.pagination`, `.pagination-counter`, `.pagination-container` and Buttons with `pagination-button` + `If(CurrentPage = n, " is--active", "")`. Submenu keeps `.submenu open active`, `.submenu-items`, links get `active` from `SubSel`. Accordion keeps `.section-expandable` + `is--open`, `.section-expandable-title` (now a Link, direct child of the item, so `.is--open > .section-expandable-title > .section-expandable-icon { rotate(180deg) }` applies), `.section-expandable-content` + `is--expanded` / `is--collapsed` (OutSystems UI: collapsed = height 0 and `visibility: hidden`, expanded = auto).
+- **Default state:** tabs (tab 1 active), submenu (Monthly active), pagination (page 1 active, `<` disabled, "1-10 of 42"), breadcrumbs: same as v15. Pane text is per tab ("Overview content", ...) instead of "Content of the active tab". Accordion: the title is a Link with a chevron span (`.section-expandable-icon`, rotates when open) and each item has a content line; this is the intended change. The chevron comes from the OutSystems UI icon rule (platform FontAwesome), not from the Flare icon font.
+- **Expressions and bounds (all checked in the model):** every tab, submenu item and page Button passes `Index` 1, 2 or 3 to `SelectTabH/V/R`, `SelectSub`, `GoPage`. `NextPage`: `If(CurrentPage < 3, CurrentPage + 1, 3)`; `PrevPage`: `If(CurrentPage > 1, CurrentPage - 1, 1)`; `PagPrev` enabled `CurrentPage > 1`, `PagNext` enabled `CurrentPage < 3`; counter `IntegerToText((CurrentPage - 1) * 10 + 1) + "-" + IntegerToText(CurrentPage * 10) + " of 42"` gives 1-10, 11-20, 21-30 (no off-by-one). `ToggleAccA/B` = `not OpenA/B`; locals default TabH/V/R = 1, SubSel = 1, CurrentPage = 1, OpenA True, OpenB False (same as the v15 look). Breadcrumb links call the empty action `Noop`.
+- **No `href="#"`, no `javascript:` anywhere on the screen.** Interactivity is client-side only (local variables, no server call, no data, no input from users).
+- **Style sheet:** `.flare-sc-section a.section-expandable-title { color: inherit; text-decoration: none }` and `.flare-sc-section .section-expandable-title .section-expandable-icon { margin-left: auto }`: tokens not needed, no hex, no `!important`, specificity above the base link rules. No token used that is missing.
+- **TrueChange:** `validate` 0 errors, 2 warnings (as v15). `check` and `check --diff`: 8 findings, 0 introduced, 0 fixed, 8 unchanged (all `anonymous-screen-server` on the static-entity screens, the accepted Dev-only sandbox access; the count is 8 in v15 too, so nothing new).
+- **Generators reproduce the model:** `make-showcase-nav.js` and `spec-showcase-nav.json` carry the new widgets, and `make-showcase-v5.js` derives `spec-showcase-s12-nav.json` from the same widgets (9 `replaceWidgets`, `addParts`, one `set styleSheet`), so a full regeneration (`spec-showcase-v5.json`) gives the same Navigation. The edit spec has no delete.
+- **Other screens and the layout:** byte-identical, as listed above.
+- **`qa/s12-run.js` is sound:** at 1440 and 390 it clicks each tab of the three groups and asserts only that tab has `active` and `aria-selected="true"`, the pane text changes, groups are independent, the vertical indicator colour differs; submenu selection; pagination page, counter text and the disabled ends through the whole path 1, 2, 3, 2, 1; accordion `is--open`, `is--expanded`, `aria-expanded` and content height 0 or more; URL and page unchanged after every click (including the inert demos on Actions, Feedback and Forms); no `href="#"` left; no console or page error. Against the v15 static markup it would fail at the first assertions (no `aria-selected`, pane text, counter), so it tests real behaviour. It is written, not run (needs publish).
+
+## Findings
+| # | Severity | Area | Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MINOR | Accessibility | Tabs (`role="tab"` / `tablist` / `tabpanel`) | The ARIA tabs pattern is half done: `aria-controls` / `aria-labelledby` between tabs and pane are missing and all three tabs stay in the Tab order (no roving tabindex or arrow keys). Today this is still better than the v15 static anchors. | Optional for a Dev sandbox: give the panes an id and link them with `aria-controls` and `aria-labelledby`; or drop `role="tab"` and keep plain buttons. Do not claim full tab-pattern conformance in the showcase text. |
+| 2 | MINOR | QA | `s12-run.js` | Only mouse clicks are tested. A `Link` without a destination must still be focusable and activate with Enter, otherwise the new tabs, submenu items and accordion titles are not keyboard-operable (the `SideNavItem` Link in Flare_LIB passed this in QA S3, so it is likely, but it is not proved for these widgets). | Add: focus `TabsHT2`, press Enter, assert active and `aria-selected`; same for `AccBT` (Enter and Space is optional); assert `document.activeElement` is the anchor after Tab. |
+| 3 | INFO | Accessibility | Pagination | The current page has the `is--active` class but no `aria-current="page"`; breadcrumb links go nowhere (`Noop`), which is fine for a demo but is a link that does nothing. | Optional: `aria-current` on the active page Button; `aria-current="page"` already on the last crumb text. |
+| 4 | INFO | Design | Accordion | The default look changed on purpose (chevron and content line); the chevron uses the platform FontAwesome rule of OutSystems UI, so a Flare-only environment without it would show no chevron. | None; same dependency as the real AccordionItem pattern. |
+| 5 | INFO | Governance | spec row 0.5.2 | PO (Gio) confirmation of v0.5 still pending; KB `02-apps/flare-theme.md` to be updated after publish (new locals and actions of Navigation). | As in Reviews 23 to 25. |
+
+## Positive notes
+- Smallest workable change: edits on the published screen, no delete and recreate, layout and other screens untouched, so the merge diff is limited to Navigation.
+- State lives in local variables with clamped actions; the `enabled` expressions make the disabled ends real instead of static markup.
+- Widget names and id suffixes kept, so `s6-run.js` selectors (`TabsHT1 a`, `Pag1 button`, `AccA div`) still match.
+
+## Questions for the author
+- None blocking. Was a `Link` without destination seen to be focusable in the published page (finding 2)?
+
+## What the developer must check in Service Studio at merge
+FlareShowcase, screen Navigation only: 7 local variables (TabH, TabV, TabR, SubSel, CurrentPage, OpenA, OpenB), 9 screen actions (GoPage, NextPage, Noop, PrevPage, SelectSub, SelectTabH/V/R, ToggleAccA/B), tab headers, submenu items, breadcrumb items, pagination and accordion widgets replaced, style sheet +2 lines. Nothing else; 2 TrueChange warnings as v15.
+
+## Next step
+APPROVED WITH COMMENTS: `oml install` may proceed (report the backup path), then merge and publish by the developer; QA runs `s12-run.js` (plus finding 2 added) and `s6-run.js` after "published".
+
+## Observed conventions
+none new
+
+
+---
+
+# Review 27 (re-stage of s12 after Review 26: segmented controls and tab ARIA; 2026-12-18)
+
+**Scope:** `.oml/flare/FlareShowcase.s12.staged.oml` (re-staged 11:48) against published v15 (`FlareShowcase.oml`) and against the Review 26 snapshot of Navigation. `oml export` of all screens and the layout, `validate`, `check --diff`; OutSystems UI and Basic CSS under the scratchpad `osui/`; `tools/build/flare-theme.css` (the segmented rule is at line 1112; `tools/src/components/forms-controls.css` is its source); `qa/s12-run.js`.
+**Verdict:** CHANGES REQUESTED (1 MAJOR: keyboard reachability regression; the fix is small)
+
+## Summary
+The scope is exactly as announced and the markup still matches the theme selectors. Forms differs from v15 only by `SegOne` and `SegTwo` contents (6 Buttons), locals `SegOneSel` (1) and `SegTwoSel` (3), actions `SelectSegOne/SelectSegTwo`; its style sheet is unchanged. Navigation differs from Review 26 only by `aria-controls`, `aria-labelledby` and `tabindex` on the tabs and panes. Index, Colours, Typography, Foundations, Shell, Icons, Actions, Feedback and `LayoutShowcase` are byte-identical to v15. The roving `tabindex` (0 on the selected item, -1 on the others) was added without arrow-key handling, so inactive tabs and segmented items can no longer be reached with the keyboard, which is worse than Review 26.
+
+## Checks
+- **Segmented markup vs CSS:** `div.button-group[role=radiogroup]` is unchanged; items are now `Button` widgets with class `button-group-item` + `If(SegXSel = n, " button-group-selected-item", "")`. The theme selects `.button-group-item`, `.button-group-item.button-group-selected-item` (and `:hover`), `:first-child`, `:last-child`; all match (the Button renders as a direct child of the group, in order). OutSystems UI `.button-group-item` and `.button-group` rules, and the Forms sheet rule `.flare-sc-section .button-group { display: flex }`, apply as before. The style is a literal class list, so the Button widget adds no `.btn` class and no `.btn` styling. Basic CSS gives every `button` `appearance: none; font-family: inherit; font-size: 100%; line-height: 1.25; margin: 0`; the theme rule sets background, border, colour, font family, size, weight, line height, padding and height, so the look is the same. Flex items are blockified, so `button` vs `div` display does not change width. Only visible difference: a `button` centres its label vertically, a `div` kept it at the top of the 32px box (a small improvement; INFO 4).
+- **Default state:** SegOne = One selected, SegTwo = Three selected (defaults 1 and 3), as in v15; `aria-checked` follows `If(SegXSel = n, "true", "false")`; `role="radio"` on a `button` is valid. Actions clamp nothing needed (Index is 1 to 3 from fixed arguments; checked `Index` = 1, 2, 3 on all six).
+- **Tab ARIA expressions:** `aria-controls = TabsHPane.Id` (and V, R pane ids) on every tab; the pane gets `aria-labelledby = If(TabH = 1, TabsHT1.Id, If(TabH = 2, TabsHT2.Id, TabsHT3.Id))` (and V, R): correct, no off-by-one, and the final branch covers a value outside 1 to 3, which cannot occur (the actions only set 1 to 3). `tabindex = If(TabX = n, "0", "-1")`: if no tab were selected every tab would get -1, again impossible here. The three tabs of a group share one pane, so all point to the same pane id: acceptable.
+- **No other change:** Navigation locals, actions and style sheet identical to Review 26; Forms style sheet identical to v15; no inline style, hex or `!important` added; no `href="#"`. `oml validate`: 0 errors, 2 warnings (as v15). `oml check --diff`: 0 introduced, 0 fixed, 8 unchanged (the accepted `anonymous-screen-server` findings). No `--user-approved` needed (nothing deleted; the developer's yes of 2026-12-18 covers the Forms demo change).
+- **No keyboard handling exists** in Forms or Navigation: no JavaScript node, no key event, no arrow-key action (checked the exported screens and their actions).
+
+## Findings
+| # | Severity | Area | Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | MAJOR | Accessibility / Correctness | Navigation `TabsH/V/R T1..T3`; Forms `SegOne0..2`, `SegTwo0..2` (`tabindex` expression) | Roving tabindex is only half of the pattern. With `tabindex="-1"` on every inactive tab and segmented item, Tab reaches only the selected item of each group and there is no arrow-key handler, so a keyboard user can never select another tab or option (WCAG 2.1.1 Keyboard). Review 26 had all items in the Tab order, so this is a regression, introduced to answer a MINOR. | Simplest: remove the `tabindex` attribute from the 9 tabs and 6 segmented Buttons (all stay natively focusable; Enter and Space already work). Or implement real arrow-key navigation in a client JavaScript action (Left/Right/Up/Down move focus and selection, Home/End) and keep the roving tabindex. Do not ship one without the other. |
+| 2 | MINOR | QA | `qa/s12-run.js` keyboard checks | The new checks activate items by `locator.focus()` then Enter or Space. `focus()` works on `tabindex="-1"` elements, so the tests pass while the defect of finding 1 exists; they also assert the faulty `tabindex` values as the expected result (`segOk`, "only the active tab is in the Tab order"). The test code itself is otherwise sound: state assertions (active class, `aria-selected`, `aria-checked`, pane text, `aria-controls` equal to the pane id, `aria-labelledby` equal to the active tab id), URL and page kept. The segment height check is `>= 32`, too loose for a fixed 32px control. | Reach each item with real `keyboard.press('Tab')` (or Shift+Tab) from the previous focusable and assert `document.activeElement` is the item; if arrow keys are implemented, test them; assert `tabindex` values only in line with the chosen fix; make the height check `=== 32` on desktop. |
+| 3 | INFO | Accessibility | Segmented controls | `radiogroup` / `radio` semantics promise arrow-key behaviour in assistive technology; with all items tabbable and no arrows they behave like buttons with `aria-checked`. | Acceptable after finding 1; arrow keys would complete it. |
+| 4 | INFO | UI | Segmented items | Button instead of div centres the label vertically inside the 32px item (div left it at the top). | None; improvement. |
+| 5 | INFO | Governance | spec row 0.5.2 | Review 26 INFO items stand; PO (Gio) confirmation pending; KB update after publish (now also Forms locals and actions). | As before. |
+
+## Positive notes
+- The segmented controls are real now, with the exact theme classes kept, defaults unchanged, no CSS change.
+- `aria-controls` and `aria-labelledby` use the runtime `.Id` of the widgets, so ids stay unique per instance.
+- Review 26's other points (no `href="#"`, clamped actions, per-tab pane text) are untouched.
+
+## Questions for the author
+- Finding 1: do you prefer removing the `tabindex` expressions (fast, no new code) or adding arrow-key handling? The first keeps the review small.
+
+## What the developer must check in Service Studio at merge
+Forms: 2 local variables (SegOneSel, SegTwoSel), 2 actions (SelectSegOne, SelectSegTwo), SegOne and SegTwo contents replaced by Buttons. Navigation: as Review 26 plus `aria-controls`, `aria-labelledby`, `tabindex` attributes. Nothing else; 2 TrueChange warnings as v15.
+
+## Next step
+CHANGES REQUESTED: re-stage with the fix for finding 1 (and 2 in `s12-run.js`), then a short Review 28. `oml install` waits for that.
+
+## Observed conventions
+none new
+
+
+---
+
+# Review 28 (short re-review of Review 27; 2026-12-18)
+
+**Scope:** `.oml/flare/FlareShowcase.s12.staged.oml` (re-staged) against published v15 and the Review 27 snapshot; `qa/s12-run.js` (11:51).
+**Verdict:** APPROVED
+
+## Verification
+| Item | Result |
+|---|---|
+| Finding 1 MAJOR (tabindex) | Fixed. No `tabindex` anywhere in the exports of Forms and Navigation (0 occurrences). The 9 tabs and 6 segmented Buttons are in the natural Tab order (Links and Buttons are natively focusable, Enter and Space work); `aria-controls`, `aria-labelledby`, `aria-selected`, `aria-checked` kept. |
+| Nothing else changed vs Review 27 | Forms: 6 widgets changed, each only by the removed `tabindex` attribute; no widget lost or added; style sheet, locals and actions identical. Navigation: 9 widgets changed, each only by the removed `tabindex`; style sheet, locals and actions identical. |
+| Other screens | Index, Colours, Typography, Foundations, Shell, Icons, Actions, Feedback and `LayoutShowcase` byte-identical to v15. |
+| TrueChange | `oml validate` 0 errors, 2 warnings (as v15); `oml check --diff` 0 introduced, 0 fixed, 8 unchanged (the accepted anonymous-screen findings). |
+| Finding 2 MINOR (test) | Fixed and sound. `tabTo(p, startSel, suffix)` clicks the section heading (so the sequential focus starts there), presses the real `Tab` up to 60 times and returns true only when `document.activeElement.id` ends with the target id; if the item had `tabindex="-1"` or were not focusable it never matches and the check FAILs. No `locator.focus()` is left; Enter and Space are pressed on the element reached by Tab; "Tab moves to SegTwo Two" proves the next item is next in order; the checks `tabindex === null` guard the fix; segment height is `=== 32`. State assertions (active, `aria-selected`, `aria-checked`, pane text, counter, accordion) and URL and page checks are unchanged. Not run yet (needs publish). |
+
+## Findings
+| # | Severity | Area | Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | INFO | Accessibility | Tabs, segmented controls | With every item tabbable and no arrow keys, `tablist` and `radiogroup` behave like button groups with selected state (Review 27 INFO 3). Fully operable by keyboard. | Optional: arrow-key navigation later. |
+| 2 | INFO | Governance | spec row 0.5.2 | PO (Gio) confirmation pending; KB update after publish (Navigation and Forms locals and actions). | As before. |
+
+## Next step
+APPROVED: `oml install` may proceed (report the backup path), then the developer merges and publishes (Navigation and Forms only change vs v15); QA runs `s12-run.js` and `s6-run.js` after "published".
+
+## Observed conventions
+none new

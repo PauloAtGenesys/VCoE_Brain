@@ -9,7 +9,7 @@ Source: Dev (gcsi-dev), built and read with `oml` 2.6.0, 2026-12-17, os-develope
 |---|---|---|---|
 | Flare Theme | `Flare_TH` | Theme (Reactive) | Theme `Flare` (one generated style sheet, about 167 KB, prefix `--gse-`, dark mode through the `flare-mode="dark"` attribute), layouts `LayoutApp` and `LayoutBlank`, font resources (Urbanist, Noto Sans, Noto Sans Mono, FlareIcons = Font Awesome 4.6.3) |
 | Flare Theme | `Flare_LIB` | Reactive library | Blocks `AppBar`, `SideNav`, `SideNavItem`, `FlareIcon`; client action `SetColourMode(Mode, TargetId)` |
-| Flare Showcase | `FlareShowcase` | Reactive web | Dev-only sandbox, anonymous screens: Index, Colours, Typography, Foundations, Shell, Icons, Actions, Forms, Navigation, Feedback. Never deployed |
+| Flare Showcase | `FlareShowcase` | Reactive web | Dev-only sandbox, anonymous screens in one layout (`LayoutShowcase`: app bar with Light/Dark, Flare side nav): Index, Colours, Typography, Foundations, Shell, Icons, Actions, Forms, Navigation, Feedback. Never deployed |
 | (sandbox) | `FlareReuseTest` | Reactive web | Reuse test (R9): a new app that only sets the Flare theme; one screen `ReuseHome`. Dev-only |
 
 ## 2. Dependencies
@@ -28,4 +28,4 @@ No extra CSS is needed. Use the OutSystems UI classes and widgets: the theme res
 - Spark publishes no pixel values for several components and no shadow, disabled or motion values: those are derived and registered.
 
 ## 5. Open points
-Palette-class chips in the showcase (`Navigation`), date picker inside a modal (z-index), toast on Mobile layouts, dark neutral-6/-8 chip contrast, "tree" component. See `projects/flare-theme/features/FLR-001-theme-foundation/08-qa-s*.md`.
+Date picker inside a modal (z-index), toast on Mobile layouts, dark neutral-6/-8 chip contrast, "tree" component. See `projects/flare-theme/features/FLR-001-theme-foundation/08-qa-s*.md`.

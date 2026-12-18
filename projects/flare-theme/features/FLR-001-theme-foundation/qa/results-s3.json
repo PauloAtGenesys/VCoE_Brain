@@ -7,7 +7,7 @@
  {
   "id": "CS-50 gutter 16 / margin 24",
   "ok": true,
-  "note": "16px 24px"
+  "note": "16px (section padding replaces the grid margin, spec v0.5)"
  },
  {
   "id": "CS-51 app bar 64px",
@@ -27,7 +27,7 @@
  {
   "id": "DOM ul>li",
   "ok": true,
-  "note": "DIV,DIV,DIV"
+  "note": "DIV,DIV,DIV,DIV,DIV,DIV,DIV,DIV,DIV,DIV"
  },
  {
   "id": "page colour tonal subtle",
@@ -47,12 +47,12 @@
  {
   "id": "KB nav items focusable",
   "ok": true,
-  "note": "A:Typography:solid | A:Scales:solid | BODY:Menu\nFlare S:none | BUTTON:Menu:solid"
+  "note": "BUTTON:Two levels:solid | A:Index:solid | A:Colours:solid | A:Typography:solid"
  },
  {
   "id": "KB Enter activates item (aria-current)",
   "ok": true,
-  "note": "Scales:page"
+  "note": "Shell:page,Shell:page"
  },
  {
   "id": "DARK active item contrast",
@@ -72,7 +72,7 @@
  {
   "id": "CS-52 gutter 12 / margin 24",
   "ok": true,
-  "note": "12px 24px"
+  "note": "12px (section padding replaces the grid margin, spec v0.5)"
  },
  {
   "id": "CS-52 no horizontal scroll",
@@ -85,7 +85,12 @@
   "note": "64"
  },
  {
-  "id": "mobile side nav overlays (fixed)",
+  "id": "mobile menu is closed on load",
+  "ok": true,
+  "note": "null w=null"
+ },
+ {
+  "id": "mobile side nav overlays (fixed) once opened with Menu",
   "ok": true,
   "note": "fixed w=280"
  },

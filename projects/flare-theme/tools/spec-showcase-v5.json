@@ -1,0 +1,5855 @@
+{
+ "references": [
+  {
+   "producer": "Flare_TH.published.oml",
+   "elements": [
+    "LayoutApp"
+   ]
+  },
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SideNavItem",
+    "SetColourMode",
+    "FlareIcon"
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "name": "LayoutShowcase",
+   "description": "Page layout of the Flare showcase: the Flare app bar (Menu toggle, Light and Dark buttons, Two levels toggle) and the Flare side navigation with one entry per showcase screen, around a Content placeholder. Wraps Flare_TH.LayoutApp. Dev only.",
+   "inputs": [
+    {
+     "name": "Active",
+     "type": "Text",
+     "default": "\"\"",
+     "description": "Name of the screen that is open; its side navigation entry is highlighted."
+    }
+   ],
+   "locals": [
+    {
+     "name": "MenuOpen",
+     "type": "Boolean",
+     "default": "True"
+    },
+    {
+     "name": "MenuWide",
+     "type": "Boolean",
+     "default": "False"
+    }
+   ],
+   "onInitialize": "InitMenu",
+   "onReady": "SyncMode",
+   "styleSheet": "/* Showcase page pattern: .flare-sc-page > .flare-sc-header (title, lead) + .flare-sc-section (heading, content). Tokens only. */\n.flare-sc-page { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gse-semantic-container-lg-gap); width: 100%; max-width: 1280px; padding-inline: var(--gse-semantic-grid-desktop-margin); }\n.flare-sc-header { display: flex; flex-direction: column; gap: var(--gse-semantic-container-xs-gap); }\n.flare-sc-title { display: block; font-family: var(--gse-semantic-heading-lg-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-sc-lead { display: block; font-family: var(--gse-semantic-body-lg-regular-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-lg-regular-fontSize); line-height: var(--gse-semantic-body-lg-regular-lineHeight); font-weight: var(--gse-semantic-body-lg-regular-fontWeight); color: var(--gse-semantic-foreground-container-midEmphasis); }\n.flare-sc-section { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--gse-semantic-container-md-gap); min-width: 0; overflow-x: auto; padding: var(--gse-semantic-container-lg-padding); background-color: var(--gse-semantic-background-container-elevated-default); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-md); color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-sc-heading { display: block; font-family: var(--gse-semantic-heading-sm-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); font-weight: var(--gse-semantic-heading-sm-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-sc-text { display: block; max-width: 80ch; font-family: var(--gse-semantic-body-md-regular-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-regular-fontSize); line-height: var(--gse-semantic-body-md-regular-lineHeight); font-weight: var(--gse-semantic-body-md-regular-fontWeight); color: var(--gse-semantic-foreground-container-midEmphasis); }\n.flare-sc-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gse-semantic-container-md-gap); }\n.flare-sc-stack { display: flex; flex-direction: column; gap: var(--gse-semantic-container-md-gap); }\n.flare-sc-field { width: 320px; max-width: 100%; }\n.flare-sc-label { min-width: 120px; font-size: var(--gse-semantic-body-sm-regular-fontSize); color: var(--gse-semantic-foreground-container-midEmphasis); }\n.flare-sc-choice { display: flex; align-items: center; gap: var(--gse-semantic-container-sm-gap); color: var(--gse-semantic-foreground-container-highEmphasis); font-size: var(--gse-semantic-body-md-regular-fontSize); }\n.flare-sc-cell { font-size: var(--gse-semantic-body-sm-regular-fontSize); line-height: var(--gse-semantic-body-sm-regular-lineHeight); color: var(--gse-semantic-foreground-container-midEmphasis); overflow-wrap: anywhere; }\n.flare-sc-frame { position: relative; box-sizing: border-box; overflow: hidden; padding: var(--gse-semantic-container-md-padding); background-color: var(--gse-semantic-background-container-page-tonalSubtle); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-sm); } /* contains overlay demos so nothing leaves the page */\n.flare-sc-section .flare-grid { padding-inline: 0; }\n.flare-sc-section.flare-sc-reading { max-width: calc(80ch + 2 * var(--gse-semantic-container-lg-padding)); font-size: var(--gse-semantic-body-md-regular-fontSize); } /* Index: cards as wide as the text measure (80ch) */\n/* App bar buttons: one quiet outlined look for the four, the current colour mode shown as selected (from the page attribute flare-mode, no model state) */\n.flare-appbar .btn.btn-subtle { border-color: var(--gse-semantic-border-interactive-tertiary-divider); }\nhtml:not([flare-mode=\"dark\"]) .flare-appbar .btn.flare-sc-mode-light, html[flare-mode=\"dark\"] .flare-appbar .btn.flare-sc-mode-dark,\nhtml:not([flare-mode=\"dark\"]) .flare-appbar .btn.flare-sc-mode-light:hover, html[flare-mode=\"dark\"] .flare-appbar .btn.flare-sc-mode-dark:hover { background-color: var(--gse-semantic-background-interactive-primary-default); border-color: var(--gse-semantic-background-interactive-primary-default); color: var(--gse-semantic-foreground-interactive-primary-default); }\n@media (max-width: 743px) {\n  .flare-sc-page { padding-inline: var(--gse-semantic-grid-mobile-margin); }\n  .btn.flare-sc-hide-narrow { display: none; }\n}",
+   "actions": [
+    {
+     "name": "InitMenu",
+     "flow": [
+      {
+       "kind": "javaScript",
+       "name": "Measure",
+       "javaScript": "$parameters.IsNarrow = window.matchMedia('(max-width: 743px)').matches;",
+       "outputs": [
+        {
+         "name": "IsNarrow",
+         "type": "Boolean"
+        }
+       ]
+      },
+      {
+       "kind": "assign",
+       "assign": {
+        "MenuOpen": "not Measure.IsNarrow"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleMenu",
+     "flow": [
+      {
+       "kind": "assign",
+       "assign": {
+        "MenuOpen": "not MenuOpen"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleWide",
+     "flow": [
+      {
+       "kind": "assign",
+       "assign": {
+        "MenuWide": "not MenuWide"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SyncMode",
+     "flow": [
+      {
+       "kind": "javaScript",
+       "name": "Sync",
+       "javaScript": "var dark = document.documentElement.getAttribute('flare-mode') === 'dark'; document.querySelectorAll('.flare-sc-mode-light').forEach(function (b) { b.setAttribute('aria-pressed', String(!dark)); }); document.querySelectorAll('.flare-sc-mode-dark').forEach(function (b) { b.setAttribute('aria-pressed', String(dark)); });"
+      }
+     ]
+    },
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      },
+      {
+       "kind": "execute",
+       "name": "SyncLight",
+       "action": "SyncMode"
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      },
+      {
+       "kind": "execute",
+       "name": "SyncDark",
+       "action": "SyncMode"
+      }
+     ]
+    },
+    {
+     "name": "GoIndex",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Index"
+      }
+     ]
+    },
+    {
+     "name": "GoColours",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Colours"
+      }
+     ]
+    },
+    {
+     "name": "GoTypography",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Typography"
+      }
+     ]
+    },
+    {
+     "name": "GoFoundations",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Foundations"
+      }
+     ]
+    },
+    {
+     "name": "GoShell",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Shell"
+      }
+     ]
+    },
+    {
+     "name": "GoIcons",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Icons"
+      }
+     ]
+    },
+    {
+     "name": "GoActions",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Actions"
+      }
+     ]
+    },
+    {
+     "name": "GoForms",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Forms"
+      }
+     ]
+    },
+    {
+     "name": "GoNavigation",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Navigation"
+      }
+     ]
+    },
+    {
+     "name": "GoFeedback",
+     "flow": [
+      {
+       "kind": "destination",
+       "screen": "Feedback"
+      }
+     ]
+    }
+   ],
+   "widgets": [
+    {
+     "type": "BlockInstance",
+     "name": "App",
+     "sourceBlock": "LayoutApp",
+     "args": {
+      "AppName": "\"Flare Showcase\"",
+      "MenuOpen": "MenuOpen",
+      "MenuWide": "MenuWide"
+     },
+     "placeholders": {
+      "AppBarStart": [
+       {
+        "type": "Button",
+        "name": "MenuButton",
+        "style": "\"btn btn-subtle\"",
+        "onClick": "ToggleMenu",
+        "children": [
+         {
+          "type": "Text",
+          "text": "Menu"
+         }
+        ]
+       }
+      ],
+      "AppBarActions": [
+       {
+        "type": "Button",
+        "name": "LightBtn",
+        "style": "\"btn btn-subtle flare-sc-mode-btn flare-sc-mode-light\"",
+        "onClick": "UseLight",
+        "children": [
+         {
+          "type": "Text",
+          "text": "Light"
+         }
+        ],
+        "attributes": {
+         "aria-pressed": "\"true\""
+        }
+       },
+       {
+        "type": "Button",
+        "name": "DarkBtn",
+        "style": "\"btn btn-subtle flare-sc-mode-btn flare-sc-mode-dark\"",
+        "onClick": "UseDark",
+        "children": [
+         {
+          "type": "Text",
+          "text": "Dark"
+         }
+        ],
+        "attributes": {
+         "aria-pressed": "\"false\""
+        }
+       },
+       {
+        "type": "Button",
+        "name": "WideButton",
+        "style": "\"btn btn-subtle flare-sc-hide-narrow\"",
+        "onClick": "ToggleWide",
+        "children": [
+         {
+          "type": "Text",
+          "text": "Two levels"
+         }
+        ]
+       }
+      ],
+      "SideNavItems": [
+       {
+        "type": "BlockInstance",
+        "name": "NavIndex",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Index\"",
+         "IsActive": "Active = \"Index\""
+        },
+        "events": {
+         "OnClick": "GoIndex"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavColours",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Colours\"",
+         "IsActive": "Active = \"Colours\""
+        },
+        "events": {
+         "OnClick": "GoColours"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavTypography",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Typography\"",
+         "IsActive": "Active = \"Typography\""
+        },
+        "events": {
+         "OnClick": "GoTypography"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavFoundations",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Foundations\"",
+         "IsActive": "Active = \"Foundations\""
+        },
+        "events": {
+         "OnClick": "GoFoundations"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavShell",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Shell\"",
+         "IsActive": "Active = \"Shell\""
+        },
+        "events": {
+         "OnClick": "GoShell"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavIcons",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Icons\"",
+         "IsActive": "Active = \"Icons\""
+        },
+        "events": {
+         "OnClick": "GoIcons"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavActions",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Actions\"",
+         "IsActive": "Active = \"Actions\""
+        },
+        "events": {
+         "OnClick": "GoActions"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavForms",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Forms\"",
+         "IsActive": "Active = \"Forms\""
+        },
+        "events": {
+         "OnClick": "GoForms"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavNavigation",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Navigation\"",
+         "IsActive": "Active = \"Navigation\""
+        },
+        "events": {
+         "OnClick": "GoNavigation"
+        }
+       },
+       {
+        "type": "BlockInstance",
+        "name": "NavFeedback",
+        "sourceBlock": "SideNavItem",
+        "args": {
+         "Label": "\"Feedback\"",
+         "IsActive": "Active = \"Feedback\""
+        },
+        "events": {
+         "OnClick": "GoFeedback"
+        }
+       }
+      ],
+      "MainContent": [
+       {
+        "type": "Placeholder",
+        "name": "Content"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Index",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Colours",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Typography",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Foundations",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Shell",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Icons",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Actions",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Forms",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Navigation",
+   "anonymous": true,
+   "registered": false
+  },
+  {
+   "op": "setAccess",
+   "screen": "Feedback",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Index",
+   "title": "\"Flare Theme showcase\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Index\""
+   },
+   "styleSheet": "",
+   "actions": [],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Flare Theme showcase\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"A Dev-only sandbox to review the Flare theme (Spark: Flare 4.0): design tokens, the page shell and the components, in light and dark.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionAbout",
+        "style": "\"flare-sc-section flare-sc-reading\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "HeadAbout",
+          "value": "\"What Flare is\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Expression",
+          "name": "AboutText",
+          "value": "\"Flare is the Genesys design system theme for OutSystems Reactive apps, built from the Spark: Flare 4.0 tokens. The theme module (Flare_TH) holds the style sheet and the page layouts; the library module (Flare_LIB) holds reusable blocks, icons and helper actions. This app only shows them and is never deployed.\"",
+          "style": "\"flare-sc-text\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionUse",
+        "style": "\"flare-sc-section flare-sc-reading\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "HeadUse",
+          "value": "\"How to use it\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Expression",
+          "name": "UseMenu",
+          "value": "\"Open a screen from the side menu: tokens (Colours, Typography, Foundations), page shell (Shell, Icons) and components (Actions, Forms, Navigation, Feedback).\"",
+          "style": "\"flare-sc-text\""
+         },
+         {
+          "type": "Expression",
+          "name": "UseMode",
+          "value": "\"Use Light and Dark in the app bar to switch the colour mode of the page. Check every screen in both modes.\"",
+          "style": "\"flare-sc-text\""
+         },
+         {
+          "type": "Expression",
+          "name": "UseBar",
+          "value": "\"Menu shows or hides the side menu; Two levels widens it to the width used for two navigation levels.\"",
+          "style": "\"flare-sc-text\""
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "isDefault": true
+  },
+  {
+   "name": "Colours",
+   "title": "\"Colours\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Colours\""
+   },
+   "styleSheet": ".flare-sw { display: block; width: 56px; height: 24px; border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-sm); }\n.flare-sw-dark { display: block; }\n.flare-sw-001 { background-color: var(--gse-semantic-background-interactive-primary-default); }\n.flare-sw-002 { background-color: var(--gse-semantic-background-interactive-primary-hover); }\n.flare-sw-003 { background-color: var(--gse-semantic-background-interactive-primary-active); }\n.flare-sw-004 { background-color: var(--gse-semantic-background-interactive-secondary-default); }\n.flare-sw-005 { background-color: var(--gse-semantic-background-interactive-secondary-hover); }\n.flare-sw-006 { background-color: var(--gse-semantic-background-interactive-secondary-active); }\n.flare-sw-007 { background-color: var(--gse-semantic-background-interactive-tertiary-default); }\n.flare-sw-008 { background-color: var(--gse-semantic-background-interactive-tertiary-hover); }\n.flare-sw-009 { background-color: var(--gse-semantic-background-interactive-tertiary-active); }\n.flare-sw-010 { background-color: var(--gse-semantic-background-interactive-ghost-default); }\n.flare-sw-011 { background-color: var(--gse-semantic-background-interactive-ghost-hover); }\n.flare-sw-012 { background-color: var(--gse-semantic-background-interactive-ghost-active); }\n.flare-sw-013 { background-color: var(--gse-semantic-background-interactive-subtle-default); }\n.flare-sw-014 { background-color: var(--gse-semantic-background-interactive-subtle-hover); }\n.flare-sw-015 { background-color: var(--gse-semantic-background-interactive-subtle-active); }\n.flare-sw-016 { background-color: var(--gse-semantic-background-interactive-danger-default); }\n.flare-sw-017 { background-color: var(--gse-semantic-background-interactive-danger-hover); }\n.flare-sw-018 { background-color: var(--gse-semantic-background-interactive-danger-active); }\n.flare-sw-019 { background-color: var(--gse-semantic-background-container-page-default); }\n.flare-sw-020 { background-color: var(--gse-semantic-background-container-page-tonalSubtle); }\n.flare-sw-021 { background-color: var(--gse-semantic-background-container-page-tonalMedium); }\n.flare-sw-022 { background-color: var(--gse-semantic-background-container-page-tonalHigh); }\n.flare-sw-023 { background-color: var(--gse-semantic-background-container-elevated-default); }\n.flare-sw-024 { background-color: var(--gse-semantic-background-container-elevated-hover); }\n.flare-sw-025 { background-color: var(--gse-semantic-background-container-elevated-active); }\n.flare-sw-026 { background-color: var(--gse-semantic-background-container-elevated-error); }\n.flare-sw-027 { background-color: var(--gse-semantic-background-container-elevated-header); }\n.flare-sw-028 { background-color: var(--gse-semantic-background-container-elevated-activeSubtle); }\n.flare-sw-029 { background-color: var(--gse-semantic-background-container-highConstrast-default); }\n.flare-sw-030 { background-color: var(--gse-semantic-background-container-highConstrast-hover); }\n.flare-sw-031 { background-color: var(--gse-semantic-background-container-highConstrast-active); }\n.flare-sw-032 { background-color: var(--gse-semantic-background-container-chatBubble-agent); }\n.flare-sw-033 { background-color: var(--gse-semantic-background-container-chatBubble-costumer); }\n.flare-sw-034 { background-color: var(--gse-semantic-background-container-chatBubble-bot); }\n.flare-sw-035 { background-color: var(--gse-semantic-background-container-chatBubble-public); }\n.flare-sw-036 { background-color: var(--gse-semantic-background-container-chatBubble-digitalConsultation); }\n.flare-sw-037 { background-color: var(--gse-semantic-background-formControl-textInput-track); }\n.flare-sw-038 { background-color: var(--gse-semantic-background-formControl-clickInput-track); }\n.flare-sw-039 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMedium); }\n.flare-sw-040 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtle); }\n.flare-sw-041 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMediumVariant2); }\n.flare-sw-042 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant2); }\n.flare-sw-043 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMediumVariant3); }\n.flare-sw-044 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant3); }\n.flare-sw-045 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMediumVariant4); }\n.flare-sw-046 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant4); }\n.flare-sw-047 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalMediumVariant5); }\n.flare-sw-048 { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant5); }\n.flare-sw-049 { background-color: var(--gse-semantic-background-system-status-available); }\n.flare-sw-050 { background-color: var(--gse-semantic-background-system-status-busy); }\n.flare-sw-051 { background-color: var(--gse-semantic-background-system-status-away); }\n.flare-sw-052 { background-color: var(--gse-semantic-background-system-status-onQueue); }\n.flare-sw-053 { background-color: var(--gse-semantic-background-system-status-offline); }\n.flare-sw-054 { background-color: var(--gse-semantic-background-system-status-outOfOffice); }\n.flare-sw-055 { background-color: var(--gse-semantic-background-system-status-notification); }\n.flare-sw-056 { background-color: var(--gse-semantic-background-system-status-availableReduced); }\n.flare-sw-057 { background-color: var(--gse-semantic-background-system-status-busyReduced); }\n.flare-sw-058 { background-color: var(--gse-semantic-background-system-status-awayReduced); }\n.flare-sw-059 { background-color: var(--gse-semantic-background-system-status-onQueueReduced); }\n.flare-sw-060 { background-color: var(--gse-semantic-background-system-status-offlineReduced); }\n.flare-sw-061 { background-color: var(--gse-semantic-background-system-status-outOfOfficeReduced); }\n.flare-sw-062 { background-color: var(--gse-semantic-background-system-status-availableReducedVariant2); }\n.flare-sw-063 { background-color: var(--gse-semantic-background-system-status-busyReducedVariant2); }\n.flare-sw-064 { background-color: var(--gse-semantic-background-system-status-awayReducedVariant2); }\n.flare-sw-065 { background-color: var(--gse-semantic-background-system-status-onQueueReducedVariant2); }\n.flare-sw-066 { background-color: var(--gse-semantic-background-system-status-offlineReducedVariant2); }\n.flare-sw-067 { background-color: var(--gse-semantic-background-system-status-outOfOfficeReducedVariant2); }\n.flare-sw-068 { background-color: var(--gse-semantic-background-system-progressAndLoading-default); }\n.flare-sw-069 { background-color: var(--gse-semantic-background-system-progressAndLoading-progressed); }\n.flare-sw-070 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent1); }\n.flare-sw-071 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent2); }\n.flare-sw-072 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent3); }\n.flare-sw-073 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent4); }\n.flare-sw-074 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent5); }\n.flare-sw-075 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent6); }\n.flare-sw-076 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent7); }\n.flare-sw-077 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent8); }\n.flare-sw-078 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent9); }\n.flare-sw-079 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent10); }\n.flare-sw-080 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent11); }\n.flare-sw-081 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent12); }\n.flare-sw-082 { background-color: var(--gse-semantic-background-system-customAccents-bold-accent13); }\n.flare-sw-083 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent1); }\n.flare-sw-084 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent2); }\n.flare-sw-085 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent3); }\n.flare-sw-086 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent4); }\n.flare-sw-087 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent5); }\n.flare-sw-088 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent6); }\n.flare-sw-089 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent7); }\n.flare-sw-090 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent8); }\n.flare-sw-091 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent9); }\n.flare-sw-092 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent10); }\n.flare-sw-093 { background-color: var(--gse-semantic-background-system-customAccents-subtle-accent11); }\n.flare-sw-094 { background-color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-sw-095 { background-color: var(--gse-semantic-foreground-container-midEmphasis); }\n.flare-sw-096 { background-color: var(--gse-semantic-foreground-container-lowEmphasis); }\n.flare-sw-097 { background-color: var(--gse-semantic-foreground-interactive-link-default); }\n.flare-sw-098 { background-color: var(--gse-semantic-foreground-interactive-link-active); }\n.flare-sw-099 { background-color: var(--gse-semantic-foreground-interactive-link-hover); }\n.flare-sw-100 { background-color: var(--gse-semantic-foreground-interactive-link-visited); }\n.flare-sw-101 { background-color: var(--gse-semantic-foreground-container-highContrast-highEmphasis); }\n.flare-sw-102 { background-color: var(--gse-semantic-foreground-container-highContrast-midEmphasis); }\n.flare-sw-103 { background-color: var(--gse-semantic-foreground-container-highContrast-lowEmphasis); }\n.flare-sw-104 { background-color: var(--gse-semantic-foreground-container-highContrast-brand); }\n.flare-sw-105 { background-color: var(--gse-semantic-foreground-interactive-primary-default); }\n.flare-sw-106 { background-color: var(--gse-semantic-foreground-interactive-primary-active); }\n.flare-sw-107 { background-color: var(--gse-semantic-foreground-interactive-primary-hover); }\n.flare-sw-108 { background-color: var(--gse-semantic-foreground-interactive-secondary-default); }\n.flare-sw-109 { background-color: var(--gse-semantic-foreground-interactive-secondary-active); }\n.flare-sw-110 { background-color: var(--gse-semantic-foreground-interactive-secondary-hover); }\n.flare-sw-111 { background-color: var(--gse-semantic-foreground-interactive-tertiary-default); }\n.flare-sw-112 { background-color: var(--gse-semantic-foreground-interactive-tertiary-active); }\n.flare-sw-113 { background-color: var(--gse-semantic-foreground-interactive-tertiary-hover); }\n.flare-sw-114 { background-color: var(--gse-semantic-foreground-interactive-ghost-default); }\n.flare-sw-115 { background-color: var(--gse-semantic-foreground-interactive-ghost-active); }\n.flare-sw-116 { background-color: var(--gse-semantic-foreground-interactive-ghost-hover); }\n.flare-sw-117 { background-color: var(--gse-semantic-foreground-interactive-subtle-default); }\n.flare-sw-118 { background-color: var(--gse-semantic-foreground-interactive-subtle-active); }\n.flare-sw-119 { background-color: var(--gse-semantic-foreground-interactive-subtle-hover); }\n.flare-sw-120 { background-color: var(--gse-semantic-foreground-interactive-danger-default); }\n.flare-sw-121 { background-color: var(--gse-semantic-foreground-interactive-danger-active); }\n.flare-sw-122 { background-color: var(--gse-semantic-foreground-interactive-danger-hover); }\n.flare-sw-123 { background-color: var(--gse-semantic-foreground-interactive-indicator-default); }\n.flare-sw-124 { background-color: var(--gse-semantic-foreground-formControl-textInput-placeholder); }\n.flare-sw-125 { background-color: var(--gse-semantic-foreground-formControl-textInput-populated); }\n.flare-sw-126 { background-color: var(--gse-semantic-foreground-formControl-textInput-icon); }\n.flare-sw-127 { background-color: var(--gse-semantic-foreground-formControl-clickInput-enabled); }\n.flare-sw-128 { background-color: var(--gse-semantic-foreground-formControl-clickInput-selected); }\n.flare-sw-129 { background-color: var(--gse-semantic-foreground-formControl-clickInput-hover); }\n.flare-sw-130 { background-color: var(--gse-semantic-foreground-formControl-clickInput-active); }\n.flare-sw-131 { background-color: var(--gse-semantic-foreground-formControl-clickInput-error); }\n.flare-sw-132 { background-color: var(--gse-semantic-foreground-formControl-label-default); }\n.flare-sw-133 { background-color: var(--gse-semantic-foreground-formControl-label-requiredAccent); }\n.flare-sw-134 { background-color: var(--gse-semantic-foreground-formControl-label-optionalAccent); }\n.flare-sw-135 { background-color: var(--gse-semantic-foreground-formControl-label-tooltip); }\n.flare-sw-136 { background-color: var(--gse-semantic-foreground-formControl-helpText-default); }\n.flare-sw-137 { background-color: var(--gse-semantic-foreground-formControl-helpText-error); }\n.flare-sw-138 { background-color: var(--gse-semantic-foreground-system-info-highEmphasis); }\n.flare-sw-139 { background-color: var(--gse-semantic-foreground-system-info-accent); }\n.flare-sw-140 { background-color: var(--gse-semantic-foreground-system-success-highEmphasis); }\n.flare-sw-141 { background-color: var(--gse-semantic-foreground-system-success-accent); }\n.flare-sw-142 { background-color: var(--gse-semantic-foreground-system-warning-highEmphasis); }\n.flare-sw-143 { background-color: var(--gse-semantic-foreground-system-warning-accent); }\n.flare-sw-144 { background-color: var(--gse-semantic-foreground-system-error-highEmphasis); }\n.flare-sw-145 { background-color: var(--gse-semantic-foreground-system-error-accent); }\n.flare-sw-146 { background-color: var(--gse-semantic-foreground-system-customAccents-light); }\n.flare-sw-147 { background-color: var(--gse-semantic-border-container-edges-highEmphasis); }\n.flare-sw-148 { background-color: var(--gse-semantic-border-container-edges-hover); }\n.flare-sw-149 { background-color: var(--gse-semantic-border-container-edges-enabled); }\n.flare-sw-150 { background-color: var(--gse-semantic-border-container-edges-active); }\n.flare-sw-151 { background-color: var(--gse-semantic-border-container-edges-default); }\n.flare-sw-152 { background-color: var(--gse-semantic-border-container-edges-error); }\n.flare-sw-153 { background-color: var(--gse-semantic-border-container-edges-defaultLight); }\n.flare-sw-154 { background-color: var(--gse-semantic-border-container-edges-lowEmphasis); }\n.flare-sw-155 { background-color: var(--gse-semantic-border-container-edges-midEmphasis); }\n.flare-sw-156 { background-color: var(--gse-semantic-border-container-edges-dataTable-default); }\n.flare-sw-157 { background-color: var(--gse-semantic-border-container-edges-dataTable-divider); }\n.flare-sw-158 { background-color: var(--gse-semantic-border-interactive-primary-divider); }\n.flare-sw-159 { background-color: var(--gse-semantic-border-interactive-secondary-divider); }\n.flare-sw-160 { background-color: var(--gse-semantic-border-interactive-tertiary-divider); }\n.flare-sw-161 { background-color: var(--gse-semantic-border-interactive-danger-divider); }\n.flare-sw-162 { background-color: var(--gse-semantic-border-container-highConstrast-default); }\n.flare-sw-163 { background-color: var(--gse-semantic-border-container-highConstrast-enabled); }\n.flare-sw-164 { background-color: var(--gse-semantic-border-container-highConstrast-hover); }\n.flare-sw-165 { background-color: var(--gse-semantic-border-container-highConstrast-active); }\n.flare-sw-166 { background-color: var(--gse-semantic-border-formControl-textInput-default); }\n.flare-sw-167 { background-color: var(--gse-semantic-border-formControl-textInput-hover); }\n.flare-sw-168 { background-color: var(--gse-semantic-border-formControl-textInput-active); }\n.flare-sw-169 { background-color: var(--gse-semantic-border-formControl-textInput-error); }\n.flare-sw-170 { background-color: var(--gse-semantic-border-system-info); }\n.flare-sw-171 { background-color: var(--gse-semantic-border-system-warning); }\n.flare-sw-172 { background-color: var(--gse-semantic-border-system-success); }\n.flare-sw-173 { background-color: var(--gse-semantic-border-system-error); }\n.flare-sw-174 { background-color: var(--gse-semantic-border-system-primary); }\n.flare-sw-175 { background-color: var(--gse-semantic-charts-categoricalData-subtle-default); }\n.flare-sw-176 { background-color: var(--gse-semantic-charts-categoricalData-category2-default); }\n.flare-sw-177 { background-color: var(--gse-semantic-charts-categoricalData-category2-shading); }\n.flare-sw-178 { background-color: var(--gse-semantic-charts-categoricalData-category8-default); }\n.flare-sw-179 { background-color: var(--gse-semantic-charts-categoricalData-category8-shading); }\n.flare-sw-180 { background-color: var(--gse-semantic-charts-categoricalData-category1-default); }\n.flare-sw-181 { background-color: var(--gse-semantic-charts-categoricalData-category1-shading); }\n.flare-sw-182 { background-color: var(--gse-semantic-charts-categoricalData-category10-default); }\n.flare-sw-183 { background-color: var(--gse-semantic-charts-categoricalData-category10-shading); }\n.flare-sw-184 { background-color: var(--gse-semantic-charts-categoricalData-category9-default); }\n.flare-sw-185 { background-color: var(--gse-semantic-charts-categoricalData-category9-shading); }\n.flare-sw-186 { background-color: var(--gse-semantic-charts-categoricalData-category6-default); }\n.flare-sw-187 { background-color: var(--gse-semantic-charts-categoricalData-category6-shading); }\n.flare-sw-188 { background-color: var(--gse-semantic-charts-categoricalData-category4-default); }\n.flare-sw-189 { background-color: var(--gse-semantic-charts-categoricalData-category4-shading); }\n.flare-sw-190 { background-color: var(--gse-semantic-charts-categoricalData-category5-default); }\n.flare-sw-191 { background-color: var(--gse-semantic-charts-categoricalData-category5-shading); }\n.flare-sw-192 { background-color: var(--gse-semantic-charts-categoricalData-category3-default); }\n.flare-sw-193 { background-color: var(--gse-semantic-charts-categoricalData-category3-shading); }\n.flare-sw-194 { background-color: var(--gse-semantic-charts-categoricalData-category7-default); }\n.flare-sw-195 { background-color: var(--gse-semantic-charts-categoricalData-category7-shading); }\n.flare-sw-196 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level1); }\n.flare-sw-197 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level2); }\n.flare-sw-198 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level3); }\n.flare-sw-199 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level4); }\n.flare-sw-200 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level5); }\n.flare-sw-201 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level6); }\n.flare-sw-202 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level7); }\n.flare-sw-203 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level8); }\n.flare-sw-204 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level9); }\n.flare-sw-205 { background-color: var(--gse-semantic-charts-numericalData-singleColor-level10); }\n.flare-sw-206 { background-color: var(--gse-semantic-charts-numericalData-multiColor-green); }\n.flare-sw-207 { background-color: var(--gse-semantic-charts-numericalData-multiColor-red); }",
+   "aggregates": [
+    {
+     "name": "GetTokens",
+     "sources": [
+      "ColourToken"
+     ],
+     "sorts": [
+      {
+       "attribute": "ColourToken.Order"
+      }
+     ],
+     "maxRecords": 500
+    }
+   ],
+   "actions": [],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Colours\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"Semantic colour tokens of Spark: Flare 4.0 with their light and dark values. Switch the colour mode in the app bar to compare.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionTokens",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "HeadTokens",
+          "value": "\"Semantic colour tokens\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "TableRecords",
+          "name": "TokenTable",
+          "source": "GetTokens.List",
+          "headerRow": [
+           {
+            "type": "HeaderCell",
+            "name": "Head0",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Token\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head1",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Light\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head2",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Dark\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head3",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Light value\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head4",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Dark value\""
+             }
+            ]
+           }
+          ],
+          "row": [
+           {
+            "type": "RowCell",
+            "name": "CellToken",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetTokens.List.Current.ColourToken.Token",
+              "name": "TokenName",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellLight",
+            "children": [
+             {
+              "type": "Container",
+              "name": "LightSwatch",
+              "style": "\"flare-sw \" + GetTokens.List.Current.ColourToken.SwatchClass",
+              "attributes": {
+               "title": "\"Light: \" + GetTokens.List.Current.ColourToken.Light"
+              }
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellDark",
+            "children": [
+             {
+              "type": "Container",
+              "name": "DarkScope",
+              "style": "\"flare-sw-dark\"",
+              "attributes": {
+               "flare-mode": "\"dark\"",
+               "title": "\"Dark: \" + GetTokens.List.Current.ColourToken.Dark"
+              },
+              "children": [
+               {
+                "type": "Container",
+                "name": "DarkSwatch",
+                "style": "\"flare-sw \" + GetTokens.List.Current.ColourToken.SwatchClass"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellLightValue",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetTokens.List.Current.ColourToken.Light",
+              "name": "LightValue",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellDarkValue",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetTokens.List.Current.ColourToken.Dark",
+              "name": "DarkValue",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Typography",
+   "title": "\"Typography\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Typography\""
+   },
+   "styleSheet": "",
+   "aggregates": [
+    {
+     "name": "GetStyles",
+     "sources": [
+      "TextStyle"
+     ],
+     "sorts": [
+      {
+       "attribute": "TextStyle.Order"
+      }
+     ],
+     "maxRecords": 500
+    }
+   ],
+   "actions": [],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Typography\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"Text styles of the theme: family, weight, size and line height, with a sample of each.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionStyles",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "HeadStyles",
+          "value": "\"Text styles\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "TableRecords",
+          "name": "StyleTable",
+          "source": "GetStyles.List",
+          "headerRow": [
+           {
+            "type": "HeaderCell",
+            "name": "Head0",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Style\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head1",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Sample\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head2",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Family\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head3",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Weight\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head4",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Size / line height\""
+             }
+            ]
+           }
+          ],
+          "row": [
+           {
+            "type": "RowCell",
+            "name": "CellStyleName",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetStyles.List.Current.TextStyle.Style",
+              "name": "StyleName",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellSample",
+            "children": [
+             {
+              "type": "Expression",
+              "name": "Sample",
+              "value": "\"The quick brown fox jumps over the lazy dog\"",
+              "style": "GetStyles.List.Current.TextStyle.ClassName"
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellFamilyText",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetStyles.List.Current.TextStyle.Family",
+              "name": "FamilyText",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellWeightText",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetStyles.List.Current.TextStyle.Weight",
+              "name": "WeightText",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellSizeText",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetStyles.List.Current.TextStyle.Size + \" / \" + GetStyles.List.Current.TextStyle.LineHeight",
+              "name": "SizeText",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Foundations",
+   "title": "\"Foundations\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Foundations\""
+   },
+   "styleSheet": ".flare-bar { height: 12px; background-color: var(--gse-semantic-background-interactive-primary-default); max-width: 100%; }\n.flare-box { width: 64px; height: 32px; border: 1px solid var(--gse-semantic-border-container-edges-default); background-color: var(--gse-semantic-background-container-elevated-default); }\n.flare-bar-001 { width: var(--gse-semantic-container-xl-gap); }\n.flare-bar-002 { width: var(--gse-semantic-container-xl-padding); }\n.flare-bar-003 { width: var(--gse-semantic-container-lg-gap); }\n.flare-bar-004 { width: var(--gse-semantic-container-lg-padding); }\n.flare-bar-005 { width: var(--gse-semantic-container-md-gap); }\n.flare-bar-006 { width: var(--gse-semantic-container-md-padding); }\n.flare-bar-007 { width: var(--gse-semantic-container-sm-gap); }\n.flare-bar-008 { width: var(--gse-semantic-container-sm-padding); }\n.flare-bar-009 { width: var(--gse-semantic-container-xs-gap); }\n.flare-bar-010 { width: var(--gse-semantic-container-xs-padding); }\n.flare-bar-011 { width: var(--gse-semantic-container-2xs-gap); }\n.flare-bar-012 { width: var(--gse-semantic-container-2xs-padding); }\n.flare-bar-013 { width: var(--gse-semantic-interactive-xl-gap); }\n.flare-bar-014 { width: var(--gse-semantic-interactive-xl-padding); }\n.flare-bar-015 { width: var(--gse-semantic-interactive-lg-gap); }\n.flare-bar-016 { width: var(--gse-semantic-interactive-lg-padding); }\n.flare-bar-017 { width: var(--gse-semantic-interactive-md-gap); }\n.flare-bar-018 { width: var(--gse-semantic-interactive-md-padding); }\n.flare-bar-019 { width: var(--gse-semantic-interactive-sm-gap); }\n.flare-bar-020 { width: var(--gse-semantic-interactive-sm-padding); }\n.flare-bar-021 { width: var(--gse-semantic-interactive-xs-padding); }\n.flare-bar-022 { width: var(--gse-semantic-formField-gap); }\n.flare-bar-023 { width: var(--gse-semantic-formField-padding); }\n.flare-bar-024 { width: var(--gse-semantic-formControl-textInput-md-padding); }\n.flare-bar-025 { width: var(--gse-semantic-formControl-textInput-sm-padding); }\n.flare-bar-026 { width: var(--gse-semantic-formControl-clickInput-gap); }\n.flare-bar-027 { width: var(--gse-semantic-formControl-clickInput-padding); }\n.flare-bar-028 { width: var(--gse-semantic-formControl-groupedInput-gap); }\n.flare-bar-029 { width: var(--gse-semantic-divider-md-padding); }\n.flare-bar-030 { width: var(--gse-semantic-divider-lg-margin); }\n.flare-bar-031 { width: var(--gse-semantic-divider-md-margin); }\n.flare-bar-032 { width: var(--gse-semantic-divider-sm-margin); }\n.flare-bar-033 { width: var(--gse-semantic-divider-xs-margin); }\n.flare-bar-034 { width: var(--gse-semantic-focusOutline-offset); }\n.flare-bar-035 { width: var(--gse-semantic-size-container-xl); }\n.flare-bar-036 { width: var(--gse-semantic-size-container-lg); }\n.flare-bar-037 { width: var(--gse-semantic-size-container-md); }\n.flare-bar-038 { width: var(--gse-semantic-size-container-sm-height); }\n.flare-bar-039 { width: var(--gse-semantic-size-container-sm-minHeight); }\n.flare-bar-040 { width: var(--gse-semantic-size-container-xs-height); }\n.flare-bar-041 { width: var(--gse-semantic-size-container-xs-minHeight); }\n.flare-bar-042 { width: var(--gse-semantic-size-container-2xs); }\n.flare-bar-043 { width: var(--gse-semantic-size-container-3xs); }\n.flare-bar-044 { width: var(--gse-semantic-size-container-4xs); }\n.flare-bar-045 { width: var(--gse-semantic-size-interactive-xl); }\n.flare-bar-046 { width: var(--gse-semantic-size-interactive-md); }\n.flare-bar-047 { width: var(--gse-semantic-size-interactive-sm); }\n.flare-bar-048 { width: var(--gse-semantic-size-interactive-xs); }\n.flare-bar-049 { width: var(--gse-semantic-size-formControl-textInput-lg-height); }\n.flare-bar-050 { width: var(--gse-semantic-size-formControl-textInput-md-height); }\n.flare-bar-051 { width: var(--gse-semantic-size-formControl-clickInput-md); }\n.flare-bar-052 { width: var(--gse-semantic-size-formControl-clickInput-sm); }\n.flare-bar-053 { width: var(--gse-semantic-size-divider-width); }\n.flare-bar-054 { width: var(--gse-semantic-size-divider-trackHeight); }\n.flare-bar-055 { width: var(--gse-semantic-size-divider-tabIndicatorWidth); }\n.flare-bar-056 { width: var(--gse-semantic-size-assets-xs); }\n.flare-bar-057 { width: var(--gse-semantic-size-assets-sm); }\n.flare-bar-058 { width: var(--gse-semantic-size-assets-md); }\n.flare-bar-059 { width: var(--gse-semantic-size-assets-lg); }\n.flare-bar-060 { width: var(--gse-semantic-size-assets-xl); }\n.flare-rad-061 { border-radius: var(--gse-semantic-radius-container-sm); }\n.flare-rad-062 { border-radius: var(--gse-semantic-radius-container-md); }\n.flare-rad-063 { border-radius: var(--gse-semantic-radius-container-lg); }\n.flare-rad-064 { border-radius: var(--gse-semantic-radius-container-full); }\n.flare-rad-065 { border-radius: var(--gse-semantic-radius-interactive-sm); }\n.flare-rad-066 { border-radius: var(--gse-semantic-radius-interactive-lg); }\n.flare-rad-067 { border-radius: var(--gse-semantic-radius-interactive-xl); }\n.flare-rad-068 { border-radius: var(--gse-semantic-radius-formControl-textInput-sm); }\n.flare-rad-069 { border-radius: var(--gse-semantic-radius-formControl-textInput-md); }\n.flare-rad-070 { border-radius: var(--gse-semantic-radius-formControl-textInput-lg); }\n.flare-rad-071 { border-radius: var(--gse-semantic-radius-focusOutline-xs); }\n.flare-rad-072 { border-radius: var(--gse-semantic-radius-focusOutline-sm); }\n.flare-rad-073 { border-radius: var(--gse-semantic-radius-focusOutline-md); }\n.flare-rad-074 { border-radius: var(--gse-semantic-radius-focusOutline-lg); }\n.flare-rad-075 { border-radius: var(--gse-semantic-radius-focusOutline-xl); }\n.flare-rad-076 { border-radius: var(--gse-semantic-radius-focusOutline-full); }\n.flare-bw-077 { border-width: var(--gse-semantic-borderWidth-container-edges); }\n.flare-bw-078 { border-width: var(--gse-semantic-borderWidth-container-divider); }\n.flare-bw-079 { border-width: var(--gse-semantic-borderWidth-focusOutline-sm); }\n.flare-bw-080 { border-width: var(--gse-semantic-borderWidth-focusOutline-md); }\n.flare-bw-081 { border-width: var(--gse-semantic-borderWidth-formControl-textInput-edges); }\n.flare-bw-082 { border-width: var(--gse-semantic-borderWidth-formControl-textInput-divider); }\n.flare-bw-083 { border-width: var(--gse-semantic-borderWidth-formControl-clickInput-handle); }\n.flare-bw-084 { border-width: var(--gse-semantic-borderWidth-interactive-divider-lg); }\n.flare-bw-085 { border-width: var(--gse-semantic-borderWidth-interactive-divider-sm); }\n.flare-bw-086 { border-width: var(--gse-semantic-borderWidth-interactive-edges); }",
+   "aggregates": [
+    {
+     "name": "GetScales",
+     "sources": [
+      "ScaleToken"
+     ],
+     "sorts": [
+      {
+       "attribute": "ScaleToken.Order"
+      }
+     ],
+     "maxRecords": 1000
+    }
+   ],
+   "actions": [],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Foundations\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"Spacing, size, radius, border, layout and elevation tokens, with a visual where there is one.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionScales",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "HeadScales",
+          "value": "\"Scale tokens\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "TableRecords",
+          "name": "ScaleTable",
+          "source": "GetScales.List",
+          "headerRow": [
+           {
+            "type": "HeaderCell",
+            "name": "Head0",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Group\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head1",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Token\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head2",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Value\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head3",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Visual\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "Head4",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Name\""
+             }
+            ]
+           }
+          ],
+          "row": [
+           {
+            "type": "RowCell",
+            "name": "CellGroupText",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetScales.List.Current.ScaleToken.Group",
+              "name": "GroupText",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellTokenText",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetScales.List.Current.ScaleToken.Token",
+              "name": "TokenText",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellValueText",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetScales.List.Current.ScaleToken.Value",
+              "name": "ValueText",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellVisual",
+            "children": [
+             {
+              "type": "Container",
+              "name": "Visual",
+              "style": "If(GetScales.List.Current.ScaleToken.VisualClass = \"\", \"\", If(GetScales.List.Current.ScaleToken.Group = \"radius\" or GetScales.List.Current.ScaleToken.Group = \"border\", \"flare-box \", \"flare-bar \") + GetScales.List.Current.ScaleToken.VisualClass)"
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellDocText",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "GetScales.List.Current.ScaleToken.Documented",
+              "name": "DocText",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Shell",
+   "title": "\"Shell\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Shell\""
+   },
+   "styleSheet": ".flare-demo-cell { min-height: var(--gse-semantic-size-container-xl); display: flex; align-items: center; justify-content: center; border: var(--gse-semantic-size-divider-width) solid var(--gse-semantic-border-container-edges-default); background-color: var(--gse-semantic-background-container-elevated-default); color: var(--gse-semantic-foreground-container-midEmphasis); border-radius: var(--gse-semantic-radius-container-sm); }",
+   "actions": [],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Shell\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"The app bar above and the side menu on the left are the real shell (LayoutApp from Flare_TH, here wrapped by LayoutShowcase); this page is its content area. Try Menu and Two levels in the app bar.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionGrid",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "HeadGrid",
+          "value": "\"Grid: 12 columns, 24px margin, 16px gutter\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Expression",
+          "name": "Note",
+          "value": "\"Below 744px the grid has 4 columns and a 12px gutter. Wide spans take the full row on mobile.\"",
+          "style": "\"flare-sc-text\""
+         },
+         {
+          "type": "Container",
+          "name": "RowTwelve",
+          "style": "\"flare-grid\"",
+          "children": [
+           {
+            "type": "Container",
+            "name": "flarecol1C1",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "1"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C2",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "2"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C3",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "3"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C4",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "4"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C5",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "5"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C6",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "6"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C7",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "7"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C8",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "8"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C9",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "9"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C10",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "10"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C11",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "11"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol1C12",
+            "style": "\"flare-demo-cell flare-col-1\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "12"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "RowThree",
+          "style": "\"flare-grid\"",
+          "children": [
+           {
+            "type": "Container",
+            "name": "flarecol4C1",
+            "style": "\"flare-demo-cell flare-col-4\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "1"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol4C2",
+            "style": "\"flare-demo-cell flare-col-4\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "2"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol4C3",
+            "style": "\"flare-demo-cell flare-col-4\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "3"
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "RowTwo",
+          "style": "\"flare-grid\"",
+          "children": [
+           {
+            "type": "Container",
+            "name": "flarecol6C1",
+            "style": "\"flare-demo-cell flare-col-6\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "1"
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "flarecol6C2",
+            "style": "\"flare-demo-cell flare-col-6\"",
+            "children": [
+             {
+              "type": "Text",
+              "text": "2"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Icons",
+   "title": "\"Icons\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Icons\""
+   },
+   "styleSheet": "",
+   "aggregates": [
+    {
+     "name": "GetIcons",
+     "sources": [
+      "IconName"
+     ],
+     "sorts": [
+      {
+       "attribute": "IconName.Order"
+      }
+     ],
+     "maxRecords": 1000
+    }
+   ],
+   "actions": [],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Icons\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"Font Awesome 4.6.3, self-hosted in Flare_TH and shown with the FlareIcon block of Flare_LIB.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionSizes",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "HeadSizes",
+          "value": "\"Sizes and accessibility\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "DemoSm",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "BlockInstance",
+            "name": "IconSm",
+            "sourceBlock": "FlareIcon",
+            "args": {
+             "Name": "\"sign-out\"",
+             "Size": "\"sm\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "LabelSm",
+            "value": "\"sm 16px\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "DemoMd",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "BlockInstance",
+            "name": "IconMd",
+            "sourceBlock": "FlareIcon",
+            "args": {
+             "Name": "\"sign-out\"",
+             "Size": "\"md\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "LabelMd",
+            "value": "\"md 24px (default)\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "DemoLg",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "BlockInstance",
+            "name": "IconLg",
+            "sourceBlock": "FlareIcon",
+            "args": {
+             "Name": "\"sign-out\"",
+             "Size": "\"lg\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "LabelLg",
+            "value": "\"lg 32px\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "DemoSemantic",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "BlockInstance",
+            "name": "IconSemantic",
+            "sourceBlock": "FlareIcon",
+            "args": {
+             "Name": "\"search\"",
+             "Decorative": "False",
+             "ScreenreaderText": "\"Search\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "LabelSemantic",
+            "value": "\"semantic icon (role img, label Search)\""
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionSet",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "HeadSet",
+          "value": "\"Icon set\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "TableRecords",
+          "name": "IconTable",
+          "source": "GetIcons.List",
+          "headerRow": [
+           {
+            "type": "HeaderCell",
+            "name": "HeadIcon",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Icon\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "HeadName",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Name\""
+             }
+            ]
+           },
+           {
+            "type": "HeaderCell",
+            "name": "HeadGlyph",
+            "children": [
+             {
+              "type": "Expression",
+              "value": "\"Code point\""
+             }
+            ]
+           }
+          ],
+          "row": [
+           {
+            "type": "RowCell",
+            "name": "CellIcon",
+            "children": [
+             {
+              "type": "BlockInstance",
+              "name": "IconCell",
+              "sourceBlock": "FlareIcon",
+              "args": {
+               "Name": "GetIcons.List.Current.IconName.Name"
+              }
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellName",
+            "children": [
+             {
+              "type": "Expression",
+              "name": "IconLabel",
+              "value": "GetIcons.List.Current.IconName.Name",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           },
+           {
+            "type": "RowCell",
+            "name": "CellGlyph",
+            "children": [
+             {
+              "type": "Expression",
+              "name": "GlyphText",
+              "value": "GetIcons.List.Current.IconName.Glyph",
+              "style": "\"flare-sc-cell\""
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Actions",
+   "title": "\"Actions\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Actions\""
+   },
+   "styleSheet": "",
+   "locals": [
+    {
+     "name": "Empty",
+     "type": "Text"
+    },
+    {
+     "name": "Filled",
+     "type": "Text",
+     "default": "\"Populated value\""
+    },
+    {
+     "name": "Error",
+     "type": "Text",
+     "default": "\"Wrong value\""
+    },
+    {
+     "name": "Off",
+     "type": "Text",
+     "default": "\"Disabled value\""
+    },
+    {
+     "name": "Long",
+     "type": "Text",
+     "default": "\"A longer text for the text area, to show wrapping and the field size.\""
+    }
+   ],
+   "actions": [
+    {
+     "name": "Noop",
+     "flow": []
+    }
+   ],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Actions\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"Buttons in every variant and size, links and text fields.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionButtons",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecButtons",
+          "value": "\"Buttons: variants by size, and disabled\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "RowPrimary",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "Expression",
+            "name": "LabelPrimary",
+            "value": "\"Primary\"",
+            "style": "\"flare-sc-label\""
+           },
+           {
+            "type": "Button",
+            "name": "PrimarySmall",
+            "style": "\"btn btn-primary btn-small\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Small"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "PrimaryMedium",
+            "style": "\"btn btn-primary\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Medium"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "PrimaryLarge",
+            "style": "\"btn btn-primary btn-large\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Large"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "PrimaryDisabled",
+            "style": "\"btn btn-primary\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Disabled"
+             }
+            ],
+            "enabled": "False"
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "RowSecondary",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "Expression",
+            "name": "LabelSecondary",
+            "value": "\"Secondary\"",
+            "style": "\"flare-sc-label\""
+           },
+           {
+            "type": "Button",
+            "name": "SecondarySmall",
+            "style": "\"btn btn-small\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Small"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "SecondaryMedium",
+            "style": "\"btn\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Medium"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "SecondaryLarge",
+            "style": "\"btn btn-large\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Large"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "SecondaryDisabled",
+            "style": "\"btn\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Disabled"
+             }
+            ],
+            "enabled": "False"
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "RowTertiary",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "Expression",
+            "name": "LabelTertiary",
+            "value": "\"Tertiary\"",
+            "style": "\"flare-sc-label\""
+           },
+           {
+            "type": "Button",
+            "name": "TertiarySmall",
+            "style": "\"btn btn-cancel btn-small\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Small"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "TertiaryMedium",
+            "style": "\"btn btn-cancel\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Medium"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "TertiaryLarge",
+            "style": "\"btn btn-cancel btn-large\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Large"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "TertiaryDisabled",
+            "style": "\"btn btn-cancel\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Disabled"
+             }
+            ],
+            "enabled": "False"
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "RowDanger",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "Expression",
+            "name": "LabelDanger",
+            "value": "\"Danger\"",
+            "style": "\"flare-sc-label\""
+           },
+           {
+            "type": "Button",
+            "name": "DangerSmall",
+            "style": "\"btn btn-error btn-small\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Small"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "DangerMedium",
+            "style": "\"btn btn-error\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Medium"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "DangerLarge",
+            "style": "\"btn btn-error btn-large\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Large"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "DangerDisabled",
+            "style": "\"btn btn-error\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Disabled"
+             }
+            ],
+            "enabled": "False"
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "RowGhost",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "Expression",
+            "name": "LabelGhost",
+            "value": "\"Ghost\"",
+            "style": "\"flare-sc-label\""
+           },
+           {
+            "type": "Button",
+            "name": "GhostSmall",
+            "style": "\"btn btn-ghost btn-small\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Small"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "GhostMedium",
+            "style": "\"btn btn-ghost\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Medium"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "GhostLarge",
+            "style": "\"btn btn-ghost btn-large\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Large"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "GhostDisabled",
+            "style": "\"btn btn-ghost\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Disabled"
+             }
+            ],
+            "enabled": "False"
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "RowSubtle",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "Expression",
+            "name": "LabelSubtle",
+            "value": "\"Subtle\"",
+            "style": "\"flare-sc-label\""
+           },
+           {
+            "type": "Button",
+            "name": "SubtleSmall",
+            "style": "\"btn btn-subtle btn-small\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Small"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "SubtleMedium",
+            "style": "\"btn btn-subtle\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Medium"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "SubtleLarge",
+            "style": "\"btn btn-subtle btn-large\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Large"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "SubtleDisabled",
+            "style": "\"btn btn-subtle\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Disabled"
+             }
+            ],
+            "enabled": "False"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionLinks",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecLinks",
+          "value": "\"Links\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "RowIconButtons",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "Link",
+            "name": "LinkAsButton",
+            "style": "\"btn btn-primary\"",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Link styled as button"
+             }
+            ]
+           },
+           {
+            "type": "Button",
+            "name": "IconButton",
+            "style": "\"btn btn-ghost\"",
+            "onClick": "Noop",
+            "attributes": {
+             "aria-label": "\"Search\""
+            },
+            "children": [
+             {
+              "type": "BlockInstance",
+              "name": "IconSearch",
+              "sourceBlock": "FlareIcon",
+              "args": {
+               "Name": "\"search\""
+              }
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "RowLinks",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "Link",
+            "name": "LinkDefault",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Link"
+             }
+            ]
+           },
+           {
+            "type": "Link",
+            "name": "LinkInText",
+            "onClick": "Noop",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Link in a sentence"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionFields",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecFields",
+          "value": "\"Text fields\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FieldInDefault",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblInDefault",
+            "targetWidget": "InDefault",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Default (with placeholder)"
+             }
+            ]
+           },
+           {
+            "type": "Input",
+            "name": "InDefault",
+            "variable": "Empty",
+            "prompt": "\"Placeholder text\""
+           },
+           {
+            "type": "Expression",
+            "name": "HelpDefault",
+            "value": "\"Help text below the field\"",
+            "style": "\"flare-help-text\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldInFilled",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblInFilled",
+            "targetWidget": "InFilled",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Populated"
+             }
+            ]
+           },
+           {
+            "type": "Input",
+            "name": "InFilled",
+            "variable": "Filled"
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldInError",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblInError",
+            "targetWidget": "InError",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Error"
+             }
+            ]
+           },
+           {
+            "type": "Input",
+            "name": "InError",
+            "variable": "Error",
+            "style": "\"form-control not-valid\""
+           },
+           {
+            "type": "Expression",
+            "name": "MsgError",
+            "value": "\"This value is not valid\"",
+            "style": "\"validation-message\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldInSmall",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblInSmall",
+            "targetWidget": "InSmall",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Small"
+             }
+            ]
+           },
+           {
+            "type": "Input",
+            "name": "InSmall",
+            "variable": "Filled",
+            "style": "\"form-control input-small\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldInLarge",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblInLarge",
+            "targetWidget": "InLarge",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Large"
+             }
+            ]
+           },
+           {
+            "type": "Input",
+            "name": "InLarge",
+            "variable": "Filled",
+            "style": "\"form-control input-large\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldInDisabled",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblInDisabled",
+            "targetWidget": "InDisabled",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Disabled"
+             }
+            ]
+           },
+           {
+            "type": "Input",
+            "name": "InDisabled",
+            "variable": "Off",
+            "enabled": "False"
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldArea",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblArea",
+            "targetWidget": "Area",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Text area"
+             }
+            ]
+           },
+           {
+            "type": "TextArea",
+            "name": "Area",
+            "variable": "Long"
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldAreaError",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblAreaError",
+            "targetWidget": "AreaError",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Text area, error"
+             }
+            ]
+           },
+           {
+            "type": "TextArea",
+            "name": "AreaError",
+            "variable": "Error",
+            "style": "\"form-control not-valid\""
+           },
+           {
+            "type": "Expression",
+            "name": "MsgArea",
+            "value": "\"This value is not valid\"",
+            "style": "\"validation-message\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldAreaOff",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Label",
+            "name": "LblAreaOff",
+            "targetWidget": "AreaOff",
+            "children": [
+             {
+              "type": "Text",
+              "text": "Text area, disabled"
+             }
+            ]
+           },
+           {
+            "type": "TextArea",
+            "name": "AreaOff",
+            "variable": "Off",
+            "enabled": "False"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Forms",
+   "title": "\"Forms\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Forms\""
+   },
+   "styleSheet": "\n.flare-sc-section .button-group { display: flex; }\n/* OutSystems UI: .form span.validation-message is position absolute at bottom -32px, left 0, width 100% (it expects a positioned wrapper and a reserved 24px under the input); with none it lands on the page edge. Keep it in the flow under the input. */\n.form .flare-sc-field span.validation-message { position: static; width: auto; white-space: normal; }\n.form .flare-sc-field .form-control { margin-bottom: 0; }",
+   "locals": [
+    {
+     "name": "On",
+     "type": "Boolean",
+     "default": "True"
+    },
+    {
+     "name": "Off",
+     "type": "Boolean",
+     "default": "False"
+    },
+    {
+     "name": "Name",
+     "type": "Text"
+    },
+    {
+     "name": "FileData",
+     "type": "Binary Data"
+    },
+    {
+     "name": "FileName",
+     "type": "Text"
+    },
+    {
+     "name": "SegOneSel",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "SegTwoSel",
+     "type": "Integer",
+     "default": "3"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Noop",
+     "flow": []
+    },
+    {
+     "name": "SelectSegOne",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSegOne",
+       "assign": {
+        "SegOneSel": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectSegTwo",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSegTwo",
+       "assign": {
+        "SegTwoSel": "Index"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Forms\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"Checkbox, radio, switch, dropdown, segmented control, file upload and a form with validation message and footer.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionCheck",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecCheck",
+          "value": "\"Checkbox\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "ChCbOff",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "Checkbox",
+            "name": "CbOff",
+            "variable": "Off",
+            "attributes": {
+             "aria-label": "\"Unchecked\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "TxCbOff",
+            "value": "\"Unchecked\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "ChCbOn",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "Checkbox",
+            "name": "CbOn",
+            "variable": "On",
+            "attributes": {
+             "aria-label": "\"Checked\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "TxCbOn",
+            "value": "\"Checked\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "ChCbDis",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "Checkbox",
+            "name": "CbDis",
+            "variable": "Off",
+            "enabled": "False",
+            "attributes": {
+             "aria-label": "\"Disabled\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "TxCbDis",
+            "value": "\"Disabled\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "ChCbDisOn",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "Checkbox",
+            "name": "CbDisOn",
+            "variable": "On",
+            "enabled": "False",
+            "attributes": {
+             "aria-label": "\"Disabled, checked\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "TxCbDisOn",
+            "value": "\"Disabled, checked\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "ChCbErr",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "Checkbox",
+            "name": "CbErr",
+            "variable": "Off",
+            "style": "\"not-valid\"",
+            "attributes": {
+             "aria-label": "\"Error\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "TxCbErr",
+            "value": "\"Error\""
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionRadio",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecRadio",
+          "value": "\"Radio\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "ChRaOff",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "RaOff",
+            "tag": "input",
+            "attributes": {
+             "type": "\"radio\"",
+             "name": "\"g1\"",
+             "class": "\"radio-button\"",
+             "aria-label": "\"Unselected\""
+            },
+            "children": []
+           },
+           {
+            "type": "Expression",
+            "name": "TxRaOff",
+            "value": "\"Unselected\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "ChRaOn",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "RaOn",
+            "tag": "input",
+            "attributes": {
+             "type": "\"radio\"",
+             "name": "\"g1\"",
+             "class": "\"radio-button\"",
+             "checked": "\"checked\"",
+             "aria-label": "\"Selected\""
+            },
+            "children": []
+           },
+           {
+            "type": "Expression",
+            "name": "TxRaOn",
+            "value": "\"Selected\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "ChRaDis",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "RaDis",
+            "tag": "input",
+            "attributes": {
+             "type": "\"radio\"",
+             "name": "\"g2\"",
+             "class": "\"radio-button\"",
+             "disabled": "\"disabled\"",
+             "aria-label": "\"Disabled\""
+            },
+            "children": []
+           },
+           {
+            "type": "Expression",
+            "name": "TxRaDis",
+            "value": "\"Disabled\""
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionSwitch",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecSwitch",
+          "value": "\"Switch\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "ChSwOff",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "Switch",
+            "name": "SwOff",
+            "variable": "Off",
+            "attributes": {
+             "aria-label": "\"Off\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "TxSwOff",
+            "value": "\"Off\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "ChSwOn",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "Switch",
+            "name": "SwOn",
+            "variable": "On",
+            "attributes": {
+             "aria-label": "\"On\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "TxSwOn",
+            "value": "\"On\""
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "ChSwDis",
+          "style": "\"flare-sc-choice\"",
+          "children": [
+           {
+            "type": "Switch",
+            "name": "SwDis",
+            "variable": "Off",
+            "enabled": "False",
+            "attributes": {
+             "aria-label": "\"Disabled\""
+            }
+           },
+           {
+            "type": "Expression",
+            "name": "TxSwDis",
+            "value": "\"Disabled\""
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionDrop",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecDrop",
+          "value": "\"Dropdown (native select)\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FieldDrop",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "SelDefaultWrap",
+            "tag": "div",
+            "attributes": {
+             "data-dropdown": "\"\"",
+             "class": "\"dropdown-container\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "SelDefault",
+              "tag": "select",
+              "attributes": {
+               "class": "\"dropdown-display\"",
+               "aria-label": "\"Dropdown, enabled\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "SelDefaultOpt0",
+                "tag": "option",
+                "attributes": {
+                 "value": "\"Option one\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Option one"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "SelDefaultOpt1",
+                "tag": "option",
+                "attributes": {
+                 "value": "\"Option two\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Option two"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "SelDefaultOpt2",
+                "tag": "option",
+                "attributes": {
+                 "value": "\"Option three\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Option three"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "Container",
+          "name": "FieldDropDis",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "SelDisabledWrap",
+            "tag": "div",
+            "attributes": {
+             "data-dropdown": "\"\"",
+             "class": "\"dropdown-container\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "SelDisabled",
+              "tag": "select",
+              "attributes": {
+               "class": "\"dropdown-display dropdown-disabled\"",
+               "disabled": "\"disabled\"",
+               "aria-label": "\"Dropdown, disabled\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "SelDisabledOpt0",
+                "tag": "option",
+                "attributes": {
+                 "value": "\"Option one\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Option one"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "SelDisabledOpt1",
+                "tag": "option",
+                "attributes": {
+                 "value": "\"Option two\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Option two"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "SelDisabledOpt2",
+                "tag": "option",
+                "attributes": {
+                 "value": "\"Option three\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Option three"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionSeg",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecSeg",
+          "value": "\"Segmented control\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "RowSeg",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "SegOne",
+            "tag": "div",
+            "attributes": {
+             "class": "\"button-group\"",
+             "role": "\"radiogroup\"",
+             "aria-label": "\"Segmented control SegOne\""
+            },
+            "children": [
+             {
+              "type": "Button",
+              "name": "SegOne0",
+              "style": "\"button-group-item\" + If(SegOneSel = 1, \" button-group-selected-item\", \"\")",
+              "onClick": "SelectSegOne",
+              "args": {
+               "Index": "1"
+              },
+              "attributes": {
+               "role": "\"radio\"",
+               "aria-checked": "If(SegOneSel = 1, \"true\", \"false\")"
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "One"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "SegOne1",
+              "style": "\"button-group-item\" + If(SegOneSel = 2, \" button-group-selected-item\", \"\")",
+              "onClick": "SelectSegOne",
+              "args": {
+               "Index": "2"
+              },
+              "attributes": {
+               "role": "\"radio\"",
+               "aria-checked": "If(SegOneSel = 2, \"true\", \"false\")"
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Two"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "SegOne2",
+              "style": "\"button-group-item\" + If(SegOneSel = 3, \" button-group-selected-item\", \"\")",
+              "onClick": "SelectSegOne",
+              "args": {
+               "Index": "3"
+              },
+              "attributes": {
+               "role": "\"radio\"",
+               "aria-checked": "If(SegOneSel = 3, \"true\", \"false\")"
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Three"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "SegTwo",
+            "tag": "div",
+            "attributes": {
+             "class": "\"button-group\"",
+             "role": "\"radiogroup\"",
+             "aria-label": "\"Segmented control SegTwo\""
+            },
+            "children": [
+             {
+              "type": "Button",
+              "name": "SegTwo0",
+              "style": "\"button-group-item\" + If(SegTwoSel = 1, \" button-group-selected-item\", \"\")",
+              "onClick": "SelectSegTwo",
+              "args": {
+               "Index": "1"
+              },
+              "attributes": {
+               "role": "\"radio\"",
+               "aria-checked": "If(SegTwoSel = 1, \"true\", \"false\")"
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "One"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "SegTwo1",
+              "style": "\"button-group-item\" + If(SegTwoSel = 2, \" button-group-selected-item\", \"\")",
+              "onClick": "SelectSegTwo",
+              "args": {
+               "Index": "2"
+              },
+              "attributes": {
+               "role": "\"radio\"",
+               "aria-checked": "If(SegTwoSel = 2, \"true\", \"false\")"
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Two"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "SegTwo2",
+              "style": "\"button-group-item\" + If(SegTwoSel = 3, \" button-group-selected-item\", \"\")",
+              "onClick": "SelectSegTwo",
+              "args": {
+               "Index": "3"
+              },
+              "attributes": {
+               "role": "\"radio\"",
+               "aria-checked": "If(SegTwoSel = 3, \"true\", \"false\")"
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Three"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionUp",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecUp",
+          "value": "\"File upload\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FieldUp",
+          "style": "\"flare-sc-field\"",
+          "children": [
+           {
+            "type": "Upload",
+            "name": "UpFile",
+            "fileContent": "FileData",
+            "fileName": "FileName",
+            "onChange": "Noop"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionFrm",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecFrm",
+          "value": "\"Form with validation message and footer\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Form",
+          "name": "DemoForm",
+          "children": [
+           {
+            "type": "Container",
+            "name": "FieldName",
+            "style": "\"flare-sc-field\"",
+            "children": [
+             {
+              "type": "Label",
+              "name": "LblName",
+              "targetWidget": "InName",
+              "children": [
+               {
+                "type": "Text",
+                "text": "Name"
+               }
+              ]
+             },
+             {
+              "type": "Input",
+              "name": "InName",
+              "variable": "Name",
+              "mandatory": "True"
+             },
+             {
+              "type": "Expression",
+              "name": "MsgName",
+              "value": "\"Name is required\"",
+              "style": "\"validation-message\""
+             }
+            ]
+           },
+           {
+            "type": "Container",
+            "name": "Footer",
+            "style": "\"flare-form-footer\"",
+            "children": [
+             {
+              "type": "Button",
+              "name": "FtPrimary",
+              "style": "\"btn btn-primary\"",
+              "onClick": "Noop",
+              "children": [
+               {
+                "type": "Text",
+                "text": "Save"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "FtSecondary",
+              "style": "\"btn\"",
+              "onClick": "Noop",
+              "children": [
+               {
+                "type": "Text",
+                "text": "Save draft"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "FtDismiss",
+              "style": "\"btn btn-cancel\"",
+              "onClick": "Noop",
+              "children": [
+               {
+                "type": "Text",
+                "text": "Cancel"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Navigation",
+   "title": "\"Navigation\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Navigation\""
+   },
+   "styleSheet": ".flare-comp-menu-demo { position: relative; min-height: 200px; }\n.flare-comp-menu-demo .submenu-items { position: absolute; top: 100%; left: 0; opacity: 1; transform: none; min-width: 200px; display: flex; flex-direction: column; }\n.flare-comp-panel-demo .sidebar { position: static; transform: none; height: auto; max-width: 100%; }\n/* Vertical tabs: the header (flex 0 1 auto) shrinks below its widest tab when the content takes the row, so the active tab text is clipped (right-aligned tabs: 88px text in 82.8px). Do not let it shrink. */\n.flare-sc-section .tabs-vertical > .tabs-header { flex: 0 0 auto; }\n/* OutSystems UI turns every table into stacked blocks on phone and hides the header; the demo keeps the table (the section scrolls sideways if needed) */\n.phone .flare-sc-section .table thead { display: table-header-group; }\n.phone .flare-sc-section .table tr { display: table-row; }\n.phone .flare-sc-section .table td, .phone .flare-sc-section .table th { display: table-cell; }\n/* OutSystems UI .card-title has its own 24px padding on top of the card padding: title and text did not line up */\n.flare-sc-section .card .card-title { padding: 0 0 var(--gse-semantic-container-xs-padding); }\n/* Accordion title is a Link (an anchor): keep the text colour, no underline, icon at the end of the title (spec v0.5.2) */\n.flare-sc-section a.section-expandable-title { color: inherit; text-decoration: none; }\n.flare-sc-section .section-expandable-title .section-expandable-icon { margin-left: auto; }",
+   "locals": [
+    {
+     "name": "TabH",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "TabV",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "TabR",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "SubSel",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "CurrentPage",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "OpenA",
+     "type": "Boolean",
+     "default": "True"
+    },
+    {
+     "name": "OpenB",
+     "type": "Boolean",
+     "default": "False"
+    }
+   ],
+   "actions": [
+    {
+     "name": "Noop",
+     "flow": []
+    },
+    {
+     "name": "SelectTabH",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabH",
+       "assign": {
+        "TabH": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectTabV",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabV",
+       "assign": {
+        "TabV": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectTabR",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetTabR",
+       "assign": {
+        "TabR": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectSub",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSubSel",
+       "assign": {
+        "SubSel": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "GoPage",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetPage",
+       "assign": {
+        "CurrentPage": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "PrevPage",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetPrev",
+       "assign": {
+        "CurrentPage": "If(CurrentPage > 1, CurrentPage - 1, 1)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "NextPage",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetNext",
+       "assign": {
+        "CurrentPage": "If(CurrentPage < 3, CurrentPage + 1, 3)"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleAccA",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetAccA",
+       "assign": {
+        "OpenA": "not OpenA"
+       }
+      }
+     ]
+    },
+    {
+     "name": "ToggleAccB",
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetAccB",
+       "assign": {
+        "OpenB": "not OpenB"
+       }
+      }
+     ]
+    }
+   ],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Navigation\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"Tabs, breadcrumbs, menu, pagination, table, card, tag, badge, avatar, accordion and side panel.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionTabs",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecTabs",
+          "value": "\"Tabs (horizontal and vertical)\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "TabsH",
+          "tag": "div",
+          "attributes": {
+           "class": "\"tabs\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "TabsHHead",
+            "tag": "div",
+            "attributes": {
+             "class": "\"tabs-header\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TabsHList",
+              "tag": "div",
+              "attributes": {
+               "class": "\"list ListRecords\"",
+               "role": "\"tablist\""
+              },
+              "children": [
+               {
+                "type": "Link",
+                "name": "TabsHT1",
+                "style": "\"tabs-header-tab\" + If(TabH = 1, \" active\", \"\")",
+                "onClick": "SelectTabH",
+                "args": {
+                 "Index": "1"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabH = 1, \"true\", \"false\")",
+                 "aria-controls": "TabsHPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Overview"
+                 }
+                ]
+               },
+               {
+                "type": "Link",
+                "name": "TabsHT2",
+                "style": "\"tabs-header-tab\" + If(TabH = 2, \" active\", \"\")",
+                "onClick": "SelectTabH",
+                "args": {
+                 "Index": "2"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabH = 2, \"true\", \"false\")",
+                 "aria-controls": "TabsHPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Details"
+                 }
+                ]
+               },
+               {
+                "type": "Link",
+                "name": "TabsHT3",
+                "style": "\"tabs-header-tab\" + If(TabH = 3, \" active\", \"\")",
+                "onClick": "SelectTabH",
+                "args": {
+                 "Index": "3"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabH = 3, \"true\", \"false\")",
+                 "aria-controls": "TabsHPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "History"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TabsHContent",
+            "tag": "div",
+            "attributes": {
+             "class": "\"tabs-content\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TabsHPane",
+              "tag": "div",
+              "attributes": {
+               "class": "\"tabs-content-tab open\"",
+               "role": "\"tabpanel\"",
+               "aria-labelledby": "If(TabH = 1, TabsHT1.Id, If(TabH = 2, TabsHT2.Id, TabsHT3.Id))"
+              },
+              "children": [
+               {
+                "type": "Expression",
+                "name": "TabsHText",
+                "value": "If(TabH = 1, \"Overview content\", If(TabH = 2, \"Details content\", \"History content\"))"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "TabsV",
+          "tag": "div",
+          "attributes": {
+           "class": "\"tabs tabs-vertical\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "TabsVHead",
+            "tag": "div",
+            "attributes": {
+             "class": "\"tabs-header\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TabsVList",
+              "tag": "div",
+              "attributes": {
+               "class": "\"list ListRecords\"",
+               "role": "\"tablist\""
+              },
+              "children": [
+               {
+                "type": "Link",
+                "name": "TabsVT1",
+                "style": "\"tabs-header-tab\" + If(TabV = 1, \" active\", \"\")",
+                "onClick": "SelectTabV",
+                "args": {
+                 "Index": "1"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabV = 1, \"true\", \"false\")",
+                 "aria-controls": "TabsVPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Overview"
+                 }
+                ]
+               },
+               {
+                "type": "Link",
+                "name": "TabsVT2",
+                "style": "\"tabs-header-tab\" + If(TabV = 2, \" active\", \"\")",
+                "onClick": "SelectTabV",
+                "args": {
+                 "Index": "2"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabV = 2, \"true\", \"false\")",
+                 "aria-controls": "TabsVPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Details"
+                 }
+                ]
+               },
+               {
+                "type": "Link",
+                "name": "TabsVT3",
+                "style": "\"tabs-header-tab\" + If(TabV = 3, \" active\", \"\")",
+                "onClick": "SelectTabV",
+                "args": {
+                 "Index": "3"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabV = 3, \"true\", \"false\")",
+                 "aria-controls": "TabsVPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "History"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TabsVContent",
+            "tag": "div",
+            "attributes": {
+             "class": "\"tabs-content\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TabsVPane",
+              "tag": "div",
+              "attributes": {
+               "class": "\"tabs-content-tab open\"",
+               "role": "\"tabpanel\"",
+               "aria-labelledby": "If(TabV = 1, TabsVT1.Id, If(TabV = 2, TabsVT2.Id, TabsVT3.Id))"
+              },
+              "children": [
+               {
+                "type": "Expression",
+                "name": "TabsVText",
+                "value": "If(TabV = 1, \"Overview content\", If(TabV = 2, \"Details content\", \"History content\"))"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "TabsR",
+          "tag": "div",
+          "attributes": {
+           "class": "\"tabs tabs-vertical tabs-header-right\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "TabsRHead",
+            "tag": "div",
+            "attributes": {
+             "class": "\"tabs-header\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TabsRList",
+              "tag": "div",
+              "attributes": {
+               "class": "\"list ListRecords\"",
+               "role": "\"tablist\""
+              },
+              "children": [
+               {
+                "type": "Link",
+                "name": "TabsRT1",
+                "style": "\"tabs-header-tab\" + If(TabR = 1, \" active\", \"\")",
+                "onClick": "SelectTabR",
+                "args": {
+                 "Index": "1"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabR = 1, \"true\", \"false\")",
+                 "aria-controls": "TabsRPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Overview"
+                 }
+                ]
+               },
+               {
+                "type": "Link",
+                "name": "TabsRT2",
+                "style": "\"tabs-header-tab\" + If(TabR = 2, \" active\", \"\")",
+                "onClick": "SelectTabR",
+                "args": {
+                 "Index": "2"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabR = 2, \"true\", \"false\")",
+                 "aria-controls": "TabsRPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Details"
+                 }
+                ]
+               },
+               {
+                "type": "Link",
+                "name": "TabsRT3",
+                "style": "\"tabs-header-tab\" + If(TabR = 3, \" active\", \"\")",
+                "onClick": "SelectTabR",
+                "args": {
+                 "Index": "3"
+                },
+                "attributes": {
+                 "role": "\"tab\"",
+                 "aria-selected": "If(TabR = 3, \"true\", \"false\")",
+                 "aria-controls": "TabsRPane.Id"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "History"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TabsRContent",
+            "tag": "div",
+            "attributes": {
+             "class": "\"tabs-content\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TabsRPane",
+              "tag": "div",
+              "attributes": {
+               "class": "\"tabs-content-tab open\"",
+               "role": "\"tabpanel\"",
+               "aria-labelledby": "If(TabR = 1, TabsRT1.Id, If(TabR = 2, TabsRT2.Id, TabsRT3.Id))"
+              },
+              "children": [
+               {
+                "type": "Expression",
+                "name": "TabsRText",
+                "value": "If(TabR = 1, \"Overview content\", If(TabR = 2, \"Details content\", \"History content\"))"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionBc",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecBc",
+          "value": "\"Breadcrumbs\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "Bc",
+          "tag": "nav",
+          "attributes": {
+           "class": "\"breadcrumbs-content\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "BcI1",
+            "tag": "div",
+            "attributes": {
+             "class": "\"breadcrumbs-item\""
+            },
+            "children": [
+             {
+              "type": "Link",
+              "name": "BcL1",
+              "onClick": "Noop",
+              "children": [
+               {
+                "type": "Text",
+                "text": "Home"
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "BcSep1",
+              "tag": "span",
+              "attributes": {
+               "class": "\"icon\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "/"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "BcI2",
+            "tag": "div",
+            "attributes": {
+             "class": "\"breadcrumbs-item\""
+            },
+            "children": [
+             {
+              "type": "Link",
+              "name": "BcL2",
+              "onClick": "Noop",
+              "children": [
+               {
+                "type": "Text",
+                "text": "Reports"
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "BcSep2",
+              "tag": "span",
+              "attributes": {
+               "class": "\"icon\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "/"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "BcI3",
+            "tag": "div",
+            "attributes": {
+             "class": "\"breadcrumbs-item\""
+            },
+            "children": [
+             {
+              "type": "Text",
+              "text": "Current page"
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionMenu",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecMenu",
+          "value": "\"Menu with submenu open\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "MenuDemo",
+          "tag": "div",
+          "attributes": {
+           "class": "\"flare-sc-frame flare-comp-menu-demo\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "Sub",
+            "tag": "div",
+            "attributes": {
+             "class": "\"submenu open active\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "SubHead",
+              "tag": "div",
+              "attributes": {
+               "class": "\"submenu-header\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "SubItem",
+                "tag": "span",
+                "attributes": {
+                 "class": "\"submenu-item\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Reports"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "SubItems",
+              "tag": "div",
+              "attributes": {
+               "class": "\"submenu-items\""
+              },
+              "children": [
+               {
+                "type": "Link",
+                "name": "SubA1",
+                "style": "If(SubSel = 1, \"active\", \"\")",
+                "onClick": "SelectSub",
+                "args": {
+                 "Index": "1"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Monthly"
+                 }
+                ]
+               },
+               {
+                "type": "Link",
+                "name": "SubA2",
+                "style": "If(SubSel = 2, \"active\", \"\")",
+                "onClick": "SelectSub",
+                "args": {
+                 "Index": "2"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Quarterly"
+                 }
+                ]
+               },
+               {
+                "type": "Link",
+                "name": "SubA3",
+                "style": "If(SubSel = 3, \"active\", \"\")",
+                "onClick": "SelectSub",
+                "args": {
+                 "Index": "3"
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Yearly"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionPag",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecPag",
+          "value": "\"Pagination\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "Pag",
+          "tag": "nav",
+          "attributes": {
+           "class": "\"pagination\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "PagCount",
+            "tag": "div",
+            "attributes": {
+             "class": "\"pagination-counter\""
+            },
+            "children": [
+             {
+              "type": "Expression",
+              "name": "PagCountText",
+              "value": "IntegerToText((CurrentPage - 1) * 10 + 1) + \"-\" + IntegerToText(CurrentPage * 10) + \" of 42\""
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "PagBox",
+            "tag": "div",
+            "attributes": {
+             "class": "\"pagination-container\""
+            },
+            "children": [
+             {
+              "type": "Button",
+              "name": "PagPrev",
+              "style": "\"pagination-button\"",
+              "onClick": "PrevPage",
+              "enabled": "CurrentPage > 1",
+              "attributes": {
+               "aria-label": "\"Previous page\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "<"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "Pag1",
+              "style": "\"pagination-button\" + If(CurrentPage = 1, \" is--active\", \"\")",
+              "onClick": "GoPage",
+              "args": {
+               "Index": "1"
+              },
+              "attributes": {
+               "aria-label": "\"Page 1\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "1"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "Pag2",
+              "style": "\"pagination-button\" + If(CurrentPage = 2, \" is--active\", \"\")",
+              "onClick": "GoPage",
+              "args": {
+               "Index": "2"
+              },
+              "attributes": {
+               "aria-label": "\"Page 2\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "2"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "Pag3",
+              "style": "\"pagination-button\" + If(CurrentPage = 3, \" is--active\", \"\")",
+              "onClick": "GoPage",
+              "args": {
+               "Index": "3"
+              },
+              "attributes": {
+               "aria-label": "\"Page 3\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "3"
+               }
+              ]
+             },
+             {
+              "type": "Button",
+              "name": "PagNext",
+              "style": "\"pagination-button\"",
+              "onClick": "NextPage",
+              "enabled": "CurrentPage < 3",
+              "attributes": {
+               "aria-label": "\"Next page\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": ">"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionTable",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecTable",
+          "value": "\"Table (header, rows, selected row)\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "Tbl",
+          "tag": "table",
+          "attributes": {
+           "class": "\"table\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "TblHead",
+            "tag": "thead",
+            "attributes": {
+             "class": "\"table-header\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TblHR",
+              "tag": "tr",
+              "attributes": {},
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "TblH1",
+                "tag": "th",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Name"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "TblH2",
+                "tag": "th",
+                "attributes": {
+                 "class": "\"sortable sorted\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Status"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "TblH3",
+                "tag": "th",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Owner"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TblBody",
+            "tag": "tbody",
+            "attributes": {},
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TblR1",
+              "tag": "tr",
+              "attributes": {
+               "class": "\"table-row\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR1C0",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Report"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR1C1",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Active"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR1C2",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Ana"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "TblR2",
+              "tag": "tr",
+              "attributes": {
+               "class": "\"table-row table-row-selected\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR2C0",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Export"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR2C1",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Pending"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR2C2",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Rui"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "TblR3",
+              "tag": "tr",
+              "attributes": {
+               "class": "\"table-row\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR3C0",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Import"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR3C1",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Done"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "TblR3C2",
+                "tag": "td",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Eva"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionCard",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecCard",
+          "value": "\"Card\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "Card",
+          "tag": "div",
+          "attributes": {
+           "class": "\"card\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "CardT",
+            "tag": "div",
+            "attributes": {
+             "class": "\"card-title\""
+            },
+            "children": [
+             {
+              "type": "Text",
+              "text": "Card title"
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "CardP",
+            "tag": "p",
+            "attributes": {},
+            "children": [
+             {
+              "type": "Text",
+              "text": "Card content with a border and radius 8."
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionChips",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecChips",
+          "value": "\"Tag, badge and avatar\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "RowChips",
+          "style": "\"flare-sc-row\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "TagS",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag tag-small background-primary\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagSS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Small"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagD",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-primary\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagDS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Default"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagM",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag tag-medium background-primary\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagMS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Medium"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "BdgS",
+            "tag": "span",
+            "attributes": {
+             "class": "\"badge badge-small background-primary\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "BdgSS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "3"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "BdgM",
+            "tag": "span",
+            "attributes": {
+             "class": "\"badge badge-medium background-primary\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "BdgMS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "12"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagE",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-red\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagES",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Error"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagN",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-neutral-3\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagNS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Neutral 3"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagN1",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-neutral-1\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagN1S",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Neutral 1"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagN5",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-neutral-5\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagN5S",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Neutral 5"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagN9",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-neutral-9\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagN9S",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Neutral 9"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagI",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-info\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagIS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Info"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagX",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-warning\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagXS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Warning"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagS2",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-success\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagS2S",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Success"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "TagT",
+            "tag": "span",
+            "attributes": {
+             "class": "\"tag background-transparent\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "TagTS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Transparent"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "AvS",
+            "tag": "span",
+            "attributes": {
+             "class": "\"avatar avatar-small background-primary\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "AvSS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "AB"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "AvD",
+            "tag": "span",
+            "attributes": {
+             "class": "\"avatar background-primary\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "AvDS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "CD"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "AvM",
+            "tag": "span",
+            "attributes": {
+             "class": "\"avatar avatar-medium background-primary\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "AvMS",
+              "tag": "span",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "EF"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionAcc",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecAcc",
+          "value": "\"Accordion\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "Acc1",
+          "tag": "div",
+          "attributes": {},
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "AccA",
+            "tag": "div",
+            "attributes": {
+             "class": "\"section-expandable\" + If(OpenA, \" is--open\", \"\")"
+            },
+            "children": [
+             {
+              "type": "Link",
+              "name": "AccAT",
+              "style": "\"section-expandable-title\"",
+              "onClick": "ToggleAccA",
+              "attributes": {
+               "role": "\"button\"",
+               "aria-expanded": "If(OpenA, \"true\", \"false\")"
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "AccATx",
+                "tag": "span",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Open item"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "AccAI",
+                "tag": "span",
+                "attributes": {
+                 "class": "\"section-expandable-icon\"",
+                 "aria-hidden": "\"true\""
+                },
+                "children": []
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "AccAC",
+              "tag": "div",
+              "attributes": {
+               "class": "\"section-expandable-content\" + If(OpenA, \" is--expanded\", \" is--collapsed\")"
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Open item content"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "AccB",
+            "tag": "div",
+            "attributes": {
+             "class": "\"section-expandable\" + If(OpenB, \" is--open\", \"\")"
+            },
+            "children": [
+             {
+              "type": "Link",
+              "name": "AccBT",
+              "style": "\"section-expandable-title\"",
+              "onClick": "ToggleAccB",
+              "attributes": {
+               "role": "\"button\"",
+               "aria-expanded": "If(OpenB, \"true\", \"false\")"
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "AccBTx",
+                "tag": "span",
+                "attributes": {},
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Closed item"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "AccBI",
+                "tag": "span",
+                "attributes": {
+                 "class": "\"section-expandable-icon\"",
+                 "aria-hidden": "\"true\""
+                },
+                "children": []
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "AccBC",
+              "tag": "div",
+              "attributes": {
+               "class": "\"section-expandable-content\" + If(OpenB, \" is--expanded\", \" is--collapsed\")"
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Closed item content"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionPanel",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecPanel",
+          "value": "\"Side panel (demo, static)\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "PanelDemo",
+          "tag": "div",
+          "attributes": {
+           "class": "\"flare-sc-frame flare-comp-panel-demo\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "Panel",
+            "tag": "div",
+            "attributes": {
+             "class": "\"sidebar sidebar-open\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "PanelH",
+              "tag": "div",
+              "attributes": {
+               "class": "\"sidebar-header\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Panel title"
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "PanelC",
+              "tag": "div",
+              "attributes": {
+               "class": "\"sidebar-content\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Panel content, 400px wide"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "Feedback",
+   "title": "\"Feedback\"",
+   "layout": "LayoutShowcase",
+   "layoutArgs": {
+    "Active": "\"Feedback\""
+   },
+   "styleSheet": ".flare-sc-frame .feedback-message, .flare-sc-frame .feedback-message.feedback-message-autoclose, .phone .flare-sc-frame .feedback-message { position: static; left: auto; right: auto; top: auto; transform: none; animation: none; max-width: none; min-width: 0; } /* OutSystems UI slides it in with animation feedbackMessageSlideDown (fill forwards, ends at translateX(-50%)): an animation beats transform: none */\n.flare-sc-frame .popup-dialog { position: static; margin: 0; }\n.flare-sc-frame .notification { position: static; transform: none; }\n.flare-sc-frame .tooltip-wrapper { position: static; transform: none; display: inline-block; }\n.flare-sc-frame [data-popover] > .popover-bottom { position: static; display: block; transform: none; }\n.flare-sc-frame .spinner { display: inline-block; } /* an inline element cannot rotate */\n.flare-sc-section .blank-slate-icon { font-size: inherit; line-height: 1; } /* OutSystems UI sets 70px for a big icon; the Flare icon sizes itself */",
+   "actions": [
+    {
+     "name": "Noop",
+     "flow": []
+    }
+   ],
+   "placeholders": {
+    "Content": [
+     {
+      "type": "Container",
+      "name": "Page",
+      "style": "\"flare-sc-page\"",
+      "children": [
+       {
+        "type": "Container",
+        "name": "Header",
+        "style": "\"flare-sc-header\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "Title",
+          "value": "\"Feedback\"",
+          "style": "\"flare-sc-title\""
+         },
+         {
+          "type": "Expression",
+          "name": "Lead",
+          "value": "\"Alerts, feedback messages, blank state, modal, popover, tooltip, toast and spinner. Overlay components are static demos inside frames.\"",
+          "style": "\"flare-sc-lead\""
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionAlert",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecAlert",
+          "value": "\"Inline alerts\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "AlertStack",
+          "style": "\"flare-sc-stack\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "AlertInfo",
+            "tag": "div",
+            "attributes": {
+             "class": "\"alert alert-info\"",
+             "role": "\"status\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "AlertIconInfo",
+              "tag": "span",
+              "attributes": {
+               "class": "\"alert-icon\"",
+               "aria-hidden": "\"true\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "●"
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "AlertMsgInfo",
+              "tag": "div",
+              "attributes": {
+               "class": "\"alert-message\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Info alert message"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "AlertSuccess",
+            "tag": "div",
+            "attributes": {
+             "class": "\"alert alert-success\"",
+             "role": "\"status\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "AlertIconSuccess",
+              "tag": "span",
+              "attributes": {
+               "class": "\"alert-icon\"",
+               "aria-hidden": "\"true\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "●"
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "AlertMsgSuccess",
+              "tag": "div",
+              "attributes": {
+               "class": "\"alert-message\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Success alert message"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "AlertWarning",
+            "tag": "div",
+            "attributes": {
+             "class": "\"alert alert-warning\"",
+             "role": "\"status\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "AlertIconWarning",
+              "tag": "span",
+              "attributes": {
+               "class": "\"alert-icon\"",
+               "aria-hidden": "\"true\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "●"
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "AlertMsgWarning",
+              "tag": "div",
+              "attributes": {
+               "class": "\"alert-message\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Warning alert message"
+               }
+              ]
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "AlertError",
+            "tag": "div",
+            "attributes": {
+             "class": "\"alert alert-error\"",
+             "role": "\"alert\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "AlertIconError",
+              "tag": "span",
+              "attributes": {
+               "class": "\"alert-icon\"",
+               "aria-hidden": "\"true\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "●"
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "AlertMsgError",
+              "tag": "div",
+              "attributes": {
+               "class": "\"alert-message\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Error alert message"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionFm",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecFm",
+          "value": "\"Feedback messages\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FrameFm",
+          "style": "\"flare-sc-frame\"",
+          "children": [
+           {
+            "type": "Container",
+            "name": "FmStack",
+            "style": "\"flare-sc-stack\"",
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "FmInfo",
+              "tag": "div",
+              "attributes": {
+               "class": "\"feedback-message feedback-message-info\"",
+               "role": "\"status\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "FmIconInfo",
+                "tag": "i",
+                "attributes": {
+                 "aria-hidden": "\"true\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "●"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "FmTextInfo",
+                "tag": "span",
+                "attributes": {
+                 "class": "\"feedback-message-text\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Info feedback message"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "FmSuccess",
+              "tag": "div",
+              "attributes": {
+               "class": "\"feedback-message feedback-message-success\"",
+               "role": "\"status\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "FmIconSuccess",
+                "tag": "i",
+                "attributes": {
+                 "aria-hidden": "\"true\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "●"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "FmTextSuccess",
+                "tag": "span",
+                "attributes": {
+                 "class": "\"feedback-message-text\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Success feedback message"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "FmWarning",
+              "tag": "div",
+              "attributes": {
+               "class": "\"feedback-message feedback-message-warning\"",
+               "role": "\"status\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "FmIconWarning",
+                "tag": "i",
+                "attributes": {
+                 "aria-hidden": "\"true\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "●"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "FmTextWarning",
+                "tag": "span",
+                "attributes": {
+                 "class": "\"feedback-message-text\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Warning feedback message"
+                 }
+                ]
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "FmError",
+              "tag": "div",
+              "attributes": {
+               "class": "\"feedback-message feedback-message-error\"",
+               "role": "\"status\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "FmIconError",
+                "tag": "i",
+                "attributes": {
+                 "aria-hidden": "\"true\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "●"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "FmTextError",
+                "tag": "span",
+                "attributes": {
+                 "class": "\"feedback-message-text\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Error feedback message"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionBlank",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecBlank",
+          "value": "\"Blank state\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "AdvancedHtml",
+          "name": "Blank",
+          "tag": "div",
+          "attributes": {
+           "class": "\"blank-slate\""
+          },
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "BlankIcon",
+            "tag": "div",
+            "attributes": {
+             "class": "\"blank-slate-icon\"",
+             "aria-hidden": "\"true\""
+            },
+            "children": [
+             {
+              "type": "BlockInstance",
+              "name": "BlankGlyph",
+              "sourceBlock": "FlareIcon",
+              "args": {
+               "Name": "\"inbox\"",
+               "Size": "\"lg\""
+              }
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "BlankDesc",
+            "tag": "div",
+            "attributes": {
+             "class": "\"blank-slate-description\""
+            },
+            "children": [
+             {
+              "type": "Text",
+              "text": "Nothing here yet. Create the first item to get started."
+             }
+            ]
+           },
+           {
+            "type": "AdvancedHtml",
+            "name": "BlankAct",
+            "tag": "div",
+            "attributes": {
+             "class": "\"blank-slate-actions\""
+            },
+            "children": [
+             {
+              "type": "Button",
+              "name": "BlankBtn",
+              "style": "\"btn btn-primary\"",
+              "onClick": "Noop",
+              "children": [
+               {
+                "type": "Text",
+                "text": "Create item"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionModal",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecModal",
+          "value": "\"Modal dialog (static demo)\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FrameModal",
+          "style": "\"flare-sc-frame\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "Dialog",
+            "tag": "div",
+            "attributes": {
+             "class": "\"popup-dialog\"",
+             "role": "\"dialog\"",
+             "aria-label": "\"Dialog title\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "DialogTitle",
+              "tag": "h2",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Dialog title"
+               }
+              ]
+             },
+             {
+              "type": "AdvancedHtml",
+              "name": "DialogText",
+              "tag": "p",
+              "attributes": {},
+              "children": [
+               {
+                "type": "Text",
+                "text": "Dialog content on the elevated surface."
+               }
+              ]
+             },
+             {
+              "type": "Container",
+              "name": "DialogFoot",
+              "style": "\"flare-sc-row\"",
+              "children": [
+               {
+                "type": "Button",
+                "name": "DlgOk",
+                "style": "\"btn btn-primary\"",
+                "onClick": "Noop",
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Confirm"
+                 }
+                ]
+               },
+               {
+                "type": "Button",
+                "name": "DlgCancel",
+                "style": "\"btn btn-cancel\"",
+                "onClick": "Noop",
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Cancel"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionPopover",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecPopover",
+          "value": "\"Popover (static demo)\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FramePopover",
+          "style": "\"flare-sc-frame\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "PopWrap",
+            "tag": "div",
+            "attributes": {},
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "PopBox",
+              "tag": "div",
+              "attributes": {
+               "data-popover": "\"\""
+              },
+              "children": [
+               {
+                "type": "AdvancedHtml",
+                "name": "PopTop",
+                "tag": "div",
+                "attributes": {
+                 "class": "\"popover-top\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Trigger"
+                 }
+                ]
+               },
+               {
+                "type": "AdvancedHtml",
+                "name": "PopBody",
+                "tag": "div",
+                "attributes": {
+                 "class": "\"popover-bottom\""
+                },
+                "children": [
+                 {
+                  "type": "Text",
+                  "text": "Popover content"
+                 }
+                ]
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionTooltip",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecTooltip",
+          "value": "\"Tooltip (static demo)\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FrameTooltip",
+          "style": "\"flare-sc-frame\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "TipWrap",
+            "tag": "div",
+            "attributes": {
+             "class": "\"tooltip\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "Tip",
+              "tag": "div",
+              "attributes": {
+               "class": "\"tooltip-wrapper\"",
+               "role": "\"tooltip\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Tooltip text"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionToast",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecToast",
+          "value": "\"Toast (static demo)\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FrameToast",
+          "style": "\"flare-sc-frame\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "Toast",
+            "tag": "div",
+            "attributes": {
+             "class": "\"notification notification--visible\"",
+             "role": "\"status\""
+            },
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "ToastC",
+              "tag": "div",
+              "attributes": {
+               "class": "\"notification-content\""
+              },
+              "children": [
+               {
+                "type": "Text",
+                "text": "Saved successfully"
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "Container",
+        "name": "SectionSpin",
+        "style": "\"flare-sc-section\"",
+        "children": [
+         {
+          "type": "Expression",
+          "name": "SecSpin",
+          "value": "\"Spinner\"",
+          "style": "\"flare-sc-heading\""
+         },
+         {
+          "type": "Container",
+          "name": "FrameSpin",
+          "style": "\"flare-sc-frame\"",
+          "children": [
+           {
+            "type": "AdvancedHtml",
+            "name": "SpinRow",
+            "tag": "div",
+            "attributes": {},
+            "children": [
+             {
+              "type": "AdvancedHtml",
+              "name": "Spin",
+              "tag": "span",
+              "attributes": {
+               "class": "\"spinner\"",
+               "role": "\"status\"",
+               "aria-label": "\"Loading\""
+              },
+              "children": [
+               {
+                "type": "BlockInstance",
+                "name": "SpinGlyph",
+                "sourceBlock": "FlareIcon",
+                "args": {
+                 "Name": "\"spinner\"",
+                 "Size": "\"lg\""
+                }
+               }
+              ]
+             }
+            ]
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

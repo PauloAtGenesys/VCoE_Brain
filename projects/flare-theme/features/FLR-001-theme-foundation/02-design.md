@@ -97,3 +97,12 @@ T0 token data extraction and generator, T1 S1 colour (+ model variable list), T2
 
 ## Appendix A — Class mapping, Actions and Text fields (task 5.0, 2026-12-17)
 Read from the OutSystems UI stylesheet served by Dev. Primary `.btn.btn-primary`; secondary `.btn`; tertiary `.btn.btn-cancel`; danger `.btn.btn-error`; ghost `.btn.btn-ghost` and subtle `.btn.btn-subtle` (new, Flare); sizes `.btn-small` 24px, `.btn` 32px, `.btn-large` 40px; `.btn-success` is not mapped. Text field `.form-control[data-input]` (small `.input-small` 24px, large `.input-large` 40px), text area `.form-control[data-textarea]` 98px, error `.not-valid`, message `span.validation-message`, help `.flare-help-text`, marks `.flare-required-mark` and `.flare-optional-mark`. OutSystems UI also has `.desktop .btn:hover { filter: brightness(.9) }`, reset by Flare. Round 2 mapping (checkbox, radio, switch, dropdown, slider, segmented, calendar, upload, form footer) is added when round 2 starts.
+
+## Addendum: showcase v0.5 (2026-12-17, spec v0.5)
+
+- Layout block `LayoutShowcase(Active: Text)` in FlareShowcase: instance of `Flare_TH.LayoutApp` (AppName "Flare Showcase"); AppBarStart: Menu toggle; AppBarActions: Light and Dark buttons (`SetColourMode`) and the Two levels toggle; SideNavItems: one `SideNavItem` per screen with a destination action, `IsActive = Active = "<Screen>"`; MainContent passes through a placeholder `Content`.
+- Every screen uses it (`layout: LayoutShowcase`, `layoutArgs: { Active }`). Content root `Page` (class `flare-sc-page`) holds a header (title, one-line lead) and sections (`flare-sc-section`: heading, then content in a surface). Shared classes live in the layout's style sheet; screen style sheets keep only what is specific to their demo.
+- Titles are plain ("Colours", "Forms"), with no slice names. Index is a short introduction with no link list (the menu is the navigation). Shell demonstrates the grid and explains that the app bar and side nav around it are the real shell.
+- Demo containment: static demos of overlay components (feedback messages, spinner, modal, toast, popover) are placed inside bordered frames (`flare-sc-frame`, position relative) so nothing leaves the page.
+- Existing widget names inside the content are kept, so the QA scripts keep working.
+- Index is the default screen of the showcase (it was Colours).

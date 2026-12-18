@@ -36,8 +36,8 @@
  },
  {
   "id": "CSS-build-equal",
-  "ok": false,
-  "note": "75920 vs 75807"
+  "ok": true,
+  "note": "166744 vs 166744"
  },
  {
   "id": "FONT-loaded",
@@ -61,8 +61,8 @@
  },
  {
   "id": "BASE-headings",
-  "ok": false,
-  "note": "h1:none h2:none h3:none"
+  "ok": true,
+  "note": "h1:18px h2:16px h3:14px"
  },
  {
   "id": "SCALES-rows",
@@ -75,14 +75,24 @@
   "note": "dark"
  },
  {
+  "id": "DEF09-btn-Menu",
+  "ok": true,
+  "note": "9.25 rgb(178, 183, 196) on rgb(19, 19, 21)"
+ },
+ {
   "id": "DEF09-btn-Light",
   "ok": true,
-  "note": "8.79 rgb(255, 255, 255) on rgb(33, 67, 162)"
+  "note": "9.25 rgb(178, 183, 196) on rgb(19, 19, 21)"
  },
  {
   "id": "DEF09-btn-Dark",
   "ok": true,
-  "note": "8.79 rgb(33, 67, 162) on rgb(255, 255, 255)"
+  "note": "8.79 rgb(255, 255, 255) on rgb(33, 67, 162)"
+ },
+ {
+  "id": "DEF09-btn-Two levels",
+  "ok": true,
+  "note": "9.25 rgb(178, 183, 196) on rgb(19, 19, 21)"
  },
  {
   "id": "CONSOLE",

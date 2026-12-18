@@ -21,6 +21,7 @@
 |---|---|---|---|---|
 | 2026-12-16 | 01-spec.md | 0.2 | Paulo Resende (developer); PO not named (Q1) | conversation |
 | 2026-12-17 | 01-spec.md | 0.3 | Paulo Resende (developer) and Gio (PO, reported by the developer) | conversation |
+| 2026-12-17 | 01-spec.md | 0.4 (showcase menu) | Paulo Resende (developer); PO (Gio) confirmation pending | conversation |
 | 2026-12-16 | 02-design.md | 0.1 | Paulo Resende (developer) | conversation |
 
 ## Overlap check

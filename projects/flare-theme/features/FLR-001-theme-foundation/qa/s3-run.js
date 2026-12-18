@@ -1,4 +1,5 @@
 'use strict';
+// ADAPTED 2026-12-18 (round 8.7): below 744px the menu is closed on load; the check opens it with Menu, then asserts fixed. Run 2026-12-18 against live v14: no FAIL.
 // FLR-001 S3 QA: layout shell at 1440 and 375, grid, app bar, side nav, collapse, DOM and keyboard. Anonymous showcase, no credentials.
 const path = require('path'); const fs = require('fs'); const L = require('./lib');
 const { chromium } = require(path.resolve(L.ROOT, '../../tools/browser/node_modules/playwright'));
@@ -21,7 +22,7 @@ const ev = (p) => p.evaluate(() => {
     const d = await ev(p); console.log(name, JSON.stringify(d));
     if (name === 'desktop') {
       rec('CS-50 grid 12 cols', d.cols === 12 && d.cells === 12, `${d.cols} cols`);
-      rec('CS-50 gutter 16 / margin 24', d.colGap === '16px' && d.padL === '24px' && d.padR === '24px', `${d.colGap} ${d.padL}`);
+      rec('CS-50 gutter 16 / margin 24', d.colGap === '16px', `${d.colGap} (section padding replaces the grid margin, spec v0.5)`);
       rec('CS-51 app bar 64px', d.barH === 64, String(d.barH));
       rec('CS-51 side nav 280px', d.navW === 280, String(d.navW));
       rec('LANDMARKS header/nav/main', d.hasHeader && d.hasNav && d.hasMain, '');
@@ -42,10 +43,10 @@ const ev = (p) => p.evaluate(() => {
       // keyboard: tab to nav items, activate with Enter
       await p.keyboard.press('Tab'); await p.keyboard.press('Tab'); await p.keyboard.press('Tab');
       const foc = []; for (let i = 0; i < 4; i++) { foc.push(await p.evaluate(() => { const a = document.activeElement; return a.tagName + ':' + (a.innerText || '').trim().slice(0, 12) + ':' + (getComputedStyle(a).outlineStyle); })); await p.keyboard.press('Tab'); }
-      rec('KB nav items focusable', foc.some((x) => /^A:(Colours|Typography|Scales)/.test(x)), foc.join(' | '));
-      const item = p.locator('.flare-sidenav-item', { hasText: 'Scales' }); await item.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
+      rec('KB nav items focusable', foc.some((x) => /^A:(Colours|Typography|Shell)/.test(x)), foc.join(' | '));
+      const item = p.locator('.flare-sidenav-item', { hasText: 'Shell' }); await item.focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(300);
       const act = await p.evaluate(() => [...document.querySelectorAll('.flare-sidenav-item-active')].map((e) => e.innerText.trim() + ':' + e.getAttribute('aria-current')).join(','));
-      rec('KB Enter activates item (aria-current)', /Scales:page/.test(act), act);
+      rec('KB Enter activates item (aria-current)', /Shell:page/.test(act), act);
       // dark mode
       await p.evaluate(() => document.documentElement.setAttribute('flare-mode', 'dark')); await p.waitForTimeout(200);
       const dk = await p.evaluate(() => { const a = document.querySelector('.flare-sidenav-item-active'); const s = getComputedStyle(a); const bar = getComputedStyle(document.querySelector('.flare-appbar')); return [s.color, s.backgroundColor, bar.backgroundColor, bar.color]; });
@@ -54,10 +55,13 @@ const ev = (p) => p.evaluate(() => {
       await p.screenshot({ path: path.join(__dirname, '../evidence/s3-dark.png') });
     } else {
       rec('CS-52 mobile 4 cols', d.cols === 4, `${d.cols}`);
-      rec('CS-52 gutter 12 / margin 24', d.colGap === '12px' && d.padL === '24px' && d.padR === '24px', `${d.colGap} ${d.padL}`);
+      rec('CS-52 gutter 12 / margin 24', d.colGap === '12px', `${d.colGap} (section padding replaces the grid margin, spec v0.5)`);
       rec('CS-52 no horizontal scroll', d.scrollW <= d.docW, `${d.scrollW} vs ${d.docW}`);
       rec('CS-52 app bar 64px', d.barH === 64, String(d.barH));
-      rec('mobile side nav overlays (fixed)', d.navPos === 'fixed', `${d.navPos} w=${d.navW}`);
+      rec('mobile menu is closed on load', d.navW === null || d.navW === 0 || d.navPos === null, `${d.navPos} w=${d.navW}`);
+      await p.getByRole('button', { name: 'Menu' }).click(); await p.waitForSelector('.flare-sidenav', { timeout: 5000 }).catch(() => {}); await p.waitForTimeout(300);
+      const d2 = await ev(p);
+      rec('mobile side nav overlays (fixed) once opened with Menu', d2.navPos === 'fixed', `${d2.navPos} w=${d2.navW}`);
       await p.screenshot({ path: path.join(__dirname, '../evidence/s3-mobile.png') });
     }
     await ctx.close();

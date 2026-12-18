@@ -24,14 +24,16 @@ const radio = (name, group, checked, extra = {}) => html('input', name, { type: 
 const opts = (p, list) => list.map((o, i) => html('option', p + i, { value: q(o) }, [{ type: 'Text', text: o }]));
 const select = (name, extra = {}, wrapExtra = {}, label) => html('div', name + 'Wrap', { 'data-dropdown': '""', class: q('dropdown-container' + (wrapExtra.cls || '')) }, [
   html('select', name, { class: q('dropdown-display' + (extra.cls || '')), ...(extra.disabled ? { disabled: '"disabled"' } : {}), 'aria-label': q(label || name) }, opts(name + 'Opt', ['Option one', 'Option two', 'Option three']))]);
-const seg = (name, sel) => html('div', name, { class: '"button-group"', role: '"radiogroup"', 'aria-label': q('Segmented control ' + name) }, ['One', 'Two', 'Three'].map((l, i) => html('div', name + i, { class: q('button-group-item' + (i === sel ? ' button-group-selected-item' : '')), tabindex: '"0"', role: '"radio"', 'aria-checked': q(i === sel ? 'true' : 'false') }, [{ type: 'Text', text: l }])));
+// Segmented control (OutSystems UI button group): real Button widgets, one local per control (1-based) and one action with Index; natural Tab order (no tabindex), aria-checked
+const seg = (name, v, group) => html('div', name, { class: '"button-group"', role: '"radiogroup"', 'aria-label': q('Segmented control ' + name) }, ['One', 'Two', 'Three'].map((l, i) => ({ type: 'Button', name: name + i, style: `"button-group-item" + If(${v} = ${i + 1}, " button-group-selected-item", "")`, onClick: 'Select' + name, args: { Index: String(i + 1) }, attributes: { role: '"radio"', 'aria-checked': `If(${v} = ${i + 1}, "true", "false")` }, children: [{ type: 'Text', text: l }] })));
 const spec = {
   references: [{ producer: 'Flare_LIB.published.oml', elements: ['SetColourMode'] }],
   edits: [{ op: 'setAccess', screen: 'Forms', anonymous: true, registered: false }],
   screens: [{
     name: 'Forms', title: '"Choice controls and forms"', styleSheet: css,
-    locals: [{ name: 'On', type: 'Boolean', default: 'True' }, { name: 'Off', type: 'Boolean', default: 'False' }, { name: 'Name', type: 'Text' }, { name: 'FileData', type: 'Binary Data' }, { name: 'FileName', type: 'Text' }],
+    locals: [{ name: 'On', type: 'Boolean', default: 'True' }, { name: 'Off', type: 'Boolean', default: 'False' }, { name: 'Name', type: 'Text' }, { name: 'FileData', type: 'Binary Data' }, { name: 'FileName', type: 'Text' }, { name: 'SegOneSel', type: 'Integer', default: '1' }, { name: 'SegTwoSel', type: 'Integer', default: '3' }],
     actions: [{ name: 'Noop', flow: [] },
+      ...['SegOne', 'SegTwo'].map((n) => ({ name: 'Select' + n, inputs: [{ name: 'Index', type: 'Integer' }], flow: [{ kind: 'assign', name: 'Set' + n, assign: { [n + 'Sel']: 'Index' } }] })),
       { name: 'UseLight', flow: [{ kind: 'execute', name: 'SetLight', action: 'SetColourMode', args: { Mode: '"light"', TargetId: '""' } }] },
       { name: 'UseDark', flow: [{ kind: 'execute', name: 'SetDark', action: 'SetColourMode', args: { Mode: '"dark"', TargetId: '""' } }] }],
     widgets: [{ type: 'Container', name: 'Page', style: '"flare-comp-page"', children: [
@@ -56,7 +58,7 @@ const spec = {
         { type: 'Container', name: 'FieldDrop', style: '"flare-comp-field"', children: [select('SelDefault', {}, {}, 'Dropdown, enabled'), ] },
         { type: 'Container', name: 'FieldDropDis', style: '"flare-comp-field"', children: [select('SelDisabled', { disabled: true, cls: ' dropdown-disabled' }, {}, 'Dropdown, disabled')] },
         sec('Seg', 'Segmented control'),
-        { type: 'Container', name: 'RowSeg', style: '"flare-comp-row"', children: [seg('SegOne', 0), seg('SegTwo', 2)] },
+        { type: 'Container', name: 'RowSeg', style: '"flare-comp-row"', children: [seg('SegOne', 'SegOneSel'), seg('SegTwo', 'SegTwoSel')] },
         sec('Up', 'File upload'),
         { type: 'Container', name: 'FieldUp', style: '"flare-comp-field"', children: [{ type: 'Upload', name: 'UpFile', fileContent: 'FileData', fileName: 'FileName', onChange: noop }] },
         sec('Frm', 'Form with validation message and footer'),

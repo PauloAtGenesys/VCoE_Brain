@@ -10,7 +10,7 @@ Any new or existing app can look like Genesys Spark by setting one theme and one
 WHAT CHANGED
 - Flare_TH (v14) — theme "Flare", layouts LayoutApp and LayoutBlank, fonts, FlareIcons, generated stylesheet (about 169 KB).
 - Flare_LIB (v5) — blocks AppBar, SideNav, SideNavItem, FlareIcon; client action SetColourMode.
-- FlareShowcase — 10 screens (Index, Colours, Typography, Foundations, Shell, Icons, Actions, Forms, Navigation, Feedback), Dev only.
+- FlareShowcase — 10 screens (Index, Colours, Typography, Foundations, Shell, Icons, Actions, Forms, Navigation, Feedback) in one layout (app bar with the Light/Dark switch, Flare SideNav), consistent header and sections, Dev only.
 - FlareReuseTest — sandbox app that proves the reuse (only the theme set).
 - Docs: spec, design, 3 ADRs (+ ADR 04), derived-values register, regression index, KB entry `02-apps/flare-theme.md`.
 
@@ -19,6 +19,7 @@ BEFORE / AFTER
 
 TEST RESULTS
 - S1–S8 QA files `08-qa-s1.md` … `08-qa-s8.md`; last runs: S5b 51 PASS, S6 50 PASS, S7 45 PASS, S8 59 PASS, 0 FAIL.
+- Showcase v0.5 (layout, consistency, defect fixes): `08-qa-s8c.md`, all scripts s1-s11 pass on FlareShowcase v15.
 - R9 (reuse): PASS. R10 (showcase coverage, mode switch on every screen): PASS.
 - Regression: all earlier scripts indexed in `regression.md`; served CSS = build on every screen.
 
@@ -32,5 +33,5 @@ RISKS & FOLLOW-UPS
 - Spark publishes no shadow, disabled or motion values: derived values are marked and listed in `docs/derived-values.md` (needs review).
 - Spark colours below 4.5:1 kept as Spark defines them (dark error text 3.67–3.90, light warning 4.01, some chips).
 - Tree component not in OutSystems UI; date picker inside a modal (z 251 vs backdrop 400) untested; toast on Mobile layouts; slider, calendar and dropdown pattern checked only in the reviewer harness.
-- Palette chips in the Navigation screen to remove (needs approval); shell not placed on the reuse screen.
-- PO not named (Q1): spec approval by the PO pending. Aha! cards to be created (`aha-cards.md`).
+- Shell not placed on the reuse screen. Theme backlog from the showcase rebuild: app-bar subtle button variant, vertical tabs header shrink, card title padding, blank-slate icon size.
+- PO is Gio: spec v0.3 approved; v0.4 and v0.5 confirmation pending. Aha! cards to be created (`aha-cards.md`).

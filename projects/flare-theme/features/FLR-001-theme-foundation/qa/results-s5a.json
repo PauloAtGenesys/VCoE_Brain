@@ -2,7 +2,7 @@
  {
   "id": "CSS served = build",
   "ok": true,
-  "note": "131304"
+  "note": "169308"
  },
  {
   "id": "light Primary default colours",
@@ -261,7 +261,7 @@
  },
  {
   "id": "small 24 / large 40",
-  "ok": false,
+  "ok": true,
   "note": ""
  },
  {
@@ -276,8 +276,8 @@
  },
  {
   "id": "light field error border",
-  "ok": false,
-  "note": "rgb(170, 170, 170)"
+  "ok": true,
+  "note": "rgb(226, 34, 69)"
  },
  {
   "id": "light validation text colour",
@@ -486,8 +486,8 @@
  },
  {
   "id": "dark field error border",
-  "ok": false,
-  "note": "rgb(170, 170, 170)"
+  "ok": true,
+  "note": "rgb(226, 34, 69)"
  },
  {
   "id": "dark validation text colour",

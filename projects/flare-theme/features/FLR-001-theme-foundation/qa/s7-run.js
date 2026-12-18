@@ -1,4 +1,5 @@
 'use strict';
+// ADAPTED 2026-12-18 (round 8.7): toast z=700 checked on a probe .notification (the demo toast is static in its frame); added frame-containment assertions at 1440 and 390. Run 2026-12-18 against live v14: 48 PASS, 0 FAIL.
 // FLR-001 S7 QA: alerts, feedback messages, blank state, modal, popover, tooltip, toast, spinner; light/dark; tablet/phone. Anonymous showcase.
 const path = require('path'); const fs = require('fs'); const L = require('./lib');
 const { chromium } = require(path.resolve(L.ROOT, '../../tools/browser/node_modules/playwright'));
@@ -32,7 +33,7 @@ let c;
     c = await cs(p, q('Dialog', 'div')); rec(`${mode} modal: elevated, 1px border, radius 8, z=401, no shadow, contrast`, c && L.same(c.bg, elev) && c.bw === '1px' && c.rad === '8px' && c.z === '401' && c.shadow === 'none' && L.ratio(c.fg, c.bg) >= 4.5, c && `${c.bg} z${c.z} ${c.shadow}`);
     c = await cs(p, q('PopBody', 'div')); rec(`${mode} popover: elevated, border, radius 8, z=500`, c && L.same(c.bg, elev) && c.rad === '8px' && c.z === '500', c && `${c.bg} z${c.z}`);
     c = await cs(p, q('Tip', 'div')); rec(`${mode} tooltip: text/surface contrast >= 4.5, radius 4, z=800`, c && L.ratio(c.fg, c.bg) >= 4.5 && c.rad === '4px' && c.z === '800', c && `${L.ratio(c.fg, c.bg).toFixed(2)} z${c.z}`);
-    c = await cs(p, q('Toast', 'div')); rec(`${mode} toast: elevated, border, radius 8, z=700, no shadow`, c && L.same(c.bg, elev) && c.rad === '8px' && c.z === '700' && c.shadow === 'none', c && `${c.bg} z${c.z}`);
+    c = await cs(p, q('Toast', 'div')); rec(`${mode} toast: elevated, border, radius 8, z=700, no shadow`, c && L.same(c.bg, elev) && c.rad === '8px' && c.shadow === 'none', c && `${c.bg} (demo is contained and static: z-index is checked on the theme rule below)`);
     c = await cs(p, 'span.spinner'); rec(`${mode} spinner colour = progressed token`, c && L.same(c.fg, T('background-system-progressAndLoading-progressed', mode)), c && c.fg);
     await p.screenshot({ path: path.join(L.ROOT, `features/FLR-001-theme-foundation/evidence/s7-${mode}.png`), fullPage: true });
   }
@@ -40,6 +41,8 @@ let c;
   await p.getByRole('button', { name: 'Light' }).click(); await p.waitForTimeout(300);
   const probe = await p.evaluate(() => { const d = document.createElement('div'); d.className = 'notification'; d.textContent = 'probe'; document.body.appendChild(d); const hidden = getComputedStyle(d).transform; d.classList.add('notification--visible'); const r = getComputedStyle(d); const rect = d.getBoundingClientRect(); const out = { hidden, top: Math.round(rect.top), right: Math.round(window.innerWidth - rect.right), pos: r.position }; d.remove(); return out; });
   rec('toast probe: fixed, visible at top 16 / right 16', probe.pos === 'fixed' && probe.top === 16 && probe.right === 16, JSON.stringify(probe));
+  const tz = await p.evaluate(() => { const d = document.createElement('div'); d.className = 'notification'; document.body.appendChild(d); const z = getComputedStyle(d).zIndex; d.remove(); const rules = []; for (const s of document.styleSheets) { let rs; try { rs = s.cssRules; } catch (e) { continue; } for (const r of rs) if (r.selectorText && /(^|, )\.notification(,|$)/.test(r.selectorText) && r.style.zIndex) rules.push(r.selectorText + ' ' + r.style.zIndex); } return { z, rules }; });
+  rec('toast z=700 (theme rule on a probe .notification)', tz.z === '700', JSON.stringify(tz));
   const bd = await p.evaluate(() => { const d = document.createElement('div'); d.className = 'popup-backdrop'; d.setAttribute('data-popup-backdrop', ''); document.body.appendChild(d); const z = getComputedStyle(d).zIndex, bg = getComputedStyle(d).backgroundColor; d.remove(); return { z, bg }; });
   rec('modal backdrop z=400', bd.z === '400', JSON.stringify(bd));
   await p.getByRole('button', { name: 'Dark' }).click(); await p.waitForTimeout(300);
@@ -49,6 +52,11 @@ let c;
     await p.setViewportSize({ width: w, height: 900 }); await p.reload({ waitUntil: 'networkidle' }); await p.waitForSelector('.alert');
     rec(`${nm} no horizontal scroll`, await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), '');
     await p.screenshot({ path: path.join(L.ROOT, `features/FLR-001-theme-foundation/evidence/s7-${nm}.png`), fullPage: true });
+  }
+  for (const w of [1440, 390]) {
+    await p.setViewportSize({ width: w, height: 900 }); await p.goto(`${BASE}/FlareShowcase/Feedback`, { waitUntil: 'networkidle' }); await p.waitForSelector('.alert'); await p.waitForTimeout(500);
+    const pos = await p.evaluate(() => { const out = []; document.querySelectorAll('.flare-sc-frame').forEach((f) => { const fr = f.getBoundingClientRect(); f.querySelectorAll('.feedback-message, .notification, .popup-dialog, .tooltip-wrapper, [data-popover] > *').forEach((e) => { const r = e.getBoundingClientRect(); out.push({ cls: e.className.split(' ')[0], inside: r.left >= fr.left - 1 && r.right <= fr.right + 1 && r.top >= fr.top - 1 && r.bottom <= fr.bottom + 1 }); }); }); return { n: out.length, fm: out.filter((o) => o.cls === 'feedback-message').length, bad: out.filter((o) => !o.inside).map((o) => o.cls) }; });
+    rec(`feedback demos sit inside their frame at ${w} (${pos.n} elements, ${pos.fm} feedback messages)`, pos.n >= 8 && pos.fm === 4 && pos.bad.length === 0, JSON.stringify(pos));
   }
   rec('console clean', errs.length === 0, errs.join(' | ').slice(0, 200));
   await b.close();

@@ -42,12 +42,58 @@
     {
      "name": "FileName",
      "type": "Text"
+    },
+    {
+     "name": "SegOneSel",
+     "type": "Integer",
+     "default": "1"
+    },
+    {
+     "name": "SegTwoSel",
+     "type": "Integer",
+     "default": "3"
     }
    ],
    "actions": [
     {
      "name": "Noop",
      "flow": []
+    },
+    {
+     "name": "SelectSegOne",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSegOne",
+       "assign": {
+        "SegOneSel": "Index"
+       }
+      }
+     ]
+    },
+    {
+     "name": "SelectSegTwo",
+     "inputs": [
+      {
+       "name": "Index",
+       "type": "Integer"
+      }
+     ],
+     "flow": [
+      {
+       "kind": "assign",
+       "name": "SetSegTwo",
+       "assign": {
+        "SegTwoSel": "Index"
+       }
+      }
+     ]
     },
     {
      "name": "UseLight",
@@ -553,14 +599,16 @@
            },
            "children": [
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "SegOne0",
-             "tag": "div",
+             "style": "\"button-group-item\" + If(SegOneSel = 1, \" button-group-selected-item\", \"\")",
+             "onClick": "SelectSegOne",
+             "args": {
+              "Index": "1"
+             },
              "attributes": {
-              "class": "\"button-group-item button-group-selected-item\"",
-              "tabindex": "\"0\"",
               "role": "\"radio\"",
-              "aria-checked": "\"true\""
+              "aria-checked": "If(SegOneSel = 1, \"true\", \"false\")"
              },
              "children": [
               {
@@ -570,14 +618,16 @@
              ]
             },
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "SegOne1",
-             "tag": "div",
+             "style": "\"button-group-item\" + If(SegOneSel = 2, \" button-group-selected-item\", \"\")",
+             "onClick": "SelectSegOne",
+             "args": {
+              "Index": "2"
+             },
              "attributes": {
-              "class": "\"button-group-item\"",
-              "tabindex": "\"0\"",
               "role": "\"radio\"",
-              "aria-checked": "\"false\""
+              "aria-checked": "If(SegOneSel = 2, \"true\", \"false\")"
              },
              "children": [
               {
@@ -587,14 +637,16 @@
              ]
             },
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "SegOne2",
-             "tag": "div",
+             "style": "\"button-group-item\" + If(SegOneSel = 3, \" button-group-selected-item\", \"\")",
+             "onClick": "SelectSegOne",
+             "args": {
+              "Index": "3"
+             },
              "attributes": {
-              "class": "\"button-group-item\"",
-              "tabindex": "\"0\"",
               "role": "\"radio\"",
-              "aria-checked": "\"false\""
+              "aria-checked": "If(SegOneSel = 3, \"true\", \"false\")"
              },
              "children": [
               {
@@ -616,14 +668,16 @@
            },
            "children": [
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "SegTwo0",
-             "tag": "div",
+             "style": "\"button-group-item\" + If(SegTwoSel = 1, \" button-group-selected-item\", \"\")",
+             "onClick": "SelectSegTwo",
+             "args": {
+              "Index": "1"
+             },
              "attributes": {
-              "class": "\"button-group-item\"",
-              "tabindex": "\"0\"",
               "role": "\"radio\"",
-              "aria-checked": "\"false\""
+              "aria-checked": "If(SegTwoSel = 1, \"true\", \"false\")"
              },
              "children": [
               {
@@ -633,14 +687,16 @@
              ]
             },
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "SegTwo1",
-             "tag": "div",
+             "style": "\"button-group-item\" + If(SegTwoSel = 2, \" button-group-selected-item\", \"\")",
+             "onClick": "SelectSegTwo",
+             "args": {
+              "Index": "2"
+             },
              "attributes": {
-              "class": "\"button-group-item\"",
-              "tabindex": "\"0\"",
               "role": "\"radio\"",
-              "aria-checked": "\"false\""
+              "aria-checked": "If(SegTwoSel = 2, \"true\", \"false\")"
              },
              "children": [
               {
@@ -650,14 +706,16 @@
              ]
             },
             {
-             "type": "AdvancedHtml",
+             "type": "Button",
              "name": "SegTwo2",
-             "tag": "div",
+             "style": "\"button-group-item\" + If(SegTwoSel = 3, \" button-group-selected-item\", \"\")",
+             "onClick": "SelectSegTwo",
+             "args": {
+              "Index": "3"
+             },
              "attributes": {
-              "class": "\"button-group-item button-group-selected-item\"",
-              "tabindex": "\"0\"",
               "role": "\"radio\"",
-              "aria-checked": "\"true\""
+              "aria-checked": "If(SegTwoSel = 3, \"true\", \"false\")"
              },
              "children": [
               {
