@@ -181,8 +181,8 @@ screens.push(withContent({ name: 'Index', title: q('Flare Theme showcase'), layo
 .phone .flare-sc-section .table td, .phone .flare-sc-section .table th { display: table-cell; }
 /* OutSystems UI .card-title has its own 24px padding on top of the card padding: title and text did not line up */
 .flare-sc-section .card .card-title { padding: 0 0 var(--${P}-semantic-container-xs-padding); }
-/* Accordion title is a Link (an anchor): keep the text colour, no underline, icon at the end of the title (spec v0.5.2) */
-.flare-sc-section a.section-expandable-title { color: inherit; text-decoration: none; }
+/* Accordion title is a Button (Space and Enter both activate it, spec v0.5.3): reset the browser button look so it reads as the title; font, size, padding and width come from the OutSystems UI / theme rules for .section-expandable-title */
+.flare-sc-section button.section-expandable-title { background-color: transparent; border: 0; color: inherit; text-align: start; }
 .flare-sc-section .section-expandable-title .section-expandable-icon { margin-left: auto; }`;
   screens.push(withContent(base(src, { styleSheet: css }), [header('Navigation', 'Tabs, breadcrumbs, menu, pagination, table, card, tag, badge, avatar, accordion and side panel.'), ...groupSections(items)])); }
 
@@ -233,6 +233,11 @@ const spec = {
     { op: 'set', element: 'Screen:Navigation', properties: { styleSheet: nav.styleSheet } },
   ] };
   fs.writeFileSync(path.join(__dirname, 'spec-showcase-s12-nav.json'), JSON.stringify(s12, null, 1) + '\n'); }
+// S13 (spec v0.5.3, task 8.9): delta on the installed s12: the accordion titles become Buttons, plus the style sheet
+{ const nav = byName.Navigation;
+  fs.writeFileSync(path.join(__dirname, 'spec-showcase-s13-acc.json'), JSON.stringify({ edits: [
+    { op: 'replaceWidgets', at: 'Navigation/Acc1', widgets: find(nav.placeholders.Content, 'Acc1').children },
+    { op: 'set', element: 'Screen:Navigation', properties: { styleSheet: nav.styleSheet } }] }, null, 1) + '\n'); }
 const del = { edits: [...SCREENS.map((s) => ({ op: 'delete', element: s })), { op: 'delete', element: 'LayoutShowcase' }] };
 fs.writeFileSync(path.join(__dirname, 'spec-showcase-v5.json'), JSON.stringify(spec, null, 1) + '\n');
 fs.writeFileSync(path.join(__dirname, 'spec-showcase-v5-delete.json'), JSON.stringify(del, null, 1) + '\n');

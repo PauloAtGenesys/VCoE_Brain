@@ -1274,3 +1274,30 @@ APPROVED: `oml install` may proceed (report the backup path), then the developer
 
 ## Observed conventions
 none new
+
+
+---
+
+# Review 29 (short; S8f, task 8.9, spec row 0.5.3: accordion title as Button; 2026-12-18)
+
+**Scope:** `.oml/flare/FlareShowcase.s13.staged.oml` against the installed/published s12 (`FlareShowcase.oml`, 12:50); OutSystems UI and Basic CSS in the scratchpad `osui/`; `tools/src/components/nav-data.css`; `qa/s12-run.js` (13:06).
+**Verdict:** APPROVED
+
+## Verification
+- **Scope:** only `Navigation` changed. Index, Colours, Typography, Foundations, Shell, Icons, Actions, Forms, Feedback and `LayoutShowcase` are byte-identical to s12. In Navigation exactly two widgets differ: `AccAT` and `AccBT` go from `Link` + `role="button"` to `Button`, same class `section-expandable-title`, same `aria-expanded` expression, same `ToggleAccA/B`, same child spans (no widget lost or added); locals and actions identical. Style sheet: the rule `.flare-sc-section a.section-expandable-title { color: inherit; text-decoration: none }` is replaced by `.flare-sc-section button.section-expandable-title { background-color: transparent; border: 0; color: inherit; text-align: start }`. No other `a.section-expandable-title` exists, so nothing is orphaned.
+- **Look of a `<button>` with that class (reasoned against the CSS):** Basic CSS gives every `button` `appearance: none; font-family: inherit; font-size: 100%; line-height: 1.25; margin: 0`; the theme and OutSystems UI then set on `.section-expandable .section-expandable-title` the font family, size and line height (nav-data.css line 81), `padding` 16px, `display: flex`, `align-items: flex-start`, `cursor: pointer`, `width: 100%`, and `font-weight: 600` when the item is open. These rules (0,2,0) beat the Basic `button` rule and `button.OSFillParent`; the new rule (0,2,1) overrides the remaining UA defaults (background, border, colour, centred text). Closed items have weight 400 (the parent's) as before. `.section-expandable-icon` keeps `margin-left: auto`; `.is--open > .section-expandable-title > .section-expandable-icon` rotates the chevron (the icon is still a direct child). No `:hover` or `:focus` rule targets `.section-expandable-title` in the theme or OutSystems UI (only the accessible-features outline), so there is no lost or doubled state; author `color` also beats the UA `:active` colour. The recorded live numbers (14px, 600/400, Noto Sans, rgb(42,42,46), transparent, padding 16, height 52, `start`, flex, border 0, line-height 20px, icon 16px inside) are consistent with these rules. Box model: the recorded width 1060 at 1440 equals the item's content width, so the title was already border-box, as a button is. Left to live QA.
+- **Accessibility:** `Button` is a native button: Tab, Enter and Space both toggle (Link role=button answered Enter only, the Review 26 comment); `role="button"` correctly dropped; `aria-expanded` kept; the collapsed content is still `visibility: hidden`.
+- **Styling and TrueChange:** no inline style, no hex, no `!important` in the sheet; no token added. `oml validate` 0 errors, 2 warnings (as s12); `oml check --diff` 0 introduced, 0 fixed, 8 unchanged.
+- **`qa/s12-run.js` changes are sound:** for both items (Closed then Open) at 1440 and 390 it reaches the title with real `Tab` (`tabTo`), presses Enter and asserts the state toggled, presses Space and asserts it returned (two separate assertions, so each key is proved). The look check reads computed style of both titles and compares font size, family, colour, background, padding, height, text-align, display, border, line height, the icon's right offset and the width (1060 at 1440, 290 at 390) with the numbers recorded from the Link version, plus weight 600 (open) and 400 (closed) and `tagName === 'BUTTON'`; it runs after the Enter and Space toggles have restored the original state, so the weights are measured in the default state. It would fail if the element were still an anchor, or if any UA default leaked (white or grey background, border, centred text, 13px font). Not run yet (needs publish). Pixel equality is strict on purpose; if it fails on 1px, QA should look at the screenshot before relaxing it.
+
+## Findings
+| # | Severity | Area | Element | Finding | Recommended fix |
+|---|---|---|---|---|---|
+| 1 | INFO | QA | `s12-run.js` look check | Height 52 and width numbers assume the same viewport and no scrollbar; a different headless scrollbar width would shift them. | None unless QA sees a 1px difference. |
+| 2 | INFO | Governance | spec row 0.5.3 | PO (Gio) confirmation pending; KB note after publish. | As before. |
+
+## Next step
+APPROVED: `oml install` may proceed (report the backup path), then the developer merges and publishes (Navigation only); QA runs `s12-run.js` after "published".
+
+## Observed conventions
+none new

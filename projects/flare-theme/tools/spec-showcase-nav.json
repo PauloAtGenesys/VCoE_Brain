@@ -1637,12 +1637,11 @@
            },
            "children": [
             {
-             "type": "Link",
+             "type": "Button",
              "name": "AccAT",
              "style": "\"section-expandable-title\"",
              "onClick": "ToggleAccA",
              "attributes": {
-              "role": "\"button\"",
               "aria-expanded": "If(OpenA, \"true\", \"false\")"
              },
              "children": [
@@ -1695,12 +1694,11 @@
            },
            "children": [
             {
-             "type": "Link",
+             "type": "Button",
              "name": "AccBT",
              "style": "\"section-expandable-title\"",
              "onClick": "ToggleAccB",
              "attributes": {
-              "role": "\"button\"",
               "aria-expanded": "If(OpenB, \"true\", \"false\")"
              },
              "children": [

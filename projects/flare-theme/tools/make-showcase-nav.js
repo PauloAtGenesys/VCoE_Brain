@@ -43,7 +43,7 @@ const pagBtn = (name, clsExpr, label, onClick, args, enabled, aria) => ({ type: 
 const accItem = (name, v, label, onClick) => {
   const content = h('div', name + 'C', '', [tx(label + ' content')]); content.attributes.class = `"section-expandable-content" + If(${v}, " is--expanded", " is--collapsed")`;
   const item = h('div', name, '', [
-    { type: 'Link', name: name + 'T', style: '"section-expandable-title"', onClick, attributes: { role: '"button"', 'aria-expanded': `If(${v}, "true", "false")` },
+    { type: 'Button', name: name + 'T', style: '"section-expandable-title"', onClick, attributes: { 'aria-expanded': `If(${v}, "true", "false")` },
       children: [h('span', name + 'Tx', '', [tx(label)]), h('span', name + 'I', 'section-expandable-icon', [], { 'aria-hidden': '"true"' })] }, content]);
   item.attributes.class = `"section-expandable" + ${when(v, ' is--open')}`; return item;
 };

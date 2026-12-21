@@ -3273,7 +3273,7 @@
    "layoutArgs": {
     "Active": "\"Navigation\""
    },
-   "styleSheet": ".flare-comp-menu-demo { position: relative; min-height: 200px; }\n.flare-comp-menu-demo .submenu-items { position: absolute; top: 100%; left: 0; opacity: 1; transform: none; min-width: 200px; display: flex; flex-direction: column; }\n.flare-comp-panel-demo .sidebar { position: static; transform: none; height: auto; max-width: 100%; }\n/* Vertical tabs: the header (flex 0 1 auto) shrinks below its widest tab when the content takes the row, so the active tab text is clipped (right-aligned tabs: 88px text in 82.8px). Do not let it shrink. */\n.flare-sc-section .tabs-vertical > .tabs-header { flex: 0 0 auto; }\n/* OutSystems UI turns every table into stacked blocks on phone and hides the header; the demo keeps the table (the section scrolls sideways if needed) */\n.phone .flare-sc-section .table thead { display: table-header-group; }\n.phone .flare-sc-section .table tr { display: table-row; }\n.phone .flare-sc-section .table td, .phone .flare-sc-section .table th { display: table-cell; }\n/* OutSystems UI .card-title has its own 24px padding on top of the card padding: title and text did not line up */\n.flare-sc-section .card .card-title { padding: 0 0 var(--gse-semantic-container-xs-padding); }\n/* Accordion title is a Link (an anchor): keep the text colour, no underline, icon at the end of the title (spec v0.5.2) */\n.flare-sc-section a.section-expandable-title { color: inherit; text-decoration: none; }\n.flare-sc-section .section-expandable-title .section-expandable-icon { margin-left: auto; }",
+   "styleSheet": ".flare-comp-menu-demo { position: relative; min-height: 200px; }\n.flare-comp-menu-demo .submenu-items { position: absolute; top: 100%; left: 0; opacity: 1; transform: none; min-width: 200px; display: flex; flex-direction: column; }\n.flare-comp-panel-demo .sidebar { position: static; transform: none; height: auto; max-width: 100%; }\n/* Vertical tabs: the header (flex 0 1 auto) shrinks below its widest tab when the content takes the row, so the active tab text is clipped (right-aligned tabs: 88px text in 82.8px). Do not let it shrink. */\n.flare-sc-section .tabs-vertical > .tabs-header { flex: 0 0 auto; }\n/* OutSystems UI turns every table into stacked blocks on phone and hides the header; the demo keeps the table (the section scrolls sideways if needed) */\n.phone .flare-sc-section .table thead { display: table-header-group; }\n.phone .flare-sc-section .table tr { display: table-row; }\n.phone .flare-sc-section .table td, .phone .flare-sc-section .table th { display: table-cell; }\n/* OutSystems UI .card-title has its own 24px padding on top of the card padding: title and text did not line up */\n.flare-sc-section .card .card-title { padding: 0 0 var(--gse-semantic-container-xs-padding); }\n/* Accordion title is a Button (Space and Enter both activate it, spec v0.5.3): reset the browser button look so it reads as the title; font, size, padding and width come from the OutSystems UI / theme rules for .section-expandable-title */\n.flare-sc-section button.section-expandable-title { background-color: transparent; border: 0; color: inherit; text-align: start; }\n.flare-sc-section .section-expandable-title .section-expandable-icon { margin-left: auto; }",
    "locals": [
     {
      "name": "TabH",
@@ -4895,12 +4895,11 @@
             },
             "children": [
              {
-              "type": "Link",
+              "type": "Button",
               "name": "AccAT",
               "style": "\"section-expandable-title\"",
               "onClick": "ToggleAccA",
               "attributes": {
-               "role": "\"button\"",
                "aria-expanded": "If(OpenA, \"true\", \"false\")"
               },
               "children": [
@@ -4953,12 +4952,11 @@
             },
             "children": [
              {
-              "type": "Link",
+              "type": "Button",
               "name": "AccBT",
               "style": "\"section-expandable-title\"",
               "onClick": "ToggleAccB",
               "attributes": {
-               "role": "\"button\"",
                "aria-expanded": "If(OpenB, \"true\", \"false\")"
               },
               "children": [

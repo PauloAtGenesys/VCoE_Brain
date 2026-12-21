@@ -88,11 +88,19 @@ const tabTo = async (p, startSel, suffix, max = 60) => { await p.locator(startSe
     rec(`${w} keyboard: focus SubA3 + Enter -> active`, (await cls($('SubA3'))).includes('active') && !(await cls($('SubA1'))).includes('active'), '');
     rec(`${w} keyboard: Tab reaches Pag3`, await tabTo(p, $('SecPag'), 'Pag3'), ''); await p.keyboard.press('Space'); await p.waitForTimeout(250);
     rec(`${w} keyboard: focus Pag3 + Space -> "21-30 of 42"`, (await pg()).text === '21-30 of 42', '');
-    const before = (await acc())[1].open;
-    rec(`${w} keyboard: Tab reaches the accordion title AccBT`, await tabTo(p, $('SecAcc'), 'AccBT'), ''); await p.keyboard.press('Enter'); await p.waitForTimeout(500);
-    rec(`${w} keyboard: focus accordion title + Enter toggles`, (await acc())[1].open !== before, JSON.stringify(await acc()));
-    await p.keyboard.press('Space'); await p.waitForTimeout(500);
-    console.log((await acc())[1].open === before ? 'PASS' : 'KNOWN', `${w} keyboard: Space toggles the accordion back (a Link with role=button only reacts to Enter: MINOR, see 08-qa-s8d.md)`, JSON.stringify(await acc()));
+    // accordion by keyboard, both items, Enter and Space (spec v0.5.3: the title is a Button)
+    for (const [k, n] of [[1, 'AccBT'], [0, 'AccAT']]) {
+      const before = (await acc())[k].open;
+      rec(`${w} keyboard: Tab reaches the accordion title ${n}`, await tabTo(p, $('SecAcc'), n), '');
+      await p.keyboard.press('Enter'); await p.waitForTimeout(500);
+      rec(`${w} keyboard: ${n} + Enter toggles`, (await acc())[k].open !== before, JSON.stringify(await acc()));
+      await p.keyboard.press('Space'); await p.waitForTimeout(500);
+      rec(`${w} keyboard: ${n} + Space toggles back`, (await acc())[k].open === before, JSON.stringify(await acc()));
+    }
+    // the title keeps its look: numbers recorded from the published v15/s12 page (Link) on 2026-12-18; same at 1440 and 390 except width
+    const look = await p.evaluate(() => ['AccAT', 'AccBT'].map((n) => { const e = document.querySelector(`[id$="${n}"]`), c = getComputedStyle(e); return { n, ex: e.getAttribute('aria-expanded'), tag: e.tagName, fs: c.fontSize, fw: c.fontWeight, ff: c.fontFamily, color: c.color, bg: c.backgroundColor, pad: c.padding, w: Math.round(e.getBoundingClientRect().width), h: Math.round(e.getBoundingClientRect().height), ta: c.textAlign, display: c.display, border: c.borderTopWidth, lh: c.lineHeight, iconRight: Math.round(document.querySelector(`[id$="${n.slice(0, 4)}I"]`).getBoundingClientRect().right - e.getBoundingClientRect().right) }; }));
+    const BEFORE = { fs: '14px', ff: '"Noto Sans", system-ui, sans-serif', color: 'rgb(42, 42, 46)', bg: 'rgba(0, 0, 0, 0)', pad: '16px', h: 52, ta: 'start', display: 'flex', border: '0px', lh: '20px', iconRight: -16, w: w === 1440 ? 1060 : 290 };
+    for (const x of look) rec(`${w} accordion title ${x.n} is a button and keeps its look (font, colour, background, padding, size, alignment, icon at the end)`, x.tag === 'BUTTON' && Object.keys(BEFORE).every((k) => x[k] === BEFORE[k]) && x.fw === (x.ex === 'true' ? '600' : '400'), JSON.stringify(x));
     rec(`${w} keyboard actions keep URL and page`, p.url() === url0 && (await alive()), p.url());
 
     // ---- Forms: segmented controls (click and keyboard)
