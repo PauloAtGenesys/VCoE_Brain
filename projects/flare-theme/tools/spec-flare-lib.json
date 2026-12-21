@@ -1,0 +1,87 @@
+{
+  "module": {
+    "description": "Flare Theme component library: blocks, icons and helper actions on top of the Flare_TH tokens. Foundation, business-agnostic."
+  },
+  "clientActions": [
+    {
+      "name": "SetColourMode",
+      "public": true,
+      "description": "Sets the Spark colour mode. Mode 'dark' sets flare-mode=\"dark\" on the page (or on the element TargetId); any other value removes it. The app decides where to persist the choice.",
+      "inputs": [
+        {
+          "name": "Mode",
+          "type": "Text"
+        },
+        {
+          "name": "TargetId",
+          "type": "Text"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "Applied",
+          "type": "Boolean"
+        }
+      ],
+      "flow": [
+        {
+          "kind": "javaScript",
+          "name": "ApplyMode",
+          "javaScript": {
+            "file": "src/lib/set-colour-mode.js"
+          },
+          "inputs": [
+            {
+              "name": "Mode",
+              "type": "Text"
+            },
+            {
+              "name": "TargetId",
+              "type": "Text"
+            }
+          ],
+          "outputs": [
+            {
+              "name": "Applied",
+              "type": "Boolean"
+            }
+          ],
+          "args": {
+            "Mode": "Mode",
+            "TargetId": "TargetId"
+          }
+        },
+        {
+          "kind": "assign",
+          "name": "SetApplied",
+          "assign": {
+            "Applied": "ApplyMode.Applied"
+          }
+        }
+      ]
+    }
+  ],
+  "edits": [
+    {
+      "op": "set",
+      "element": "SetColourMode/Mode",
+      "properties": {
+        "description": "'dark' turns the Spark dark mode on; any other value ('light' or empty) turns it off."
+      }
+    },
+    {
+      "op": "set",
+      "element": "SetColourMode/TargetId",
+      "properties": {
+        "description": "Id of one element to scope the mode to that element and its children. Empty = the whole page."
+      }
+    },
+    {
+      "op": "set",
+      "element": "SetColourMode/Applied",
+      "properties": {
+        "description": "False when TargetId names an element that does not exist."
+      }
+    }
+  ]
+}

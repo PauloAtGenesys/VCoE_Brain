@@ -1,0 +1,102 @@
+{
+  "resources": [
+    {
+      "name": "Urbanist-400.woff2",
+      "file": "assets/fonts/woff2/Urbanist-400.woff2",
+      "public": false
+    },
+    {
+      "name": "Urbanist-600.woff2",
+      "file": "assets/fonts/woff2/Urbanist-600.woff2",
+      "public": false
+    },
+    {
+      "name": "Urbanist-700.woff2",
+      "file": "assets/fonts/woff2/Urbanist-700.woff2",
+      "public": false
+    },
+    {
+      "name": "NotoSans-400.woff2",
+      "file": "assets/fonts/woff2/NotoSans-400.woff2",
+      "public": false
+    },
+    {
+      "name": "NotoSans-600.woff2",
+      "file": "assets/fonts/woff2/NotoSans-600.woff2",
+      "public": false
+    },
+    {
+      "name": "NotoSans-700.woff2",
+      "file": "assets/fonts/woff2/NotoSans-700.woff2",
+      "public": false
+    },
+    {
+      "name": "NotoSansMono-400.woff2",
+      "file": "assets/fonts/woff2/NotoSansMono-400.woff2",
+      "public": false
+    },
+    {
+      "name": "FlareIcons.woff2",
+      "file": "assets/fonts/woff2/FlareIcons.woff2",
+      "public": false
+    }
+  ],
+  "edits": [
+    {
+      "op": "set",
+      "element": "Urbanist-400.woff2",
+      "properties": {
+        "deployAction": "CopyToApplicationDir"
+      }
+    },
+    {
+      "op": "set",
+      "element": "Urbanist-600.woff2",
+      "properties": {
+        "deployAction": "CopyToApplicationDir"
+      }
+    },
+    {
+      "op": "set",
+      "element": "Urbanist-700.woff2",
+      "properties": {
+        "deployAction": "CopyToApplicationDir"
+      }
+    },
+    {
+      "op": "set",
+      "element": "NotoSans-400.woff2",
+      "properties": {
+        "deployAction": "CopyToApplicationDir"
+      }
+    },
+    {
+      "op": "set",
+      "element": "NotoSans-600.woff2",
+      "properties": {
+        "deployAction": "CopyToApplicationDir"
+      }
+    },
+    {
+      "op": "set",
+      "element": "NotoSans-700.woff2",
+      "properties": {
+        "deployAction": "CopyToApplicationDir"
+      }
+    },
+    {
+      "op": "set",
+      "element": "NotoSansMono-400.woff2",
+      "properties": {
+        "deployAction": "CopyToApplicationDir"
+      }
+    },
+    {
+      "op": "set",
+      "element": "FlareIcons.woff2",
+      "properties": {
+        "deployAction": "CopyToApplicationDir"
+      }
+    }
+  ]
+}

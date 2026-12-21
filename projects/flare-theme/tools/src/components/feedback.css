@@ -1,0 +1,35 @@
+/* Components, group Feedback (S7): inline alerts and feedback messages, blank state, modal (popup), popover, tooltip, toast (notification), spinner, on the OutSystems UI classes. Spark publishes no pixel values for these; the tokens used are the status tonal fills and borders, the elevation scale (modal 401, menu 500, toast 700, tooltip 800), radii and spacing. Everything else is derived and marked. Surfaces use elevated/default so they follow dark mode. */
+
+/* Alerts (.alert) and feedback messages (.feedback-message): tonal fill, status border, status icon */
+.alert, .feedback-message { box-sizing: border-box; padding: var(--gse-semantic-container-md-padding); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-md); color: var(--gse-semantic-foreground-container-highEmphasis); font-size: var(--gse-semantic-body-md-regular-fontSize); line-height: var(--gse-semantic-body-md-regular-lineHeight); } /* derived: padding container/md, body/md text */
+.alert-info, div.feedback-message-info { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant5); border-color: var(--gse-semantic-border-system-info); }
+.alert-success, div.feedback-message-success { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant3); border-color: var(--gse-semantic-border-system-success); }
+.alert-warning, div.feedback-message-warning { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant2); border-color: var(--gse-semantic-border-system-warning); color: var(--gse-semantic-foreground-container-highEmphasis); }
+.alert-error, div.feedback-message-error { background-color: var(--gse-semantic-background-formControl-clickInput-tonalSubtle); border-color: var(--gse-semantic-border-system-error); }
+.alert-info .alert-icon, .feedback-message-info i { color: var(--gse-semantic-foreground-system-info-accent); }
+.alert-success .alert-icon, .feedback-message-success i { color: var(--gse-semantic-foreground-system-success-accent); }
+.alert-warning .alert-icon, .feedback-message-warning i { color: var(--gse-semantic-foreground-system-warning-accent); }
+.alert-error .alert-icon, .feedback-message-error i { color: var(--gse-semantic-foreground-system-error-accent); }
+
+/* Blank state */
+.blank-slate-icon { color: var(--gse-semantic-foreground-container-lowEmphasis); }
+.blank-slate-description { color: var(--gse-semantic-foreground-container-midEmphasis); font-size: var(--gse-semantic-body-md-regular-fontSize); line-height: var(--gse-semantic-body-md-regular-lineHeight); }
+
+/* Modal (popup): backdrop = shroud 400, dialog = modal 401 */
+[data-popup-backdrop] { z-index: var(--gse-semantic-elevation-5Shroud); }
+.popup-backdrop { background-color: color-mix(in srgb, var(--gse-semantic-background-container-highConstrast-default) 50%, transparent); } /* derived: Spark publishes no shroud colour; dark surface at 50% */
+[flare-mode="dark"] .popup-backdrop { background-color: color-mix(in srgb, var(--gse-semantic-background-container-page-default) 50%, transparent); } /* derived: in dark mode the high-contrast surface is white, so the page colour (dark) is used */
+.popup-dialog { background-color: var(--gse-semantic-background-container-elevated-default); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-md); box-shadow: none; padding: var(--gse-semantic-container-lg-padding); color: var(--gse-semantic-foreground-container-highEmphasis); z-index: var(--gse-semantic-elevation-6Modal); } /* derived: radius container/md, padding container/lg, no shadow */
+
+/* Popover: menu level 500 */
+[data-popover] > .popover-bottom { background-color: var(--gse-semantic-background-container-elevated-default); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-md); box-shadow: none; color: var(--gse-semantic-foreground-container-highEmphasis); padding: var(--gse-semantic-container-md-padding); z-index: var(--gse-semantic-elevation-7Menu); } /* derived */
+
+/* Tooltip: high-contrast surface (OutSystems UI neutral-9, which turns light in dark mode: inverse surface), text on it, level 800 */
+.tooltip-wrapper { color: var(--gse-semantic-foreground-container-highContrast-highEmphasis); border-radius: var(--gse-semantic-radius-container-sm); padding: var(--gse-semantic-container-sm-padding) var(--gse-semantic-container-md-padding); font-size: var(--gse-semantic-body-sm-regular-fontSize); line-height: var(--gse-semantic-body-sm-regular-lineHeight); z-index: var(--gse-semantic-elevation-10Tooltip); } /* derived: padding, body/sm text */
+
+/* Toast (notification): top right, 16px from the edges, level 700 */
+.notification { left: auto; right: var(--gse-semantic-container-lg-gap); width: 360px; max-width: calc(100% - 2 * var(--gse-semantic-container-lg-gap)); background-color: var(--gse-semantic-background-container-elevated-default); border: var(--gse-semantic-borderWidth-container-edges) solid var(--gse-semantic-border-container-edges-default); border-radius: var(--gse-semantic-radius-container-md); box-shadow: none; color: var(--gse-semantic-foreground-container-highEmphasis); padding: var(--gse-semantic-container-md-padding); transform: translateY(-200%); z-index: var(--gse-semantic-elevation-9Toast); } /* derived: width 360, padding container/md; the 4px stack gap needs several toasts and is not testable here */
+.notification--visible { transform: translateY(var(--gse-semantic-container-lg-gap)); }
+
+/* Spinner: progress colour */
+.spinner { color: var(--gse-semantic-background-system-progressAndLoading-progressed); } /* derived */

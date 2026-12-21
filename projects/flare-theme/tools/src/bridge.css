@@ -1,0 +1,79 @@
+/* Maps OutSystems UI variables (read from the Dev stylesheet, docs/outsystems-ui-variables.md) to Flare tokens.
+   Declared on :root and on every [flare-mode] element, so the mapping is resolved again inside a scoped dark container (a var() in a custom property is resolved where it is declared). OutSystems UI hue scales
+   (red, pink, grape ... yellow, 7 shades each) are not part of Spark's semantic palette and are left untouched. */
+:root,
+[flare-mode] {
+  /* brand and interactive */
+  --color-primary: var(--gse-semantic-background-interactive-primary-default);
+  --color-primary-hover: var(--gse-semantic-background-interactive-primary-hover);
+  --color-primary-selected: var(--gse-semantic-background-interactive-secondary-default); /* derived: OutSystems UI "selected" tint has no Spark token; secondary default is the nearest published tint */
+  --color-primary-lightest: linear-gradient(var(--gse-semantic-background-interactive-secondary-default), var(--gse-semantic-background-interactive-secondary-default)); /* derived: same as primary-selected, kept as a gradient because OutSystems UI uses it as a background-image */
+  --color-secondary: var(--gse-semantic-background-container-highConstrast-default); /* derived: no Spark "secondary brand colour"; the high-contrast surface is the closest dark anchor */
+  --color-focus-outer: var(--gse-semantic-foreground-interactive-link-default); /* derived: Spark does not publish a focus colour; the link colour is used because it is the one published colour that flips to a readable tint in dark mode (QA DEF-10) */
+  --color-focus-inner: var(--gse-semantic-background-container-page-default); /* derived: inner ring takes the page colour so it stays visible in dark mode */
+
+  /* neutral scale 0 (lightest surface) to 10 (strongest text); flips in dark mode */
+  --color-neutral-0: var(--gse-semantic-foreground-interactive-primary-default); /* derived: OutSystems UI uses neutral-0 both as a surface and as the text colour on coloured buttons; it is kept white in both modes so button text stays readable (QA DEF-09). Dark surfaces (cards, inputs) are restyled with the component slices S5-S7 */
+  --color-neutral-1: var(--gse-semantic-background-container-page-tonalSubtle);
+  --color-neutral-2: var(--gse-semantic-background-container-page-tonalMedium);
+  --color-neutral-3: var(--gse-semantic-border-container-edges-dataTable-divider); /* derived: neutral steps 3-8 map by role (divider, edge, icon, text emphasis); Spark has no 11-step neutral scale */
+  --color-neutral-4: var(--gse-semantic-border-container-edges-dataTable-default); /* derived: see neutral-3 */
+  --color-neutral-5: var(--gse-semantic-border-container-edges-default); /* derived: see neutral-3 */
+  --color-neutral-6: var(--gse-semantic-foreground-formControl-clickInput-enabled); /* derived: see neutral-3 */
+  --color-neutral-7: var(--gse-semantic-foreground-container-lowEmphasis); /* derived: see neutral-3 */
+  --color-neutral-8: var(--gse-semantic-foreground-container-midEmphasis); /* derived: see neutral-3 */
+  --color-neutral-9: var(--gse-semantic-foreground-container-highEmphasis);
+  --color-neutral-10: var(--gse-semantic-background-container-highConstrast-default); /* derived: see neutral-3 */
+
+  /* feedback */
+  --color-error: var(--gse-semantic-foreground-system-error-accent);
+  --color-error-light: var(--gse-semantic-background-formControl-clickInput-tonalSubtle); /* derived: the Spark page prints these tonal pairs without a group name; identified by core palette family (pepper = error) */
+  --color-warning: var(--gse-semantic-foreground-system-warning-accent);
+  --color-warning-light: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant2); /* derived: honey family = warning, see error-light */
+  --color-success: var(--gse-semantic-foreground-system-success-accent);
+  --color-success-light: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant3); /* derived: emerald family = success, see error-light */
+  --color-info: var(--gse-semantic-foreground-system-info-accent);
+  --color-info-light: var(--gse-semantic-background-formControl-clickInput-tonalSubtleVariant5); /* derived: azure family = info, see error-light */
+
+  /* page */
+  --color-background-body: var(--gse-semantic-background-container-page-tonalSubtle);
+  --color-background-login: var(--gse-semantic-background-container-page-default);
+  --header-color: var(--gse-semantic-background-container-page-default); /* derived: Spark publishes no header colour; the page colour is used (app bar comes with S3) */
+
+  /* typography sizes: Spark has 16/14/12 for body and 36 to 14 for headings */
+  --font-size-display: var(--gse-semantic-heading-xl-bold-fontSize); /* derived: OutSystems UI "display" has no Spark name; heading/xl is the only 36px style */
+  --font-size-h1: var(--gse-semantic-heading-md-bold-fontSize); /* Spark documents H1 = heading/md/bold (18px) */
+  --font-size-h2: var(--gse-semantic-heading-sm-bold-fontSize);
+  --font-size-h3: var(--gse-semantic-heading-xs-bold-fontSize);
+  --font-size-h4: var(--gse-semantic-heading-xs-bold-fontSize); /* derived: Spark names only three heading levels for apps (H1-H3); xs is used for 4th to 6th level */
+  --font-size-h5: var(--gse-semantic-heading-xs-bold-fontSize); /* derived: see h4 */
+  --font-size-h6: var(--gse-semantic-heading-xs-bold-fontSize); /* derived: see h4 */
+  --font-size-base: var(--gse-semantic-body-md-regular-fontSize); /* derived: OutSystems UI base is 16px, Spark's default paragraph is body/md 14px */
+  --font-size-s: var(--gse-semantic-body-sm-regular-fontSize); /* derived: Spark has no size between 14 and 12 besides body/sm */
+  --font-size-xs: var(--gse-semantic-body-sm-regular-fontSize); /* derived: see font-size-s */
+  --font-regular: var(--gse-semantic-body-md-regular-fontWeight);
+  --font-semi-bold: var(--gse-semantic-body-md-semiBold-fontWeight);
+  --font-bold: var(--gse-semantic-body-md-bold-fontWeight);
+
+  /* spacing */
+  --space-xs: var(--gse-semantic-container-xs-gap);
+  --space-s: var(--gse-semantic-container-xs-padding);
+  --space-base: var(--gse-semantic-container-md-padding);
+  --space-m: var(--gse-semantic-container-lg-padding);
+  --space-l: var(--gse-semantic-container-xl-padding);
+  --space-xl: var(--gse-semantic-size-container-lg); /* derived: Spark has no 40px spacing token; the 40px container size is the published 40 */
+  --space-xxl: var(--gse-semantic-size-assets-xl); /* derived: Spark has no 48px spacing token; the 48px asset size is the published 48 */
+
+  /* radius and borders */
+  --border-radius-soft: var(--gse-semantic-radius-container-sm);
+  --border-radius-rounded: var(--gse-semantic-radius-interactive-lg); /* derived: OutSystems UI "rounded" is a pill (100px); Spark's 16px tag radius is the nearest published pill */
+  --border-radius-circle: var(--gse-semantic-radius-container-full); /* derived: Spark names the 100% radius "full", OutSystems UI "circle" */
+  --border-size-s: var(--gse-semantic-borderWidth-container-edges);
+  --border-size-m: var(--gse-semantic-borderWidth-focusOutline-md); /* derived: Spark has no 2px general border; the 2px focus outline width is the nearest published 2px */
+
+  /* layout sizes */
+  --header-size: var(--gse-semantic-layout-appBar-height);
+}
+/* Not bridged on purpose (Spark publishes no value): --shadow-xs..xl, --font-light, --border-size-l,
+   --header-size-content, --bottom-bar-size, --footer-height, and --side-menu-size (OutSystems UI redeclares it on
+   .layout-native.aside-visible/-expandable with a more specific selector; handled in S3 with the layout classes). They keep OutSystems UI's defaults. */

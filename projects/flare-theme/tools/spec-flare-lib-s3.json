@@ -1,0 +1,85 @@
+{
+  "blocks": [
+    {
+      "name": "AppBar",
+      "public": true,
+      "description": "Flare top app bar (64px). Title is shown at the start; the Start placeholder (before the title, for a menu button) and the Actions placeholder (end of the bar) are filled by the app. Styled by the Flare theme classes.",
+      "inputs": [
+        { "name": "Title", "type": "Text", "description": "Application or section name shown in the bar." }
+      ],
+      "widgets": [
+        {
+          "type": "AdvancedHtml", "tag": "header", "name": "Bar", "attributes": { "class": "\"flare-appbar\"" },
+          "children": [
+            {
+              "type": "Container", "name": "StartArea", "style": "\"flare-appbar-start\"",
+              "children": [
+                { "type": "Placeholder", "name": "Start" },
+                { "type": "Expression", "name": "TitleText", "value": "Title", "style": "\"flare-appbar-title\"" }
+              ]
+            },
+            {
+              "type": "Container", "name": "ActionsArea", "style": "\"flare-appbar-actions\"",
+              "children": [ { "type": "Placeholder", "name": "Actions" } ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SideNav",
+      "public": true,
+      "description": "Flare side navigation: 280px (one level) or 580px (IsWide, two levels). When IsOpen is False nothing is rendered, so the content area widens. The app owns the open state and passes it in; fill Items with SideNavItem instances.",
+      "inputs": [
+        { "name": "IsOpen", "type": "Boolean", "mandatory": false, "default": "True", "description": "True shows the navigation; False hides it. Owned by the app." },
+        { "name": "IsWide", "type": "Boolean", "mandatory": false, "default": "False", "description": "True gives the 580px width for two levels." },
+        { "name": "Label", "type": "Text", "mandatory": false, "default": "\"Main navigation\"", "description": "Accessible name of the navigation landmark." }
+      ],
+      "widgets": [
+        {
+          "type": "Container", "name": "OpenWrapper", "visible": "IsOpen",
+          "children": [
+            {
+              "type": "AdvancedHtml", "tag": "nav", "name": "Nav",
+              "attributes": { "class": "If(IsWide, \"flare-sidenav flare-sidenav-wide\", \"flare-sidenav\")", "aria-label": "Label" },
+              "children": [
+                {
+                  "type": "AdvancedHtml", "tag": "ul", "name": "NavList", "attributes": { "class": "\"flare-sidenav-list\"" },
+                  "children": [ { "type": "Placeholder", "name": "Items" } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SideNavItem",
+      "public": true,
+      "description": "One entry of SideNav. Shows Label, marks itself as the current page when IsActive is True, and raises OnClick so the app navigates.",
+      "inputs": [
+        { "name": "Label", "type": "Text", "description": "Text of the entry." },
+        { "name": "IsActive", "type": "Boolean", "mandatory": false, "default": "False", "description": "True marks the entry as the current page." }
+      ],
+      "events": [
+        { "name": "OnClick", "mandatory": false, "description": "The user chose this entry." }
+      ],
+      "actions": [
+        { "name": "Select", "flow": [ { "kind": "triggerEvent", "event": "OnClick" } ] }
+      ],
+      "widgets": [
+        {
+          "type": "AdvancedHtml", "tag": "li", "name": "Item",
+          "children": [
+            {
+              "type": "Link", "name": "ItemLink", "onClick": "Select",
+              "style": "If(IsActive, \"flare-sidenav-item flare-sidenav-item-active\", \"flare-sidenav-item\")",
+              "attributes": { "aria-current": "If(IsActive, \"page\", \"\")" },
+              "children": [ { "type": "Expression", "name": "ItemLabel", "value": "Label" } ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

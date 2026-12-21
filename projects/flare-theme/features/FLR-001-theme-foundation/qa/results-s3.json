@@ -1,0 +1,102 @@
+[
+ {
+  "id": "CS-50 grid 12 cols",
+  "ok": true,
+  "note": "12 cols"
+ },
+ {
+  "id": "CS-50 gutter 16 / margin 24",
+  "ok": true,
+  "note": "16px (section padding replaces the grid margin, spec v0.5)"
+ },
+ {
+  "id": "CS-51 app bar 64px",
+  "ok": true,
+  "note": "64"
+ },
+ {
+  "id": "CS-51 side nav 280px",
+  "ok": true,
+  "note": "280"
+ },
+ {
+  "id": "LANDMARKS header/nav/main",
+  "ok": true,
+  "note": ""
+ },
+ {
+  "id": "DOM ul>li",
+  "ok": true,
+  "note": "DIV,DIV,DIV,DIV,DIV,DIV,DIV,DIV,DIV,DIV"
+ },
+ {
+  "id": "page colour tonal subtle",
+  "ok": true,
+  "note": "rgb(245, 246, 250)"
+ },
+ {
+  "id": "CS-51 side nav 580px",
+  "ok": true,
+  "note": "580"
+ },
+ {
+  "id": "CS-53 collapsed hidden, content widens",
+  "ok": true,
+  "note": "nav false, main 1160 -> 1440"
+ },
+ {
+  "id": "KB nav items focusable",
+  "ok": true,
+  "note": "BUTTON:Two levels:solid | A:Index:solid | A:Colours:solid | A:Typography:solid"
+ },
+ {
+  "id": "KB Enter activates item (aria-current)",
+  "ok": true,
+  "note": "Shell:page,Shell:page"
+ },
+ {
+  "id": "DARK active item contrast",
+  "ok": true,
+  "note": "7.33 rgb(255, 255, 255) rgb(72, 86, 117) rgb(42, 42, 46) rgb(255, 255, 255)"
+ },
+ {
+  "id": "DARK app bar contrast",
+  "ok": true,
+  "note": "14.29"
+ },
+ {
+  "id": "CS-52 mobile 4 cols",
+  "ok": true,
+  "note": "4"
+ },
+ {
+  "id": "CS-52 gutter 12 / margin 24",
+  "ok": true,
+  "note": "12px (section padding replaces the grid margin, spec v0.5)"
+ },
+ {
+  "id": "CS-52 no horizontal scroll",
+  "ok": true,
+  "note": "375 vs 375"
+ },
+ {
+  "id": "CS-52 app bar 64px",
+  "ok": true,
+  "note": "64"
+ },
+ {
+  "id": "mobile menu is closed on load",
+  "ok": true,
+  "note": "null w=null"
+ },
+ {
+  "id": "mobile side nav overlays (fixed) once opened with Menu",
+  "ok": true,
+  "note": "fixed w=280"
+ },
+ {
+  "id": "CONSOLE",
+  "ok": true,
+  "note": ""
+ }
+]

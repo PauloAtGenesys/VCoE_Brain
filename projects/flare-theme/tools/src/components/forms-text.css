@@ -1,0 +1,23 @@
+/* Components, group Forms (S5, round 1): text field, text area, labels, help and validation text on the OutSystems UI classes (.form-control[data-input], .form-control[data-textarea], .not-valid, span.validation-message, label). */
+label { color: var(--gse-semantic-foreground-formControl-label-default); font-family: var(--gse-semantic-body-sm-semiBold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-sm-semiBold-fontSize); line-height: var(--gse-semantic-body-sm-semiBold-lineHeight); font-weight: var(--gse-semantic-body-sm-semiBold-fontWeight); } /* derived: label style body/sm/semiBold */
+.form-control[data-input], .form-control[data-textarea] {
+  box-sizing: border-box;
+  background-color: var(--gse-semantic-background-formControl-textInput-track);
+  border: var(--gse-semantic-borderWidth-formControl-textInput-edges) solid var(--gse-semantic-border-formControl-textInput-default);
+  border-radius: var(--gse-semantic-radius-formControl-textInput-md);
+  color: var(--gse-semantic-foreground-formControl-textInput-populated);
+  font-family: var(--gse-semantic-body-md-regular-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-body-md-regular-fontSize); line-height: var(--gse-semantic-body-md-regular-lineHeight);
+}
+.form-control[data-input] { height: var(--gse-semantic-size-formControl-textInput-md-height); padding: 0 var(--gse-semantic-formControl-textInput-md-padding); }
+.form-control[data-textarea] { height: var(--gse-semantic-size-formControl-textInput-lg-height); padding: var(--gse-semantic-formControl-textInput-sm-padding) var(--gse-semantic-formControl-textInput-md-padding); resize: vertical; } /* derived: Spark publishes the 98px text area height, not its padding */
+.form-control[data-input]::placeholder, .form-control[data-textarea]::placeholder { color: var(--gse-semantic-foreground-formControl-textInput-placeholder); opacity: 1; }
+.form-control[data-input]:hover, .form-control[data-textarea]:hover { border-color: var(--gse-semantic-border-formControl-textInput-hover); }
+.form-control[data-input]:focus, .form-control[data-textarea]:focus { border-color: var(--gse-semantic-border-formControl-textInput-active); }
+.form-control.not-valid[data-input], .form-control.not-valid[data-textarea] { border-color: var(--gse-semantic-border-formControl-textInput-error); background-color: var(--gse-semantic-background-formControl-textInput-track); }
+.form-control[data-input][disabled], .form-control[data-textarea][disabled] { background-color: var(--gse-semantic-background-container-page-tonalMedium); border-color: var(--gse-semantic-border-container-edges-lowEmphasis); color: var(--gse-semantic-foreground-container-lowEmphasis); pointer-events: none; } /* derived: Spark does not publish disabled colours */
+.form-control.input-small[data-input] { height: var(--gse-semantic-size-interactive-sm); padding: 0 var(--gse-semantic-formControl-textInput-sm-padding); font-size: var(--gse-semantic-body-sm-regular-fontSize); line-height: var(--gse-semantic-body-sm-regular-lineHeight); } /* derived: small field 24px (interactive/sm) */
+.form-control.input-large[data-input] { height: var(--gse-semantic-size-interactive-xl); font-size: var(--gse-semantic-body-md-regular-fontSize); } /* derived: large field 40px (interactive/xl) */
+span.validation-message { display: block; margin-top: var(--gse-semantic-formField-gap); color: var(--gse-semantic-foreground-formControl-helpText-error); font-size: var(--gse-semantic-body-sm-regular-fontSize); line-height: var(--gse-semantic-body-sm-regular-lineHeight); }
+.flare-help-text { display: block; margin-top: var(--gse-semantic-formField-gap); color: var(--gse-semantic-foreground-formControl-helpText-default); font-size: var(--gse-semantic-body-sm-regular-fontSize); line-height: var(--gse-semantic-body-sm-regular-lineHeight); }
+.flare-required-mark { color: var(--gse-semantic-foreground-formControl-label-requiredAccent); }
+.flare-optional-mark { color: var(--gse-semantic-foreground-formControl-label-optionalAccent); }

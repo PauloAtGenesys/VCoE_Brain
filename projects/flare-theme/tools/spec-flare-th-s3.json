@@ -1,0 +1,60 @@
+{
+  "references": [ { "producer": "Flare_LIB.published.oml", "elements": ["AppBar", "SideNav"] } ],
+  "blocks": [
+    {
+      "name": "LayoutApp", "flow": "Layouts",
+      "public": true,
+      "description": "Flare page layout: app bar on top, side navigation on the left, content on the page colour. The app passes the application name and the menu state (MenuOpen, MenuWide) and fills the placeholders AppBarStart, AppBarActions, SideNavItems and MainContent. The theme stores no menu data and no collapse state. Put page content in a Container with the class flare-grid to get the 12-column grid and the 24px side margin.",
+      "inputs": [
+        { "name": "AppName", "type": "Text", "mandatory": false, "default": "\"\"", "description": "Application name shown in the app bar." },
+        { "name": "MenuOpen", "type": "Boolean", "mandatory": false, "default": "True", "description": "True shows the side navigation; False hides it and the content widens. Owned by the app." },
+        { "name": "MenuWide", "type": "Boolean", "mandatory": false, "default": "False", "description": "True gives the side navigation the 580px width for two levels." }
+      ],
+      "widgets": [
+        {
+          "type": "Container", "name": "Shell", "style": "\"flare-layout-app\"",
+          "children": [
+            {
+              "type": "BlockInstance", "name": "TopBar", "sourceBlock": "AppBar",
+              "args": { "Title": "AppName" },
+              "placeholders": {
+                "Start": [ { "type": "Placeholder", "name": "AppBarStart" } ],
+                "Actions": [ { "type": "Placeholder", "name": "AppBarActions" } ]
+              }
+            },
+            {
+              "type": "Container", "name": "Body", "style": "\"flare-layout-body\"",
+              "children": [
+                {
+                  "type": "BlockInstance", "name": "SideMenu", "sourceBlock": "SideNav",
+                  "args": { "IsOpen": "MenuOpen", "IsWide": "MenuWide" },
+                  "placeholders": { "Items": [ { "type": "Placeholder", "name": "SideNavItems" } ] }
+                },
+                {
+                  "type": "AdvancedHtml", "tag": "main", "name": "Main", "attributes": { "class": "\"flare-layout-main\"" },
+                  "children": [ { "type": "Placeholder", "name": "MainContent" } ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LayoutBlank", "flow": "Layouts",
+      "public": true,
+      "description": "Flare blank page layout: content only on the page colour, with no app bar or navigation. For login and print pages. Fill the placeholder MainContent.",
+      "widgets": [
+        {
+          "type": "Container", "name": "Shell", "style": "\"flare-layout-blank\"",
+          "children": [
+            {
+              "type": "AdvancedHtml", "tag": "main", "name": "Main", "attributes": { "class": "\"flare-layout-main\"" },
+              "children": [ { "type": "Placeholder", "name": "MainContent" } ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

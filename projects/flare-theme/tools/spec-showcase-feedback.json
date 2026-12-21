@@ -1,0 +1,734 @@
+{
+ "references": [
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SetColourMode"
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Feedback",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Feedback",
+   "title": "\"Feedback\"",
+   "styleSheet": ".flare-comp-page { padding: var(--gse-semantic-container-lg-padding); }\n.flare-comp-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-comp-section { font-family: var(--gse-semantic-heading-sm-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); font-weight: var(--gse-semantic-heading-sm-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin: var(--gse-semantic-container-lg-padding) 0 var(--gse-semantic-container-md-gap); }\n.flare-comp-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gse-semantic-container-md-gap); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-comp-stack { display: flex; flex-direction: column; gap: var(--gse-semantic-container-md-gap); }\n.flare-comp-surface { padding: var(--gse-semantic-container-lg-padding); background-color: var(--gse-semantic-background-container-page-tonalSubtle); border-radius: var(--gse-semantic-radius-container-md); color: var(--gse-semantic-foreground-container-highEmphasis); }\n.flare-comp-demo .feedback-message { position: static; left: auto; max-width: none; min-width: 0; }\n.flare-comp-demo .popup-dialog { position: static; margin: 0; }\n.flare-comp-demo .notification { position: static; transform: none; }\n.flare-comp-demo .tooltip-wrapper { position: static; transform: none; display: inline-block; }\n.flare-comp-demo [data-popover] > .popover-bottom { position: static; display: block; transform: none; }",
+   "actions": [
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ],
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "Page",
+     "style": "\"flare-comp-page\"",
+     "children": [
+      {
+       "type": "Expression",
+       "name": "Title",
+       "value": "\"Feedback (S7)\"",
+       "style": "\"flare-comp-title\""
+      },
+      {
+       "type": "Container",
+       "name": "ModeBar",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Button",
+         "name": "LightBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseLight",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Light"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DarkBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseDark",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Dark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "Surface",
+       "style": "\"flare-comp-surface flare-comp-demo\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "SecAlert",
+         "value": "\"Inline alerts\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "AlertStack",
+         "style": "\"flare-comp-stack\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "AlertInfo",
+           "tag": "div",
+           "attributes": {
+            "class": "\"alert alert-info\"",
+            "role": "\"status\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AlertIconInfo",
+             "tag": "span",
+             "attributes": {
+              "class": "\"alert-icon\"",
+              "aria-hidden": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "●"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "AlertMsgInfo",
+             "tag": "div",
+             "attributes": {
+              "class": "\"alert-message\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Info alert message"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "AlertSuccess",
+           "tag": "div",
+           "attributes": {
+            "class": "\"alert alert-success\"",
+            "role": "\"status\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AlertIconSuccess",
+             "tag": "span",
+             "attributes": {
+              "class": "\"alert-icon\"",
+              "aria-hidden": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "●"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "AlertMsgSuccess",
+             "tag": "div",
+             "attributes": {
+              "class": "\"alert-message\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Success alert message"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "AlertWarning",
+           "tag": "div",
+           "attributes": {
+            "class": "\"alert alert-warning\"",
+            "role": "\"status\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AlertIconWarning",
+             "tag": "span",
+             "attributes": {
+              "class": "\"alert-icon\"",
+              "aria-hidden": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "●"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "AlertMsgWarning",
+             "tag": "div",
+             "attributes": {
+              "class": "\"alert-message\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Warning alert message"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "AlertError",
+           "tag": "div",
+           "attributes": {
+            "class": "\"alert alert-error\"",
+            "role": "\"alert\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "AlertIconError",
+             "tag": "span",
+             "attributes": {
+              "class": "\"alert-icon\"",
+              "aria-hidden": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "●"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "AlertMsgError",
+             "tag": "div",
+             "attributes": {
+              "class": "\"alert-message\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Error alert message"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecFm",
+         "value": "\"Feedback messages\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "Container",
+         "name": "FmStack",
+         "style": "\"flare-comp-stack\"",
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "FmInfo",
+           "tag": "div",
+           "attributes": {
+            "class": "\"feedback-message feedback-message-info\"",
+            "role": "\"status\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "FmIconInfo",
+             "tag": "i",
+             "attributes": {
+              "aria-hidden": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "●"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "FmTextInfo",
+             "tag": "span",
+             "attributes": {
+              "class": "\"feedback-message-text\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Info feedback message"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "FmSuccess",
+           "tag": "div",
+           "attributes": {
+            "class": "\"feedback-message feedback-message-success\"",
+            "role": "\"status\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "FmIconSuccess",
+             "tag": "i",
+             "attributes": {
+              "aria-hidden": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "●"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "FmTextSuccess",
+             "tag": "span",
+             "attributes": {
+              "class": "\"feedback-message-text\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Success feedback message"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "FmWarning",
+           "tag": "div",
+           "attributes": {
+            "class": "\"feedback-message feedback-message-warning\"",
+            "role": "\"status\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "FmIconWarning",
+             "tag": "i",
+             "attributes": {
+              "aria-hidden": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "●"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "FmTextWarning",
+             "tag": "span",
+             "attributes": {
+              "class": "\"feedback-message-text\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Warning feedback message"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "FmError",
+           "tag": "div",
+           "attributes": {
+            "class": "\"feedback-message feedback-message-error\"",
+            "role": "\"status\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "FmIconError",
+             "tag": "i",
+             "attributes": {
+              "aria-hidden": "\"true\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "●"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "FmTextError",
+             "tag": "span",
+             "attributes": {
+              "class": "\"feedback-message-text\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Error feedback message"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecBlank",
+         "value": "\"Blank state\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "Blank",
+         "tag": "div",
+         "attributes": {
+          "class": "\"blank-slate\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "BlankIcon",
+           "tag": "div",
+           "attributes": {
+            "class": "\"blank-slate-icon\"",
+            "aria-hidden": "\"true\""
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "○"
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "BlankDesc",
+           "tag": "div",
+           "attributes": {
+            "class": "\"blank-slate-description\""
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Nothing here yet. Create the first item to get started."
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "BlankAct",
+           "tag": "div",
+           "attributes": {
+            "class": "\"blank-slate-actions\""
+           },
+           "children": [
+            {
+             "type": "Button",
+             "name": "BlankBtn",
+             "style": "\"btn btn-primary\"",
+             "onClick": "UseLight",
+             "children": [
+              {
+               "type": "Text",
+               "text": "Create item"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecModal",
+         "value": "\"Modal dialog (static demo)\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "Dialog",
+         "tag": "div",
+         "attributes": {
+          "class": "\"popup-dialog\"",
+          "role": "\"dialog\"",
+          "aria-label": "\"Dialog title\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "DialogTitle",
+           "tag": "h2",
+           "attributes": {},
+           "children": [
+            {
+             "type": "Text",
+             "text": "Dialog title"
+            }
+           ]
+          },
+          {
+           "type": "AdvancedHtml",
+           "name": "DialogText",
+           "tag": "p",
+           "attributes": {},
+           "children": [
+            {
+             "type": "Text",
+             "text": "Dialog content on the elevated surface."
+            }
+           ]
+          },
+          {
+           "type": "Container",
+           "name": "DialogFoot",
+           "style": "\"flare-comp-row\"",
+           "children": [
+            {
+             "type": "Button",
+             "name": "DlgOk",
+             "style": "\"btn btn-primary\"",
+             "onClick": "UseLight",
+             "children": [
+              {
+               "type": "Text",
+               "text": "Confirm"
+              }
+             ]
+            },
+            {
+             "type": "Button",
+             "name": "DlgCancel",
+             "style": "\"btn btn-cancel\"",
+             "onClick": "UseLight",
+             "children": [
+              {
+               "type": "Text",
+               "text": "Cancel"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecPopover",
+         "value": "\"Popover (static demo)\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "PopWrap",
+         "tag": "div",
+         "attributes": {},
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "PopBox",
+           "tag": "div",
+           "attributes": {
+            "data-popover": "\"\""
+           },
+           "children": [
+            {
+             "type": "AdvancedHtml",
+             "name": "PopTop",
+             "tag": "div",
+             "attributes": {
+              "class": "\"popover-top\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Trigger"
+              }
+             ]
+            },
+            {
+             "type": "AdvancedHtml",
+             "name": "PopBody",
+             "tag": "div",
+             "attributes": {
+              "class": "\"popover-bottom\""
+             },
+             "children": [
+              {
+               "type": "Text",
+               "text": "Popover content"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecTooltip",
+         "value": "\"Tooltip (static demo)\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "TipWrap",
+         "tag": "div",
+         "attributes": {
+          "class": "\"tooltip\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "Tip",
+           "tag": "div",
+           "attributes": {
+            "class": "\"tooltip-wrapper\"",
+            "role": "\"tooltip\""
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Tooltip text"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecToast",
+         "value": "\"Toast (static demo)\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "Toast",
+         "tag": "div",
+         "attributes": {
+          "class": "\"notification notification--visible\"",
+          "role": "\"status\""
+         },
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "ToastC",
+           "tag": "div",
+           "attributes": {
+            "class": "\"notification-content\""
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "Saved successfully"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "type": "Expression",
+         "name": "SecSpin",
+         "value": "\"Spinner\"",
+         "style": "\"flare-comp-section\""
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "SpinRow",
+         "tag": "div",
+         "attributes": {},
+         "children": [
+          {
+           "type": "AdvancedHtml",
+           "name": "Spin",
+           "tag": "span",
+           "attributes": {
+            "class": "\"spinner\"",
+            "role": "\"status\"",
+            "aria-label": "\"Loading\""
+           },
+           "children": [
+            {
+             "type": "Text",
+             "text": "◌"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

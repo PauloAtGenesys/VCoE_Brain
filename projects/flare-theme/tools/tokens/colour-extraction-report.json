@@ -1,0 +1,108 @@
+{
+  "items": 207,
+  "tokens": 207,
+  "corePaletteRefs": 109,
+  "inconsistentRefs": [
+    "1000"
+  ],
+  "problems": [
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/form_control/click_input",
+      "name": "tonal_medium",
+      "occurrence": 2,
+      "reason": "name repeated on the page without a group label: kept as Variant2"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/form_control/click_input",
+      "name": "tonal_subtle",
+      "occurrence": 2,
+      "reason": "name repeated on the page without a group label: kept as Variant2"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/form_control/click_input",
+      "name": "tonal_medium",
+      "occurrence": 3,
+      "reason": "name repeated on the page without a group label: kept as Variant3"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/form_control/click_input",
+      "name": "tonal_subtle",
+      "occurrence": 3,
+      "reason": "name repeated on the page without a group label: kept as Variant3"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/form_control/click_input",
+      "name": "tonal_medium",
+      "occurrence": 4,
+      "reason": "name repeated on the page without a group label: kept as Variant4"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/form_control/click_input",
+      "name": "tonal_subtle",
+      "occurrence": 4,
+      "reason": "name repeated on the page without a group label: kept as Variant4"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/form_control/click_input",
+      "name": "tonal_medium",
+      "occurrence": 5,
+      "reason": "name repeated on the page without a group label: kept as Variant5"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/form_control/click_input",
+      "name": "tonal_subtle",
+      "occurrence": 5,
+      "reason": "name repeated on the page without a group label: kept as Variant5"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/system/status",
+      "name": "available_reduced",
+      "occurrence": 2,
+      "reason": "name repeated on the page without a group label: kept as Variant2"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/system/status",
+      "name": "busy_reduced",
+      "occurrence": 2,
+      "reason": "name repeated on the page without a group label: kept as Variant2"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/system/status",
+      "name": "away_reduced",
+      "occurrence": 2,
+      "reason": "name repeated on the page without a group label: kept as Variant2"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/system/status",
+      "name": "on_queue_reduced",
+      "occurrence": 2,
+      "reason": "name repeated on the page without a group label: kept as Variant2"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/system/status",
+      "name": "offline_reduced",
+      "occurrence": 2,
+      "reason": "name repeated on the page without a group label: kept as Variant2"
+    },
+    {
+      "file": "foundations__color__palette__background-colors-xR2Bi8IT.html",
+      "group": "background/system/status",
+      "name": "out_of_office_reduced",
+      "occurrence": 2,
+      "reason": "name repeated on the page without a group label: kept as Variant2"
+    }
+  ]
+}

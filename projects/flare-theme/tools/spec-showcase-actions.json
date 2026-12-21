@@ -1,0 +1,828 @@
+{
+ "references": [
+  {
+   "producer": "Flare_LIB.published.oml",
+   "elements": [
+    "SetColourMode",
+    "FlareIcon"
+   ]
+  }
+ ],
+ "edits": [
+  {
+   "op": "setAccess",
+   "screen": "Actions",
+   "anonymous": true,
+   "registered": false
+  }
+ ],
+ "screens": [
+  {
+   "name": "Actions",
+   "title": "\"Actions and text fields\"",
+   "styleSheet": ".flare-comp-page { padding: var(--gse-semantic-container-lg-padding); }\n.flare-comp-title { font-family: var(--gse-semantic-heading-lg-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-lg-bold-fontSize); line-height: var(--gse-semantic-heading-lg-bold-lineHeight); font-weight: var(--gse-semantic-heading-lg-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin-bottom: var(--gse-semantic-container-lg-gap); }\n.flare-comp-section { font-family: var(--gse-semantic-heading-sm-bold-fontFamily), system-ui, sans-serif; font-size: var(--gse-semantic-heading-sm-bold-fontSize); line-height: var(--gse-semantic-heading-sm-bold-lineHeight); font-weight: var(--gse-semantic-heading-sm-bold-fontWeight); color: var(--gse-semantic-foreground-container-highEmphasis); margin: var(--gse-semantic-container-xl-gap) 0 var(--gse-semantic-container-md-gap); }\n.flare-comp-row { display: flex; align-items: center; flex-wrap: wrap; gap: var(--gse-semantic-container-md-gap); margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-comp-label { min-width: 120px; font-size: var(--gse-semantic-body-sm-regular-fontSize); color: var(--gse-semantic-foreground-container-midEmphasis); }\n.flare-comp-field { width: 320px; max-width: 100%; margin-bottom: var(--gse-semantic-container-md-gap); }\n.flare-comp-surface { padding: var(--gse-semantic-container-lg-padding); background-color: var(--gse-semantic-background-container-elevated-default); border-radius: var(--gse-semantic-radius-container-md); }",
+   "locals": [
+    {
+     "name": "Empty",
+     "type": "Text"
+    },
+    {
+     "name": "Filled",
+     "type": "Text",
+     "default": "\"Populated value\""
+    },
+    {
+     "name": "Error",
+     "type": "Text",
+     "default": "\"Wrong value\""
+    },
+    {
+     "name": "Off",
+     "type": "Text",
+     "default": "\"Disabled value\""
+    },
+    {
+     "name": "Long",
+     "type": "Text",
+     "default": "\"A longer text for the text area, to show wrapping and the field size.\""
+    }
+   ],
+   "actions": [
+    {
+     "name": "Noop",
+     "flow": []
+    },
+    {
+     "name": "UseLight",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetLight",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"light\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    },
+    {
+     "name": "UseDark",
+     "flow": [
+      {
+       "kind": "execute",
+       "name": "SetDark",
+       "action": "SetColourMode",
+       "args": {
+        "Mode": "\"dark\"",
+        "TargetId": "\"\""
+       }
+      }
+     ]
+    }
+   ],
+   "widgets": [
+    {
+     "type": "Container",
+     "name": "Page",
+     "style": "\"flare-comp-page\"",
+     "children": [
+      {
+       "type": "Expression",
+       "name": "Title",
+       "value": "\"Actions and text fields (S5, round 1)\"",
+       "style": "\"flare-comp-title\""
+      },
+      {
+       "type": "Container",
+       "name": "ModeBar",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Button",
+         "name": "LightBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseLight",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Light"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DarkBtn",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "UseDark",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Dark"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "Expression",
+       "name": "SecButtons",
+       "value": "\"Buttons: variants by size, and disabled\"",
+       "style": "\"flare-comp-section\""
+      },
+      {
+       "type": "Container",
+       "name": "RowPrimary",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "LabelPrimary",
+         "value": "\"Primary\"",
+         "style": "\"flare-comp-label\""
+        },
+        {
+         "type": "Button",
+         "name": "PrimarySmall",
+         "style": "\"btn btn-primary btn-small\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Small"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "PrimaryMedium",
+         "style": "\"btn btn-primary\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Medium"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "PrimaryLarge",
+         "style": "\"btn btn-primary btn-large\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Large"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "PrimaryDisabled",
+         "style": "\"btn btn-primary\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Disabled"
+          }
+         ],
+         "enabled": "False"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "RowSecondary",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "LabelSecondary",
+         "value": "\"Secondary\"",
+         "style": "\"flare-comp-label\""
+        },
+        {
+         "type": "Button",
+         "name": "SecondarySmall",
+         "style": "\"btn btn-small\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Small"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "SecondaryMedium",
+         "style": "\"btn\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Medium"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "SecondaryLarge",
+         "style": "\"btn btn-large\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Large"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "SecondaryDisabled",
+         "style": "\"btn\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Disabled"
+          }
+         ],
+         "enabled": "False"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "RowTertiary",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "LabelTertiary",
+         "value": "\"Tertiary\"",
+         "style": "\"flare-comp-label\""
+        },
+        {
+         "type": "Button",
+         "name": "TertiarySmall",
+         "style": "\"btn btn-cancel btn-small\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Small"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "TertiaryMedium",
+         "style": "\"btn btn-cancel\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Medium"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "TertiaryLarge",
+         "style": "\"btn btn-cancel btn-large\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Large"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "TertiaryDisabled",
+         "style": "\"btn btn-cancel\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Disabled"
+          }
+         ],
+         "enabled": "False"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "RowDanger",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "LabelDanger",
+         "value": "\"Danger\"",
+         "style": "\"flare-comp-label\""
+        },
+        {
+         "type": "Button",
+         "name": "DangerSmall",
+         "style": "\"btn btn-error btn-small\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Small"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DangerMedium",
+         "style": "\"btn btn-error\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Medium"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DangerLarge",
+         "style": "\"btn btn-error btn-large\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Large"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "DangerDisabled",
+         "style": "\"btn btn-error\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Disabled"
+          }
+         ],
+         "enabled": "False"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "RowGhost",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "LabelGhost",
+         "value": "\"Ghost\"",
+         "style": "\"flare-comp-label\""
+        },
+        {
+         "type": "Button",
+         "name": "GhostSmall",
+         "style": "\"btn btn-ghost btn-small\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Small"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "GhostMedium",
+         "style": "\"btn btn-ghost\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Medium"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "GhostLarge",
+         "style": "\"btn btn-ghost btn-large\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Large"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "GhostDisabled",
+         "style": "\"btn btn-ghost\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Disabled"
+          }
+         ],
+         "enabled": "False"
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "RowSubtle",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Expression",
+         "name": "LabelSubtle",
+         "value": "\"Subtle\"",
+         "style": "\"flare-comp-label\""
+        },
+        {
+         "type": "Button",
+         "name": "SubtleSmall",
+         "style": "\"btn btn-subtle btn-small\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Small"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "SubtleMedium",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Medium"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "SubtleLarge",
+         "style": "\"btn btn-subtle btn-large\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Large"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "SubtleDisabled",
+         "style": "\"btn btn-subtle\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Disabled"
+          }
+         ],
+         "enabled": "False"
+        }
+       ]
+      },
+      {
+       "type": "Expression",
+       "name": "SecLinks",
+       "value": "\"Links\"",
+       "style": "\"flare-comp-section\""
+      },
+      {
+       "type": "Container",
+       "name": "RowIconButtons",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Link",
+         "name": "LinkAsButton",
+         "style": "\"btn btn-primary\"",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Link styled as button"
+          }
+         ]
+        },
+        {
+         "type": "Button",
+         "name": "IconButton",
+         "style": "\"btn btn-ghost\"",
+         "onClick": "Noop",
+         "attributes": {
+          "aria-label": "\"Search\""
+         },
+         "children": [
+          {
+           "type": "BlockInstance",
+           "name": "IconSearch",
+           "sourceBlock": "FlareIcon",
+           "args": {
+            "Name": "\"search\""
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "Container",
+       "name": "RowLinks",
+       "style": "\"flare-comp-row\"",
+       "children": [
+        {
+         "type": "Link",
+         "name": "LinkDefault",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Link"
+          }
+         ]
+        },
+        {
+         "type": "Link",
+         "name": "LinkInText",
+         "onClick": "Noop",
+         "children": [
+          {
+           "type": "Text",
+           "text": "Link in a sentence"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "Expression",
+       "name": "SecFields",
+       "value": "\"Text fields\"",
+       "style": "\"flare-comp-section\""
+      },
+      {
+       "type": "Container",
+       "name": "Surface",
+       "style": "\"flare-comp-surface\"",
+       "children": [
+        {
+         "type": "Container",
+         "name": "FieldInDefault",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblInDefault",
+           "targetWidget": "InDefault",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Default (with placeholder)"
+            }
+           ]
+          },
+          {
+           "type": "Input",
+           "name": "InDefault",
+           "variable": "Empty",
+           "prompt": "\"Placeholder text\""
+          },
+          {
+           "type": "Expression",
+           "name": "HelpDefault",
+           "value": "\"Help text below the field\"",
+           "style": "\"flare-help-text\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldInFilled",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblInFilled",
+           "targetWidget": "InFilled",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Populated"
+            }
+           ]
+          },
+          {
+           "type": "Input",
+           "name": "InFilled",
+           "variable": "Filled"
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldInError",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblInError",
+           "targetWidget": "InError",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Error"
+            }
+           ]
+          },
+          {
+           "type": "Input",
+           "name": "InError",
+           "variable": "Error",
+           "style": "\"form-control not-valid\""
+          },
+          {
+           "type": "Expression",
+           "name": "MsgError",
+           "value": "\"This value is not valid\"",
+           "style": "\"validation-message\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldInSmall",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblInSmall",
+           "targetWidget": "InSmall",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Small"
+            }
+           ]
+          },
+          {
+           "type": "Input",
+           "name": "InSmall",
+           "variable": "Filled",
+           "style": "\"form-control input-small\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldInLarge",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblInLarge",
+           "targetWidget": "InLarge",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Large"
+            }
+           ]
+          },
+          {
+           "type": "Input",
+           "name": "InLarge",
+           "variable": "Filled",
+           "style": "\"form-control input-large\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldInDisabled",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblInDisabled",
+           "targetWidget": "InDisabled",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Disabled"
+            }
+           ]
+          },
+          {
+           "type": "Input",
+           "name": "InDisabled",
+           "variable": "Off",
+           "enabled": "False"
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldArea",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblArea",
+           "targetWidget": "Area",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Text area"
+            }
+           ]
+          },
+          {
+           "type": "TextArea",
+           "name": "Area",
+           "variable": "Long"
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldAreaError",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblAreaError",
+           "targetWidget": "AreaError",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Text area, error"
+            }
+           ]
+          },
+          {
+           "type": "TextArea",
+           "name": "AreaError",
+           "variable": "Error",
+           "style": "\"form-control not-valid\""
+          },
+          {
+           "type": "Expression",
+           "name": "MsgArea",
+           "value": "\"This value is not valid\"",
+           "style": "\"validation-message\""
+          }
+         ]
+        },
+        {
+         "type": "Container",
+         "name": "FieldAreaOff",
+         "style": "\"flare-comp-field\"",
+         "children": [
+          {
+           "type": "Label",
+           "name": "LblAreaOff",
+           "targetWidget": "AreaOff",
+           "children": [
+            {
+             "type": "Text",
+             "text": "Text area, disabled"
+            }
+           ]
+          },
+          {
+           "type": "TextArea",
+           "name": "AreaOff",
+           "variable": "Off",
+           "enabled": "False"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

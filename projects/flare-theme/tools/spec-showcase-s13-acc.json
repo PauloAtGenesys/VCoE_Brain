@@ -1,0 +1,131 @@
+{
+ "edits": [
+  {
+   "op": "replaceWidgets",
+   "at": "Navigation/Acc1",
+   "widgets": [
+    {
+     "type": "AdvancedHtml",
+     "name": "AccA",
+     "tag": "div",
+     "attributes": {
+      "class": "\"section-expandable\" + If(OpenA, \" is--open\", \"\")"
+     },
+     "children": [
+      {
+       "type": "Button",
+       "name": "AccAT",
+       "style": "\"section-expandable-title\"",
+       "onClick": "ToggleAccA",
+       "attributes": {
+        "aria-expanded": "If(OpenA, \"true\", \"false\")"
+       },
+       "children": [
+        {
+         "type": "AdvancedHtml",
+         "name": "AccATx",
+         "tag": "span",
+         "attributes": {},
+         "children": [
+          {
+           "type": "Text",
+           "text": "Open item"
+          }
+         ]
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "AccAI",
+         "tag": "span",
+         "attributes": {
+          "class": "\"section-expandable-icon\"",
+          "aria-hidden": "\"true\""
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "type": "AdvancedHtml",
+       "name": "AccAC",
+       "tag": "div",
+       "attributes": {
+        "class": "\"section-expandable-content\" + If(OpenA, \" is--expanded\", \" is--collapsed\")"
+       },
+       "children": [
+        {
+         "type": "Text",
+         "text": "Open item content"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "AdvancedHtml",
+     "name": "AccB",
+     "tag": "div",
+     "attributes": {
+      "class": "\"section-expandable\" + If(OpenB, \" is--open\", \"\")"
+     },
+     "children": [
+      {
+       "type": "Button",
+       "name": "AccBT",
+       "style": "\"section-expandable-title\"",
+       "onClick": "ToggleAccB",
+       "attributes": {
+        "aria-expanded": "If(OpenB, \"true\", \"false\")"
+       },
+       "children": [
+        {
+         "type": "AdvancedHtml",
+         "name": "AccBTx",
+         "tag": "span",
+         "attributes": {},
+         "children": [
+          {
+           "type": "Text",
+           "text": "Closed item"
+          }
+         ]
+        },
+        {
+         "type": "AdvancedHtml",
+         "name": "AccBI",
+         "tag": "span",
+         "attributes": {
+          "class": "\"section-expandable-icon\"",
+          "aria-hidden": "\"true\""
+         },
+         "children": []
+        }
+       ]
+      },
+      {
+       "type": "AdvancedHtml",
+       "name": "AccBC",
+       "tag": "div",
+       "attributes": {
+        "class": "\"section-expandable-content\" + If(OpenB, \" is--expanded\", \" is--collapsed\")"
+       },
+       "children": [
+        {
+         "type": "Text",
+         "text": "Closed item content"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "op": "set",
+   "element": "Screen:Navigation",
+   "properties": {
+    "styleSheet": ".flare-comp-menu-demo { position: relative; min-height: 200px; }\n.flare-comp-menu-demo .submenu-items { position: absolute; top: 100%; left: 0; opacity: 1; transform: none; min-width: 200px; display: flex; flex-direction: column; }\n.flare-comp-panel-demo .sidebar { position: static; transform: none; height: auto; max-width: 100%; }\n/* Vertical tabs: the header (flex 0 1 auto) shrinks below its widest tab when the content takes the row, so the active tab text is clipped (right-aligned tabs: 88px text in 82.8px). Do not let it shrink. */\n.flare-sc-section .tabs-vertical > .tabs-header { flex: 0 0 auto; }\n/* OutSystems UI turns every table into stacked blocks on phone and hides the header; the demo keeps the table (the section scrolls sideways if needed) */\n.phone .flare-sc-section .table thead { display: table-header-group; }\n.phone .flare-sc-section .table tr { display: table-row; }\n.phone .flare-sc-section .table td, .phone .flare-sc-section .table th { display: table-cell; }\n/* OutSystems UI .card-title has its own 24px padding on top of the card padding: title and text did not line up */\n.flare-sc-section .card .card-title { padding: 0 0 var(--gse-semantic-container-xs-padding); }\n/* Accordion title is a Button (Space and Enter both activate it, spec v0.5.3): reset the browser button look so it reads as the title; font, size, padding and width come from the OutSystems UI / theme rules for .section-expandable-title */\n.flare-sc-section button.section-expandable-title { background-color: transparent; border: 0; color: inherit; text-align: start; }\n.flare-sc-section .section-expandable-title .section-expandable-icon { margin-left: auto; }"
+   }
+  }
+ ]
+}

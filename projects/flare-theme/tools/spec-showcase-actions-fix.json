@@ -1,0 +1,6 @@
+{ "edits": [
+ { "op": "set", "element": "Actions/InError", "properties": { "style": "\"form-control not-valid\"" } },
+ { "op": "set", "element": "Actions/InSmall", "properties": { "style": "\"form-control input-small\"" } },
+ { "op": "set", "element": "Actions/InLarge", "properties": { "style": "\"form-control input-large\"" } },
+ { "op": "set", "element": "Actions/AreaError", "properties": { "style": "\"form-control not-valid\"" } }
+] }
