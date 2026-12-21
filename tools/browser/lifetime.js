@@ -79,7 +79,8 @@ async function readTagPage(page, appId) {
   const lastTag = (lines.slice(Math.max(0, lines.indexOf(title))).find((l) => /^\d+\.\d+$/.test(l))) || null;
   const modules = [];
   for (let i = 0; i < lines.length; i++) {
-    if (/^Changed /.test(lines[i]) && i > 0) modules.push({ name: lines[i - 1], changed: parseChanged(lines[i]), text: lines[i] });
+    // LifeTime puts a lone "+" line between the name and "Changed" for a module with changes not yet tagged
+    if (/^Changed /.test(lines[i]) && i > 0) modules.push({ name: lines[i - 1] === '+' && i > 1 ? lines[i - 2] : lines[i - 1], changed: parseChanged(lines[i]), text: lines[i] });
   }
   return { app, lastTag, modules };
 }

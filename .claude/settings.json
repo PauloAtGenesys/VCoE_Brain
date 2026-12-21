@@ -30,12 +30,12 @@
       "Bash(oml-studio-start)",
       "Bash(oml studio start:*)",
       "Bash(oml install:*)",
-      "Bash(oml references:*)"
+      "Bash(oml references:*)",
+      "Bash(oml studio open:*)",
+      "Bash(oml studio close:*)"
     ],
     "ask": [
       "Bash(oml publish:*)",
-      "Bash(oml studio open:*)",
-      "Bash(oml studio close:*)",
       "Bash(git push:*)",
       "mcp__servicestudio"
     ],
