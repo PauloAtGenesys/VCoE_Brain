@@ -68,6 +68,7 @@ Result: **ok** = ran on this machine (exit code shown); **gap** = oml 2.6.0 cann
 | TrueChange messages of the open module | MCP `getValidationMessages` | `oml studio check <Module>` | 0 | ok (MCP on; 0 errors, 21 warnings on SandboxMP1) |
 | Refresh references | `omlRefreshReferences` | `oml references <Module>` | 0 | ok (MCP on). It leaves the tab **unsaved**; no `--list` option |
 | Close a module tab | navigator `close_module` | `oml studio close <Module>` | 2 when unsaved | ok: refuses with unsaved changes, as expected. **Gap:** no way to discard (`--discard`) without the denied `omlReset` |
+| Read a module offline on Service Studio 11.55.102.15 (observed 2026-12-22) | MCP read tools | `oml inspect`, `describe`, `query <file>` (and, by the same self-test, `apply`, `validate`, `check`) | 1 | **gap**: the self-test fails (`REST openapi`: `MissingMethodException`, constructor of `ServiceStudio.Plugin.REST.Parser.SwaggerParser20` not found), so every command that loads a model offline stops. Workaround that worked: `oml studio start`, `oml studio open <Module>`, then `oml query <file.oml> "<ModelQL>" --live` (and `oml studio pull`, `oml studio close`). Fields and types: `oml query ... --live --fields <Type>`; Reactive screens and blocks are under `MobileFlows` (`Nodes`), not `WebFlows` |
 | Merge a staged copy into the open module | `omlMerge` | none in 2.6.0 (`oml studio merge` does not exist) | 2 | **gap** (R24) |
 | Studio messages after a merge | MCP `getValidationMessages` | none in 2.6.0 (`oml studio messages` does not exist) | 2 | **gap** (R25) |
 | Close discarding changes | MCP `omlReset` | none in 2.6.0 (`oml studio close --discard`) | 2 | **gap** (R26) |
@@ -91,3 +92,4 @@ not the retired `os-module-navigator` MCP. It is always an exception. Old route 
 2. Close a tab discarding changes (`close --discard`) and a way to list references (`references --list`).
 3. `oml studio open|pull|close|check`, `oml query --live` and `oml references` need Studio's own MCP (port 41820) and a dialog approval; they should work through the add-on (port 48720).
 4. Bare `oml studio` should exit 0 when the add-on is ready and Studio's own MCP is off.
+5. Self-test on Service Studio 11.55.102.15 fails on the REST parser constructor (`SwaggerParser20`), which blocks every offline model command (inspect, describe, apply, validate, check). Update oml for this Studio build, and make the self-test fail only the features it covers (a REST problem should not stop reads).
