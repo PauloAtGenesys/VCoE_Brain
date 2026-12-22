@@ -21,7 +21,9 @@
 |---|---|---|---|---|
 | 2026-12-16 | 01-spec.md | 0.2 | Paulo Resende (developer); PO not named (Q1) | conversation |
 | 2026-12-17 | 01-spec.md | 0.3 | Paulo Resende (developer) and Gio (PO, reported by the developer) | conversation |
-| 2026-12-17 | 01-spec.md | 0.4 (showcase menu) | Paulo Resende (developer); PO (Gio) confirmation pending | conversation |
+| 2026-12-17 | 01-spec.md | 0.4 (showcase menu) | Paulo Resende (developer) | conversation |
+| 2026-12-22 | 01-spec.md | 0.4, 0.5, 0.5.1, 0.5.2, 0.5.3 | Gio (PO), reported by Paulo Resende (developer): "he approves all the specs" | conversation |
+| 2026-12-22 | aha-cards.md | Aha! cards | Paulo Resende (developer): keep as is (internal ID FLR-001, no Aha! card created for now) | conversation |
 | 2026-12-16 | 02-design.md | 0.1 | Paulo Resende (developer) | conversation |
 
 ## Overlap check

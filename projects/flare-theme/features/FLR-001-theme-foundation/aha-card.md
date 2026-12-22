@@ -1,5 +1,5 @@
 FEATURE: FLR-001 — Flare Theme (design system based on Spark: Flare 4.0)
-STATUS: Done in Dev — ready for deploy (spec PO approval still pending, open question Q1)
+STATUS: Done in Dev — ready for deploy
 
 SUMMARY
 An OutSystems 11 Reactive theme with the exact values of Spark: Flare 4.0 (spark.genesys.com): colour tokens in light and dark, typography, spacing, size, radius, border and elevation scales, the application shell (app bar, side nav, 12-column grid), icons, and styling of every OutSystems UI control. Delivered as a reusable theme (Flare_TH) and library (Flare_LIB) plus a Dev-only showcase.
@@ -30,8 +30,8 @@ DEPLOYMENT NOTES
 Deploy order: Flare_TH, Flare_LIB. FlareShowcase and FlareReuseTest are Dev-only: do not deploy. A consumer serves its own copy of the theme CSS: after each Flare_TH publish, refresh references and republish the consumer. No site properties, roles or data.
 
 RISKS & FOLLOW-UPS
-- Spark publishes no shadow, disabled or motion values: derived values are marked and listed in `docs/derived-values.md` (needs review).
+- Spark publishes no shadow, disabled or motion values: derived values are marked and listed in `docs/derived-values.md` (reviewed and accepted by the developer, 2026-12-22).
 - Spark colours below 4.5:1 kept as Spark defines them (dark error text 3.67–3.90, light warning 4.01, some chips).
 - Tree component not in OutSystems UI; date picker inside a modal (z 251 vs backdrop 400) untested; toast on Mobile layouts; slider, calendar and dropdown pattern checked only in the reviewer harness.
 - Shell not placed on the reuse screen. Theme backlog from the showcase rebuild: app-bar subtle button variant, vertical tabs header shrink, card title padding, blank-slate icon size.
-- PO is Gio: spec v0.3 approved; v0.4 and v0.5 confirmation pending. Aha! cards to be created (`aha-cards.md`).
+- PO is Gio: all spec versions approved (2026-12-22). Aha! cards: not created for now (developer, 2026-12-22); drafts in `aha-cards.md`.
