@@ -1,0 +1,1 @@
+SELECT L.[BenchmarkTemplateId] AS TemplateId, COUNT(*) AS Links, COUNT(DISTINCT L.[TransformationBenchmarkId]) AS DistinctBenchmarks FROM {BenchmarkTemplateTransformationBenchmark} L GROUP BY L.[BenchmarkTemplateId] ORDER BY 1

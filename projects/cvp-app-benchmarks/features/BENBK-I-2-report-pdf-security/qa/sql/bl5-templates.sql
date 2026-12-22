@@ -1,0 +1,1 @@
+SELECT {BenchmarkTemplate}.[Id] AS Id, {BenchmarkTemplate}.[Name] AS Name, {BenchmarkTemplate}.[CreatedBy] AS CreatedBy, {BenchmarkTemplate}.[IsPublic] AS IsPublic, (SELECT COUNT(*) FROM {BenchmarkTemplateTransformationBenchmark} L WHERE L.[BenchmarkTemplateId] = {BenchmarkTemplate}.[Id]) AS Links FROM {BenchmarkTemplate} ORDER BY {BenchmarkTemplate}.[Id]

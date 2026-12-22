@@ -1,0 +1,12 @@
+id 9 (A): navResult=200 | download "BenchmarkImpactReport.PDF" 198139B in 5837ms
+  page after: https://gcsi-dev.outsystemsenterprise.com/CVP_Benchmarks/ReportAsset?BenchmarkTemplateId=9 | title="" | body="" | console errors []
+  goBack: https://gcsi-dev.outsystemsenterprise.com/CVP_Benchmarks/Dashboard
+  net: 17 lines (see evidence/after-K1b-A-network.txt)
+id 10 (B): navResult=200 | download "BenchmarkImpactReport.PDF" 134613B in 4089ms
+  page after: https://gcsi-dev.outsystemsenterprise.com/CVP_Benchmarks/ReportAsset?BenchmarkTemplateId=10 | title="" | body="" | console errors []
+  goBack: https://gcsi-dev.outsystemsenterprise.com/CVP_Benchmarks/Dashboard
+  net: 17 lines (see evidence/after-K1b-B-network.txt)
+id 11 (C): navResult=200 | download "BenchmarkImpactReport.PDF" 79565B in 4150ms
+  page after: https://gcsi-dev.outsystemsenterprise.com/CVP_Benchmarks/ReportAsset?BenchmarkTemplateId=11 | title="" | body="" | console errors []
+  goBack: https://gcsi-dev.outsystemsenterprise.com/CVP_Benchmarks/Dashboard
+  net: 17 lines (see evidence/after-K1b-C-network.txt)
