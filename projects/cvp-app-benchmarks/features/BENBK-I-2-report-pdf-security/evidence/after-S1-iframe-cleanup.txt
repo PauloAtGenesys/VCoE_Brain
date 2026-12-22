@@ -1,0 +1,1 @@
+iframes right after download=1; after 320 s=0

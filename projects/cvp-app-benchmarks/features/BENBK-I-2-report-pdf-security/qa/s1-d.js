@@ -1,0 +1,11 @@
+const { open, dash, settle, VIS, fs } = require('./lib');
+(async()=>{ const {browser,page}=await open(); await dash(page);
+ const sel = await page.locator('#b4-ReportDropdown').inputValue();
+ console.log('TC-10 initial selection="'+sel+'" ViewReport enabled='+await page.locator('#b4-ViewReport').isEnabled().catch(()=>'n/a'));
+ await page.screenshot({path:VIS+'/after-TC10-no-selection.png'});
+ await page.click('#b4-CreateReport'); await settle(page,600);
+ await page.fill('#b4-Input_ReportName','QA-BENBK-I-2-D');
+ await page.click('#b4-ReportPopup >> text=Save'); await settle(page,2500);
+ console.log('TC-12 feedback', await page.locator('.feedback-message-text').allTextContents(), 'selected', await page.locator('#b4-ReportDropdown option:checked').textContent());
+ await page.screenshot({path:VIS+'/after-TC12-report-created.png'});
+ console.log('errors',page.errors); await browser.close();})();

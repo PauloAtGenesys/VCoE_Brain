@@ -1,0 +1,17 @@
+  -> 200 text/html; charset=utf-8 /CVP_Benchmarks/ReportAsset?BenchmarkTemplateId=9
+GET document /CVP_Benchmarks/ReportAsset?BenchmarkTemplateId=9 | cookie header: YES (ASP.NET_SessionId,osVisitor,osVisit,DEVICE_OS,DEVICES_TYPE,DEVICE_BROWSER,DEVICE_ORIENTATION,Users.sid,nr2Users,Users,EPATaskbox.30,pageLoadedFromBrowserCache,nr1Users)
+  -> 200 application/javascript /CVP_Benchmarks/scripts/CVP_Benchmarks.Assets.ReportAsset.mvc.js?5N9ZwhtwYtho_4Wrt3HJtA
+GET script /CVP_Benchmarks/scripts/CVP_Benchmarks.Assets.ReportAsset.mvc.js?5N9ZwhtwYtho_4Wrt3HJtA | cookie header: YES (ASP.NET_SessionId,osVisitor,osVisit,DEVICE_OS,DEVICES_TYPE,DEVICE_BROWSER,DEVICE_ORIENTATION,Users.sid,nr2Users,Users,EPATaskbox.30,pageLoadedFromBrowserCache,nr1Users)
+  -> 200 application/javascript /CVP_Benchmarks/scripts/UltimatePDF.Pagination.PageBreak.mvc.js?6pYsbQ90DxN0yRroZBZ6fw
+GET script /CVP_Benchmarks/scripts/UltimatePDF.Pagination.PageBreak.mvc.js?6pYsbQ90DxN0yRroZBZ6fw | cookie header: YES (ASP.NET_SessionId,osVisitor,osVisit,DEVICE_OS,DEVICES_TYPE,DEVICE_BROWSER,DEVICE_ORIENTATION,Users.sid,nr2Users,Users,EPATaskbox.30,pageLoadedFromBrowserCache,nr1Users)
+  -> 200 application/javascript /CVP_Benchmarks/scripts/UltimatePDF.PrintLayout.ScreenToPDF.mvc.js?K3mce0sp9k5W2XsLEbL_Sg
+GET script /CVP_Benchmarks/scripts/UltimatePDF.PrintLayout.ScreenToPDF.mvc.js?K3mce0sp9k5W2XsLEbL_Sg | cookie header: YES (ASP.NET_SessionId,osVisitor,osVisit,DEVICE_OS,DEVICES_TYPE,DEVICE_BROWSER,DEVICE_ORIENTATION,Users.sid,nr2Users,Users,EPATaskbox.30,pageLoadedFromBrowserCache,nr1Users)
+  -> 200 application/javascript /CVP_Benchmarks/scripts/UltimatePDF.PrintLayout.PrintLayout.mvc.js?p8+vF2p3swzkJgHCnRoG+w
+GET script /CVP_Benchmarks/scripts/UltimatePDF.PrintLayout.PrintLayout.mvc.js?p8+vF2p3swzkJgHCnRoG+w | cookie header: YES (ASP.NET_SessionId,osVisitor,osVisit,DEVICE_OS,DEVICES_TYPE,DEVICE_BROWSER,DEVICE_ORIENTATION,Users.sid,nr2Users,Users,EPATaskbox.30,pageLoadedFromBrowserCache,nr1Users)
+  -> 200 application/javascript /CVP_Benchmarks/scripts/UltimatePDF.controller.js?e9Irr0tGAJPk8VjKA2I0KA
+GET script /CVP_Benchmarks/scripts/UltimatePDF.controller.js?e9Irr0tGAJPk8VjKA2I0KA | cookie header: YES (ASP.NET_SessionId,osVisitor,osVisit,DEVICE_OS,DEVICES_TYPE,DEVICE_BROWSER,DEVICE_ORIENTATION,Users.sid,nr2Users,Users,EPATaskbox.30,pageLoadedFromBrowserCache,nr1Users)
+  -> 200 application/javascript /CVP_Benchmarks/scripts/UltimatePDF.model.js?6E6DDzhdX8Nhuye3BjMGyQ
+GET script /CVP_Benchmarks/scripts/UltimatePDF.model.js?6E6DDzhdX8Nhuye3BjMGyQ | cookie header: YES (ASP.NET_SessionId,osVisitor,osVisit,DEVICE_OS,DEVICES_TYPE,DEVICE_BROWSER,DEVICE_ORIENTATION,Users.sid,nr2Users,Users,EPATaskbox.30,pageLoadedFromBrowserCache,nr1Users)
+  -> 200 application/pdf /UltimatePDF/rest/pdf/CVP_Benchmarks/ReportAsset?$inline=false&$filename=BenchmarkImpactReport.PDF&B
+GET document /UltimatePDF/rest/pdf/CVP_Benchmarks/ReportAsset?$inline=false&$filename=BenchmarkImpactReport.PDF&BenchmarkTemplateId=9 | cookie header: YES (ASP.NET_SessionId,osVisitor,osVisit,DEVICE_OS,DEVICES_TYPE,DEVICE_BROWSER,DEVICE_ORIENTATION,Users.sid,nr2Users,Users,EPATaskbox.30,pageLoadedFromBrowserCache,nr1Users)
+GET document /UltimatePDF/rest/pdf/CVP_Benchmarks/ReportAsset?$inline=false&$filename=BenchmarkImpactReport.PDF&BenchmarkTemplateId=9 | cookie header: NO

@@ -1,0 +1,88 @@
+URL: https://gcsi-dev.outsystemsenterprise.com/CVP/Login
+DOWNLOADS: 0
+
+BODY:
+Customer Value Platform
+Username
+Password
+Remember me
+Forgot password?
+Login
+
+NETWORK:
+200 document /CVP_Benchmarks/ReportAsset?BenchmarkTemplateId=9
+200 script /CVP_Benchmarks/scripts/OutSystemsManifestLoader.js?3F3fZzzNKkqKoP2DsjtxFw
+200 stylesheet /CVP_Benchmarks/css/_Basic.css?EqGzAe81QbZLXJyfY3oLwA
+200 script /CVP_Benchmarks/scripts/Debugger.js?QqZ8UeFkPx9DKWInZUhibw
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.appDefinition.js?gEUWE4I+NJdGRSgcOcc8ow
+200 script /CVP_Benchmarks/scripts/OutSystemsSettings.js?iUOzw8XNgU60rUJB2mumLg
+200 script /CVP_Benchmarks/scripts/OutSystemsReactWidgets.js?JJ3HMAa6vv2p99ezZWdwzQ
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.index.js?qouPGORLt58btzgB_UuMyg
+200 xhr /CVP_Benchmarks/moduleservices/moduleversioninfo?1797949399457
+200 script /CVP_Benchmarks/scripts/OutSystemsReactView.js?NjTm57aNzREdmSRaNSZiKg
+200 script /CVP_Benchmarks/scripts/OutSystems.js?9tn_a6LCHcoOBstQVRQEbw
+200 xhr /CVP_Benchmarks/moduleservices/moduleinfo?MnutRR00TyQyqliF1hAwEg
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.controller.js?eCjbS81V0VMIULaXhYCqlQ
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.Assets.controller.js?yPLGl+sUp27wCXzJlTqocQ
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.Assets.ReportAsset.mvc.js?5N9ZwhtwYtho_4Wrt3HJtA
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.model.js?_N0WxoSq5YmLm3mw6v+3oA
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.clientVariables.js?dEBMIUT1+W1JZ03MVi9ngA
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.BenchmarksCommon.controller.js?A1fPiAdyMyCX+IjojiXyIQ
+200 script /CVP_Benchmarks/scripts/UltimatePDF.PrintLayout.ScreenToPDF.mvc.js?K3mce0sp9k5W2XsLEbL_Sg
+200 script /CVP_Benchmarks/scripts/UltimatePDF.PrintLayout.PrintLayout.mvc.js?p8+vF2p3swzkJgHCnRoG+w
+200 script /CVP_Benchmarks/scripts/UltimatePDF.controller.js?e9Irr0tGAJPk8VjKA2I0KA
+200 script /CVP_Benchmarks/scripts/OutSystemsUI.Adaptive.ColumnsMediumLeft.mvc.js?fkiHWM497UV3PxaCCabeog
+200 script /CVP_Benchmarks/scripts/UltimatePDF.Pagination.PageBreak.mvc.js?6pYsbQ90DxN0yRroZBZ6fw
+200 script /CVP_Benchmarks/scripts/OutSystemsUI.Utilities.CenterContent.mvc.js?Q8V2ZTPcsl8jdv+HCiKNtw
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.referencesHealth.js?T5zFk5DnZSgh7jUoWD8nhA
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.BenchmarksBlocksCore.AnalysisTransformationsPDF.mvc.js?pCo0z99_US4mgZ03NKCbcg
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.languageResources.js?Y71sHJCsXKnbqp78GDVAaA
+200 script /CVP_Benchmarks/scripts/CVP_Benchmark_CS.model.js?Gw08Js6fFB7y0ojpOWMWyA
+200 script /CVP_Benchmarks/scripts/CVP_Benchmarks.BenchmarksBlocksCore.AnalysisTransformationsDetailsPDF.mvc.js?7_L3lRJNH5qSMBM_4xuA7w
+200 script /CVP_Benchmarks/scripts/OutSystemsUI.model.js?Us+yoCpeQ5qJR4zw4cDssA
+200 script /CVP_Benchmarks/scripts/CVP_VF_Calculator_CS.model.js?h1xwePrkcbSGfawGHytyTA
+200 script /CVP_Benchmarks/scripts/UltimatePDF.model.js?6E6DDzhdX8Nhuye3BjMGyQ
+200 script /CVP_Benchmarks/scripts/CVP_BenefitsAnalysis_CW.controller.js?BjYcs3RkqFetxLpiav7lGQ
+200 script /CVP_Benchmarks/scripts/CVP_BenefitsAnalysis_CW.model.js?RTR1z_yCZt1WLf+CyO7AEw
+200 xhr /CVP_Benchmarks/screenservices/CVP_Benchmarks/ActionUser_GetUnifiedLoginUrl
+200 document /CVP/Login
+200 script /CVP/scripts/OutSystemsManifestLoader.js?3F3fZzzNKkqKoP2DsjtxFw
+200 script /CVP/scripts/CVP.appDefinition.js?9N_QT_f8LpfzINN479leTQ
+200 script /CVP/scripts/OutSystemsSettings.js?iUOzw8XNgU60rUJB2mumLg
+200 script /CVP/scripts/Debugger.js?QqZ8UeFkPx9DKWInZUhibw
+200 stylesheet /CVP/css/_Basic.css?EqGzAe81QbZLXJyfY3oLwA
+200 script /CVP/scripts/CVP.index.js?OpJJ0yt3ZSsLsSy5VmHsCA
+200 script /CVP/scripts/OutSystemsReactWidgets.js?JJ3HMAa6vv2p99ezZWdwzQ
+200 xhr /CVP/moduleservices/moduleversioninfo?1797949403046
+200 script /CVP/scripts/OutSystemsReactView.js?NjTm57aNzREdmSRaNSZiKg
+200 script /CVP/scripts/OutSystems.js?9tn_a6LCHcoOBstQVRQEbw
+200 xhr /CVP/moduleservices/moduleinfo?2cZhAcMzwp3Few3EVeg4Tg
+200 script /CVP/scripts/CVP.controller.js?XGhmiDx3m5ST97muqgi06Q
+200 script /CVP/scripts/CVP.Common.controller.js?anMffIICl2x46SSVop3DLw
+200 script /CVP/scripts/CVP.Common.Login.mvc.js?RkWjkBWauTa0yxZvPW9blQ
+200 script /CVP/scripts/CVP.clientVariables.js?Pq6pS7iCLsmU98yAZCvehA
+200 script /CVP/scripts/CVP.model.js?4G1Jc6UwZDw3_jyGaSfveA
+200 script /CVP/scripts/CVP.referencesHealth.js?+Krt7BRElWfItJKRA9xM5w
+200 script /CVP/scripts/CVP.languageResources.js?6_lFxfJheZ1M978mGFtJ0Q
+200 script /CVP/scripts/GenesysSpark_TH.controller.js?AFsW5o2ktr_7aLWu+HhV5g
+200 script /CVP/scripts/GenesysSpark_TH.clientVariables.js?kyOOnL7+CnkqMAIW+cOPQQ
+200 script /CVP/scripts/GenesysSpark_TH.model.js?xYy5eyE1kzfgRMvC0ZuAKA
+200 script /CVP/scripts/OutSystemsUI.Adaptive.Columns2.mvc.js?iX31uYB_x+y8k0xaEJ7LuQ
+200 script /CVP/scripts/OutSystemsUI.Utilities.AlignCenter.mvc.js?tuNDWEWiokzEo2K+t+wNQQ
+200 script /CVP/scripts/CVP.Layouts.LayoutBlank.mvc.js?dEh2zLFigCp0hWMQEhAlcg
+200 script /CVP/scripts/OutSystemsUI.Utilities.ButtonLoading.mvc.js?0I1zEki4meSx0xhUWLMtQA
+200 script /CVP/scripts/OutSystemsUI.Interaction.AnimatedLabel.mvc.js?Un4bNB+ErqiSorlMSqsNUA
+200 script /CVP/scripts/OutSystemsUI.languageResources.js?fhuEa1fpipxtRUp8VWBSFQ
+200 script /CVP/scripts/OutSystemsUI.model.js?Us+yoCpeQ5qJR4zw4cDssA
+200 script /CVP/scripts/OutSystemsUI.controller.js?P4R82J7cXh7ghCBc_ahKWA
+200 stylesheet /CVP/css/GenesysSpark_TH.GenesysSpark_TH.extra.css?EHsyMbbWnNNszQnt0gsdpw
+200 script /CVP/scripts/OutSystemsUI.OutSystemsUI.js?phfyuIbkBGFdQZLjc7Bb8A
+200 stylesheet /CVP/css/OutSystemsReactWidgets.css?kQjDkbMH8s8gQl+B0cPCxA
+200 stylesheet /CVP/css/GenesysSpark_TH.GenesysSpark_TH.css?xnFZE2M5a2HgtvHLJ9Pl8A
+200 stylesheet /CVP/css/CVP.Common.Login.css?E7wc__AhwV+TwdYG5XRpEg
+200 script /CVP/scripts/OutSystemsUI.AnimatedLabel.js?VN3VE35veiqKendtqPggbg
+200 stylesheet /CVP/css/OutSystemsUI.OutSystemsUI.css?Y6apNrjcgAIBTlT9OTARJQ
+200 image /CVP/img/GenesysSpark_TH.GenesysWaveBrush.png?90T00XgWoN7vImf2z7hjDg
+200 xhr /ECT_Provider/WS_ECT.asmx
+200 image /CVP/img/GenesysSpark_LIB.GenesysLogoReverse.png?JqSunIRxOPHHlfHQJOrc6A
+200 font /CVP/Roboto-Regular.ttf?rD95nVu69RlvqxWrjehDHA

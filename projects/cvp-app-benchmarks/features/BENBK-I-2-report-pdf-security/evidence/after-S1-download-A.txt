@@ -1,0 +1,28 @@
+  QA-BENBK-I-2-A
+
+Business Impact Benchmarks
+Business Impact                                                                       ConservLaikteivley Optimistic
+Benchmarks
+
+GIO:Reduced Handle Enabling a contact center with enhanced context                    70.00%80.00%90.00%
+Time (Enhanced Context)routing to direct calls to the best resource on the
+
+                                  type of request and customer context allows for a
+                                  reduction in Average Handle Time (AHT) because of
+                                  improved usability of integrated agent desktop and
+                                  cross-channel interaction history.
+
+GIO:Reduction of       As a hub for integrating data from multiple business           30.00%35.00%40.00%
+Transfer Time Through  applications, intra-site calls that are transferred will
+Presence Information   already have pre-existing contextual data about the
+                       caller. Agents with pre-existing contextual data will
+                       be able to handle the interactions faster and thus
+                       the overall handle time for the transferred
+                       interactions.
+
+Improved Customer      By diagnosing the root cause of fallout, calls, and            4.00% 9.00% 12.50%
+Experience             poor NPS, clients can work on improving specific
+                       pages and articles and identify which improvements
+                       would have the greatest impact on customer
+                       satisfaction
+

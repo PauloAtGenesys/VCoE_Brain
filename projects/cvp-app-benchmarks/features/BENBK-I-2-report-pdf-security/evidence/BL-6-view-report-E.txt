@@ -1,0 +1,254 @@
+Report: QA-BENBK-I-2-E
+Download Report
+Cancel
+Business Impact BenchmarksConservativeLikelyOptimistic
+GIO:Reduced Handle Time (Enhanced Context)
+Enabling a contact center with enhanced context routing to direct calls to the best resource on the type of request and customer context allows for a reduction in Average Handle Time (AHT) because of improved usability of integrated agent desktop and cross-channel interaction history.
+70.00%
+80.00%
+90.00%
+GIO:Reduction of Transfer Time Through Presence Information
+As a hub for integrating data from multiple business applications, intra-site calls that are transferred will already have pre-existing contextual data about the caller.  Agents with pre-existing contextual data will be able to handle the interactions faster and thus the overall handle time for the transferred interactions.
+30.00%
+35.00%
+40.00%
+Improved Agent Sales Conversion
+Journey Analytics quickly identifies obstacles on the path to purchase. Once these obstacles are removed, sales conversions improve drastically
+3.00%
+8.00%
+11.00%
+Improved Agent Sales Conversion
+Journey Analytics quickly identifies obstacles on the path to purchase. Once these obstacles are removed, sales conversions improve drastically
+3.00%
+8.00%
+11.00%
+Improved Agent Sales Conversion
+Journey Analytics quickly identifies obstacles on the path to purchase. Once these obstacles are removed, sales conversions improve drastically
+3.00%
+8.00%
+11.00%
+Improved Conversion Rates
+Retain customers by increasing customer satisfaction with faster and more personalized service. Improve the ability to up-sell and cross-sell existing customers with data based on their current interests, online journeys and prior purchasing behavior.
+1.00%
+2.00%
+3.00%
+Improved Conversion Rates
+Retain customers by increasing customer satisfaction with faster and more personalized service. Improve the ability to up-sell and cross-sell existing customers with data based on their current interests, online journeys and prior purchasing behavior.
+1.00%
+2.00%
+3.00%
+Improved Conversion Rates
+Speech analytics allows for improved routing intelligence that could represent an increase in the number of revenue generating opportunities presented to agents; thus, increasing potential revenue.
+2.00%
+4.00%
+12.00%
+Improved Conversion Rates
+Speech analytics allows for improved routing intelligence that could represent an increase in the number of revenue generating opportunities presented to agents; thus, increasing potential revenue.
+2.00%
+4.00%
+12.00%
+Improved Customer Experience
+The use of voicebots reduce time to serve, which in turn improves customer experience. Improve self-service containment rates, handle time and overall customer experience by enabling routing to the right self-service application by correctly identifying intent
+1.00%
+2.00%
+3.00%
+Improved Conversion Rates
+Retain customers by increasing customer satisfaction with faster and more personalized service. Improve the ability to up-sell and cross-sell existing customers with data based on their current interests, online journeys and prior purchasing behavior.
+1.00%
+2.00%
+3.00%
+Improved Conversion Rates
+Retain customers by increasing customer satisfaction with faster and more personalized service. Improve the ability to up-sell and cross-sell existing customers with data based on their current interests, online journeys and prior purchasing behavior.
+1.00%
+2.00%
+3.00%
+Improved Conversion Rates
+Speech analytics allows for improved routing intelligence that could represent an increase in the number of revenue generating opportunities presented to agents; thus, increasing potential revenue.
+2.00%
+4.00%
+12.00%
+Improved Conversion Rates
+Speech analytics allows for improved routing intelligence that could represent an increase in the number of revenue generating opportunities presented to agents; thus, increasing potential revenue.
+2.00%
+4.00%
+12.00%
+Improved Customer Experience
+The use of voicebots reduce time to serve, which in turn improves customer experience. Improve self-service containment rates, handle time and overall customer experience by enabling routing to the right self-service application by correctly identifying intent
+1.00%
+2.00%
+3.00%
+Improved Customer Experience
+The use of voicebots reduce time to serve, which in turn improves customer experience. Improve self-service containment rates, handle time and overall customer experience by enabling routing to the right self-service application by correctly identifying intent
+1.00%
+2.00%
+3.00%
+Improved Customer Experience
+The use of voicebots reduce time to serve, which in turn improves customer experience. Improve self-service containment rates, handle time and overall customer experience by enabling routing to the right self-service application by correctly identifying intent
+1.00%
+2.00%
+3.00%
+Improved Customer Experience
+The use of voicebots reduce time to serve, which in turn improves customer experience. Improve self-service containment rates, handle time and overall customer experience by enabling routing to the right self-service application by correctly identifying intent
+1.00%
+2.00%
+3.00%
+Improved Customer Experience
+By diagnosing the root cause of fallout, calls, and poor NPS, clients can work on improving specific pages and articles and identify which improvements would have the greatest impact on customer satisfaction
+4.00%
+9.00%
+12.50%
+Improved Customer Experience
+By diagnosing the root cause of fallout, calls, and poor NPS, clients can work on improving specific pages and articles and identify which improvements would have the greatest impact on customer satisfaction
+4.00%
+9.00%
+12.50%
+Improved Employee Productivity
+Employees are empowered with real-time customer journey data from your website. This visibility allows them to personalize and prioritize engagements with prospective customers. Productivity is improved when sales reps interact when they have the most impact. Our software predicts which prospects are most likely to buy or abandon based on outcomes from previous customers, taking the guesswork out of the equations for your sales teams.
+20.00%
+25.00%
+30.00%
+Improved Customer Experience
+By diagnosing the root cause of fallout, calls, and poor NPS, clients can work on improving specific pages and articles and identify which improvements would have the greatest impact on customer satisfaction
+4.00%
+9.00%
+12.50%
+Improved Employee Productivity
+Employees are empowered with real-time customer journey data from your website. This visibility allows them to personalize and prioritize engagements with prospective customers. Productivity is improved when sales reps interact when they have the most impact. Our software predicts which prospects are most likely to buy or abandon based on outcomes from previous customers, taking the guesswork out of the equations for your sales teams.
+20.00%
+25.00%
+30.00%
+Improved Employee Productivity
+Employees are empowered with real-time customer journey data from your website. This visibility allows them to personalize and prioritize engagements with prospective customers. Productivity is improved when sales reps interact when they have the most impact. Our software predicts which prospects are most likely to buy or abandon based on outcomes from previous customers, taking the guesswork out of the equations for your sales teams.
+20.00%
+25.00%
+30.00%
+Improved Employee Utilization
+Unified desktop and user experience optimized for dynamic case resolution.
+5.00%
+7.50%
+8.60%
+Improved First Contact Resolution
+Present a customer experience that is tailored to the individual based on who they are, why they might be interacting, and the status of the contact center
+16.00%
+18.80%
+21.60%
+Improved First Contact Resolution
+Tailor the customer experience to the individual based on who they are, why they could be interacting, and the status of the contact center
+16.00%
+18.80%
+21.60%
+Improved First Contact Resolution
+Present relevant suggestions in real-time to help the agent resolve the caller's inquiry
+16.00%
+18.00%
+22.00%
+Improved First Contact Resolution 2A
+Routing to the most appropriate agent the first time reduces the likelihood that the customer will need to initiate a second contact to resolve issues. Improved first-contact resolution leads to reduced repeat calls and associated personnel and telephony costs. 
+16.00%
+18.80%
+21.60%
+Improved IVR Containment Rate
+Through omnichannel journey analytics, clients can optimize the customer's support journey and allow the customer to effectively self-serve from within the IVR, thus reducing the number of calls that need to be answered by an agent
+11.00%
+15.00%
+19.00%
+Improved Net Promoter Score
+Use Quality Evaluations and post-interaction Surveys along with recording of voice and digital interactions to identify areas of improvement at the contact center level as well as agent level to deliver a better customer experience.
+10.00%
+20.00%
+30.00%
+Increased Revenue
+Intelligent call routing combined with pre-existing intelligence on customers improves delivery of revenue opportunities to the most suitable agents, leading to improved sales closing ratio.
+3.50%
+5.00%
+6.50%
+Increased Revenue
+Accelerate sales cycles and lead conversion rates (MQL to SQL to conversion) by engaging prospects or online shoppers in real time—at the right time—as they browse your website.
+8.00%
+10.00%
+12.00%
+Reduced Customer Churn
+Using Journey Analytics, clients can identify points in the customer journey where their customers are in a soft-churn state. This can inform future development on creating recovery paths which reduces customer churn further upstream
+11.00%
+15.00%
+19.00%
+GIO:Reduced Handle Time (Enhanced Context)
+Enabling a contact center with enhanced context routing to direct calls to the best resource on the type of request and customer context allows for a reduction in Average Handle Time (AHT) because of improved usability of integrated agent desktop and cross-channel interaction history.
+70.00%
+80.00%
+90.00%
+GIO:Reduction of Transfer Time Through Presence Information
+As a hub for integrating data from multiple business applications, intra-site calls that are transferred will already have pre-existing contextual data about the caller.  Agents with pre-existing contextual data will be able to handle the interactions faster and thus the overall handle time for the transferred interactions.
+30.00%
+35.00%
+40.00%
+Improved Agent Sales Conversion
+Journey Analytics quickly identifies obstacles on the path to purchase. Once these obstacles are removed, sales conversions improve drastically
+3.00%
+8.00%
+11.00%
+Improved Agent Sales Conversion
+Journey Analytics quickly identifies obstacles on the path to purchase. Once these obstacles are removed, sales conversions improve drastically
+3.00%
+8.00%
+11.00%
+Improved Agent Sales Conversion
+Journey Analytics quickly identifies obstacles on the path to purchase. Once these obstacles are removed, sales conversions improve drastically
+3.00%
+8.00%
+11.00%
+Improved Conversion Rates
+Retain customers by increasing customer satisfaction with faster and more personalized service. Improve the ability to up-sell and cross-sell existing customers with data based on their current interests, online journeys and prior purchasing behavior.
+1.00%
+2.00%
+3.00%
+Improved Conversion Rates
+Retain customers by increasing customer satisfaction with faster and more personalized service. Improve the ability to up-sell and cross-sell existing customers with data based on their current interests, online journeys and prior purchasing behavior.
+1.00%
+2.00%
+3.00%
+Improved Conversion Rates
+Speech analytics allows for improved routing intelligence that could represent an increase in the number of revenue generating opportunities presented to agents; thus, increasing potential revenue.
+2.00%
+4.00%
+12.00%
+Improved Conversion Rates
+Speech analytics allows for improved routing intelligence that could represent an increase in the number of revenue generating opportunities presented to agents; thus, increasing potential revenue.
+2.00%
+4.00%
+12.00%
+Improved Customer Experience
+The use of voicebots reduce time to serve, which in turn improves customer experience. Improve self-service containment rates, handle time and overall customer experience by enabling routing to the right self-service application by correctly identifying intent
+1.00%
+2.00%
+3.00%
+Improved Customer Experience
+The use of voicebots reduce time to serve, which in turn improves customer experience. Improve self-service containment rates, handle time and overall customer experience by enabling routing to the right self-service application by correctly identifying intent
+1.00%
+2.00%
+3.00%
+Improved Customer Experience
+The use of voicebots reduce time to serve, which in turn improves customer experience. Improve self-service containment rates, handle time and overall customer experience by enabling routing to the right self-service application by correctly identifying intent
+1.00%
+2.00%
+3.00%
+Improved Customer Experience
+By diagnosing the root cause of fallout, calls, and poor NPS, clients can work on improving specific pages and articles and identify which improvements would have the greatest impact on customer satisfaction
+4.00%
+9.00%
+12.50%
+Improved Customer Experience
+By diagnosing the root cause of fallout, calls, and poor NPS, clients can work on improving specific pages and articles and identify which improvements would have the greatest impact on customer satisfaction
+4.00%
+9.00%
+12.50%
+Improved Customer Experience
+By diagnosing the root cause of fallout, calls, and poor NPS, clients can work on improving specific pages and articles and identify which improvements would have the greatest impact on customer satisfaction
+4.00%
+9.00%
+12.50%
+Improved Employee Productivity
+Employees are empowered with real-time customer journey data from your website. This visibility allows them to personalize and prioritize engagements with prospective customers. Productivity is improved when sales reps interact when they have the most impact. Our software predicts which prospects are most likely to buy or abandon based on outcomes from previous customers, taking the guesswork out of the equations for your sales teams.
+20.00%
+25.00%
+30.00%

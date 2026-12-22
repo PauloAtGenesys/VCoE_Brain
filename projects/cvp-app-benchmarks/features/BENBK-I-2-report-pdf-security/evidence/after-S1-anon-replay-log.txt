@@ -1,0 +1,10 @@
+owner-cookies BenchmarkReportBlock/ScreenDataSetGetPerformanceMetrics -> 200 bytes=13469 Idfields=48 snippet={"versionInfo":{"hasModuleVersionChanged":false,"hasApiVersionChanged":false},"data":{"List":{"List":[{"Engage
+no-cookies BenchmarkReportBlock/ScreenDataSetGetPerformanceMetrics -> 200 bytes=227 Idfields=0 snippet={"versionInfo":{"hasModuleVersionChanged":false,"hasApiVersionChanged":false},"data":{},"exception":{"name":"N
+owner-cookies BenchmarkReportBlock/ScreenDataSetGetBenchmarkTemplates -> 200 bytes=607 Idfields=4 snippet={"versionInfo":{"hasModuleVersionChanged":false,"hasApiVersionChanged":false},"data":{"List":{"List":[{"Benchm
+no-cookies BenchmarkReportBlock/ScreenDataSetGetBenchmarkTemplates -> 403 bytes=166 Idfields=0 snippet={"data":{},"exception":{"name":"ServerException","specificType":"OutSystems.RESTService.ErrorHandling.ExposeRe
+owner-cookies BenchmarkReportBlock/ScreenDataSetGetCapabilities -> 200 bytes=8276 Idfields=43 snippet={"versionInfo":{"hasModuleVersionChanged":false,"hasApiVersionChanged":false},"data":{"List":{"List":[{"Capabi
+no-cookies BenchmarkReportBlock/ScreenDataSetGetCapabilities -> 403 bytes=166 Idfields=0 snippet={"data":{},"exception":{"name":"ServerException","specificType":"OutSystems.RESTService.ErrorHandling.ExposeRe
+owner-cookies BenchmarkReportBlock/ScreenDataSetGetDataBenchmarks -> 200 bytes=28090 Idfields=110 snippet={"versionInfo":{"hasModuleVersionChanged":false,"hasApiVersionChanged":false},"data":{"List":{"List":[{"Capabi
+no-cookies BenchmarkReportBlock/ScreenDataSetGetDataBenchmarks -> 403 bytes=166 Idfields=0 snippet={"data":{},"exception":{"name":"ServerException","specificType":"OutSystems.RESTService.ErrorHandling.ExposeRe
+owner-cookies BenchmarkReportBlock/ScreenDataSetGetEngagementChannels -> 200 bytes=3196 Idfields=14 snippet={"versionInfo":{"hasModuleVersionChanged":false,"hasApiVersionChanged":false},"data":{"List":{"List":[{"Engage
+no-cookies BenchmarkReportBlock/ScreenDataSetGetEngagementChannels -> 403 bytes=166 Idfields=0 snippet={"data":{},"exception":{"name":"ServerException","specificType":"OutSystems.RESTService.ErrorHandling.ExposeRe

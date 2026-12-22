@@ -1,0 +1,7 @@
+moduleVersion found: no
+owner POST ScreenDataSetGetBenchmarkTemplateById -> 403 {"data":{},"exception":{"name":"ServerException","specificType":"OutSystems.RESTService.ErrorHandling.ExposeRestException","message":"Invalid Login"},"rolesInfo":","} | hasName=false
+anonymous POST ScreenDataSetGetBenchmarkTemplateById -> 200 {"versionInfo":{"hasModuleVersionChanged":true,"hasApiVersionChanged":true},"data":{},"rolesInfo":","} | hasName=false
+anonymous GET /UltimatePDF/rest/pdf ... id 9 -> 200 application/pdf  bytes=140376 startsWithPDF=true
+anonymous GET /UltimatePDF/rest/pdf ... id 3 -> 200 application/pdf  bytes=140376 startsWithPDF=true
+block script lookup: 
+anonymous ReportAsset id 9: url=https://gcsi-dev.outsystemsenterprise.com/CVP/Login downloads=0 hasReport=false

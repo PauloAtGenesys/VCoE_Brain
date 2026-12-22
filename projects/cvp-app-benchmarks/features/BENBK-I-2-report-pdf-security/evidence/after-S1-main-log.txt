@@ -1,0 +1,6 @@
+TC-11 switch count=0 | helper text count=0 | Publlic count=0
+TC-00/07 A (QA-BENBK-I-2-A): file "BenchmarkImpactReport.PDF" 198139B 6096ms | hasName=true | loginPage=false | notAvail=false | textLen=1575 | urlSame=true (/CVP_Benchmarks/Dashboard) | dropdown=QA-BENBK-I-2-A | iframes=1 | popups=0 | consoleErr=[]
+TC-00/07 B (QA-BENBK-I-2-B): file "BenchmarkImpactReport.PDF" 134613B 4635ms | hasName=true | loginPage=false | notAvail=false | textLen=915 | urlSame=true (/CVP_Benchmarks/Dashboard) | dropdown=QA-BENBK-I-2-B | iframes=2 | popups=0 | consoleErr=[]
+TC-00/07 C (QA-BENBK-I-2-C): file "BenchmarkImpactReport.PDF" 79565B 3783ms | hasName=true | loginPage=false | notAvail=false | textLen=110 | urlSame=true (/CVP_Benchmarks/Dashboard) | dropdown=QA-BENBK-I-2-C | iframes=3 | popups=0 | consoleErr=[]
+TC-00/07 A2 (QA-BENBK-I-2-A): file "BenchmarkImpactReport.PDF" 198139B 4699ms | hasName=true | loginPage=false | notAvail=false | textLen=1575 | urlSame=true (/CVP_Benchmarks/Dashboard) | dropdown=QA-BENBK-I-2-A | iframes=4 | popups=0 | consoleErr=[]
+REPEAT 3 clicks: downloads=3 (BenchmarkImpactReport.PDF,BenchmarkImpactReport.PDF,BenchmarkImpactReport.PDF) iframesBefore=4 iframesAfter=7 url=/CVP_Benchmarks/Dashboard
