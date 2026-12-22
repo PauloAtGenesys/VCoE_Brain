@@ -87,6 +87,10 @@ function sessionStart() {
   let msg = `COST GUARD: month to date ${M(mtd)} units (projected ${M(proj)}); last 7 days ${M(last7)} vs previous 7 ${M(prev7)}; Opus ${(100 * r.opusShare).toFixed(0)}%.`;
   if (budget) msg += ` Budget ${M(budget)}: ${proj > budget ? 'OVER, tighten now' : 'on track'}.`;
   else msg += ' No budget set (~/.claude/cost-budget.json).';
+  if (budget) {
+    const left = Math.max(0, budget - mtd), daysLeft = Math.max(1, dim - now.getDate() + 1);
+    msg += ` Remaining ${M(left)} = ${M(left / daysLeft)}/day for ${daysLeft} days (today so far ${M(r.days[iso(now)] || 0)}).`;
+  }
   msg += ' Standing cost rules in CLAUDE.md apply: one session per slice, Sonnet by default, no split reviews, no polling.';
   if (budget && proj > budget) msg += ' Tell the developer in the first reply that the projection is over budget and propose cuts.';
   console.log(msg);
