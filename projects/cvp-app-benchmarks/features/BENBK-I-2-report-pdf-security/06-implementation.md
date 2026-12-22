@@ -105,3 +105,8 @@ Reviewer: the unused references were removed by the developer's decision, not by
 | `knowledge-base/05-open-questions.md` | Q22 partly answered (ReportAsset of CVP_Benchmarks only); new Q39 (PO: R1 message wording and message-inside-a-PDF fallback), Q40 (write IDOR follow-up) |
 
 Not changed: `01-data-model/CVP_Benchmarks.md` and `CVP_Benchmark_CS.md` (no entity change; `IsPublic` kept), `03-integrations.md` (it does not mention `PDFDownload` for this app), `00-landscape.md` (the CVP Service PDF row says 17 apps use `PDFDownload`: now 16 *(inferred, not recounted)*). `knowledge-base/02-apps/cvp-service-pdf.md` not re-read.
+
+---
+
+## Test data cleanup (2026-12-22)
+On the developer's order, SQL Sandbox (`CVP_Benchmark_CS`): `DELETE` of 68 links of templates 9-13, then of the 5 templates (`CreatedBy = 30`, `Name LIKE 'QA-BENBK-I-2-%'`). Each run was confirmed in the Sandbox's own two-step commit only after its row count matched the expected one (68, then 5). Afterwards `BenchmarkTemplate` holds ids 1-8, unchanged (`evidence/S1-templates-after-cleanup.csv`). `tools/browser/sqlrun.js` is SELECT-only: a guarded scratchpad copy was used for these two statements.

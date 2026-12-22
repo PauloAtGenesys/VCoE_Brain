@@ -40,4 +40,4 @@ RISKS & FOLLOW-UPS
 - PO (Marco) approved on 2026-12-22 (relayed by Paulo): the R1 message wording, the PDF-only-with-message fallback for unknown or not-mine ids, and the owner-only rule BR2.
 - Manual checks pending (automation uses headless Chromium): the download without a prompt in headed Chrome and Edge, the cover margin against an old PDF.
 - Follow-up card (proposed, followup-card.md): write IDOR in `ToggleBenchmarkToReport` (a user could add or remove benchmarks on another user's report). Also still open from the review: F2 (no application roles for editing benchmark and salary data), F8 (inline styles), `GetPerformanceMetrics` answering 200 without a session (DEF-02).
-- Test data left in Dev: BenchmarkTemplate ids 9-13 (`QA-BENBK-I-2-A/B/C/E/D`) and their links; to delete before or after deploy so they do not reach PROD lists.
+- Test data: BenchmarkTemplate ids 9-13 (`QA-BENBK-I-2-*`) and their 68 links were deleted in Dev on 2026-12-22 by Paulo's order (SQL Sandbox on `CVP_Benchmark_CS`, links first, committed; ids 1-8 untouched, evidence/S1-templates-after-cleanup.csv).
