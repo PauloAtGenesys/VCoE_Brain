@@ -57,7 +57,9 @@ function scan(sinceMs) {
   return { days, files, opusShare: total ? opus / total : 0, total };
 }
 const M = x => (x / 1e6).toFixed(1) + 'M';
-const isWork = d => d.getDay() % 6 !== 0; // Mon-Fri only (weekends are not worked)
+let DAYS_OFF = new Set(); // personal days off, from ~/.claude/cost-budget.json {"daysOff": ["YYYY-MM-DD"]}
+const isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const isWork = d => d.getDay() % 6 !== 0 && !DAYS_OFF.has(isoLocal(d)); // Mon-Fri, minus personal days off
 function workdays(y, m, from, to) { let n = 0; for (let d = from; d <= to; d++) if (isWork(new Date(y, m, d))) n++; return n; }
 const iso = d => d.toISOString().slice(0, 10);
 
@@ -83,7 +85,7 @@ function sessionStart() {
     if (t >= Date.now() - 7 * 864e5) last7 += v; else if (t >= Date.now() - 14 * 864e5) prev7 += v;
   }
   let budget = null;
-  try { budget = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.claude', 'cost-budget.json'), 'utf8')).monthlyUnits; } catch {}
+  try { const cfg = JSON.parse(fs.readFileSync(path.join(os.homedir(), '.claude', 'cost-budget.json'), 'utf8')); budget = cfg.monthlyUnits; DAYS_OFF = new Set(cfg.daysOff || []); } catch {}
   const dim = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
   const y = now.getFullYear(), mo = now.getMonth();
   const doneDays = Math.max(1, workdays(y, mo, 1, now.getDate())), allDays = workdays(y, mo, 1, dim);
@@ -93,7 +95,7 @@ function sessionStart() {
   else msg += ' No budget set (~/.claude/cost-budget.json).';
   if (budget) {
     const left = Math.max(0, budget - mtd), daysLeft = Math.max(1, workdays(y, mo, now.getDate(), dim)); // today included, weekends excluded
-    msg += ` Remaining ${M(left)} = ${M(left / daysLeft)}/day for ${daysLeft} working days (Mon-Fri; public holidays not excluded) (today so far ${M(r.days[iso(now)] || 0)}).`;
+    msg += ` Remaining ${M(left)} = ${M(left / daysLeft)}/day for ${daysLeft} working days (Mon-Fri, minus daysOff in cost-budget.json) (today so far ${M(r.days[iso(now)] || 0)}).`;
   }
   msg += ' Standing cost rules in CLAUDE.md apply: one session per slice, Sonnet by default, no split reviews, no polling.';
   if (budget && proj > budget) msg += ' Tell the developer in the first reply that the projection is over budget and propose cuts.';
