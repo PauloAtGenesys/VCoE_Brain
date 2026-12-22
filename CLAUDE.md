@@ -84,6 +84,16 @@ and layers, data model per module, app functions, dependencies and integrations,
 5. **Definition of Done:** a feature is done in Dev only when every item in
    [docs/definition-of-done.md](docs/definition-of-done.md) is met. Show the checklist at the end.
 
+## Cost rules (standing, from 2026-12-22)
+The token budget is a hard limit. Measured on 2026-12-22: subagents ≈ 64% of spend, Opus ≈ 1/3, main sessions averaging 174k tokens of context per call. Claude manages these rules without being asked.
+1. **One session per slice.** At every gate and at the end of a slice, Claude tells the developer in one line to `/clear` (state lives in the feature folder) and suggests `/compact` above ~100k tokens of context. A `COST GUARD` message (hook `tools/cost-guard.js`) is acted on at the next pause. Claude never starts a new slice in an oversized session.
+2. **Models:** `os-analyst` and `os-architect` stay on Opus (specs and design decisions). `os-reviewer`, `os-developer`, `os-qa-tester` and `os-ux-designer` use Sonnet. Opus for a review only on the developer's request or for a slice that touches security, roles or data deletion.
+3. **Lite path by default** for up to 2 slices with no new module or integration (see [docs/way-of-working.md](docs/way-of-working.md)). `core` test cases only per slice. Light review for UI/CSS-only slices.
+4. **Subagent briefs** list the exact files to read and the slice. One review per slice, never split in halves. Fix loops continue the same agent (SendMessage). Agents have `maxTurns` caps.
+5. **Edits, not rewrites** of specs and designs (targeted edit + one changelog line). Deliverables stay within the template size.
+6. **Command hygiene:** batch commands in one call, send large `oml` outputs to a file in the scratchpad and grep them, never poll in a loop (wait once, in the background).
+7. **Spend check:** at session start the hook prints the month-to-date projection. On request or once a week Claude runs `node tools/cost-guard.js report` and proposes new cuts. Set a budget in `~/.claude/cost-budget.json` (`{"monthlyUnits": N}`) so the projection is compared with it.
+
 ## Working on modules with `oml` (team norm, from 2026-12-07)
 `oml` ([oml-cli](https://github.com/Topurrra/oml-cli), pinned version in [setup/oml-setup.md](setup/oml-setup.md)) is
 the **only way** agents read and change OutSystems 11 modules. Flow:

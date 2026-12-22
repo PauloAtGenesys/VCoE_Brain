@@ -10,7 +10,7 @@ These are the team's baseline, based on official OutSystems guidance. If a rule 
 conflicts with a requirement, flag it: never silently break a standard.
 
 ## Team conventions (read this first)
-**Always read `.claude/skills/os-standards/team-conventions.md`** before analysing,
+**Read `.claude/skills/os-standards/team-conventions.md` up to the heading `## Inconsistencies observed`** (not the whole file: it is ~9k tokens, and the rest is for convention work only) before analysing,
 designing, building, testing or reviewing. It holds the conventions learned from the
 team's own code. Precedence, highest first:
 1. Project-specific rules in a project's `CLAUDE.md`

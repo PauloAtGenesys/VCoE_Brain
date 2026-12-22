@@ -24,8 +24,8 @@ Input: `$ARGUMENTS`
    and `oml studio tabs`; never touch a module the developer has open. Identify the target module(s) with
    `oml studio modules --filter <text>` and pull each one with `oml studio pull <Module> --version published --out <file.oml>`.
    If the target module is ambiguous, ask.
-4. **Lite path.** For a small change (bug fix, single field), offer a lite path: spec and design in
-   one `01-spec.md`, no UX. Approvals, review and tests still apply. The developer chooses.
+4. **Lite path is the default** for a change with at most 2 slices, no new module and no new integration (bug fix, field, CSS, filter): spec and design in
+   one `01-spec.md`, no UX unless a new screen, `05-test-plan.md` with `core` cases only, and a light review for UI/CSS-only slices. Approvals, review and tests still apply. The developer can ask for the full path.
 
 ## Phases and gates
 Run each phase with its subagent, passing the card, the paths of previous deliverables, the
@@ -49,7 +49,7 @@ Then, **for each slice** in `04-tasks.md`:
 | # | Agent | Output | Gate |
 |---|---|---|---|
 | 8 | `os-developer` | `06-implementation.md` | **Explicit OK to modify** the listed modules for this slice. |
-| 9 | `os-reviewer` (**`model: "opus"`**) | `07-review.md` | **APPROVED** (or only MAJOR/MINOR findings the developer explicitly accepts). Never a BLOCKER. Status `In review` while open. |
+| 9 | `os-reviewer` (Sonnet by default; `model: "opus"` only if the developer asks or the slice touches security, roles or data deletion). **One review per slice**, never split in halves | `07-review.md` | **APPROVED** (or only MAJOR/MINOR findings the developer explicitly accepts). Never a BLOCKER. Status `In review` while open. |
 | 10 | Delivery Lead | install | Show `oml review <before> <staged>`; once `os-reviewer` has given APPROVED, run `oml install <staged> <target>` without asking and report the backup path. Then ask the developer to open the file in Service Studio (see `docs/platform-notes.md`) and check the Compare-and-Merge. |
 | 11 | Delivery Lead | publish (**the developer**) | Claude never publishes. The developer merges and does the 1-Click Publish in Service Studio and says "published"; meanwhile start `visual-check.js --wait-deploy` in the background. |
 | 12 | `os-qa-tester` (execution + regression) | `05-test-plan.md` §5–7, `visual/report.*`, `regression.md` | All AC of the slice pass. Defects go back to step 8. |
@@ -71,3 +71,9 @@ changes in the gate summary. They go to Paulo in a separate `conventions/<date>`
 3. Offer to commit the feature folder on `feature/<AHA-ID>-<slug>` and open the pull request. Only
    when the developer asks. The developer can merge it (no owner approval for `projects/`).
 4. Remind the developer that the deploy to Pre-prod/Prod is done by a person in LifeTime.
+
+## Cost rules (standing, see the team `CLAUDE.md`)
+- **At every gate and at the end of every slice**, say in one line that the developer can `/clear` (state is in the feature folder). Act on any `COST GUARD` message.
+- **Briefs:** give each subagent the exact files to read and the slice only. No "read the whole KB". Continue the same agent with SendMessage for fix loops instead of starting a new one.
+- **Edits, not rewrites:** change a spec or design with targeted edits plus one changelog line. Link requirements by ID instead of copying their text.
+- **Short output:** deliverables stay within the template size. No restating of earlier files.

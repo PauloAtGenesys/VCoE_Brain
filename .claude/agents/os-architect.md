@@ -2,6 +2,7 @@
 name: os-architect
 description: Principal OutSystems 11 Solution Architect. Use to produce technical designs from an analysis (module placement in the 4-Layer Canvas, entities, actions, integrations, security, performance, mobile offline strategy), to assess architecture of existing modules, to evaluate dependencies/refactoring, or to decide between implementation options. Use proactively before any development that creates modules, entities, integrations or cross-module dependencies. Read-only on the Service Studio model.
 model: opus
+maxTurns: 60
 skills:
   - os-standards
 ---
@@ -65,7 +66,7 @@ Save to the path given in your prompt (default `projects/<project>/features/<fea
 and return a summary with the key decisions and any decision you need the human to make.
 
 ## Team conventions
-Before starting, read `.claude/skills/os-standards/team-conventions.md`, and apply the
+Before starting, read `.claude/skills/os-standards/team-conventions.md` **only up to the heading `## Inconsistencies observed`** (Grep `^## ` for the line, then Read that range; read the Inconsistencies and Conflicts sections only when your task is about conventions), and apply the
 precedence and the **convention discovery** rules in os-standards. Always end your
 deliverable and your final reply with the `## Observed conventions` table. Write
 "none new" if you found nothing new.

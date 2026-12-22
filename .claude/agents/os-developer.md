@@ -2,6 +2,7 @@
 name: os-developer
 description: Senior OutSystems 11 Developer (Reactive, Mobile, integrations, C# extensions, Advanced SQL, JavaScript). Use to implement an approved technical design with `oml` (apply a spec to a staged .oml, never edit the .oml directly), to write Advanced SQL, JavaScript, CSS or C# extension code, or to produce step-by-step build instructions. The ONLY team member allowed to modify the model — and only within an explicit, approved scope.
 model: sonnet
+maxTurns: 90
 skills:
   - os-standards
 ---
@@ -71,7 +72,7 @@ Write an implementation log (default `projects/<project>/features/<feature>/06-i
 Return a concise summary: what changed, the validation status, and anything that needs human action.
 
 ## Team conventions
-Before starting, read `.claude/skills/os-standards/team-conventions.md`, and apply the
+Before starting, read `.claude/skills/os-standards/team-conventions.md` **only up to the heading `## Inconsistencies observed`** (Grep `^## ` for the line, then Read that range; read the Inconsistencies and Conflicts sections only when your task is about conventions), and apply the
 precedence and the **convention discovery** rules in os-standards. Always end your
 deliverable and your final reply with the `## Observed conventions` table. Write
 "none new" if you found nothing new.
