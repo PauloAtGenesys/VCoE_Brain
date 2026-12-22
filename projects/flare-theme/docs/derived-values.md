@@ -1,6 +1,6 @@
 # Derived values register (BR14)
 
-Every value below is **not published by Spark**. It was derived from published tokens, never invented, and is marked `/* derived: reason */` in `tools/src/`. Generated from the sources by `tools/build-css.js` on 2026-12-16 (S1 + S2); reviewed with the developer: pending.
+Every value below is **not published by Spark**. It was derived from published tokens, never invented, and is marked `/* derived: reason */` in `tools/src/`. Generated from the sources by `tools/build-css.js` on 2026-12-16 (S1 + S2); reviewed and accepted by the developer (Paulo Resende) on 2026-12-22: keep all (no shadows, disabled style, focus colour, touch heights on tablet and phone, neutral-0 white in both modes, toast width and stack gap, mobile side nav overlay, 17 Spark pairs below 4.5:1).
 
 Spark does not publish: `box-shadow` values, letter-spacing, disabled-state colours, motion durations and easing, per-component pixel anatomy, a focus colour, CSS names for spacing/size/radius/border tokens (derived by the documented naming rule, flagged `name derived` in the generated CSS), AI gradients and the text-highlight colour.
 
