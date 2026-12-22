@@ -2,6 +2,8 @@
 
 Source: Dev (gcsi-dev) `.oml` read only with `oml` 2.6.0, 2026-12-07, os-architect (Wave 3). 1 module (`CVP_Benchmarks`, Reactive, version 11.55.91, last modified 2026-10-12). Data model: [../01-data-model/CVP_Benchmarks.md](../01-data-model/CVP_Benchmarks.md). Core data: [cvp-core-benchmark.md](cvp-core-benchmark.md). Statements marked *(inferred)* or *(unverified)* were not read directly.
 
+**Re-verified 2026-12-22** against the published model (`CVP_Benchmarks` v240, `CVP_Benchmark_CS` v144, read with `oml studio pull --version published`, `oml check`, `oml describe`). Full review: [../../projects/cvp-app-benchmarks/features/AHA-TBD-benchmarks-review/07-review.md](../../projects/cvp-app-benchmarks/features/AHA-TBD-benchmarks-review/07-review.md). Everything in §7 below was confirmed except where marked; nothing was run in Dev. `CVP_CustomerIntent_CS` wrappers were not re-read.
+
 **Function (landscape row):** Authoring UI for benchmark reference data (business-impact levels per calculator transformation, workforce salaries, customer intents and containment strategies) plus personal "benchmark reports" exported to PDF; writes through `CVP_Benchmark_CS` and `CVP_CustomerIntent_CS`.
 
 ## 1. Purpose
@@ -47,7 +49,8 @@ flowchart LR
 
 ## 4. Roles and authorisation
 - Only system roles. Every screen requires `Registered`; `ReportAsset` also allows **Anonymous** (needed because the PDF service fetches the page server-side without the user session *(inferred)*).
-- No `Check<Role>` anywhere; the called Core wrappers have no role check either ([cvp-core-benchmark.md](cvp-core-benchmark.md) §5). Any authenticated user can change the benchmark numbers used by every business case.
+- No `Check<Role>` anywhere; the called Core wrappers have no role or ownership check either (confirmed 2026-12-22 for `TransformationBenchmarkCreateOrUpdate`, `BenchmarkTemplate_CreateOrUpdate`, `BenchmarkTemplateTrBenchmark_CreateOrUpdate`, `BenchmarkTemplateTransformationBenchmark_Delete`, `WorkforceSalary_CreateOrUpdate`; the CustomerIntent wrappers are *unverified*; see [cvp-core-benchmark.md](cvp-core-benchmark.md) §5). Any authenticated user can change the benchmark numbers used by every business case.
+- `IsPublic` on a report is saved but never read in the module (confirmed 2026-12-22): the list shows only `CreatedBy = GetUserId()`, so "public" has no effect.
 - Report ownership is a client aggregate filter (`CreatedBy = GetUserId()`); the add/remove actions take `ActiveReportId` / link ids from the client with no server-side ownership check.
 
 ## 5. Core actions consumed and data created
@@ -74,20 +77,23 @@ Service Actions consumed: only `PDFDownload`. REST consumed/exposed: none. Exter
 |---|---|---|---|
 | BLOCKER | `ReportAsset` (Anonymous) | Anonymous screen with server aggregates by a client `BenchmarkTemplateId`: anyone without login can enumerate ids and read any template (private ones included) with its calculator descriptions and impact levels (§6 IDOR, `oml check` anonymous-screen-server). | Render the PDF under the user's session (UltimatePDF client-side), or pass a one-time signed token instead of the id and check `IsPublic`/owner on the server. |
 | BLOCKER | Whole app | No application roles; any `Registered` user edits benchmark, salary and intent master data; Core wrappers have no checks (§6). | Role e.g. `BenchmarkEditor` on Backoffice/BusinessImpact and checked in the `_CS` wrappers. |
-| MAJOR | `BenchmarkReportBlock/DownloadReport` | URL built as `GetOwnerURLPath() + "ReportAsset?BenchmarkTemplateId" + ActiveReportId` (missing `=`): the PDF page gets no template id, so the report is empty *(effect inferred, verify in Dev)*. | Use `"ReportAsset?BenchmarkTemplateId=" + ActiveReportId` (better: `GetBookmarkableURL`-style builder with `EncodeUrl`). |
+| MAJOR | `BenchmarkReportBlock/DownloadReport` | URL built as `GetOwnerURLPath() + "ReportAsset?BenchmarkTemplateId" + ActiveReportId` (missing `=`, confirmed in the model 2026-12-22): the PDF page gets no template id, so the report is empty *(effect inferred, not run in Dev)*. | Use `"ReportAsset?BenchmarkTemplateId=" + ActiveReportId` (better: `GetBookmarkableURL`-style builder with `EncodeUrl`). |
 | MAJOR | Report link writes | `BenchmarkTemplateTransformationBenchmark_Delete(Id)` and `..._CreateOrUpdate(BenchmarkTemplateId = ActiveReportId)` trust client ids: a user can change another user's report (§6 IDOR). | Server action in `_CS`/`_BL` that checks `BenchmarkTemplate.CreatedBy = GetUserId()`. |
-| MAJOR | `SaveActionBenchmark`, `SaveReport` | Audit fields set on the client (`CreatedBy = GetUserId()`, `UpdatedOn = CurrDate()` i.e. date only); the wrapper does not stamp them (TC-ACT-04, §3). | Stamp in the `_CS` wrapper with `CurrDateTime()`. |
+| MAJOR | `SaveActionBenchmark`, `SaveReport` | Audit fields set on the client (`SaveActionBenchmark`: `UpdatedBy`, `UpdatedOn = CurrDate()` i.e. date only, `CreatedBy`/`CreatedOn`; `SaveReport`: `CreatedBy`, `CreatedOn = CurrDateTime()`); the wrappers `TransformationBenchmarkCreateOrUpdate` and `BenchmarkTemplate_CreateOrUpdate` do not stamp them (TC-ACT-04, §3). `WorkforceSalary_CreateOrUpdate` already stamps on the server with `CurrDateTime()`: copy that pattern. | Stamp in the `_CS` wrapper with `CurrDateTime()`. |
 | MINOR | CustomerIntent, RealizedValue, TotalCost screens; Backoffice items Realized Value / Total Cost | Empty stubs ("Coming soon!"); CustomerIntent screen titled "Business Impact Benchmarks"; Backoffice reachable only by URL *(inferred)*. | Remove or hide until built; add a menu/link with a role. |
 | MINOR | `CreateBenchmarkReport` | Unused server action (Excel export of `BenchmarkStructure`). | Delete or wire up. |
+| MINOR | Save actions | No error handling in `SaveActionBenchmark`, `ToggleBenchmarkToReport` and the detail-block saves: a failed Core call shows no message. | Check the result, message and refresh. |
 | MINOR | 3 detail blocks | `OnInitialize` refreshes an aggregate (server call blocks render; `oml check` high). | Fetch on parameters/at start. |
+| MAJOR | `BenchmarkReportBlock/GetDataBenchmarks` | New 2026-12-22. Joins Calculator x Transformation to several 1-N tables with "with or without" (CalculatorPerformanceMetric, CapabilityCalculator, EngagementChannel, BenchmarkTemplateTransformationBenchmark) without grouping: a calculator with several capabilities or metrics should appear in several rows, breaking `MaxRecords`/`StartIndex` paging and the count *(inferred from the query, not seen with Dev data)*. | Check with Dev data; split the aggregate or use Advanced SQL with `DISTINCT`/grouping (test in the SQL Sandbox). |
+| MAJOR | Report block `IsPublic` | The switch is saved but never read, so public reports do not exist in practice. | Decide the rule and implement it, or remove the switch. |
 | MINOR | Report aggregate | Filter `CalculatorStatus.Label = "Production"` (literal on a translatable label). | `Calculator.CalculatorStatusId = Entities.CalculatorStatus.Production`. |
 | MINOR | References | Salesforce_CS and ValueProposition_CS entities, `(System)` Activity/Espace/Process/Sent_Email referenced but not used. | Remove unused references. |
-| MINOR | Naming / style | Typos `IntentStrategyd`, `JourneyStagetId`, `GetIntentByIdOnAfterFetch` in WorkforceSalaryDetail (copy-paste); inline styles; 14 public elements without description. | Rename, move styles to theme, add descriptions. |
+| MINOR | Naming / style | Typos `IntentStrategyd`, `JourneyStagetId`, `GetIntentByIdOnAfterFetch` in WorkforceSalaryDetail (copy-paste); inline styles (at least 81 `inlineStyle` in 7 elements: BenchmarkReportBlock 23, WorkforceSalaryDetail 16, CustomerIntentDetail 12, BusinessImpactBlock 10, WorkforceSalaries 9, CustomerIntents 8, ReportAsset 3; counted 2026-12-22); 14 public elements without description (`oml check`: 19 findings, 4 high, 15 low). | Rename, move styles to theme, add descriptions. |
 
 ## 8. Open questions
 1. Who should edit benchmarks (VCoE only?) and should the Backoffice be in a menu?
 2. Is `PDFGenerationService` a CVP or a shared platform app, and does it need the page to be anonymous?
-3. Does the PDF download work in Dev today (missing `=`)?
+3. Does the PDF download work in Dev today (missing `=` confirmed in the model, runtime effect still *unverified*)?
 4. Are Realized Value / Total Cost benchmarks planned (Core has `PlatformCostBenchmark`, `BenchmarkCostPerAgent` but no UI)?
 
 ## Observed conventions
