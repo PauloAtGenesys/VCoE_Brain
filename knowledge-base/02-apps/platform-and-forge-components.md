@@ -63,6 +63,43 @@ Source key: **Genesys** = built by the team (themes); **Forge** = third-party Fo
 | INFO | Scope | 22 of the 41 apps have no consumer in the local set (templates, accelerators, demos, unused widgets) | Candidate list for clean-up with the environment owner |
 | INFO | Protected | 23 apps (all OutSystems-owned) cannot be read by `oml`; their detail is unverified | Read them in Service Studio only if needed |
 
+## 2b. Screen structure blocks of the Genesys themes (read 2026-12-22)
+Source: Dev (gcsi-dev), read **live** with `oml query --live` (module open in Service Studio 11.55.102.15, read only), os-architect, 2026-12-22. The offline `oml inspect` / `describe` fail the self-test on this Studio version (REST parser), so the model was read through the open module. Versions: `GenesysSpark_TH` v592, `GenesysSpark_LIB` v49, `GenesysGlobalWeb_TH` v556, `GenesysGlobalWeb_LIB` v27. Purpose: reference for the layout blocks of the Flare theme (reusable blocks with placeholders).
+
+**GenesysSpark_TH** (back-office look). No separate layout blocks: the page structure is a block (`PageStructure`), content goes in `PageContent`.
+| Flow | Block | Inputs | Placeholders |
+|---|---|---|---|
+| SparkPage | `PageStructure` (shell: menu, user, application title) | ActiveMenuId | Breadcrumbs, PageContent, Footer, LeftColumnTitle, LeftColumnContent |
+| SparkPage | `PageContent` (screen header + content) | none | ContentTitle, ContentActions, PageContent, ContentRightColumn |
+| SparkPopup | `PopupStructure` | none | PopupMainContent, PopupTitle, PopupActions |
+| SparkPopup | `PopupContent` | none | PopupContentTitle, PopupContentActions, PopupContent, PopupContentFilters |
+| SparkComponents | `ColumnsVerySmallLeft`, `ColumnsVerySmallRight` (2 responsive columns, the left or right one smaller) | GutterSize, TabletBehavior, PhoneBehavior, ExtendedClass | Column1, Column2 |
+| SparkComponents | `SparkSideBarItem` | IconText, MainMenuId, IsActive | Icon |
+| SparkCommon | `Menu`, `MenuItems` (14 fixed items), `UserInfo`, `ApplicationTitle` | ActiveItem, ActiveSubItem (Menu); ActiveMenuId (MenuItems) | none |
+
+`PageStructure` places three blocks of `SparkCommon`/`SparkPage` (by block key; the names Menu, UserInfo and ApplicationTitle are *inferred*). `MenuItems` holds the application list (business data in the theme, see finding on the Canvas) and the module reads `CVP_AccessRights_LIB`.
+
+**GenesysSpark_LIB**: icons only. `SparkIcon` (SparkIconId, SparkIconColorId, IsClickable) and 11 sidebar icon blocks (Icon with IconId, IsActive, plus BadgeEdit, UserDirectory, Filter, Globe, CJV_OfferOpened, ChatMulti, FolderOpen, Folder, CJV_PageView, Refresh, FileVideo).
+
+**GenesysGlobalWeb_TH** (public calculators). 12 blocks in flow `GlobalWebLayouts`; `GlobalWebCommon` has `Menu`, `MenuIcon`, `ApplicationTitle`, `UserInfo` and the screens `Login`, `InvalidPermissions`, `RedirectToURL`; flow `Tester` has three test screens. The three layouts with a header share the inputs HasFixedHeader, EnableAccessibilityFeatures and ExtendedClass.
+| Block | Inputs | Placeholders |
+|---|---|---|
+| `LayoutBase` (base for custom layouts) | HasFixedHeader, EnableAccessibilityFeatures, ExtendedClass | Header, MainContent |
+| `LayoutBlank` | EnableAccessibilityFeatures, ExtendedClass | Content |
+| `LayoutTopMenu` (menu in the header) | HasFixedHeader, EnableAccessibilityFeatures, ExtendedClass | Header, Title, Actions, Breadcrumbs, MainContent, Footer |
+| `LayoutSideMenu` (menu on the side) | HasFixedHeader, MenuBehavior, EnableAccessibilityFeatures, ExtendedClass | Navigation, Header, Title, Actions, Breadcrumbs, MainContent, Footer |
+| `LayoutBaseSection` (page section) | BackgroundColor, Padding, ExtendedClass | BackgroundImage, Content |
+| `LayoutGlobalWebBlue` | HasFixedHeader, EnableAccessibilityFeatures, ExtendedClass | AppContent, PhoneAppTitleContent, DeskTopAppTitleContent |
+| `LayoutGlobalWebGrey` | HasFixedHeader, EnableAccessibilityFeatures, ExtendedClass | AppContent, AppTitleContent, FooterContent |
+| `LayoutGlobalValueOfAI` | none | AppContent, AppTitleContent, FooterContent |
+| `LayoutValueOfAIBlock` | HasBackgroundImage | Title, Intro, Actions, Content |
+| `LayoutValueOfAIIntroBlock` | none | Title, Intro, Actions, Disclaimer |
+| `GlobalFooter`, `GlobalFooterMobile`, `LoadingBlock` (LoadingMessage) | none | none |
+
+**GenesysGlobalWeb_LIB**: no blocks, actions, structures or resources (dependencies only).
+
+**Common vocabulary (use for Flare layouts):** Header, Title, Actions, Breadcrumbs, MainContent, Footer, Navigation (+ Filters and RightColumn in Spark). Pattern: one page-structure block (menu, user, title) plus one content block with title and actions placeholders. Flare today has `AppBar`, `SideNav`, `SideNavItem`, `LayoutApp` and `LayoutBlank` (see [flare-theme.md](flare-theme.md)); it has no screen-header block, popup structure or column blocks yet. Layout usage per application was not counted (*unverified*).
+
 ## 3. Open questions
 1. Which of the 22 unreferenced apps are intentionally installed (Forge components for future use) and which are leftovers?
 2. Is the OutSystems UI version in Dev (2.6.8, 2021 header) the one actually deployed in Prod?
