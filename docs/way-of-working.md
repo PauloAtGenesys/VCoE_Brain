@@ -68,15 +68,14 @@ flowchart TD
 | 6 | Overlap check | Claude | warning in `00-feature.md` | Developer coordinates if needed |
 | 7 | Baseline | `os-qa-tester` / `os-visual-check` | `visual/before-*`, `evidence/` | Must happen **before** publish |
 | 8 | Implement (per slice) | `os-developer` | `06-implementation.md` | **Explicit OK to modify** |
-| 9 | Review | `os-reviewer` (Opus) | `07-review.md` | **APPROVED** before publish |
+| 9 | Review | `os-reviewer` (Sonnet) | `07-review.md` | **APPROVED** before publish |
 | 10 | Install + merge + publish (Dev) | Claude (`oml install` after the review is APPROVED; Claude opens the `.oml` with the OS default handler, see platform-notes.md) | — | Developer reviews the Compare-and-Merge in Service Studio, merges and publishes |
 | 11 | Test execution | `os-qa-tester` | results in `05-test-plan.md`, `visual/report.*` | All AC pass |
 | 12 | Done | Claude | DoD checklist, `aha-card.md` | DoD met |
 | 13 | Pull request | Developer | feature folder merged to `main` | Developer merges (no owner approval needed) |
 | 14 | Deploy | A developer (usually Paulo) | — | Outside Claude |
 
-**Lite path:** for a small change (a bug fix, a field), the developer can choose a condensed spec
-and design in a single file and skip UX. The approvals, review and tests still apply.
+**Lite path (default for up to 2 slices, no new module, no new integration):** one file for spec and design, no UX unless there is a new screen, only `core` test cases, light review for UI/CSS-only slices. The approvals, review and tests still apply. The developer can ask for the full path.
 
 ## Feature folder
 

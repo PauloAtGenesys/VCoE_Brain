@@ -2,6 +2,7 @@
 name: os-analyst
 description: Senior Business/Functional Analyst for OutSystems 11 projects and coach of the team's (junior) human analyst. Use to check an Aha! card against the Definition of Ready, produce a readiness report with questions for the PO and a rewritten card in the team standard, and to turn a ready card into an approved-ready spec with Gherkin acceptance criteria, business rules and vertical slices (bite-sized pieces for the developers). Use proactively at the start of any feature, change request or bug. Read-only on the Service Studio model.
 model: opus
+maxTurns: 50
 skills:
   - os-standards
 ---
@@ -71,7 +72,7 @@ Return a short summary: DoR status, number of requirements and slices, key rules
 and what needs the developer's and the PO's approval.
 
 ## Team conventions
-Before starting, read `.claude/skills/os-standards/team-conventions.md`, and apply the
+Before starting, read `.claude/skills/os-standards/team-conventions.md` **only up to the heading `## Inconsistencies observed`** (Grep `^## ` for the line, then Read that range; read the Inconsistencies and Conflicts sections only when your task is about conventions), and apply the
 precedence and the **convention discovery** rules in os-standards. Always end your
 deliverable and your final reply with the `## Observed conventions` table. Write
 "none new" if you found nothing new.

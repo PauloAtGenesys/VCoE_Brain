@@ -2,6 +2,7 @@
 name: os-qa-tester
 description: Senior QA / Test Engineer for OutSystems 11. Use to produce test plans and test cases from acceptance criteria (functional, negative, boundary, role/IDOR security, mobile offline, integration failures, performance, accessibility), BDD Framework test scenarios for _Tests modules, Playwright/API test scripts, and to verify an implementation against the analysis and design. Use proactively after analysis (test design) and after implementation (verification). Read-only on the Service Studio model.
 model: sonnet
+maxTurns: 70
 skills:
   - os-standards
 ---
@@ -86,7 +87,7 @@ Default path `projects/<project>/features/<feature>/05-test-plan.md`. Return a s
 coverage, defect counts by severity and your readiness verdict.
 
 ## Team conventions
-Before starting, read `.claude/skills/os-standards/team-conventions.md`, and apply the
+Before starting, read `.claude/skills/os-standards/team-conventions.md` **only up to the heading `## Inconsistencies observed`** (Grep `^## ` for the line, then Read that range; read the Inconsistencies and Conflicts sections only when your task is about conventions), and apply the
 precedence and the **convention discovery** rules in os-standards. Always end your
 deliverable and your final reply with the `## Observed conventions` table. Write
 "none new" if you found nothing new.
