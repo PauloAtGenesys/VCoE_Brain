@@ -151,7 +151,7 @@ Scripts `qa/s1-main.js`, `s1-sec.js`, `s1-anon.js`, `s1-replay.js`, `s1-e.js`, `
 | Cover vs baseline BL-3 and PDF not blank | **PASS (text/page layout); margin look = manual** | Same text, same leading indent of the title, same page count (2 form feeds) for A as the v240 anonymous PDF; no blank PDF in any of 14 downloads. No PDF-to-image tool on the machine: the `marginLeft=Adaptive` pixel check (review finding 4) is left to the manual script |
 | Repeated Download clicks (3 in 1 s) | **PASS with note (DEF-01 MINOR)** | 3 clicks -> 3 independent downloads, 3 more hidden iframes, Dashboard unchanged, no error. Each click is one more render: no guard. `after-S1-main-log.txt` |
 | Hidden iframe removed after 5 min | **PASS** | 1 iframe right after the download, 0 after 320 s. `evidence/after-S1-iframe-cleanup.txt` |
-| TC-14 static `oml check` | **NOT RUN** | Needs `oml studio pull` (Studio), forbidden in this task. Behaviour proves it: anonymous gets login only. v241 check already showed the finding fixed |
+| TC-14 static `oml check` | **PASS** (run 2026-12-22 on published v242 pulled with `oml studio pull --version published`, oml 2.10.0) | 18 findings (v240: 19): Security 0, no `anonymous-screen-server`; 3 high are `server-call-in-client-event` (pre-existing, KB §7), 14 `missing-description`, 1 `unused-action` (pre-existing `CreateBenchmarkReport`, KB §7). `evidence/after-TC14-oml-check-v242.json` |
 Console errors: none new in any run.
 
 ## 6. Defects
