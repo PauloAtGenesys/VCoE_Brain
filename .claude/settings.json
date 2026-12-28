@@ -36,15 +36,14 @@
     ],
     "ask": [
       "Bash(oml publish:*)",
+      "mcp__servicestudio__omlPublish",
       "Bash(git push:*)",
       "mcp__servicestudio"
     ],
     "deny": [
-      "Bash(oml publish:*)",
       "mcp__servicestudio__applyModelApiCode",
       "mcp__servicestudio__startOmlEditSession",
       "mcp__servicestudio__endOmlEditSession",
-      "mcp__servicestudio__omlPublish",
       "mcp__servicestudio__omlReset"
     ]
   },
